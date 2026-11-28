@@ -1,0 +1,16 @@
+@media (min-width: 40em) {
+  .card-grid--2 { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (min-width: 48em) {
+  .card-grid--3 { grid-template-columns: repeat(3, 1fr); }
+
+  .brand { flex: 0 0 auto; margin-right: auto; }
+  .nav-toggle { display: none; }
+  .site-nav { order: 2; display: flex; flex: 0 0 auto; flex-direction: row; }
+  .lang-select { order: 3; }
+}
+
+@media (min-width: 40em) {
+  .toolbar { grid-template-columns: 2fr 1fr; }
+}

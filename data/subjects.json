@@ -1,0 +1,128 @@
+{
+ "meta": {
+  "note": "Subject names; translations need native review."
+ },
+ "items": [
+  {
+   "id": "georgian",
+   "title": {
+    "ka": "ქართული ენა და ლიტერატურა",
+    "en": "Georgian Language and Literature",
+    "az": "Gürcü dili və ədəbiyyatı",
+    "ru": "Грузинский язык и литература",
+    "tr": "Gürcü Dili ve Edebiyatı"
+   },
+   "hasSyllabus": true
+  },
+  {
+   "id": "foreign_language",
+   "title": {
+    "ka": "უცხოური ენა",
+    "en": "Foreign language",
+    "az": "Xarici dil",
+    "ru": "Иностранный язык",
+    "tr": "Yabancı dil"
+   },
+   "hasSyllabus": false
+  },
+  {
+   "id": "math",
+   "title": {
+    "ka": "მათემატიკა",
+    "en": "Mathematics",
+    "az": "Riyaziyyat",
+    "ru": "Математика",
+    "tr": "Matematik"
+   },
+   "hasSyllabus": true
+  },
+  {
+   "id": "history",
+   "title": {
+    "ka": "ისტორია",
+    "en": "History",
+    "az": "Tarix",
+    "ru": "История",
+    "tr": "Tarih"
+   },
+   "hasSyllabus": true
+  },
+  {
+   "id": "physics",
+   "title": {
+    "ka": "ფიზიკა",
+    "en": "Physics",
+    "az": "Fizika",
+    "ru": "Физика",
+    "tr": "Fizik"
+   },
+   "hasSyllabus": false
+  },
+  {
+   "id": "chemistry",
+   "title": {
+    "ka": "ქიმია",
+    "en": "Chemistry",
+    "az": "Kimya",
+    "ru": "Химия",
+    "tr": "Kimya"
+   },
+   "hasSyllabus": false
+  },
+  {
+   "id": "biology",
+   "title": {
+    "ka": "ბიოლოგია",
+    "en": "Biology",
+    "az": "Biologiya",
+    "ru": "Биология",
+    "tr": "Biyoloji"
+   },
+   "hasSyllabus": false
+  },
+  {
+   "id": "geography",
+   "title": {
+    "ka": "გეოგრაფია",
+    "en": "Geography",
+    "az": "Coğrafiya",
+    "ru": "География",
+    "tr": "Coğrafya"
+   },
+   "hasSyllabus": false
+  },
+  {
+   "id": "literature",
+   "title": {
+    "ka": "ლიტერატურა",
+    "en": "Literature",
+    "az": "Ədəbiyyat",
+    "ru": "Литература",
+    "tr": "Edebiyat"
+   },
+   "hasSyllabus": false
+  },
+  {
+   "id": "art",
+   "title": {
+    "ka": "სახვითი და გამოყენებითი ხელოვნება",
+    "en": "Fine and applied arts",
+    "az": "Təsviri və tətbiqi incəsənət",
+    "ru": "Изобразительное и прикладное искусство",
+    "tr": "Güzel ve uygulamalı sanatlar"
+   },
+   "hasSyllabus": true
+  },
+  {
+   "id": "civics",
+   "title": {
+    "ka": "სამოქალაქო განათლება",
+    "en": "Civic education",
+    "az": "Vətəndaş təhsili",
+    "ru": "Гражданское образование",
+    "tr": "Yurttaşlık eğitimi"
+   },
+   "hasSyllabus": true
+  }
+ ]
+}

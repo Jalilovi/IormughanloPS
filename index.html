@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Iormughanlo Public School</title>
+  <meta name="description" content="Free university preparation resources for Iormughanlo Public School students.">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="a11y.skip">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#/">Iormughanlo Public School</a>
+
+      <nav id="site-nav" class="site-nav">
+        <a href="#/" data-route="home" data-i18n="nav.home">Home</a>
+        <a href="#/programs" data-route="programs" data-i18n="nav.programs">Programs</a>
+        <a href="#/subjects" data-route="subjects" data-i18n="nav.subjects">Subjects</a>
+      </nav>
+
+      <label class="lang-select">
+        <span class="visually-hidden" data-i18n="lang.label">Language</span>
+        <select id="lang-select">
+          <option value="en">English</option>
+          <option value="az">Azərbaycanca</option>
+          <option value="ka">ქართული</option>
+          <option value="tr">Türkçe</option>
+        </select>
+      </label>
+
+      <button class="btn btn-quiet nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-i18n="nav.menu">Menu</button>
+    </div>
+  </header>
+
+  <main id="main" class="container" tabindex="-1"></main>
+
+  <footer class="site-footer">
+    <div class="container" data-i18n="footer.note">A free educational platform for Iormughanlo Public School students.</div>
+  </footer>
+
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>

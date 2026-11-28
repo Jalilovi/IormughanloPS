@@ -1,0 +1,10 @@
+{
+  "name": "school-prep-hub",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Iormughanlo Public School university preparation platform",
+  "scripts": {
+    "dev": "npx serve ."
+  }
+}
