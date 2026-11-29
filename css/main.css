@@ -25,9 +25,9 @@ a { color: var(--color-primary); }
 /* ---------- Header (mobile first) ---------- */
 .site-header { background: var(--color-surface); border-bottom: 1px solid var(--color-border); }
 .header-inner { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); padding-block: var(--space-3); }
-.brand { order: 1; flex: 1 1 auto; display: flex; flex-direction: column; gap: 2px; text-decoration: none; color: var(--color-primary); }
+.brand { order: 1; flex: 0 1 auto; margin-right: auto; display: flex; flex-direction: column; align-items: center; gap: 2px; text-align: center; text-decoration: none; color: var(--color-primary); }
 .brand-name { font-weight: 800; font-size: 1.05rem; line-height: 1.1; letter-spacing: 0.02em; }
-.brand-tag { font-size: 0.72rem; line-height: 1.25; color: var(--color-text-2); max-width: 18rem; }
+.brand-tag { font-size: 0.72rem; line-height: 1.25; color: var(--color-text-2); max-width: 100%; }
 .lang-select { order: 2; }
 .nav-toggle { order: 3; }
 .site-nav { order: 4; display: none; flex: 1 0 100%; flex-direction: column; gap: var(--space-1); }
@@ -42,7 +42,6 @@ select, input[type="search"] {
 .btn { display: inline-block; min-height: 2.5rem; padding: var(--space-2) var(--space-4); font: inherit; font-weight: 600; text-decoration: none; cursor: pointer; color: #fff; background: var(--color-primary); border: 1px solid var(--color-primary); border-radius: var(--radius); transition: transform .15s ease, background .15s ease; }
 .btn:hover { transform: translateY(-1px); }
 .btn-quiet { color: var(--color-primary); background: var(--color-surface); border-color: var(--color-border); }
-.btn-light { color: var(--color-primary); background: #fff; border-color: #fff; }
 
 /* ---------- Hero ---------- */
 .hero {
@@ -53,7 +52,6 @@ select, input[type="search"] {
 }
 .hero h1 { color: #fff; max-width: 28ch; }
 .hero p { color: #E2E8F0; font-size: 1.1rem; }
-.hero .btn { margin-top: var(--space-2); }
 .hero-cards { margin-top: -3.5rem; padding-bottom: var(--space-5); position: relative; }
 
 /* ---------- Cards ---------- */

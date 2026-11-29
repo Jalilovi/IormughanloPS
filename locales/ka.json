@@ -36,7 +36,6 @@
   "subjects.none": "პროგრამა ჯერ არ დამატებულა.",
   "subjects.items": "{n} პუნქტი",
   "brand.tagline": "უნივერსიტეტისთვის მომზადებისა და გამოცდების სახელმძღვანელო პლატფორმა",
-  "home.cta": "გაიცანი",
   "filter.fields": "მიმართულება",
   "filter.exams": "საგამოცდო საგანი",
   "filter.all": "ყველა",
@@ -47,12 +46,13 @@
   "program.official": "ოფიციალური სახელი",
   "program.university": "უნივერსიტეტი",
   "program.code": "კოდი",
-  "fee.state": "სახელმწიფო აფინანსებს",
+  "fee.state": "სწავლას სახელმწიფო აფინანსებს",
   "fee.church": "საპატრიარქო აფინანსებს",
   "fee.paid": "წელიწადში {n} ლარი",
   "subjects.points": "ქულა",
   "subjects.progress": "შესწავლილია {done}/{total}",
   "subjects.hint": "პროგრესი ინახება მხოლოდ ამ ბრაუზერში.",
   "unit.h": "სთ",
-  "unit.min": "წთ"
+  "unit.min": "წთ",
+  "program.notranslation": "თარგმანი ჯერ არ არის"
 }

@@ -6,7 +6,6 @@
 }
 @media (min-width: 48em) {
   .card-grid--3 { grid-template-columns: repeat(3, 1fr); }
-  .brand { flex: 0 0 auto; margin-right: auto; }
   .nav-toggle { display: none; }
   .site-nav { order: 2; display: flex; flex: 0 0 auto; flex-direction: row; }
   .lang-select { order: 3; }

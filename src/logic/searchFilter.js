@@ -38,15 +38,33 @@ function tokenScore(q, words) {
   return best;
 }
 
-// Two bags of words per program: its own names (strong) and field keywords + university (weak).
+// Words that appear in many university names; they must not match every university.
+const STOP = new Set(['university', 'state', 'teaching', 'of', 'the', 'and', 'georgia', 'georgian',
+  'საქართველოს', 'უნივერსიტეტი', 'სახელმწიფო', 'სახელობის', 'სსიპ', 'შპს', 'ა', 'იპ']);
+// Aliases from a checked source work for any length; unreviewed ones only for 4+ letters.
+const SURE = new Set(['verified', 'source-checked']);
+
+// Per program: own names (strong), field keywords + Georgian university name (weak),
+// and exact-match-only university aliases (abbreviations, Latin names).
 export function buildIndex(programs, { uniById, namesById, catById }) {
+  const uniCache = new Map();
+  const uniWords = (id) => {
+    if (!uniCache.has(id)) {
+      const u = uniById.get(id);
+      const sure = new Set(), draft = new Set();
+      (u?.aliases ?? []).forEach((a) => tokens(a.value).forEach((w) => {
+        if (STOP.has(w)) return;
+        if (SURE.has(a.status)) sure.add(w); else if (w.length >= 4) draft.add(w);
+      }));
+      uniCache.set(id, { sure, draft, uname: new Set(tokens(Object.values(u?.name ?? {}).join(' ')).filter((w) => !STOP.has(w))) });
+    }
+    return uniCache.get(id);
+  };
   return programs.map((p) => {
     const own = [...Object.values(p.name), ...Object.values(p.title ?? {}), ...Object.values(namesById.get(p.core) ?? {})].join(' ');
-    const weak = [
-      ...Object.values(uniById.get(p.universityId)?.name ?? {}),
-      ...p.categoryIds.flatMap((id) => [...Object.values(catById.get(id)?.label ?? {}), ...(catById.get(id)?.keywords ?? [])]),
-    ].join(' ');
-    return { p, own: new Set(tokens(own)), weak: new Set(tokens(weak)) };
+    const kw = p.categoryIds.flatMap((id) => [...Object.values(catById.get(id)?.label ?? {}), ...(catById.get(id)?.keywords ?? [])]).join(' ');
+    const u = uniWords(p.universityId);
+    return { p, own: new Set(tokens(own)), weak: new Set(tokens(kw)), uname: u.uname, sure: u.sure, draft: u.draft };
   });
 }
 
@@ -54,13 +72,16 @@ export function buildIndex(programs, { uniById, namesById, catById }) {
 export function searchPrograms(index, { query = '', categoryId = '', subjectId = '' } = {}) {
   const qs = tokens(query);
   const out = [];
-  index.forEach(({ p, own, weak }, order) => {
+  const sig = qs.filter((q) => !STOP.has(q)); // generic words like "university" carry no signal
+  index.forEach(({ p, own, weak, uname, sure, draft }, order) => {
     if (categoryId && !p.categoryIds.includes(categoryId)) return;
     if (subjectId && !p.exams.some((e) => e.subjectId === subjectId)) return;
     let score = 0, hits = 0;
-    for (const q of qs) { const s = Math.max(tokenScore(q, own) * 2, tokenScore(q, weak)); if (s) { score += s; hits += 1; } }
+    for (const q of qs) { const s = Math.max(tokenScore(q, own) * 2, tokenScore(q, weak), tokenScore(q, uname) * 2, sure.has(q) ? 6 : draft.has(q) ? 3 : 0); if (s) { score += s; hits += 1; } }
     if (qs.length && hits === 0) return;
-    out.push({ p, rank: hits * 10 + score, order });
+    // every meaningful word of the query is part of this university's name or alias -> strong match
+    const wholeUni = sig.length > 0 && (sig.every((q) => uname.has(q)) || sig.every((q) => sure.has(q) || draft.has(q)));
+    out.push({ p, rank: hits * 10 + score + (wholeUni ? 20 : 0), order });
   });
   if (qs.length) out.sort((a, b) => b.rank - a.rank || a.order - b.order);
   return out.map((x) => x.p);

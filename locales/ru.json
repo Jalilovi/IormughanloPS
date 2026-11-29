@@ -36,7 +36,6 @@
   "subjects.none": "Программа пока не добавлена.",
   "subjects.items": "{n} пунктов",
   "brand.tagline": "Платформа подготовки к университету и экзаменам",
-  "home.cta": "Открыть",
   "filter.fields": "Направление",
   "filter.exams": "Экзаменационный предмет",
   "filter.all": "Все",
@@ -47,12 +46,13 @@
   "program.official": "Официальное название (груз.)",
   "program.university": "Университет",
   "program.code": "Код",
-  "fee.state": "Финансируется государством",
+  "fee.state": "Обучение оплачивает государство",
   "fee.church": "Финансируется Патриархатом",
   "fee.paid": "{n} GEL в год",
   "subjects.points": "баллов",
   "subjects.progress": "Изучено {done} из {total}",
   "subjects.hint": "Прогресс сохраняется только в этом браузере.",
   "unit.h": "ч",
-  "unit.min": "мин"
+  "unit.min": "мин",
+  "program.notranslation": "Перевода пока нет"
 }

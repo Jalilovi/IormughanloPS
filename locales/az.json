@@ -36,7 +36,6 @@
   "subjects.none": "Proqram hələ əlavə edilməyib.",
   "subjects.items": "{n} bənd",
   "brand.tagline": "Universitetə Hazırlıq və İmtahan Bələdçi Platforması",
-  "home.cta": "Kəşf et",
   "filter.fields": "Təhsil sahəsi",
   "filter.exams": "İmtahan fənni",
   "filter.all": "Hamısı",
@@ -47,12 +46,13 @@
   "program.official": "Rəsmi ad (gürcücə)",
   "program.university": "Universitet",
   "program.code": "Kod",
-  "fee.state": "Dövlət maliyyələşdirir",
+  "fee.state": "Təhsil haqqını dövlət ödəyir",
   "fee.church": "Patriarxlıq maliyyələşdirir",
   "fee.paid": "İldə {n} GEL",
   "subjects.points": "bal",
   "subjects.progress": "{total} mövzudan {done} öyrənildi",
   "subjects.hint": "İrəliləyiş yalnız bu brauzerdə saxlanılır.",
   "unit.h": "saat",
-  "unit.min": "dəq"
+  "unit.min": "dəq",
+  "program.notranslation": "Tərcümə hələ yoxdur"
 }

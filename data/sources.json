@@ -196,30 +196,6 @@
    "note": "34-page results and statistics report. Kept separate from syllabi; not used for topics."
   },
   {
-   "id": "past-exams-2024-2026",
-   "year": null,
-   "publisher": "NAEC",
-   "subject": "all",
-   "docType": "past-papers",
-   "language": "ka",
-   "officialUrl": null,
-   "status": "missing",
-   "hosting": "official-link-only",
-   "note": "Past exam papers 2024-2026 not collected."
-  },
-  {
-   "id": "answer-keys",
-   "year": null,
-   "publisher": "NAEC",
-   "subject": "all",
-   "docType": "answer-keys",
-   "language": "ka",
-   "officialUrl": null,
-   "status": "missing",
-   "hosting": "official-link-only",
-   "note": "Official answer keys not collected."
-  },
-  {
    "id": "scholarship-conditions",
    "year": null,
    "publisher": "NAEC",
@@ -242,6 +218,119 @@
    "status": "missing",
    "hosting": "official-link-only",
    "note": "Current admission conditions beyond the handbook."
+  },
+  {
+   "id": "exam-2026-general-skills-az",
+   "year": 2026,
+   "publisher": "NAEC",
+   "subject": "general_skills",
+   "docType": "past-paper",
+   "language": "az",
+   "officialUrl": null,
+   "status": "ready-to-process",
+   "hosting": "not-hosted",
+   "note": "Booklet (99 pages, cover says July 2026, text layer present) plus official key (80 answers, 2026). Verbal and math parts to be separate quiz sections. Publication permission not confirmed.",
+   "variant": "-"
+  },
+  {
+   "id": "exam-2024-general-skills-az",
+   "year": 2024,
+   "publisher": "NAEC",
+   "subject": "general_skills",
+   "docType": "past-paper",
+   "language": "az",
+   "officialUrl": null,
+   "status": "blocked-key-missing",
+   "hosting": "not-hosted",
+   "note": "Cover says July 2024 (file name has no year). The matching 2024 answer key was not provided; the 2026 key must not be used for it.",
+   "variant": "-"
+  },
+  {
+   "id": "exam-2026-math-v1",
+   "year": 2026,
+   "publisher": "NAEC",
+   "subject": "math",
+   "docType": "past-paper",
+   "language": "ka",
+   "officialUrl": null,
+   "status": "ready-to-process",
+   "hosting": "not-hosted",
+   "note": "Booklet Version_1_2026 (42 pages, text layer). Official scheme gives answers for tasks 1-37; tasks 38-41 are open tasks with step rubrics (not auto-gradable). Figures and formulas need review.",
+   "variant": "I"
+  },
+  {
+   "id": "exam-2026-english-v1",
+   "year": 2026,
+   "publisher": "NAEC",
+   "subject": "foreign_language",
+   "docType": "past-paper",
+   "language": "en",
+   "officialUrl": null,
+   "status": "partial",
+   "hosting": "not-hosted",
+   "note": "Booklet (15 pages). Key covers tasks 1-6; task 7 essay needs the separate foreign-language essay rubric (not provided). Listening audio not provided.",
+   "variant": "I"
+  },
+  {
+   "id": "exam-2026-georgian-v1",
+   "year": 2026,
+   "publisher": "NAEC",
+   "subject": "georgian",
+   "docType": "past-paper",
+   "language": "ka",
+   "officialUrl": null,
+   "status": "needs-review",
+   "hosting": "not-hosted",
+   "note": "Booklet (34 pages) uses a legacy Georgian font (text extracts as Latin letters) and needs conversion. The provided scheme is a rubric for open tasks; a multiple-choice key was not found in it.",
+   "variant": "I"
+  },
+  {
+   "id": "index-edu-aris-2024-2026",
+   "year": null,
+   "publisher": "NAEC",
+   "subject": "all",
+   "docType": "listing-page",
+   "language": "ka",
+   "officialUrl": null,
+   "status": "reference-only",
+   "hosting": "not-hosted",
+   "note": "Third-party news site (edu.aris.ge) listing pages for 2024-2026 tests. Not an official source; official naec.ge links must be used."
+  },
+  {
+   "id": "mesy-home-capture",
+   "year": 2026,
+   "publisher": "NAEC",
+   "subject": "all",
+   "docType": "web-capture",
+   "language": "ka",
+   "officialUrl": null,
+   "status": "not-useful",
+   "hosting": "not-hosted",
+   "note": "Ministry of Education homepage capture; contains no scholarship or funding conditions. Only points to naec.ge and emis.ge."
+  },
+  {
+   "id": "handbook-p22-fees",
+   "year": 2026,
+   "publisher": "NAEC",
+   "subject": "all",
+   "docType": "guide",
+   "language": "ka",
+   "officialUrl": null,
+   "status": "verified",
+   "hosting": "not-hosted",
+   "note": "Handbook page 22 (tuition): for enrollment through the Unified National Exams at state-founded institutions the state fully finances tuition; for other cases the Government of Georgia sets the rules."
+  },
+  {
+   "id": "past-exams-other-subjects",
+   "year": null,
+   "publisher": "NAEC",
+   "subject": "all",
+   "docType": "past-papers",
+   "language": "ka",
+   "officialUrl": null,
+   "status": "missing",
+   "hosting": "not-hosted",
+   "note": "Tests and keys for history, chemistry, biology, physics, geography, literature, civic education, art and other years were not provided."
   }
  ]
 }

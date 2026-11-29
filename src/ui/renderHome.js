@@ -15,7 +15,6 @@ export function renderHome(lang) {
       <div class="container">
         <h1>${esc(t('home.title', lang))}</h1>
         <p>${esc(t('home.lead', lang))}</p>
-        <a class="btn btn-light" href="#/programs">${esc(t('home.cta', lang))}</a>
       </div>
     </section>
     <div class="container hero-cards">

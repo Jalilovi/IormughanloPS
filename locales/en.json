@@ -36,7 +36,6 @@
   "subjects.none": "Syllabus not added yet.",
   "subjects.items": "{n} items",
   "brand.tagline": "University Preparation & Exam Guidance Platform",
-  "home.cta": "Explore",
   "filter.fields": "Field of study",
   "filter.exams": "Exam subject",
   "filter.all": "All",
@@ -47,12 +46,13 @@
   "program.official": "Official name (Georgian)",
   "program.university": "University",
   "program.code": "Code",
-  "fee.state": "State-funded",
+  "fee.state": "State pays tuition",
   "fee.church": "Patriarchate-funded",
   "fee.paid": "{n} GEL per year",
   "subjects.points": "points",
   "subjects.progress": "{done} of {total} studied",
   "subjects.hint": "Progress is saved only in this browser.",
   "unit.h": "h",
-  "unit.min": "min"
+  "unit.min": "min",
+  "program.notranslation": "No translation yet"
 }

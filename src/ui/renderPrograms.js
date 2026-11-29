@@ -50,10 +50,11 @@ export async function renderPrograms(lang) {
   </div>`;
 }
 
+// Translated name if we have one, otherwise the official Georgian name (marked as untranslated).
 function titleOf(p, lang) {
-  if (lang === 'ka') return p.name.ka;
-  return p.title?.[lang] || ctx.namesById.get(p.core)?.[lang]
-    || pick(ctx.catById.get(p.categoryIds[0])?.label, lang) || p.name.ka;
+  if (lang === 'ka') return { text: p.name.ka, translated: true };
+  const tr = p.title?.[lang] || ctx.namesById.get(p.core)?.[lang];
+  return tr ? { text: tr, translated: true } : { text: p.name.ka, translated: false };
 }
 
 function examItem(e, maxCoef, lang) {
@@ -87,9 +88,11 @@ function programCard(p, lang) {
     return `${esc(nm)}${bits ? `: ${esc(bits)}` : ''}`;
   }).join('<br>');
 
-  const official = lang !== 'ka' ? `<p class="official">${esc(p.name.ka)}</p>` : '';
+  const ti = titleOf(p, lang);
+  const official = lang !== 'ka' && ti.translated ? `<p class="official">${esc(p.name.ka)}</p>`
+    : !ti.translated ? `<p class="official">${esc(t('program.notranslation', lang))}</p>` : '';
   return `<li class="card program">
-    <h2>${esc(titleOf(p, lang))}</h2>${official}
+    <h2>${esc(ti.text)}</h2>${official}
     <p class="card-label">${esc(uni)}</p>
     <div class="badges">${badges}</div>${exams}
     <details class="more"><summary>${esc(t('program.details', lang))}</summary>

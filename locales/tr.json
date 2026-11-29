@@ -36,7 +36,6 @@
   "subjects.none": "Program henüz eklenmedi.",
   "subjects.items": "{n} madde",
   "brand.tagline": "Üniversite Hazırlık ve Sınav Rehberlik Platformu",
-  "home.cta": "Keşfet",
   "filter.fields": "Çalışma alanı",
   "filter.exams": "Sınav dersi",
   "filter.all": "Hepsi",
@@ -47,12 +46,13 @@
   "program.official": "Resmî ad (Gürcüce)",
   "program.university": "Üniversite",
   "program.code": "Kod",
-  "fee.state": "Devlet destekli",
+  "fee.state": "Öğrenim ücretini devlet öder",
   "fee.church": "Patrikhane destekli",
   "fee.paid": "Yılda {n} GEL",
   "subjects.points": "puan",
   "subjects.progress": "{total} konudan {done} çalışıldı",
   "subjects.hint": "İlerleme sadece bu tarayıcıda saklanır.",
   "unit.h": "sa",
-  "unit.min": "dk"
+  "unit.min": "dk",
+  "program.notranslation": "Çeviri henüz yok"
 }
