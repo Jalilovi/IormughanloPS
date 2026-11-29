@@ -1,16 +1,19 @@
 @media (min-width: 40em) {
   .card-grid--2 { grid-template-columns: repeat(2, 1fr); }
+  .toolbar { grid-template-columns: 2fr 1fr; }
+  .chip-row { flex-wrap: wrap; margin-inline: 0; padding-inline: 0; overflow: visible; }
+  .footer-note { flex: 0 1 auto; }
 }
-
 @media (min-width: 48em) {
   .card-grid--3 { grid-template-columns: repeat(3, 1fr); }
-
   .brand { flex: 0 0 auto; margin-right: auto; }
   .nav-toggle { display: none; }
   .site-nav { order: 2; display: flex; flex: 0 0 auto; flex-direction: row; }
   .lang-select { order: 3; }
+  .site-nav a[aria-current="page"] { background: transparent; }
+  .site-nav a[aria-current="page"]::after { content: ""; position: absolute; left: var(--space-3); right: var(--space-3); bottom: 2px; height: 2px; background: var(--color-secondary); }
+  .hero { padding-block: calc(var(--space-6) + 1rem) calc(var(--space-6) + 3rem); }
 }
-
-@media (min-width: 40em) {
-  .toolbar { grid-template-columns: 2fr 1fr; }
+@media (min-width: 64em) {
+  .card-grid--programs { grid-template-columns: repeat(3, 1fr); }
 }

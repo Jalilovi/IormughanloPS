@@ -29,4 +29,10 @@
   --radius: 8px;
   --content-width: 68rem;
   --reading-width: 42rem;
+
+  /* Subject colors (white icons on top) */
+  --s-georgian: #B45309; --s-foreign_language: #0891B2; --s-math: #1D4ED8; --s-history: #A16207;
+  --s-physics: #7C3AED; --s-chemistry: #DB2777; --s-biology: #16A34A; --s-geography: #0F766E;
+  --s-literature: #9F1239; --s-civics: #475569; --s-art: #EA580C; --s-general_skills: #4F46E5; --s-creative_tour: #CA8A04;
+  --navy-deep: #16304F;
 }

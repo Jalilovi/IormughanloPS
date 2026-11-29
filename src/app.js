@@ -4,15 +4,16 @@ import { read, write } from './services/storageService.js';
 import { currentRoute, initRouter } from './router.js';
 import { renderHome } from './ui/renderHome.js';
 import { renderPrograms, mountPrograms } from './ui/renderPrograms.js';
-import { renderSubjects } from './ui/renderSubjects.js';
+import { renderSubjects, mountSubjects } from './ui/renderSubjects.js';
 
 const views = { home: renderHome, programs: renderPrograms, subjects: renderSubjects };
-const mounts = { programs: mountPrograms }; // optional: wires events after the HTML is on the page
+const mounts = { programs: mountPrograms, subjects: mountSubjects }; // wire events after the HTML is on the page
 
 const main = document.getElementById('main');
 const langSelect = document.getElementById('lang-select');
 const siteNav = document.getElementById('site-nav');
 const navToggle = document.querySelector('.nav-toggle');
+const footerLangs = document.querySelectorAll('.footer-langs button');
 
 let renderId = 0;
 let lastRoute = null;
@@ -24,10 +25,17 @@ function detectLang() {
   return MENU_LANGS.includes(browser) ? browser : DEFAULT_LANG;
 }
 
+function changeLang(lang) {
+  if (!MENU_LANGS.includes(lang)) return;
+  write('lang', lang);
+  setState({ lang });
+}
+
 // Header, footer, <html lang>, page title.
 function applyChrome({ lang, route }) {
   document.documentElement.lang = lang;
   langSelect.value = lang;
+  footerLangs.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
   document.querySelectorAll('[data-i18n]').forEach((el) => {
     el.textContent = t(el.dataset.i18n, lang);
   });
@@ -49,6 +57,11 @@ async function render() {
   mounts[state.route]?.(main, state.lang);
   applyChrome(state);
 
+  if (lastRoute !== state.route) { // soft fade-in only when the page changes
+    main.classList.remove('view-enter');
+    void main.offsetWidth; // restart the animation
+    main.classList.add('view-enter');
+  }
   if (lastRoute !== null && lastRoute !== state.route) {
     window.scrollTo(0, 0);
     main.focus({ preventScroll: true });
@@ -63,13 +76,8 @@ function init() {
   subscribe(render);
   initRouter((route) => setState({ route }));
 
-  langSelect.addEventListener('change', () => {
-    const lang = langSelect.value;
-    if (!MENU_LANGS.includes(lang)) return;
-    write('lang', lang);
-    setState({ lang });
-  });
-
+  langSelect.addEventListener('change', () => changeLang(langSelect.value));
+  footerLangs.forEach((b) => b.addEventListener('click', () => changeLang(b.dataset.lang)));
   navToggle.addEventListener('click', () => {
     const open = siteNav.classList.toggle('is-open');
     navToggle.setAttribute('aria-expanded', String(open));

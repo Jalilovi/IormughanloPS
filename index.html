@@ -14,7 +14,10 @@
 
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="#/">Iormughanlo Public School</a>
+      <a class="brand" href="#/">
+        <span class="brand-name">IORMUGHANLO<br>PUBLIC SCHOOL</span>
+        <span class="brand-tag" data-i18n="brand.tagline">University Preparation &amp; Exam Guidance Platform</span>
+      </a>
 
       <nav id="site-nav" class="site-nav">
         <a href="#/" data-route="home" data-i18n="nav.home">Home</a>
@@ -36,10 +39,19 @@
     </div>
   </header>
 
-  <main id="main" class="container" tabindex="-1"></main>
+  <main id="main" tabindex="-1"></main>
 
   <footer class="site-footer">
-    <div class="container" data-i18n="footer.note">A free educational platform for Iormughanlo Public School students.</div>
+    <div class="container footer-inner">
+      <span class="footer-name">Iormughanlo Public School</span>
+      <span class="footer-langs" role="group" aria-label="Language">
+        <button type="button" data-lang="en">EN</button>
+        <button type="button" data-lang="az">AZ</button>
+        <button type="button" data-lang="ka">KA</button>
+        <button type="button" data-lang="tr">TR</button>
+      </span>
+      <span class="footer-note" data-i18n="footer.note">A free educational platform for Iormughanlo Public School students.</span>
+    </div>
   </footer>
 
   <script type="module" src="src/app.js"></script>

@@ -1,0 +1,667 @@
+{
+ "meta": {
+  "note": "Program names translated by Claude, not reviewed by native speakers."
+ },
+ "items": [
+  {
+   "id": "ბიზნესის ადმინისტრირება",
+   "title": {
+    "ka": "ბიზნესის ადმინისტრირება",
+    "en": "Business Administration",
+    "tr": "İşletme",
+    "az": "Biznesin idarə edilməsi",
+    "ru": "Бизнес-администрирование"
+   }
+  },
+  {
+   "id": "ფსიქოლოგია",
+   "title": {
+    "ka": "ფსიქოლოგია",
+    "en": "Psychology",
+    "tr": "Psikoloji",
+    "az": "Psixologiya",
+    "ru": "Психология"
+   }
+  },
+  {
+   "id": "სამართალი",
+   "title": {
+    "ka": "სამართალი",
+    "en": "Law",
+    "tr": "Hukuk",
+    "az": "Hüquq",
+    "ru": "Право"
+   }
+  },
+  {
+   "id": "კომპიუტერული მეცნიერება",
+   "title": {
+    "ka": "კომპიუტერული მეცნიერება",
+    "en": "Computer Science",
+    "tr": "Bilgisayar Bilimleri",
+    "az": "Kompüter elmləri",
+    "ru": "Компьютерные науки"
+   }
+  },
+  {
+   "id": "დიპლომირებული მედიკოსი",
+   "title": {
+    "ka": "დიპლომირებული მედიკოსი",
+    "en": "Medicine (Medical Doctor, MD)",
+    "tr": "Tıp Doktoru (Hekim)",
+    "az": "Həkim (MD)",
+    "ru": "Врач (MD)"
+   }
+  },
+  {
+   "id": "ტურიზმი",
+   "title": {
+    "ka": "ტურიზმი",
+    "en": "Tourism",
+    "tr": "Turizm",
+    "az": "Turizm",
+    "ru": "Туризм"
+   }
+  },
+  {
+   "id": "საერთაშორისო ურთიერთობები",
+   "title": {
+    "ka": "საერთაშორისო ურთიერთობები",
+    "en": "International Relations",
+    "tr": "Uluslararası İlişkiler",
+    "az": "Beynəlxalq münasibətlər",
+    "ru": "Международные отношения"
+   }
+  },
+  {
+   "id": "სტომატოლოგია",
+   "title": {
+    "ka": "სტომატოლოგია",
+    "en": "Dentistry",
+    "tr": "Diş Hekimliği",
+    "az": "Stomatologiya",
+    "ru": "Стоматология"
+   }
+  },
+  {
+   "id": "ქართული ფილოლოგია",
+   "title": {
+    "ka": "ქართული ფილოლოგია",
+    "en": "Georgian Philology",
+    "tr": "Gürcü Filolojisi",
+    "az": "Gürcü filologiyası",
+    "ru": "Грузинская филология"
+   }
+  },
+  {
+   "id": "ისტორია",
+   "title": {
+    "ka": "ისტორია",
+    "en": "History",
+    "tr": "Tarih",
+    "az": "Tarix",
+    "ru": "История"
+   }
+  },
+  {
+   "id": "არქიტექტურა",
+   "title": {
+    "ka": "არქიტექტურა",
+    "en": "Architecture",
+    "tr": "Mimarlık",
+    "az": "Memarlıq",
+    "ru": "Архитектура"
+   }
+  },
+  {
+   "id": "ინგლისური ფილოლოგია",
+   "title": {
+    "ka": "ინგლისური ფილოლოგია",
+    "en": "English Philology",
+    "tr": "İngiliz Filolojisi",
+    "az": "İngilis filologiyası",
+    "ru": "Английская филология"
+   }
+  },
+  {
+   "id": "მედიცინა",
+   "title": {
+    "ka": "მედიცინა",
+    "en": "Medicine",
+    "tr": "Tıp",
+    "az": "Tibb",
+    "ru": "Медицина"
+   }
+  },
+  {
+   "id": "ჟურნალისტიკა",
+   "title": {
+    "ka": "ჟურნალისტიკა",
+    "en": "Journalism",
+    "tr": "Gazetecilik",
+    "az": "Jurnalistika",
+    "ru": "Журналистика"
+   }
+  },
+  {
+   "id": "საშემსრულებლო ხელოვნება",
+   "title": {
+    "ka": "საშემსრულებლო ხელოვნება",
+    "en": "Performing Arts",
+    "tr": "Sahne Sanatları",
+    "az": "İfaçılıq sənəti",
+    "ru": "Исполнительское искусство"
+   }
+  },
+  {
+   "id": "საჯარო მმართველობა",
+   "title": {
+    "ka": "საჯარო მმართველობა",
+    "en": "Public Administration",
+    "tr": "Kamu Yönetimi",
+    "az": "Dövlət idarəçiliyi",
+    "ru": "Государственное управление"
+   }
+  },
+  {
+   "id": "ბიოლოგია",
+   "title": {
+    "ka": "ბიოლოგია",
+    "en": "Biology",
+    "tr": "Biyoloji",
+    "az": "Biologiya",
+    "ru": "Биология"
+   }
+  },
+  {
+   "id": "ეკონომიკა",
+   "title": {
+    "ka": "ეკონომიკა",
+    "en": "Economics",
+    "tr": "Ekonomi",
+    "az": "İqtisadiyyat",
+    "ru": "Экономика"
+   }
+  },
+  {
+   "id": "მათემატიკა",
+   "title": {
+    "ka": "მათემატიკა",
+    "en": "Mathematics",
+    "tr": "Matematik",
+    "az": "Riyaziyyat",
+    "ru": "Математика"
+   }
+  },
+  {
+   "id": "ფიზიკა",
+   "title": {
+    "ka": "ფიზიკა",
+    "en": "Physics",
+    "tr": "Fizik",
+    "az": "Fizika",
+    "ru": "Физика"
+   }
+  },
+  {
+   "id": "ფარმაცია",
+   "title": {
+    "ka": "ფარმაცია",
+    "en": "Pharmacy",
+    "tr": "Eczacılık",
+    "az": "Əczaçılıq",
+    "ru": "Фармация"
+   }
+  },
+  {
+   "id": "ფიზიკური მედიცინა და რეაბილიტაცია",
+   "title": {
+    "ka": "ფიზიკური მედიცინა და რეაბილიტაცია",
+    "en": "Physical Medicine and Rehabilitation",
+    "tr": "Fiziksel Tıp ve Rehabilitasyon",
+    "az": "Fiziki tibb və reabilitasiya",
+    "ru": "Физическая медицина и реабилитация"
+   }
+  },
+  {
+   "id": "ინფორმაციული ტექნოლოგიები",
+   "title": {
+    "ka": "ინფორმაციული ტექნოლოგიები",
+    "en": "Information Technology",
+    "tr": "Bilişim Teknolojileri",
+    "az": "İnformasiya texnologiyaları",
+    "ru": "Информационные технологии"
+   }
+  },
+  {
+   "id": "ქიმია",
+   "title": {
+    "ka": "ქიმია",
+    "en": "Chemistry",
+    "tr": "Kimya",
+    "az": "Kimya",
+    "ru": "Химия"
+   }
+  },
+  {
+   "id": "კომპიუტერული ინჟინერია",
+   "title": {
+    "ka": "კომპიუტერული ინჟინერია",
+    "en": "Computer Engineering",
+    "tr": "Bilgisayar Mühendisliği",
+    "az": "Kompüter mühəndisliyi",
+    "ru": "Компьютерная инженерия"
+   }
+  },
+  {
+   "id": "დიპლომირებული სტომატოლოგი",
+   "title": {
+    "ka": "დიპლომირებული სტომატოლოგი",
+    "en": "Dentistry (Dentist, DDS)",
+    "tr": "Diş Hekimi",
+    "az": "Diş həkimi (stomatoloq)",
+    "ru": "Стоматолог (DDS)"
+   }
+  },
+  {
+   "id": "სკოლამდელი განათლება",
+   "title": {
+    "ka": "სკოლამდელი განათლება",
+    "en": "Preschool Education",
+    "tr": "Okul Öncesi Eğitim",
+    "az": "Məktəbəqədər təhsil",
+    "ru": "Дошкольное образование"
+   }
+  },
+  {
+   "id": "კომპიუტერული მეცნიერება და ხელოვნური ინტელექტი",
+   "title": {
+    "ka": "კომპიუტერული მეცნიერება და ხელოვნური ინტელექტი",
+    "en": "Computer Science and Artificial Intelligence",
+    "tr": "Bilgisayar Bilimleri ve Yapay Zekâ",
+    "az": "Kompüter elmləri və süni intellekt",
+    "ru": "Компьютерные науки и искусственный интеллект"
+   }
+  },
+  {
+   "id": "გეოგრაფია",
+   "title": {
+    "ka": "გეოგრაფია",
+    "en": "Geography",
+    "tr": "Coğrafya",
+    "az": "Coğrafiya",
+    "ru": "География"
+   }
+  },
+  {
+   "id": "ეკოლოგია",
+   "title": {
+    "ka": "ეკოლოგია",
+    "en": "Ecology",
+    "tr": "Ekoloji",
+    "az": "Ekologiya",
+    "ru": "Экология"
+   }
+  },
+  {
+   "id": "მშენებლობა",
+   "title": {
+    "ka": "მშენებლობა",
+    "en": "Construction",
+    "tr": "İnşaat",
+    "az": "Tikinti",
+    "ru": "Строительство"
+   }
+  },
+  {
+   "id": "სამოქალაქო ინჟინერია",
+   "title": {
+    "ka": "სამოქალაქო ინჟინერია",
+    "en": "Civil Engineering",
+    "tr": "İnşaat Mühendisliği",
+    "az": "İnşaat mühəndisliyi",
+    "ru": "Гражданское строительство"
+   }
+  },
+  {
+   "id": "აგრონომია",
+   "title": {
+    "ka": "აგრონომია",
+    "en": "Agronomy",
+    "tr": "Ziraat (Agronomi)",
+    "az": "Aqronomiya",
+    "ru": "Агрономия"
+   }
+  },
+  {
+   "id": "მენეჯმენტი",
+   "title": {
+    "ka": "მენეჯმენტი",
+    "en": "Management",
+    "tr": "Yönetim (Menajment)",
+    "az": "Menecment",
+    "ru": "Менеджмент"
+   }
+  },
+  {
+   "id": "ვეტერინარია",
+   "title": {
+    "ka": "ვეტერინარია",
+    "en": "Veterinary Medicine",
+    "tr": "Veterinerlik",
+    "az": "Baytarlıq",
+    "ru": "Ветеринария"
+   }
+  },
+  {
+   "id": "საზღვაო ნავიგაცია",
+   "title": {
+    "ka": "საზღვაო ნავიგაცია",
+    "en": "Maritime Navigation",
+    "tr": "Denizcilik ve Seyrüsefer",
+    "az": "Dəniz naviqasiyası",
+    "ru": "Морская навигация"
+   }
+  },
+  {
+   "id": "გრაფიკული დიზაინი",
+   "title": {
+    "ka": "გრაფიკული დიზაინი",
+    "en": "Graphic Design",
+    "tr": "Grafik Tasarım",
+    "az": "Qrafik dizayn",
+    "ru": "Графический дизайн"
+   }
+  },
+  {
+   "id": "საექთნო საქმე",
+   "title": {
+    "ka": "საექთნო საქმე",
+    "en": "Nursing",
+    "tr": "Hemşirelik",
+    "az": "Tibb bacılığı",
+    "ru": "Сестринское дело"
+   }
+  },
+  {
+   "id": "არქეოლოგია",
+   "title": {
+    "ka": "არქეოლოგია",
+    "en": "Archaeology",
+    "tr": "Arkeoloji",
+    "az": "Arxeologiya",
+    "ru": "Археология"
+   }
+  },
+  {
+   "id": "ფილოსოფია",
+   "title": {
+    "ka": "ფილოსოფია",
+    "en": "Philosophy",
+    "tr": "Felsefe",
+    "az": "Fəlsəfə",
+    "ru": "Философия"
+   }
+  },
+  {
+   "id": "თურქოლოგია",
+   "title": {
+    "ka": "თურქოლოგია",
+    "en": "Turkology",
+    "tr": "Türkoloji",
+    "az": "Türkologiya",
+    "ru": "Тюркология"
+   }
+  },
+  {
+   "id": "გერმანული ფილოლოგია",
+   "title": {
+    "ka": "გერმანული ფილოლოგია",
+    "en": "German Philology",
+    "tr": "Alman Filolojisi",
+    "az": "Alman filologiyası",
+    "ru": "Немецкая филология"
+   }
+  },
+  {
+   "id": "რუსული ფილოლოგია",
+   "title": {
+    "ka": "რუსული ფილოლოგია",
+    "en": "Russian Philology",
+    "tr": "Rus Filolojisi",
+    "az": "Rus filologiyası",
+    "ru": "Русская филология"
+   }
+  },
+  {
+   "id": "ელექტრული და ელექტრონული ინჟინერია",
+   "title": {
+    "ka": "ელექტრული და ელექტრონული ინჟინერია",
+    "en": "Electrical and Electronic Engineering",
+    "tr": "Elektrik-Elektronik Mühendisliği",
+    "az": "Elektrik və elektronika mühəndisliyi",
+    "ru": "Электротехника и электроника"
+   }
+  },
+  {
+   "id": "სოციოლოგია",
+   "title": {
+    "ka": "სოციოლოგია",
+    "en": "Sociology",
+    "tr": "Sosyoloji",
+    "az": "Sosiologiya",
+    "ru": "Социология"
+   }
+  },
+  {
+   "id": "პოლიტიკის მეცნიერება",
+   "title": {
+    "ka": "პოლიტიკის მეცნიერება",
+    "en": "Political Science",
+    "tr": "Siyaset Bilimi",
+    "az": "Siyasət elmi",
+    "ru": "Политология"
+   }
+  },
+  {
+   "id": "ინფორმატიკა",
+   "title": {
+    "ka": "ინფორმატიკა",
+    "en": "Informatics",
+    "tr": "Bilişim (Enformatik)",
+    "az": "İnformatika",
+    "ru": "Информатика"
+   }
+  },
+  {
+   "id": "ხელოვნებათმცოდნეობა",
+   "title": {
+    "ka": "ხელოვნებათმცოდნეობა",
+    "en": "Art Studies",
+    "tr": "Sanat Bilimi",
+    "az": "İncəsənətşünaslıq",
+    "ru": "Искусствоведение"
+   }
+  },
+  {
+   "id": "მასობრივი კომუნიკაცია",
+   "title": {
+    "ka": "მასობრივი კომუნიკაცია",
+    "en": "Mass Communication",
+    "tr": "Kitle İletişimi",
+    "az": "Kütləvi kommunikasiya",
+    "ru": "Массовые коммуникации"
+   }
+  },
+  {
+   "id": "სურსათის ტექნოლოგია",
+   "title": {
+    "ka": "სურსათის ტექნოლოგია",
+    "en": "Food Technology",
+    "tr": "Gıda Teknolojisi",
+    "az": "Ərzaq texnologiyası",
+    "ru": "Пищевые технологии"
+   }
+  },
+  {
+   "id": "მოდის დიზაინი",
+   "title": {
+    "ka": "მოდის დიზაინი",
+    "en": "Fashion Design",
+    "tr": "Moda Tasarımı",
+    "az": "Moda dizaynı",
+    "ru": "Дизайн моды"
+   }
+  },
+  {
+   "id": "ხელოვნების ისტორია და თეორია",
+   "title": {
+    "ka": "ხელოვნების ისტორია და თეორია",
+    "en": "History and Theory of Art",
+    "tr": "Sanat Tarihi ve Teorisi",
+    "az": "İncəsənət tarixi və nəzəriyyəsi",
+    "ru": "История и теория искусства"
+   }
+  },
+  {
+   "id": "ფინანსები",
+   "title": {
+    "ka": "ფინანსები",
+    "en": "Finance",
+    "tr": "Finans",
+    "az": "Maliyyə",
+    "ru": "Финансы"
+   }
+  },
+  {
+   "id": "არაბისტიკა",
+   "title": {
+    "ka": "არაბისტიკა",
+    "en": "Arabic Studies",
+    "tr": "Arap Çalışmaları",
+    "az": "Ərəbşünaslıq",
+    "ru": "Арабистика"
+   }
+  },
+  {
+   "id": "ირანისტიკა",
+   "title": {
+    "ka": "ირანისტიკა",
+    "en": "Iranian Studies",
+    "tr": "İran Çalışmaları",
+    "az": "İranşünaslıq",
+    "ru": "Иранистика"
+   }
+  },
+  {
+   "id": "კლასიკური ფილოლოგია",
+   "title": {
+    "ka": "კლასიკური ფილოლოგია",
+    "en": "Classical Philology",
+    "tr": "Klasik Filoloji",
+    "az": "Klassik filologiya",
+    "ru": "Классическая филология"
+   }
+  },
+  {
+   "id": "ამერიკისმცოდნეობა",
+   "title": {
+    "ka": "ამერიკისმცოდნეობა",
+    "en": "American Studies",
+    "tr": "Amerikan Çalışmaları",
+    "az": "Amerikaşünaslıq",
+    "ru": "Американистика"
+   }
+  },
+  {
+   "id": "კავკასიოლოგია",
+   "title": {
+    "ka": "კავკასიოლოგია",
+    "en": "Caucasus Studies",
+    "tr": "Kafkasya Çalışmaları",
+    "az": "Qafqazşünaslıq",
+    "ru": "Кавказоведение"
+   }
+  },
+  {
+   "id": "კომპოზიცია",
+   "title": {
+    "ka": "კომპოზიცია",
+    "en": "Composition",
+    "tr": "Besteleme (Kompozisyon)",
+    "az": "Kompozisiya",
+    "ru": "Композиция"
+   }
+  },
+  {
+   "id": "ლოგისტიკა",
+   "title": {
+    "ka": "ლოგისტიკა",
+    "en": "Logistics",
+    "tr": "Lojistik",
+    "az": "Logistika",
+    "ru": "Логистика"
+   }
+  },
+  {
+   "id": "საავიაციო ინჟინერია",
+   "title": {
+    "ka": "საავიაციო ინჟინერია",
+    "en": "Aviation Engineering",
+    "tr": "Havacılık Mühendisliği",
+    "az": "Aviasiya mühəndisliyi",
+    "ru": "Авиационная инженерия"
+   }
+  },
+  {
+   "id": "მექანიკის ინჟინერია",
+   "title": {
+    "ka": "მექანიკის ინჟინერია",
+    "en": "Mechanical Engineering",
+    "tr": "Makine Mühendisliği",
+    "az": "Mexanika mühəndisliyi",
+    "ru": "Механическая инженерия"
+   }
+  },
+  {
+   "id": "ბიოსამედიცინო ინჟინერია",
+   "title": {
+    "ka": "ბიოსამედიცინო ინჟინერია",
+    "en": "Biomedical Engineering",
+    "tr": "Biyomedikal Mühendislik",
+    "az": "Biotibbi mühəndislik",
+    "ru": "Биомедицинская инженерия"
+   }
+  },
+  {
+   "id": "დიზაინი",
+   "title": {
+    "ka": "დიზაინი",
+    "en": "Design",
+    "tr": "Tasarım",
+    "az": "Dizayn",
+    "ru": "Дизайн"
+   }
+  },
+  {
+   "id": "მსახიობი",
+   "title": {
+    "ka": "მსახიობი",
+    "en": "Actor",
+    "tr": "Oyuncu",
+    "az": "Aktyor",
+    "ru": "Актёр"
+   }
+  },
+  {
+   "id": "კულტურული ტურიზმი",
+   "title": {
+    "ka": "კულტურული ტურიზმი",
+    "en": "Cultural Tourism",
+    "tr": "Kültür Turizmi",
+    "az": "Mədəni turizm",
+    "ru": "Культурный туризм"
+   }
+  }
+ ]
+}
