@@ -13,6 +13,7 @@ const main = document.getElementById('main');
 const langSelect = document.getElementById('lang-select');
 const siteNav = document.getElementById('site-nav');
 const navToggle = document.querySelector('.nav-toggle');
+const skipLink = document.querySelector('.skip-link');
 const footerLangs = document.querySelectorAll('.footer-langs button');
 
 let renderId = 0;
@@ -31,10 +32,18 @@ function changeLang(lang) {
   setState({ lang });
 }
 
+function setNavOpen(open) {
+  siteNav.classList.toggle('is-open', open);
+  navToggle.setAttribute('aria-expanded', String(open));
+}
+
 // Header, footer, <html lang>, page title.
 function applyChrome({ lang, route }) {
   document.documentElement.lang = lang;
   langSelect.value = lang;
+  navToggle.setAttribute('aria-label', t('nav.menu', lang));
+  siteNav.setAttribute('aria-label', t('nav.menu', lang));
+  document.querySelector('.footer-langs').setAttribute('aria-label', t('lang.label', lang));
   footerLangs.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
   document.querySelectorAll('[data-i18n]').forEach((el) => {
     el.textContent = t(el.dataset.i18n, lang);
@@ -65,8 +74,7 @@ async function render() {
   if (lastRoute !== null && lastRoute !== state.route) {
     window.scrollTo(0, 0);
     main.focus({ preventScroll: true });
-    siteNav.classList.remove('is-open');
-    navToggle.setAttribute('aria-expanded', 'false');
+    setNavOpen(false);
   }
   lastRoute = state.route;
 }
@@ -78,9 +86,21 @@ function init() {
 
   langSelect.addEventListener('change', () => changeLang(langSelect.value));
   footerLangs.forEach((b) => b.addEventListener('click', () => changeLang(b.dataset.lang)));
-  navToggle.addEventListener('click', () => {
-    const open = siteNav.classList.toggle('is-open');
-    navToggle.setAttribute('aria-expanded', String(open));
+  skipLink.addEventListener('click', (event) => {
+    event.preventDefault();
+    main.focus();
+  });
+  navToggle.addEventListener('click', () => setNavOpen(navToggle.getAttribute('aria-expanded') === 'false'));
+  siteNav.addEventListener('click', (event) => {
+    const link = event.target.closest('a[data-route]');
+    if (!link || navToggle.getAttribute('aria-expanded') === 'false') return;
+    setNavOpen(false);
+    if (link.dataset.route === currentRoute()) main.focus({ preventScroll: true });
+  });
+  siteNav.closest('.site-header').addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape' || navToggle.getAttribute('aria-expanded') === 'false') return;
+    setNavOpen(false);
+    navToggle.focus();
   });
 
   render();

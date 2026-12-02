@@ -661,7 +661,7 @@
    "verified": true
   },
   {
-   "id": "geo_01",
+   "id": "geog_01",
    "subjectId": "geography",
    "order": 1,
    "title": {
@@ -671,7 +671,7 @@
    "verified": true
   },
   {
-   "id": "geo_02",
+   "id": "geog_02",
    "subjectId": "geography",
    "order": 2,
    "title": {
@@ -681,7 +681,7 @@
    "verified": true
   },
   {
-   "id": "geo_03",
+   "id": "geog_03",
    "subjectId": "geography",
    "order": 3,
    "title": {
@@ -691,7 +691,7 @@
    "verified": true
   },
   {
-   "id": "geo_04",
+   "id": "geog_04",
    "subjectId": "geography",
    "order": 4,
    "title": {

@@ -5,8 +5,17 @@ import { summarize } from '../logic/progressEngine.js';
 import { subjectBadge } from './icons.js';
 import { esc } from './dom.js';
 
-const DONE_KEY = 'done-topics';
+const DONE_KEY = 'done-topics-v2';
+const SHARED_TOPIC_IDS = new Set(['geo_01', 'geo_02', 'geo_03', 'geo_04']);
 let groups = []; // [{ id, topicIds }] for the page currently shown
+
+function readDoneTopics() {
+  const saved = read(DONE_KEY);
+  if (saved !== null) return new Set(saved);
+  const legacy = read('done-topics', []);
+  // Each shared mark was displayed in both subjects before their IDs diverged.
+  return new Set([...legacy, ...legacy.filter((id) => SHARED_TOPIC_IDS.has(id)).map((id) => id.replace('geo_', 'geog_'))]);
+}
 
 function duration(mins, lang) {
   const h = Math.floor(mins / 60), m = mins % 60;
@@ -24,7 +33,7 @@ export async function renderSubjects(lang) {
   if (subjects.length === 0) {
     return `<div class="container page"><p class="notice notice--error" role="alert">${esc(t('error.load', lang))}</p></div>`;
   }
-  const done = new Set(read(DONE_KEY, []));
+  const done = readDoneTopics();
   const bySubject = new Map();
   topics.forEach((tp) => {
     if (!bySubject.has(tp.subjectId)) bySubject.set(tp.subjectId, []);
@@ -66,7 +75,7 @@ export function mountSubjects(container, lang) {
   if (!root) return;
   root.addEventListener('change', (ev) => {
     const box = ev.target.closest('input[data-topic]'); if (!box) return;
-    const done = new Set(read(DONE_KEY, []));
+    const done = readDoneTopics();
     if (box.checked) done.add(box.dataset.topic); else done.delete(box.dataset.topic);
     write(DONE_KEY, [...done]);
     box.closest('.topic').classList.toggle('is-done', box.checked);
