@@ -1,4 +1,4 @@
-# school-prep-hub (Faz 4.5)
+# school-prep-hub
 
 ## Yerelde çalıştırma
 Proje klasöründe: `npx serve .` ve çıkan adresi aç. Dosyaya çift tıklayarak açma çalışmaz.
@@ -11,6 +11,13 @@ Proje klasöründe: `npx serve .` ve çıkan adresi aç. Dosyaya çift tıklayar
 - data/sources.json: kaynak takibi (yıl, yayıncı, ders, belge türü, dil, durum). Araştırma dosyasındaki resmî bağlantılar ilgili kayıtlara eklendi. PDF'ler pakette yer almaz.
 - Program ve üniversite kayıtları ek araştırma verisiyle kimlik üzerinden karşılaştırıldı. Eğitim dili çelişen dört programda arşivdeki değer gösterilir ve rehberden kontrol edilmesi istenir.
 
+## Hazırlık kataloğu
+
+- NAEC verileri `data/naec/` altındaki beş dosyadan yüklenir. Yeni sınavlar arşiv dosyasına, belgeleri aynı dosyadaki `assets` dizisine eklenir. Sınav kimliği benzersiz olmalı, varsa kitapçık ve puanlama kimlikleri ilgili belgeye bağlanmalıdır.
+- Her sınav kaydının tarayıcıda kaydedilen bir cevap kâğıdı vardır. Otomatik PDF puanlaması için soru referansları ve quiz tanımı da eklenir. PDF alıştırmaları yalnızca puanlaması kodlanmış soruları kapsar.
+- Yeni bir hazırlık programı eklemek için `src/services/practiceData.js` içindeki katalog kayıtlarına programın kimliğini ve veri dosyalarını ekleyin.
+- Ayrıntılı sınav programlarının konu kimlikleri NAEC veri paketine aittir. Mevcut Dersler sayfası kendi ilerleme kimliklerini kullanır. Quiz cevapları ve cevap kâğıtları bu tarayıcıda saklanır.
+
 ## Üniversite araması
 - universities.json içinde her üniversitenin `website` ve `aliases` alanı var. Kısaltmalar (gtu, tsu, tsmu...) rehberdeki resmî internet adreslerinden türetildi (durum: source-checked). İngilizce adlar taslaktır (draft), sadece TSU adı tsu.ge belgeleriyle doğrulandı.
 - Kontrol edilmemiş alias kısa sorgularda kullanılmaz.
@@ -19,4 +26,3 @@ Proje klasöründe: `npx serve .` ve çıkan adresi aç. Dosyaya çift tıklayar
 - İlerleme (konu işaretleri) sadece o tarayıcının localStorage'ında durur; veri silinirse sıfırlanır, cihazlar arası eşitleme yok.
 - Rusça kodda hazır, menüde gizli (src/i18n/i18n.js içinde MENU_LANGS).
 - Kontenjan, ücret ve eşikler her yıl değişir; her yıl yeni rehberle veriyi yenile.
-- Henüz yok: soru bankası, quiz, geçmiş sınavlar, cevap anahtarları, burs şartları, yabancı dil ve genel beceriler sözel kısım konuları.

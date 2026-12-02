@@ -5,9 +5,10 @@ import { currentRoute, initRouter } from './router.js';
 import { renderHome } from './ui/renderHome.js';
 import { renderPrograms, mountPrograms } from './ui/renderPrograms.js';
 import { renderSubjects, mountSubjects } from './ui/renderSubjects.js';
+import { renderPractice } from './ui/renderPractice.js';
 
-const views = { home: renderHome, programs: renderPrograms, subjects: renderSubjects };
-const mounts = { programs: mountPrograms, subjects: mountSubjects }; // wire events after the HTML is on the page
+const views = { home: renderHome, programs: renderPrograms, subjects: renderSubjects, practice: renderPractice };
+const mounts = { programs: mountPrograms, subjects: mountSubjects };
 
 const main = document.getElementById('main');
 const langSelect = document.getElementById('lang-select');
@@ -18,6 +19,7 @@ const footerLangs = document.querySelectorAll('.footer-langs button');
 
 let renderId = 0;
 let lastRoute = null;
+let unmountView;
 
 function detectLang() {
   const saved = read('lang', null);
@@ -57,26 +59,30 @@ function applyChrome({ lang, route }) {
 
 async function render() {
   const id = ++renderId; // ignore outdated renders if the user clicks fast
-  const state = getState();
-  await loadLocale(state.lang);
-  const html = await views[state.route](state.lang);
+  const { lang, route } = getState();
+  const [page, ...segments] = route.split('/');
+  await loadLocale(lang);
+  if (id !== renderId) return;
+  const view = await views[page](lang, segments);
   if (id !== renderId) return;
 
-  main.innerHTML = html;
-  mounts[state.route]?.(main, state.lang);
-  applyChrome(state);
+  unmountView?.();
+  main.innerHTML = typeof view === 'string' ? view : view.html;
+  const cleanup = typeof view === 'string' ? mounts[page]?.(main, lang) : view.mount?.(main);
+  unmountView = typeof cleanup === 'function' ? cleanup : undefined;
+  applyChrome({ lang, route: page });
 
-  if (lastRoute !== state.route) { // soft fade-in only when the page changes
+  if (lastRoute !== route) { // soft fade-in only when the page changes
     main.classList.remove('view-enter');
     void main.offsetWidth; // restart the animation
     main.classList.add('view-enter');
   }
-  if (lastRoute !== null && lastRoute !== state.route) {
+  if (lastRoute !== null && lastRoute !== route) {
     window.scrollTo(0, 0);
     main.focus({ preventScroll: true });
     setNavOpen(false);
   }
-  lastRoute = state.route;
+  lastRoute = route;
 }
 
 function init() {

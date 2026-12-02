@@ -114,6 +114,45 @@ a.card:hover, .tile:hover { transform: translateY(-3px); border-color: var(--col
 .exam-values { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-3); }
 .program-pagination { margin-top: var(--space-3); }
 
+/* ---------- Preparation catalog ---------- */
+.practice-page { --practice-border: 1px solid var(--color-border); }
+.practice-nav, .practice-actions {
+  display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1) var(--space-3); padding: 0;
+}
+.practice-nav { margin-bottom: var(--space-4); border-bottom: var(--practice-border); }
+.practice-nav a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
+.practice-nav a[aria-current="page"] { font-weight: 700; box-shadow: inset 0 -2px var(--color-secondary); }
+.practice-actions { margin: var(--space-2) 0; list-style: none; font-size: var(--text-sm); }
+.practice-actions a { display: inline-block; padding-block: var(--space-1); }
+.practice-filters { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: var(--space-3); margin-bottom: var(--space-3); }
+.practice-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-2); margin: 0 0 var(--space-3); padding: 0; list-style: none; }
+.practice-list .card { height: auto; padding: var(--space-3); }
+.practice-list h3 { margin-bottom: var(--space-2); }
+.practice-block { margin-top: var(--space-4); }
+.practice-detail > summary { min-height: 44px; padding-block: var(--space-2); cursor: pointer; color: var(--color-primary); font-weight: 700; }
+.practice-detail > p { margin-block: var(--space-2); }
+.practice-topics { margin: var(--space-1) 0 var(--space-2); padding-inline-start: var(--space-4); }
+.practice-topics > li { margin-block: var(--space-1); }
+.practice-topics a { font-size: var(--text-sm); }
+.practice-facts { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-3); margin: 0 0 var(--space-2); font-size: var(--text-sm); }
+.practice-facts dt { color: var(--color-text-2); }
+.practice-facts dd { margin: 0; }
+.practice-stat-subject { border-top: var(--practice-border); }
+.practice-stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: var(--space-2); }
+.practice-variant { padding: var(--space-2); border: var(--practice-border); border-radius: var(--radius); }
+.practice-question { min-width: 0; margin: 0 0 var(--space-3); padding: var(--space-2) var(--space-3); border: var(--practice-border); border-radius: var(--radius); background: var(--color-surface); }
+.practice-question legend { max-width: 100%; padding: 0 var(--space-1); color: var(--color-primary); font-weight: 700; }
+.practice-prompt { display: block; color: var(--color-text); font-weight: 600; }
+.practice-option { display: flex; align-items: baseline; gap: var(--space-2); padding: var(--space-2) 0; min-height: 44px; cursor: pointer; }
+.practice-option input { flex: none; accent-color: var(--color-secondary); }
+.practice-quiz-status { position: sticky; z-index: 1; top: 0; display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-2); margin-bottom: var(--space-3); padding: var(--space-2); background: var(--color-surface-2); border: var(--practice-border); border-radius: var(--radius); font-size: var(--text-sm); }
+.practice-position { max-width: 11rem; }
+.practice-position input, .practice-sheet textarea {
+  width: 100%; min-width: 0; min-height: 44px; border: var(--practice-border); border-radius: var(--radius);
+  padding: var(--space-2); font: inherit; color: var(--color-text); background: var(--color-surface);
+}
+.practice-sheet { max-width: var(--reading-width); }
+
 /* ---------- Subjects ---------- */
 .tile { display: block; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius); transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease; }
 .tile > summary { display: grid; grid-template-columns: auto 1fr; gap: var(--space-1) var(--space-3); align-items: center; padding: var(--space-3); cursor: pointer; list-style: none; }

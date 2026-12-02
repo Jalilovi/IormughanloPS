@@ -66,6 +66,7 @@ export async function renderSubjects(lang) {
     <h1>${esc(t('subjects.title', lang))}</h1>
     <p>${esc(t('subjects.lead', lang))}</p>
     <p class="notice">${esc(t('subjects.notice', lang))} ${esc(t('subjects.hint', lang))}</p>
+    <p><a href="#/practice/naec/curricula">${esc(t('practice.curricula', lang))}</a></p>
     <ul class="card-grid card-grid--2 card-grid--programs">${tiles}</ul>
   </div>`;
 }

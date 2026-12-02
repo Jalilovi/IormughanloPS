@@ -1,0 +1,180 @@
+import { esc } from './dom.js';
+import { t } from '../i18n/i18n.js';
+import { getPracticeData, practiceCatalog } from '../services/practiceData.js';
+import { examAssetLinks, quizView, sheetView } from './practiceAttempt.js';
+import { actions, externalLink, filteredList, labelFor, languageName, optionField, pathFor, subjectName, tx } from './practiceDom.js';
+import { curriculaView, originalQuestion, referencedQuestion, resourcesView } from './practiceLibrary.js';
+
+const sections = ['quizzes', 'exams', 'questions', 'curricula', 'resources'];
+const datasets = {
+  quizzes: ['curriculum', 'quizzes', 'archive'],
+  exams: ['curriculum', 'archive'],
+  questions: ['curriculum', 'archive', 'bank'],
+  curricula: ['curriculum'],
+  resources: ['curriculum', 'resources'],
+  quiz: ['curriculum', 'quizzes', 'bank', 'archive'],
+  exam: ['curriculum', 'archive', 'quizzes'],
+  sheet: ['curriculum', 'archive', 'bank'],
+};
+
+function page(title, lang, content, track, section) {
+  const view = typeof content === 'string' ? { html: content } : content;
+  const nav = track ? `<nav aria-label="${tx('catalog', lang)}" class="practice-nav">
+    <a href="${pathFor()}">${tx('catalog', lang)}</a>
+    ${sections.map((key) => `<a href="${pathFor(track.id, key)}"${key === section ? ' aria-current="page"' : ''}>${tx(key, lang)}</a>`).join('')}
+  </nav>` : '';
+  return { ...view, html: `<div class="container page practice-page">${nav}<h1>${esc(title)}</h1>${view.html}</div>` };
+}
+
+const sorted = (values) => [...new Set(values)].sort();
+const linkTo = (track, section, id, label) => `<a href="${pathFor(track.id, section, id)}">${label}</a>`;
+
+function subjectField(rows, data, lang) {
+  const ids = sorted(rows.flatMap((row) => row.subject_ids ?? [row.subject_id]).filter(Boolean));
+  return optionField('subject', ids.map((id) => [id, subjectName(data, id, lang)]), lang);
+}
+
+function languageField(rows, lang) {
+  const languages = sorted(rows.flatMap((row) => row.languages ?? [row.exam_language ?? row.language]).filter(Boolean));
+  return optionField('language', languages.map((code) => [code, languageName(code, lang)]), lang);
+}
+
+function yearField(rows, lang) {
+  const years = sorted(rows.map((row) => row.year).filter(Boolean)).reverse();
+  return optionField('year', years.map((year) => [year, year]), lang);
+}
+
+function filterRow(row, options) {
+  return (!options.subject || (row.subject_ids ?? [row.subject_id]).includes(options.subject))
+    && (!options.language || (row.languages ?? [row.exam_language ?? row.language]).includes(options.language))
+    && (!options.year || String(row.year) === options.year);
+}
+
+function examTitle(exam, data, lang) {
+  return `${subjectName(data, exam.subject_id, lang)} · ${exam.year}`;
+}
+
+function examMeta(exam, lang) {
+  if (!exam) return '';
+  const items = [
+    languageName(exam.exam_language, lang),
+    exam.session ? t(`practice.${exam.session}`, lang) : '',
+    exam.variant ? `${t('practice.variant', lang)} ${exam.variant}` : '',
+  ];
+  return `<p class="meta">${esc(items.filter(Boolean).join(' · '))}</p>`;
+}
+
+function archiveView(track, data, lang) {
+  const exams = [...data.exams.values()].sort((a, b) => b.year - a.year);
+  const listing = filteredList({
+    controls: yearField(exams, lang) + subjectField(exams, data, lang) + languageField(exams, lang),
+    items: exams, matches: filterRow, lang,
+    render: (exam) => `<li class="card">
+      <h2>${linkTo(track, 'exam', exam.id, esc(examTitle(exam, data, lang)))}</h2>
+      ${examMeta(exam, lang)}
+      ${!exam.paper_asset_id ? `<p class="meta">${tx('missingPaper', lang)}</p>` : ''}
+      ${examAssetLinks(exam, data, lang)}
+      ${actions([linkTo(track, 'sheet', exam.id, tx('openSheet', lang))])}
+    </li>`,
+  });
+  const indexes = actions(Object.entries(data.examIndexes ?? {}).map(([year, row]) => externalLink(row.index_url, year)));
+  return { ...listing, html: listing.html + (indexes ? `<section class="practice-block"><h2>${tx('archiveIndexes', lang)}</h2>${indexes}</section>` : '') };
+}
+
+function quizCatalogView(track, data, lang) {
+  const items = [...data.quizzes.values(), ...data.pdfQuizzes.values()];
+  return filteredList({
+    controls: optionField('mode', [
+      ['original_practice', t('practice.quizPractice', lang)],
+      ['official_pdf_practice', t('practice.pdfPractice', lang)],
+    ], lang) + subjectField(items, data, lang) + languageField(items, lang),
+    items,
+    matches: (row, options) => filterRow(row, options) && (!options.mode || row.mode === options.mode),
+    lang,
+    render: (quiz) => {
+      const pdf = Boolean(quiz.usable_question_ids);
+      const exam = pdf ? data.exams.get(quiz.exam_id) : null;
+      const title = exam ? examTitle(exam, data, lang) : labelFor(quiz, lang);
+      const count = pdf ? new Set([...quiz.usable_question_ids, ...(quiz.full_credit_question_ids ?? [])]).size : quiz.question_ids.length;
+      return `<li class="card">
+        <h2>${linkTo(track, 'quiz', quiz.id, esc(title))}</h2>
+        <p class="meta">${tx(pdf ? 'pdfPractice' : 'quizPractice', lang)} · ${tx('questionsCount', lang, { n: count })}
+          ${quiz.time_limit_seconds ? ` · ${Math.ceil(quiz.time_limit_seconds / 60)} ${tx('minutes', lang)}` : ''}</p>
+        ${pdf ? examMeta(exam, lang) : `<p class="meta">${esc(quiz.languages.map((code) => languageName(code, lang)).join(', '))}</p>`}
+      </li>`;
+    },
+  });
+}
+
+function bankView(track, data, lang) {
+  const items = [...data.questions.values(), ...data.references.values()];
+  const topicIds = sorted(items.flatMap((question) => question.topic_ids));
+  return filteredList({
+    controls: optionField('mode', [
+      ['original_practice', t('practice.original', lang)],
+      ['official_exam_reference', t('practice.official', lang)],
+    ], lang) + subjectField(items, data, lang) + languageField(items, lang)
+      + optionField('topic', topicIds.map((id) => [id, `${subjectName(data, data.topics.get(id)?.subject_id, lang)} · ${labelFor(data.topics.get(id), lang)}`]), lang),
+    items,
+    matches: (row, options) => filterRow(row, options) && (!options.mode || row.source_type === options.mode)
+      && (!options.topic || row.topic_ids.includes(options.topic)),
+    lang,
+    render: (row) => row.source ? referencedQuestion(row, track, data, lang) : originalQuestion(row, data, lang),
+  });
+}
+
+export async function renderPractice(lang, segments) {
+  const [trackId, section, encodedId] = segments;
+  const title = (key) => t(`practice.${key}`, lang);
+  if (!segments.length) {
+    return page(title('catalog'), lang, `<ul class="card-grid card-grid--2">
+      ${practiceCatalog.map((track) => `<li><a class="card" href="${pathFor(track.id, 'quizzes')}">
+        <h2>${esc(track.name)}</h2><p>${tx(track.description, lang)}</p>
+      </a></li>`).join('')}</ul>`);
+  }
+  const track = practiceCatalog.find((row) => row.id === trackId);
+  const missing = () => page(title('catalog'), lang, `<p class="notice">${tx('notFound', lang)}</p>`, track);
+  if (!track || segments.length > 3 || (section && !Object.hasOwn(datasets, section))) return missing();
+  const selected = section || 'quizzes';
+  let id;
+  try { id = encodedId && decodeURIComponent(encodedId); } catch { return missing(); }
+  try {
+    const data = await getPracticeData(track, datasets[selected]);
+    switch (selected) {
+      case 'quizzes': return page(title('quizzes'), lang, quizCatalogView(track, data, lang), track, selected);
+      case 'exams': return page(title('exams'), lang, archiveView(track, data, lang), track, selected);
+      case 'questions': return page(title('questions'), lang, bankView(track, data, lang), track, selected);
+      case 'curricula': return page(title('curricula'), lang, curriculaView(data, lang), track, selected);
+      case 'resources': return page(title('resources'), lang, resourcesView(data, lang, languageName), track, selected);
+      case 'quiz': {
+        const quiz = data.quizzes.get(id) ?? data.pdfQuizzes.get(id);
+        if (!quiz) return missing();
+        const exam = quiz.exam_id ? data.exams.get(quiz.exam_id) : null;
+        const view = quizView(quiz, track, data, lang);
+        return page(exam ? examTitle(exam, data, lang) : labelFor(quiz, lang), lang, {
+          ...view, html: examMeta(exam, lang) + view.html,
+        }, track, 'quizzes');
+      }
+      case 'exam': {
+        const exam = data.exams.get(id);
+        if (!exam) return missing();
+        const quiz = [...data.pdfQuizzes.values()].find((row) => row.exam_id === exam.id);
+        return page(examTitle(exam, data, lang), lang, examMeta(exam, lang)
+          + (!exam.paper_asset_id ? `<p class="notice">${tx('missingPaper', lang)}</p>` : '')
+          + examAssetLinks(exam, data, lang)
+          + actions([
+            linkTo(track, 'sheet', exam.id, tx('openSheet', lang)),
+            quiz && linkTo(track, 'quiz', quiz.id, tx('pdfPractice', lang)),
+          ]), track, 'exams');
+      }
+      case 'sheet': {
+        const exam = data.exams.get(id);
+        return exam ? page(examTitle(exam, data, lang), lang, sheetView(exam, track, data, lang), track, 'exams') : missing();
+      }
+      default: return missing();
+    }
+  } catch (error) {
+    console.error('Could not render practice catalog', error);
+    return page(title('catalog'), lang, `<p class="notice notice--error" role="alert">${esc(t('error.load', lang))}</p>`, track);
+  }
+}

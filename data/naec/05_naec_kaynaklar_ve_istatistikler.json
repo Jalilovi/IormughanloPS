@@ -1,0 +1,2130 @@
+{
+  "schema_version": "1.0",
+  "project": "IormughanloPS",
+  "exam_system": "ge-unified-national-examinations",
+  "verified_on": "2026-12-02",
+  "dataset": "supplementary_resources_and_statistics",
+  "publication_order": 5,
+  "coverage_tr": "Aday kılavuzları, kaynak kitapları, bağlantılar, 2026 ana oturum takvimi ve sınav istatistikleri.",
+  "resources": [
+    {
+      "id": "naec-2026-admissions-announcement",
+      "kind": "candidate_guide_announcement",
+      "year": 2026,
+      "publisher": "NAEC",
+      "url": "https://www.naec.ge/#/ge/post/3538",
+      "discovery_url": "https://imedinews.ge/ge/sazogadoeba/431812/shepasebisa-da-gamotsdebis-erovnulma-tsentrma-2026-tslis-tsnobari-abiturientebisatvis-gamoaqvekna"
+    },
+    {
+      "id": "naec-2026-guide-main-final",
+      "kind": "candidate_guide",
+      "year": 2026,
+      "edition_date": "2026-08-12",
+      "publisher": "NAEC",
+      "hosting": "edu.aris.ge mirror",
+      "url": "https://edu.aris.ge/news/wp-content/uploads/2026/04/%E1%83%AA%E1%83%9C%E1%83%9D%E1%83%91%E1%83%90%E1%83%A0%E1%83%98_2026_8.pdf",
+      "access_status": "link_located",
+      "source_index_url": "https://edu.aris.ge/news/abiturientis-cnobari-2026.html"
+    },
+    {
+      "id": "naec-2026-guide-secondary-final",
+      "kind": "secondary_admissions_guide",
+      "year": 2026,
+      "edition_date": "2026-09-11",
+      "publisher": "NAEC",
+      "hosting": "edu.aris.ge mirror",
+      "url": "https://edu.aris.ge/news/wp-content/uploads/2026/04/%E1%83%AA%E1%83%9C%E1%83%9D%E1%83%91%E1%83%90%E1%83%A0%E1%83%98_2026.pdf",
+      "access_status": "pdf_opened",
+      "page_count": 753,
+      "source_index_url": "https://edu.aris.ge/news/abiturientis-cnobari-2026.html"
+    },
+    {
+      "id": "naec-2026-guide-august-08",
+      "kind": "candidate_guide_previous_version",
+      "year": 2026,
+      "edition_date": "2026-08-08",
+      "publisher": "NAEC",
+      "hosting": "edu.aris.ge mirror",
+      "url": "https://edu.aris.ge/news/wp-content/uploads/2026/04/%E1%83%AA%E1%83%9C%E1%83%9D%E1%83%91%E1%83%90%E1%83%A0%E1%83%98_2026_7.pdf",
+      "access_status": "link_located"
+    },
+    {
+      "id": "naec-2026-guide-april-03",
+      "kind": "candidate_guide_previous_version",
+      "year": 2026,
+      "edition_date": "2026-04-03",
+      "publisher": "NAEC",
+      "hosting": "edu.aris.ge mirror",
+      "url": "https://edu.aris.ge/news/wp-content/uploads/2026/04/%E1%83%AA%E1%83%9C%E1%83%9D%E1%83%91%E1%83%90%E1%83%A0%E1%83%98_2026_15.pdf",
+      "access_status": "link_located"
+    },
+    {
+      "id": "naec-2024-guide",
+      "kind": "candidate_guide",
+      "year": 2024,
+      "publisher": "NAEC",
+      "url": "https://naec.ge/uploads/postData/20-24/%E1%83%90%E1%83%AE%E1%83%90%E1%83%9A%E1%83%98%20%E1%83%AA%E1%83%9C%E1%83%9D%E1%83%91%E1%83%90%E1%83%A0%E1%83%98/%E1%83%AA%E1%83%9C%E1%83%9D%E1%83%91%E1%83%90%E1%83%A0%E1%83%98%20%E1%83%90%E1%83%91%E1%83%98%E1%83%A2%E1%83%A3%E1%83%A0%E1%83%98%E1%83%94%E1%83%9C%E1%83%A2%E1%83%94%E1%83%91%E1%83%98%E1%83%A1%E1%83%90%E1%83%97%E1%83%95%E1%83%98%E1%83%A1%202024%20%288%29.pdf",
+      "page_count": 895
+    },
+    {
+      "id": "naec-2025-guide",
+      "kind": "candidate_guide",
+      "year": 2025,
+      "publisher": "NAEC",
+      "url": "https://naec.ge/uploads/postData/20-25/%E1%83%AA%E1%83%9C%E1%83%9D%E1%83%91%E1%83%90%E1%83%A0%E1%83%98%202025/%E1%83%AA%E1%83%9C%E1%83%9D%E1%83%91%E1%83%90%E1%83%A0%E1%83%98%20%E1%83%90%E1%83%91%E1%83%98%E1%83%A2%E1%83%A3%E1%83%A0%E1%83%98%E1%83%94%E1%83%9C%E1%83%A2%E1%83%94%E1%83%91%E1%83%98%E1%83%A1%E1%83%90%E1%83%97%E1%83%95%E1%83%98%E1%83%A1%202025.pdf"
+    },
+    {
+      "id": "naec-2026-schedule",
+      "kind": "exam_schedule",
+      "year": 2026,
+      "publisher": "NAEC",
+      "hosting": "edu.aris.ge report",
+      "url": "https://edu.aris.ge/news/2026-wlis-ertiani-erovnuli-gamocdebis-ganrigi.html"
+    },
+    {
+      "id": "naec-online",
+      "kind": "candidate_portal",
+      "publisher": "NAEC",
+      "url": "https://online.naec.ge/"
+    },
+    {
+      "id": "government-preparatory-route",
+      "kind": "georgian_language_preparatory_information",
+      "publisher": "Office of the State Minister for Reconciliation and Civic Equality",
+      "url": "https://openbf.info/ka/quality-education",
+      "scope_tr": "Abhazca ve Osetçe üzerinden 1+4 yolu ve ilgili aday grupları."
+    },
+    {
+      "id": "naec-2026-programme-list-bachelor",
+      "kind": "preliminary_programme_list_xlsx",
+      "year": 2026,
+      "publisher": "NAEC",
+      "hosting": "edu.aris.ge mirror",
+      "url": "https://edu.aris.ge/news/wp-content/uploads/2025/09/%E1%83%91%E1%83%90%E1%83%99%E1%83%90%E1%83%9A%E1%83%90%E1%83%95%E1%83%A0%E1%83%98%E1%83%90%E1%83%A2%E1%83%98%E1%83%A1-%E1%83%9E%E1%83%A0%E1%83%9D%E1%83%92%E1%83%A0%E1%83%90%E1%83%9B%E1%83%94%E1%83%91%E1%83%98-2026-2027.xlsx",
+      "access_status": "link_located",
+      "source_index_url": "https://edu.aris.ge/news/2026-wlis-abiturientebistvis-saganmanatleblo-programebis-chamonatvali-chasabarebeli-sagnebis-mixedvit-gamoqveynda.html"
+    },
+    {
+      "id": "naec-2026-programme-list-medical",
+      "kind": "preliminary_programme_list_xlsx",
+      "year": 2026,
+      "publisher": "NAEC",
+      "hosting": "edu.aris.ge mirror",
+      "url": "https://edu.aris.ge/news/wp-content/uploads/2025/09/%E1%83%A1%E1%83%90%E1%83%9B%E1%83%94%E1%83%93%E1%83%98%E1%83%AA%E1%83%98%E1%83%9C%E1%83%9D-%E1%83%9E%E1%83%A0%E1%83%9D%E1%83%92%E1%83%A0%E1%83%90%E1%83%9B%E1%83%94%E1%83%91%E1%83%98-2026-2027.xlsx",
+      "access_status": "link_located",
+      "source_index_url": "https://edu.aris.ge/news/2026-wlis-abiturientebistvis-saganmanatleblo-programebis-chamonatvali-chasabarebeli-sagnebis-mixedvit-gamoqveynda.html"
+    },
+    {
+      "id": "naec-2026-programme-list-georgian-preparatory",
+      "kind": "preliminary_programme_list_xlsx",
+      "year": 2026,
+      "publisher": "NAEC",
+      "hosting": "edu.aris.ge mirror",
+      "url": "https://edu.aris.ge/news/wp-content/uploads/2025/09/%E1%83%A5%E1%83%90%E1%83%A0%E1%83%97.-%E1%83%94%E1%83%9C%E1%83%98%E1%83%A1-%E1%83%9E%E1%83%A0%E1%83%9D%E1%83%92%E1%83%A0%E1%83%90%E1%83%9B%E1%83%94%E1%83%91%E1%83%98-2026-2027.xlsx",
+      "access_status": "link_located",
+      "source_index_url": "https://edu.aris.ge/news/2026-wlis-abiturientebistvis-saganmanatleblo-programebis-chamonatvali-chasabarebeli-sagnebis-mixedvit-gamoqveynda.html"
+    },
+    {
+      "id": "naec-2026-programme-list-integrated",
+      "kind": "preliminary_programme_list_xlsx",
+      "year": 2026,
+      "publisher": "NAEC",
+      "hosting": "edu.aris.ge mirror",
+      "url": "https://edu.aris.ge/news/wp-content/uploads/2025/09/%E1%83%92%E1%83%90%E1%83%94%E1%83%A0%E1%83%97%E1%83%98%E1%83%90%E1%83%9C%E1%83%94%E1%83%91%E1%83%A3%E1%83%9A%E1%83%98-%E1%83%9E%E1%83%A0%E1%83%9D%E1%83%92%E1%83%A0%E1%83%90%E1%83%9B%E1%83%94%E1%83%91%E1%83%98-2026-2027.xlsx",
+      "access_status": "link_located",
+      "source_index_url": "https://edu.aris.ge/news/2026-wlis-abiturientebistvis-saganmanatleblo-programebis-chamonatvali-chasabarebeli-sagnebis-mixedvit-gamoqveynda.html"
+    },
+    {
+      "id": "naec-prep-general-skills",
+      "kind": "official_preparation_booklet",
+      "subject_id": "general-skills",
+      "publisher": "NAEC",
+      "url": "https://naec.ge/uploads/postData/20-25/%E1%83%90%E1%83%91%E1%83%98%E1%83%A2%E1%83%A3%E1%83%A0%E1%83%98%E1%83%94%E1%83%9C%E1%83%A2%E1%83%94%E1%83%91%E1%83%98-%E1%83%99%E1%83%A0%E1%83%94%E1%83%91%E1%83%A3%E1%83%9A%E1%83%94%E1%83%91%E1%83%98/%E1%83%96%E1%83%9D%E1%83%92%E1%83%90%E1%83%93%E1%83%98%20%E1%83%A3%E1%83%9C%E1%83%90%E1%83%A0%E1%83%94%E1%83%91%E1%83%98.pdf",
+      "edition_year_in_path": 2025,
+      "rights_tr": "Bağlantı verilen çalışma kitapçığı. Müfredat kapsamı için sınav yılının programını esas alın."
+    },
+    {
+      "id": "naec-prep-geography",
+      "kind": "official_preparation_booklet",
+      "subject_id": "geography",
+      "publisher": "NAEC",
+      "url": "https://naec.ge/uploads/postData/20-25/%E1%83%90%E1%83%91%E1%83%98%E1%83%A2%E1%83%A3%E1%83%A0%E1%83%98%E1%83%94%E1%83%9C%E1%83%A2%E1%83%94%E1%83%91%E1%83%98-%E1%83%99%E1%83%A0%E1%83%94%E1%83%91%E1%83%A3%E1%83%9A%E1%83%94%E1%83%91%E1%83%98/%E1%83%92%E1%83%94%E1%83%9D%E1%83%92%E1%83%A0%E1%83%90%E1%83%A4%E1%83%98%E1%83%90.pdf",
+      "edition_year_in_path": 2025,
+      "rights_tr": "Bağlantı verilen çalışma kitapçığı. Müfredat kapsamı için sınav yılının programını esas alın."
+    },
+    {
+      "id": "naec-prep-visual-applied-arts",
+      "kind": "official_preparation_booklet",
+      "subject_id": "visual-applied-arts",
+      "publisher": "NAEC",
+      "url": "https://www.naec.ge/uploads/postData/20-25/%E1%83%90%E1%83%91%E1%83%98%E1%83%A2%E1%83%A3%E1%83%A0%E1%83%98%E1%83%94%E1%83%9C%E1%83%A2%E1%83%94%E1%83%91%E1%83%98-%E1%83%99%E1%83%A0%E1%83%94%E1%83%91%E1%83%A3%E1%83%9A%E1%83%94%E1%83%91%E1%83%98/%E1%83%A1%E1%83%90%E1%83%AE%E1%83%95%E1%83%98%E1%83%97%E1%83%98%20%E1%83%93%E1%83%90%20%E1%83%92%E1%83%90%E1%83%9B%E1%83%9D%E1%83%A7%E1%83%94%E1%83%9C%E1%83%94%E1%83%91%E1%83%98%E1%83%97%E1%83%98%20%E1%83%AE%E1%83%94%E1%83%9A%E1%83%9D%E1%83%95%E1%83%9C%E1%83%94%E1%83%91%E1%83%90.pdf",
+      "edition_year_in_path": 2025,
+      "rights_tr": "Bağlantı verilen çalışma kitapçığı. Müfredat kapsamı için sınav yılının programını esas alın."
+    },
+    {
+      "id": "naec-prep-biology",
+      "kind": "official_preparation_booklet",
+      "subject_id": "biology",
+      "publisher": "NAEC",
+      "url": "https://naec.ge/uploads/postData/20-21/%E1%83%A1%E1%83%90%E1%83%92%E1%83%90%E1%83%9B%E1%83%9D%E1%83%AA%E1%83%93%E1%83%9D%20%E1%83%99%E1%83%A0%E1%83%94%E1%83%91%E1%83%A3%E1%83%9A%E1%83%94%E1%83%91%E1%83%98%20-%20%E1%83%90%E1%83%91%E1%83%98%E1%83%A2%E1%83%A3%E1%83%A0%E1%83%98%E1%83%94%E1%83%9C%E1%83%A2%E1%83%94%E1%83%91%E1%83%98%20-%202021/%E1%83%91%E1%83%98%E1%83%9D%E1%83%9A%E1%83%9D%E1%83%92%E1%83%98%E1%83%90.%E1%83%90%E1%83%91%E1%83%98%E1%83%A2.%E1%83%99%E1%83%A0%E1%83%94%E1%83%91%E1%83%A3%E1%83%9A%E1%83%98%202021.pdf",
+      "edition_year_in_path": 2021,
+      "rights_tr": "Bağlantı verilen çalışma kitapçığı. Müfredat kapsamı için sınav yılının programını esas alın."
+    },
+    {
+      "id": "naec-prep-history",
+      "kind": "official_preparation_booklet",
+      "subject_id": "history",
+      "publisher": "NAEC",
+      "url": "https://www.naec.ge/uploads/postData/20-23/%E1%83%99%E1%83%A0%E1%83%94%E1%83%91%E1%83%A3%E1%83%9A%E1%83%94%E1%83%91%E1%83%98%20-%20%E1%83%90%E1%83%91%E1%83%98%E1%83%A2%E1%83%A3%E1%83%A0%E1%83%98%E1%83%94%E1%83%9C%E1%83%A2%E1%83%94%E1%83%91%E1%83%98%20-%202023/%E1%83%98%E1%83%A1%E1%83%A2%E1%83%9D%E1%83%A0%E1%83%98%E1%83%90/%E1%83%98%E1%83%A1%E1%83%A2%E1%83%9D%E1%83%A0%E1%83%98%E1%83%90-%20%E1%83%99%E1%83%A0%E1%83%94%E1%83%91%E1%83%A3%E1%83%9A%E1%83%98%20-%20%E1%83%94%E1%83%A0%E1%83%9D%E1%83%95%E1%83%9C%E1%83%A3%E1%83%9A%E1%83%98.pdf",
+      "edition_year_in_path": 2023,
+      "rights_tr": "Bağlantı verilen çalışma kitapçığı. Müfredat kapsamı için sınav yılının programını esas alın."
+    },
+    {
+      "id": "external-abituri",
+      "kind": "third_party_practice_platform",
+      "publisher": "Abituri",
+      "url": "https://abituri.ge/erovnulebis-testebi",
+      "affiliation": "independent"
+    },
+    {
+      "id": "external-abituri-mathematics",
+      "kind": "third_party_practice_platform",
+      "publisher": "Abituri-mathematics",
+      "url": "https://abituri.ge/matematika",
+      "affiliation": "independent"
+    },
+    {
+      "id": "external-testebi",
+      "kind": "third_party_practice_platform",
+      "publisher": "Testebi",
+      "url": "https://testebi.ge/2026-wlis-testebi",
+      "affiliation": "independent"
+    },
+    {
+      "id": "external-abitgo",
+      "kind": "third_party_practice_platform",
+      "publisher": "AbitGo",
+      "url": "https://abitgo.ge/testebi/matematika/",
+      "affiliation": "independent"
+    },
+    {
+      "id": "external-tip",
+      "kind": "third_party_practice_platform",
+      "publisher": "TIP",
+      "url": "https://tip.ge/",
+      "affiliation": "independent"
+    }
+  ],
+  "schedule_2026": [
+    {
+      "subject_id": "georgian-language-literature",
+      "reported_language": "ka",
+      "date": "2026-07-02",
+      "sessions": [
+        1,
+        2
+      ],
+      "source_id": "naec-2026-schedule"
+    },
+    {
+      "subject_id": "georgian-language-literature",
+      "reported_language": "ka",
+      "date": "2026-07-03",
+      "sessions": [
+        1,
+        2
+      ],
+      "source_id": "naec-2026-schedule"
+    },
+    {
+      "subject_id": "ossetian-language",
+      "reported_language": "os",
+      "date": "2026-07-02",
+      "sessions": [
+        1
+      ],
+      "source_id": "naec-2026-schedule"
+    },
+    {
+      "subject_id": "foreign-languages",
+      "reported_language": "en",
+      "date": "2026-07-06",
+      "sessions": [
+        1,
+        2
+      ],
+      "source_id": "naec-2026-schedule"
+    },
+    {
+      "subject_id": "foreign-languages",
+      "reported_language": "en",
+      "date": "2026-07-07",
+      "sessions": [
+        1,
+        2
+      ],
+      "source_id": "naec-2026-schedule"
+    },
+    {
+      "subject_id": "foreign-languages",
+      "reported_language": "ru",
+      "date": "2026-07-08",
+      "sessions": [
+        1
+      ],
+      "source_id": "naec-2026-schedule"
+    },
+    {
+      "subject_id": "foreign-languages",
+      "reported_language": "de",
+      "date": "2026-07-08",
+      "sessions": [
+        1
+      ],
+      "source_id": "naec-2026-schedule"
+    },
+    {
+      "subject_id": "foreign-languages",
+      "reported_language": "fr",
+      "date": "2026-07-08",
+      "sessions": [
+        1
+      ],
+      "source_id": "naec-2026-schedule"
+    },
+    {
+      "subject_id": "mathematics",
+      "reported_language": "ka",
+      "date": "2026-07-10",
+      "sessions": [
+        1,
+        2
+      ],
+      "source_id": "naec-2026-schedule"
+    },
+    {
+      "subject_id": "history",
+      "reported_language": "ka",
+      "date": "2026-07-13",
+      "sessions": [
+        1,
+        2
+      ],
+      "source_id": "naec-2026-schedule"
+    },
+    {
+      "subject_id": "history",
+      "reported_language": "ka",
+      "date": "2026-07-14",
+      "sessions": [
+        1
+      ],
+      "source_id": "naec-2026-schedule"
+    },
+    {
+      "subject_id": "chemistry",
+      "reported_language": "ka",
+      "date": "2026-07-14",
+      "sessions": [
+        2
+      ],
+      "source_id": "naec-2026-schedule"
+    },
+    {
+      "subject_id": "civic-education",
+      "reported_language": "ka",
+      "date": "2026-07-15",
+      "sessions": [
+        1
+      ],
+      "source_id": "naec-2026-schedule"
+    },
+    {
+      "subject_id": "biology",
+      "reported_language": "ka",
+      "date": "2026-07-16",
+      "sessions": [
+        1
+      ],
+      "source_id": "naec-2026-schedule"
+    },
+    {
+      "subject_id": "general-skills",
+      "reported_language": "hy",
+      "date": "2026-07-17",
+      "sessions": [
+        1
+      ],
+      "source_id": "naec-2026-schedule"
+    },
+    {
+      "subject_id": "general-skills",
+      "reported_language": "az",
+      "date": "2026-07-17",
+      "sessions": [
+        1
+      ],
+      "source_id": "naec-2026-schedule"
+    },
+    {
+      "subject_id": "visual-applied-arts",
+      "reported_language": "ka",
+      "date": "2026-07-17",
+      "sessions": [
+        1
+      ],
+      "source_id": "naec-2026-schedule"
+    },
+    {
+      "subject_id": "geography",
+      "reported_language": "ka",
+      "date": "2026-07-20",
+      "sessions": [
+        2
+      ],
+      "source_id": "naec-2026-schedule"
+    },
+    {
+      "subject_id": "literature",
+      "reported_language": "ka",
+      "date": "2026-07-21",
+      "sessions": [
+        1
+      ],
+      "source_id": "naec-2026-schedule"
+    },
+    {
+      "subject_id": "physics",
+      "reported_language": "ka",
+      "date": "2026-07-22",
+      "sessions": [
+        1
+      ],
+      "source_id": "naec-2026-schedule"
+    }
+  ],
+  "statistics": [
+    {
+      "year": 2024,
+      "publisher": "NAEC",
+      "url": "https://naec.ge/uploads/postData/20-24/%E1%83%A1%E1%83%A2%E1%83%90%E1%83%A2%E1%83%98%E1%83%A1%E1%83%A2%E1%83%98%E1%83%99%E1%83%A3%E1%83%A0%E1%83%98%20%E1%83%90%E1%83%9C%E1%83%90%E1%83%9A%E1%83%98%E1%83%96%E1%83%98/exams_report_2024%20%282%29.html",
+      "subject_language_count": 17,
+      "subjects": [
+        {
+          "subject_id": "georgian-language-literature",
+          "exam_language": "ka",
+          "naec_heading_ka": "ქართული ენა და ლიტერატურა",
+          "stated_exam_max_score": 60,
+          "equalised_competency_threshold": {
+            "operator": ">",
+            "value": 15
+          },
+          "passed_pct": 95.73,
+          "variants": [
+            {
+              "variant": "I",
+              "candidate_count": 7951,
+              "passed_count": 7621,
+              "passed_pct": 95.85,
+              "mean_raw_score": 37.12,
+              "mean_score_as_pct_of_max": 61.86,
+              "highest_observed_score": 60,
+              "candidates_with_highest_observed_score": 17,
+              "variant_passing_raw_score": null
+            },
+            {
+              "variant": "II",
+              "candidate_count": 7830,
+              "passed_count": 7499,
+              "passed_pct": 95.77,
+              "mean_raw_score": 37.77,
+              "mean_score_as_pct_of_max": 62.95,
+              "highest_observed_score": 60,
+              "candidates_with_highest_observed_score": 29,
+              "variant_passing_raw_score": null
+            },
+            {
+              "variant": "III",
+              "candidate_count": 7987,
+              "passed_count": 7668,
+              "passed_pct": 96.01,
+              "mean_raw_score": 37.62,
+              "mean_score_as_pct_of_max": 62.7,
+              "highest_observed_score": 60,
+              "candidates_with_highest_observed_score": 10,
+              "variant_passing_raw_score": null
+            },
+            {
+              "variant": "IV",
+              "candidate_count": 7861,
+              "passed_count": 7526,
+              "passed_pct": 95.74,
+              "mean_raw_score": 36.32,
+              "mean_score_as_pct_of_max": 60.54,
+              "highest_observed_score": 60,
+              "candidates_with_highest_observed_score": 18,
+              "variant_passing_raw_score": null
+            },
+            {
+              "variant": "V",
+              "candidate_count": 7966,
+              "passed_count": 7591,
+              "passed_pct": 95.29,
+              "mean_raw_score": 38.01,
+              "mean_score_as_pct_of_max": 63.36,
+              "highest_observed_score": 60,
+              "candidates_with_highest_observed_score": 10,
+              "variant_passing_raw_score": null
+            },
+            {
+              "variant": "VI",
+              "candidate_count": 5,
+              "passed_count": 5,
+              "passed_pct": 100,
+              "mean_raw_score": 41.4,
+              "mean_score_as_pct_of_max": 69,
+              "highest_observed_score": 57,
+              "candidates_with_highest_observed_score": 1,
+              "variant_passing_raw_score": null
+            }
+          ]
+        },
+        {
+          "subject_id": "general-skills",
+          "exam_language": "hy",
+          "naec_heading_ka": "ზოგადი უნარები (სომხურ ენაზე)",
+          "stated_exam_max_score": 80,
+          "equalised_competency_threshold": {
+            "operator": ">",
+            "value": 24
+          },
+          "passed_pct": 79.78,
+          "variants": [
+            {
+              "variant": "I",
+              "candidate_count": 627,
+              "passed_count": 500,
+              "passed_pct": 79.74,
+              "mean_raw_score": 38.95,
+              "mean_score_as_pct_of_max": 48.69,
+              "highest_observed_score": 74,
+              "candidates_with_highest_observed_score": 1,
+              "variant_passing_raw_score": null
+            },
+            {
+              "variant": "II",
+              "candidate_count": 1,
+              "passed_count": 1,
+              "passed_pct": 100,
+              "mean_raw_score": 41,
+              "mean_score_as_pct_of_max": 51.25,
+              "highest_observed_score": 41,
+              "candidates_with_highest_observed_score": 1,
+              "variant_passing_raw_score": null
+            }
+          ]
+        },
+        {
+          "subject_id": "general-skills",
+          "exam_language": "az",
+          "naec_heading_ka": "ზოგადი უნარები (აზერბაიჯანულ ენაზე)",
+          "stated_exam_max_score": 80,
+          "equalised_competency_threshold": {
+            "operator": ">",
+            "value": 24
+          },
+          "passed_pct": 67.4,
+          "variants": [
+            {
+              "variant": "I",
+              "candidate_count": 2601,
+              "passed_count": 1753,
+              "passed_pct": 67.4,
+              "mean_raw_score": 33.08,
+              "mean_score_as_pct_of_max": 41.35,
+              "highest_observed_score": 74,
+              "candidates_with_highest_observed_score": 1,
+              "variant_passing_raw_score": null
+            }
+          ]
+        },
+        {
+          "subject_id": "foreign-languages",
+          "exam_language": "en",
+          "naec_heading_ka": "ინგლისური ენა",
+          "stated_exam_max_score": 70,
+          "equalised_competency_threshold": {
+            "operator": ">",
+            "value": 14
+          },
+          "passed_pct": 95.25,
+          "variants": [
+            {
+              "variant": "I",
+              "candidate_count": 7639,
+              "passed_count": 7313,
+              "passed_pct": 95.73,
+              "mean_raw_score": 45.91,
+              "mean_score_as_pct_of_max": 65.59,
+              "highest_observed_score": 70,
+              "candidates_with_highest_observed_score": 222,
+              "variant_passing_raw_score": null
+            },
+            {
+              "variant": "II",
+              "candidate_count": 7534,
+              "passed_count": 7198,
+              "passed_pct": 95.54,
+              "mean_raw_score": 45.27,
+              "mean_score_as_pct_of_max": 64.67,
+              "highest_observed_score": 70,
+              "candidates_with_highest_observed_score": 200,
+              "variant_passing_raw_score": null
+            },
+            {
+              "variant": "III",
+              "candidate_count": 7583,
+              "passed_count": 7204,
+              "passed_pct": 95,
+              "mean_raw_score": 46.41,
+              "mean_score_as_pct_of_max": 66.31,
+              "highest_observed_score": 70,
+              "candidates_with_highest_observed_score": 230,
+              "variant_passing_raw_score": null
+            },
+            {
+              "variant": "IV",
+              "candidate_count": 7527,
+              "passed_count": 7155,
+              "passed_pct": 95.06,
+              "mean_raw_score": 46.53,
+              "mean_score_as_pct_of_max": 66.48,
+              "highest_observed_score": 70,
+              "candidates_with_highest_observed_score": 224,
+              "variant_passing_raw_score": null
+            },
+            {
+              "variant": "V",
+              "candidate_count": 7616,
+              "passed_count": 7228,
+              "passed_pct": 94.91,
+              "mean_raw_score": 47.86,
+              "mean_score_as_pct_of_max": 68.37,
+              "highest_observed_score": 70,
+              "candidates_with_highest_observed_score": 228,
+              "variant_passing_raw_score": null
+            },
+            {
+              "variant": "VI",
+              "candidate_count": 5,
+              "passed_count": 5,
+              "passed_pct": 100,
+              "mean_raw_score": 55.4,
+              "mean_score_as_pct_of_max": 79.14,
+              "highest_observed_score": 70,
+              "candidates_with_highest_observed_score": 1,
+              "variant_passing_raw_score": null
+            }
+          ]
+        },
+        {
+          "subject_id": "foreign-languages",
+          "exam_language": "ru",
+          "naec_heading_ka": "რუსული ენა",
+          "stated_exam_max_score": 70,
+          "equalised_competency_threshold": {
+            "operator": ">",
+            "value": 14
+          },
+          "passed_pct": 90.14,
+          "variants": [
+            {
+              "variant": "I",
+              "candidate_count": 1329,
+              "passed_count": 1198,
+              "passed_pct": 90.14,
+              "mean_raw_score": 45.59,
+              "mean_score_as_pct_of_max": 65.13,
+              "highest_observed_score": 70,
+              "candidates_with_highest_observed_score": 14,
+              "variant_passing_raw_score": null
+            }
+          ]
+        },
+        {
+          "subject_id": "foreign-languages",
+          "exam_language": "de",
+          "naec_heading_ka": "გერმანული ენა",
+          "stated_exam_max_score": 70,
+          "equalised_competency_threshold": {
+            "operator": ">",
+            "value": 14
+          },
+          "passed_pct": 91.63,
+          "variants": [
+            {
+              "variant": "I",
+              "candidate_count": 239,
+              "passed_count": 219,
+              "passed_pct": 91.63,
+              "mean_raw_score": 46.73,
+              "mean_score_as_pct_of_max": 66.76,
+              "highest_observed_score": 70,
+              "candidates_with_highest_observed_score": 7,
+              "variant_passing_raw_score": null
+            }
+          ]
+        },
+        {
+          "subject_id": "foreign-languages",
+          "exam_language": "fr",
+          "naec_heading_ka": "ფრანგული ენა",
+          "stated_exam_max_score": 70,
+          "equalised_competency_threshold": {
+            "operator": ">",
+            "value": 14
+          },
+          "passed_pct": 91.67,
+          "variants": [
+            {
+              "variant": "I",
+              "candidate_count": 36,
+              "passed_count": 33,
+              "passed_pct": 91.67,
+              "mean_raw_score": 40.5,
+              "mean_score_as_pct_of_max": 57.86,
+              "highest_observed_score": 61,
+              "candidates_with_highest_observed_score": 1,
+              "variant_passing_raw_score": null
+            }
+          ]
+        },
+        {
+          "subject_id": "mathematics",
+          "exam_language": "ka",
+          "naec_heading_ka": "მათემატიკა",
+          "stated_exam_max_score": 51,
+          "equalised_competency_threshold": {
+            "operator": ">",
+            "value": 10.2
+          },
+          "passed_pct": 87.73,
+          "variants": [
+            {
+              "variant": "I",
+              "candidate_count": 7892,
+              "passed_count": 7002,
+              "passed_pct": 88.72,
+              "mean_raw_score": 18.92,
+              "mean_score_as_pct_of_max": 37.1,
+              "highest_observed_score": 51,
+              "candidates_with_highest_observed_score": 6,
+              "variant_passing_raw_score": null
+            },
+            {
+              "variant": "II",
+              "candidate_count": 7873,
+              "passed_count": 6828,
+              "passed_pct": 86.73,
+              "mean_raw_score": 19.95,
+              "mean_score_as_pct_of_max": 39.11,
+              "highest_observed_score": 51,
+              "candidates_with_highest_observed_score": 22,
+              "variant_passing_raw_score": null
+            },
+            {
+              "variant": "III",
+              "candidate_count": 1,
+              "passed_count": 1,
+              "passed_pct": 100,
+              "mean_raw_score": 39,
+              "mean_score_as_pct_of_max": 76.47,
+              "highest_observed_score": 39,
+              "candidates_with_highest_observed_score": 1,
+              "variant_passing_raw_score": null
+            }
+          ]
+        },
+        {
+          "subject_id": "history",
+          "exam_language": "ka",
+          "naec_heading_ka": "ისტორია",
+          "stated_exam_max_score": 60,
+          "equalised_competency_threshold": {
+            "operator": ">",
+            "value": 15
+          },
+          "passed_pct": 97.3,
+          "variants": [
+            {
+              "variant": "I",
+              "candidate_count": 6534,
+              "passed_count": 6331,
+              "passed_pct": 96.89,
+              "mean_raw_score": 32.15,
+              "mean_score_as_pct_of_max": 53.58,
+              "highest_observed_score": 60,
+              "candidates_with_highest_observed_score": 3,
+              "variant_passing_raw_score": null
+            },
+            {
+              "variant": "II",
+              "candidate_count": 6424,
+              "passed_count": 6254,
+              "passed_pct": 97.35,
+              "mean_raw_score": 33.05,
+              "mean_score_as_pct_of_max": 55.09,
+              "highest_observed_score": 60,
+              "candidates_with_highest_observed_score": 22,
+              "variant_passing_raw_score": null
+            },
+            {
+              "variant": "III",
+              "candidate_count": 6546,
+              "passed_count": 6394,
+              "passed_pct": 97.68,
+              "mean_raw_score": 30.83,
+              "mean_score_as_pct_of_max": 51.38,
+              "highest_observed_score": 60,
+              "candidates_with_highest_observed_score": 7,
+              "variant_passing_raw_score": null
+            },
+            {
+              "variant": "IV",
+              "candidate_count": 4,
+              "passed_count": 3,
+              "passed_pct": 75,
+              "mean_raw_score": 33.75,
+              "mean_score_as_pct_of_max": 56.25,
+              "highest_observed_score": 55,
+              "candidates_with_highest_observed_score": 1,
+              "variant_passing_raw_score": null
+            }
+          ]
+        },
+        {
+          "subject_id": "geography",
+          "exam_language": "ka",
+          "naec_heading_ka": "გეოგრაფია",
+          "stated_exam_max_score": 59,
+          "equalised_competency_threshold": {
+            "operator": ">",
+            "value": 14.75
+          },
+          "passed_pct": 89.09,
+          "variants": [
+            {
+              "variant": "I",
+              "candidate_count": 2253,
+              "passed_count": 2008,
+              "passed_pct": 89.13,
+              "mean_raw_score": 28.77,
+              "mean_score_as_pct_of_max": 48.76,
+              "highest_observed_score": 57,
+              "candidates_with_highest_observed_score": 2,
+              "variant_passing_raw_score": null
+            },
+            {
+              "variant": "II",
+              "candidate_count": 1,
+              "passed_count": 0,
+              "passed_pct": 0,
+              "mean_raw_score": 10,
+              "mean_score_as_pct_of_max": 16.95,
+              "highest_observed_score": 10,
+              "candidates_with_highest_observed_score": 1,
+              "variant_passing_raw_score": null
+            }
+          ]
+        },
+        {
+          "subject_id": "biology",
+          "exam_language": "ka",
+          "naec_heading_ka": "ბიოლოგია",
+          "stated_exam_max_score": 70,
+          "equalised_competency_threshold": {
+            "operator": ">",
+            "value": 17.5
+          },
+          "passed_pct": 84.12,
+          "variants": [
+            {
+              "variant": "I",
+              "candidate_count": 3665,
+              "passed_count": 3083,
+              "passed_pct": 84.12,
+              "mean_raw_score": 35.39,
+              "mean_score_as_pct_of_max": 50.56,
+              "highest_observed_score": 69,
+              "candidates_with_highest_observed_score": 6,
+              "variant_passing_raw_score": null
+            }
+          ]
+        },
+        {
+          "subject_id": "chemistry",
+          "exam_language": "ka",
+          "naec_heading_ka": "ქიმია",
+          "stated_exam_max_score": 63,
+          "equalised_competency_threshold": {
+            "operator": ">",
+            "value": 15.75
+          },
+          "passed_pct": 77.88,
+          "variants": [
+            {
+              "variant": "I",
+              "candidate_count": 2609,
+              "passed_count": 2032,
+              "passed_pct": 77.88,
+              "mean_raw_score": 30.08,
+              "mean_score_as_pct_of_max": 47.74,
+              "highest_observed_score": 63,
+              "candidates_with_highest_observed_score": 7,
+              "variant_passing_raw_score": null
+            }
+          ]
+        },
+        {
+          "subject_id": "physics",
+          "exam_language": "ka",
+          "naec_heading_ka": "ფიზიკა",
+          "stated_exam_max_score": 63,
+          "equalised_competency_threshold": {
+            "operator": ">",
+            "value": 15.75
+          },
+          "passed_pct": 61.59,
+          "variants": [
+            {
+              "variant": "I",
+              "candidate_count": 945,
+              "passed_count": 582,
+              "passed_pct": 61.59,
+              "mean_raw_score": 23.54,
+              "mean_score_as_pct_of_max": 37.37,
+              "highest_observed_score": 63,
+              "candidates_with_highest_observed_score": 2,
+              "variant_passing_raw_score": null
+            }
+          ]
+        },
+        {
+          "subject_id": "literature",
+          "exam_language": "ka",
+          "naec_heading_ka": "ლიტერატურა",
+          "stated_exam_max_score": 70,
+          "equalised_competency_threshold": {
+            "operator": ">",
+            "value": 17.5
+          },
+          "passed_pct": 92.78,
+          "variants": [
+            {
+              "variant": "I",
+              "candidate_count": 1302,
+              "passed_count": 1208,
+              "passed_pct": 92.78,
+              "mean_raw_score": 38,
+              "mean_score_as_pct_of_max": 54.28,
+              "highest_observed_score": 67,
+              "candidates_with_highest_observed_score": 1,
+              "variant_passing_raw_score": null
+            }
+          ]
+        },
+        {
+          "subject_id": "visual-applied-arts",
+          "exam_language": "ka",
+          "naec_heading_ka": "ხელოვნება",
+          "stated_exam_max_score": 70,
+          "equalised_competency_threshold": {
+            "operator": ">",
+            "value": 17.5
+          },
+          "passed_pct": 93.16,
+          "variants": [
+            {
+              "variant": "I",
+              "candidate_count": 234,
+              "passed_count": 218,
+              "passed_pct": 93.16,
+              "mean_raw_score": 37.74,
+              "mean_score_as_pct_of_max": 53.91,
+              "highest_observed_score": 68,
+              "candidates_with_highest_observed_score": 1,
+              "variant_passing_raw_score": null
+            }
+          ]
+        },
+        {
+          "subject_id": "civic-education",
+          "exam_language": "ka",
+          "naec_heading_ka": "სამოქალაქო განათლება",
+          "stated_exam_max_score": 60,
+          "equalised_competency_threshold": {
+            "operator": ">",
+            "value": 15
+          },
+          "passed_pct": 85.88,
+          "variants": [
+            {
+              "variant": "I",
+              "candidate_count": 2358,
+              "passed_count": 2026,
+              "passed_pct": 85.92,
+              "mean_raw_score": 29.89,
+              "mean_score_as_pct_of_max": 49.82,
+              "highest_observed_score": 58,
+              "candidates_with_highest_observed_score": 2,
+              "variant_passing_raw_score": null
+            },
+            {
+              "variant": "II",
+              "candidate_count": 1,
+              "passed_count": 0,
+              "passed_pct": 0,
+              "mean_raw_score": 10,
+              "mean_score_as_pct_of_max": 16.67,
+              "highest_observed_score": 10,
+              "candidates_with_highest_observed_score": 1,
+              "variant_passing_raw_score": null
+            }
+          ]
+        },
+        {
+          "subject_id": "ossetian-language",
+          "exam_language": "os",
+          "naec_heading_ka": "ოსური ენა",
+          "stated_exam_max_score": 60,
+          "equalised_competency_threshold": {
+            "operator": ">",
+            "value": 15
+          },
+          "passed_pct": 100,
+          "variants": [
+            {
+              "variant": "I",
+              "candidate_count": 5,
+              "passed_count": 5,
+              "passed_pct": 100,
+              "mean_raw_score": 45.6,
+              "mean_score_as_pct_of_max": 76,
+              "highest_observed_score": 58,
+              "candidates_with_highest_observed_score": 1,
+              "variant_passing_raw_score": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "year": 2025,
+      "publisher": "NAEC",
+      "url": "https://naec.ge/uploads/postData/20-25/%E1%83%A1%E1%83%A2%E1%83%90%E1%83%A2%E1%83%98%E1%83%A1%E1%83%A2%E1%83%98%E1%83%99%E1%83%A3%E1%83%A0%E1%83%98%20%E1%83%90%E1%83%9C%E1%83%90%E1%83%9A%E1%83%98%E1%83%96%E1%83%98%20-%202025.html",
+      "subject_language_count": 17,
+      "subjects": [
+        {
+          "subject_id": "georgian-language-literature",
+          "exam_language": "ka",
+          "naec_heading_ka": "ქართული ენა და ლიტერატურა",
+          "stated_exam_max_score": 60,
+          "equalised_competency_threshold": {
+            "operator": ">",
+            "value": 15
+          },
+          "passed_pct": 97.24,
+          "variants": [
+            {
+              "variant": "I",
+              "candidate_count": 8560,
+              "passed_count": 8306,
+              "passed_pct": 97.03,
+              "mean_raw_score": 40.9,
+              "mean_score_as_pct_of_max": 68.17,
+              "highest_observed_score": 60,
+              "candidates_with_highest_observed_score": 42,
+              "variant_passing_raw_score": 16
+            },
+            {
+              "variant": "II",
+              "candidate_count": 8557,
+              "passed_count": 8326,
+              "passed_pct": 97.3,
+              "mean_raw_score": 39.65,
+              "mean_score_as_pct_of_max": 66.08,
+              "highest_observed_score": 60,
+              "candidates_with_highest_observed_score": 43,
+              "variant_passing_raw_score": 14
+            },
+            {
+              "variant": "III",
+              "candidate_count": 8536,
+              "passed_count": 8301,
+              "passed_pct": 97.25,
+              "mean_raw_score": 37.44,
+              "mean_score_as_pct_of_max": 62.4,
+              "highest_observed_score": 60,
+              "candidates_with_highest_observed_score": 23,
+              "variant_passing_raw_score": 12
+            },
+            {
+              "variant": "IV",
+              "candidate_count": 8461,
+              "passed_count": 8239,
+              "passed_pct": 97.38,
+              "mean_raw_score": 38.3,
+              "mean_score_as_pct_of_max": 63.83,
+              "highest_observed_score": 60,
+              "candidates_with_highest_observed_score": 19,
+              "variant_passing_raw_score": 13
+            },
+            {
+              "variant": "V",
+              "candidate_count": 5,
+              "passed_count": 5,
+              "passed_pct": 100,
+              "mean_raw_score": 35.6,
+              "mean_score_as_pct_of_max": 59.33,
+              "highest_observed_score": 50,
+              "candidates_with_highest_observed_score": 1,
+              "variant_passing_raw_score": 16
+            }
+          ]
+        },
+        {
+          "subject_id": "general-skills",
+          "exam_language": "hy",
+          "naec_heading_ka": "ზოგადი უნარები (სომხურ ენაზე)",
+          "stated_exam_max_score": 80,
+          "equalised_competency_threshold": {
+            "operator": ">",
+            "value": 24
+          },
+          "passed_pct": 84.97,
+          "variants": [
+            {
+              "variant": "I",
+              "candidate_count": 612,
+              "passed_count": 520,
+              "passed_pct": 84.97,
+              "mean_raw_score": 38.61,
+              "mean_score_as_pct_of_max": 48.27,
+              "highest_observed_score": 71,
+              "candidates_with_highest_observed_score": 1,
+              "variant_passing_raw_score": 25
+            }
+          ]
+        },
+        {
+          "subject_id": "general-skills",
+          "exam_language": "az",
+          "naec_heading_ka": "ზოგადი უნარები (აზერბაიჯანულ ენაზე)",
+          "stated_exam_max_score": 80,
+          "equalised_competency_threshold": {
+            "operator": ">",
+            "value": 24
+          },
+          "passed_pct": 76.79,
+          "variants": [
+            {
+              "variant": "I",
+              "candidate_count": 2029,
+              "passed_count": 1558,
+              "passed_pct": 76.79,
+              "mean_raw_score": 35.34,
+              "mean_score_as_pct_of_max": 44.17,
+              "highest_observed_score": 74,
+              "candidates_with_highest_observed_score": 1,
+              "variant_passing_raw_score": 25
+            }
+          ]
+        },
+        {
+          "subject_id": "foreign-languages",
+          "exam_language": "en",
+          "naec_heading_ka": "ინგლისური ენა",
+          "stated_exam_max_score": 70,
+          "equalised_competency_threshold": {
+            "operator": ">",
+            "value": 14
+          },
+          "passed_pct": 95.68,
+          "variants": [
+            {
+              "variant": "I",
+              "candidate_count": 7527,
+              "passed_count": 7233,
+              "passed_pct": 96.09,
+              "mean_raw_score": 45.31,
+              "mean_score_as_pct_of_max": 64.72,
+              "highest_observed_score": 70,
+              "candidates_with_highest_observed_score": 29,
+              "variant_passing_raw_score": 14
+            },
+            {
+              "variant": "II",
+              "candidate_count": 8320,
+              "passed_count": 7954,
+              "passed_pct": 95.6,
+              "mean_raw_score": 48.14,
+              "mean_score_as_pct_of_max": 68.76,
+              "highest_observed_score": 70,
+              "candidates_with_highest_observed_score": 347,
+              "variant_passing_raw_score": 13
+            },
+            {
+              "variant": "III",
+              "candidate_count": 8313,
+              "passed_count": 7915,
+              "passed_pct": 95.21,
+              "mean_raw_score": 48.93,
+              "mean_score_as_pct_of_max": 69.9,
+              "highest_observed_score": 70,
+              "candidates_with_highest_observed_score": 409,
+              "variant_passing_raw_score": 15
+            },
+            {
+              "variant": "IV",
+              "candidate_count": 8373,
+              "passed_count": 8024,
+              "passed_pct": 95.83,
+              "mean_raw_score": 48.09,
+              "mean_score_as_pct_of_max": 68.71,
+              "highest_observed_score": 70,
+              "candidates_with_highest_observed_score": 310,
+              "variant_passing_raw_score": 14
+            },
+            {
+              "variant": "V",
+              "candidate_count": 3,
+              "passed_count": 3,
+              "passed_pct": 100,
+              "mean_raw_score": 50.67,
+              "mean_score_as_pct_of_max": 72.38,
+              "highest_observed_score": 64,
+              "candidates_with_highest_observed_score": 1,
+              "variant_passing_raw_score": 15
+            }
+          ]
+        },
+        {
+          "subject_id": "foreign-languages",
+          "exam_language": "ru",
+          "naec_heading_ka": "რუსული ენა",
+          "stated_exam_max_score": 70,
+          "equalised_competency_threshold": {
+            "operator": ">",
+            "value": 14
+          },
+          "passed_pct": 92.52,
+          "variants": [
+            {
+              "variant": "I",
+              "candidate_count": 1163,
+              "passed_count": 1076,
+              "passed_pct": 92.52,
+              "mean_raw_score": 47.71,
+              "mean_score_as_pct_of_max": 68.16,
+              "highest_observed_score": 70,
+              "candidates_with_highest_observed_score": 5,
+              "variant_passing_raw_score": 15
+            }
+          ]
+        },
+        {
+          "subject_id": "foreign-languages",
+          "exam_language": "de",
+          "naec_heading_ka": "გერმანული ენა",
+          "stated_exam_max_score": 70,
+          "equalised_competency_threshold": {
+            "operator": ">",
+            "value": 14
+          },
+          "passed_pct": 94.39,
+          "variants": [
+            {
+              "variant": "I",
+              "candidate_count": 196,
+              "passed_count": 185,
+              "passed_pct": 94.39,
+              "mean_raw_score": 46.38,
+              "mean_score_as_pct_of_max": 66.25,
+              "highest_observed_score": 70,
+              "candidates_with_highest_observed_score": 4,
+              "variant_passing_raw_score": 15
+            }
+          ]
+        },
+        {
+          "subject_id": "foreign-languages",
+          "exam_language": "fr",
+          "naec_heading_ka": "ფრანგული ენა",
+          "stated_exam_max_score": 70,
+          "equalised_competency_threshold": {
+            "operator": ">",
+            "value": 14
+          },
+          "passed_pct": 100,
+          "variants": [
+            {
+              "variant": "I",
+              "candidate_count": 28,
+              "passed_count": 28,
+              "passed_pct": 100,
+              "mean_raw_score": 47.75,
+              "mean_score_as_pct_of_max": 68.21,
+              "highest_observed_score": 70,
+              "candidates_with_highest_observed_score": 1,
+              "variant_passing_raw_score": 15
+            }
+          ]
+        },
+        {
+          "subject_id": "mathematics",
+          "exam_language": "ka",
+          "naec_heading_ka": "მათემატიკა",
+          "stated_exam_max_score": 51,
+          "equalised_competency_threshold": {
+            "operator": ">",
+            "value": 10.2
+          },
+          "passed_pct": 84.17,
+          "variants": [
+            {
+              "variant": "I",
+              "candidate_count": 6525,
+              "passed_count": 5429,
+              "passed_pct": 83.2,
+              "mean_raw_score": 19.17,
+              "mean_score_as_pct_of_max": 37.59,
+              "highest_observed_score": 51,
+              "candidates_with_highest_observed_score": 25,
+              "variant_passing_raw_score": 11
+            },
+            {
+              "variant": "II",
+              "candidate_count": 6453,
+              "passed_count": 5495,
+              "passed_pct": 85.15,
+              "mean_raw_score": 18.33,
+              "mean_score_as_pct_of_max": 35.95,
+              "highest_observed_score": 51,
+              "candidates_with_highest_observed_score": 22,
+              "variant_passing_raw_score": 10
+            },
+            {
+              "variant": "III",
+              "candidate_count": 1,
+              "passed_count": 1,
+              "passed_pct": 100,
+              "mean_raw_score": 17,
+              "mean_score_as_pct_of_max": 33.33,
+              "highest_observed_score": 17,
+              "candidates_with_highest_observed_score": 1,
+              "variant_passing_raw_score": 11
+            }
+          ]
+        },
+        {
+          "subject_id": "history",
+          "exam_language": "ka",
+          "naec_heading_ka": "ისტორია",
+          "stated_exam_max_score": 60,
+          "equalised_competency_threshold": {
+            "operator": ">",
+            "value": 15
+          },
+          "passed_pct": 98.19,
+          "variants": [
+            {
+              "variant": "I",
+              "candidate_count": 5711,
+              "passed_count": 5628,
+              "passed_pct": 98.55,
+              "mean_raw_score": 29.35,
+              "mean_score_as_pct_of_max": 48.92,
+              "highest_observed_score": 59,
+              "candidates_with_highest_observed_score": 1,
+              "variant_passing_raw_score": 12
+            },
+            {
+              "variant": "II",
+              "candidate_count": 6032,
+              "passed_count": 5900,
+              "passed_pct": 97.81,
+              "mean_raw_score": 33.97,
+              "mean_score_as_pct_of_max": 56.61,
+              "highest_observed_score": 60,
+              "candidates_with_highest_observed_score": 5,
+              "variant_passing_raw_score": 16
+            },
+            {
+              "variant": "III",
+              "candidate_count": 5958,
+              "passed_count": 5852,
+              "passed_pct": 98.22,
+              "mean_raw_score": 32.24,
+              "mean_score_as_pct_of_max": 53.73,
+              "highest_observed_score": 60,
+              "candidates_with_highest_observed_score": 3,
+              "variant_passing_raw_score": 12
+            },
+            {
+              "variant": "IV",
+              "candidate_count": 3,
+              "passed_count": 3,
+              "passed_pct": 100,
+              "mean_raw_score": 26,
+              "mean_score_as_pct_of_max": 43.33,
+              "highest_observed_score": 32,
+              "candidates_with_highest_observed_score": 1,
+              "variant_passing_raw_score": 16
+            }
+          ]
+        },
+        {
+          "subject_id": "geography",
+          "exam_language": "ka",
+          "naec_heading_ka": "გეოგრაფია",
+          "stated_exam_max_score": 59,
+          "equalised_competency_threshold": {
+            "operator": ">",
+            "value": 14.75
+          },
+          "passed_pct": 82.12,
+          "variants": [
+            {
+              "variant": "I",
+              "candidate_count": 2058,
+              "passed_count": 1690,
+              "passed_pct": 82.12,
+              "mean_raw_score": 23.36,
+              "mean_score_as_pct_of_max": 39.6,
+              "highest_observed_score": 56,
+              "candidates_with_highest_observed_score": 1,
+              "variant_passing_raw_score": 15
+            }
+          ]
+        },
+        {
+          "subject_id": "biology",
+          "exam_language": "ka",
+          "naec_heading_ka": "ბიოლოგია",
+          "stated_exam_max_score": 70,
+          "equalised_competency_threshold": {
+            "operator": ">",
+            "value": 17.5
+          },
+          "passed_pct": 84.91,
+          "variants": [
+            {
+              "variant": "I",
+              "candidate_count": 3022,
+              "passed_count": 2566,
+              "passed_pct": 84.91,
+              "mean_raw_score": 34.6,
+              "mean_score_as_pct_of_max": 49.43,
+              "highest_observed_score": 70,
+              "candidates_with_highest_observed_score": 1,
+              "variant_passing_raw_score": 18
+            }
+          ]
+        },
+        {
+          "subject_id": "chemistry",
+          "exam_language": "ka",
+          "naec_heading_ka": "ქიმია",
+          "stated_exam_max_score": 63,
+          "equalised_competency_threshold": {
+            "operator": ">",
+            "value": 15.75
+          },
+          "passed_pct": 82.34,
+          "variants": [
+            {
+              "variant": "I",
+              "candidate_count": 2067,
+              "passed_count": 1702,
+              "passed_pct": 82.34,
+              "mean_raw_score": 32.12,
+              "mean_score_as_pct_of_max": 50.98,
+              "highest_observed_score": 63,
+              "candidates_with_highest_observed_score": 7,
+              "variant_passing_raw_score": 16
+            }
+          ]
+        },
+        {
+          "subject_id": "physics",
+          "exam_language": "ka",
+          "naec_heading_ka": "ფიზიკა",
+          "stated_exam_max_score": 63,
+          "equalised_competency_threshold": {
+            "operator": ">",
+            "value": 15.75
+          },
+          "passed_pct": 72.73,
+          "variants": [
+            {
+              "variant": "I",
+              "candidate_count": 836,
+              "passed_count": 608,
+              "passed_pct": 72.73,
+              "mean_raw_score": 28.93,
+              "mean_score_as_pct_of_max": 45.92,
+              "highest_observed_score": 63,
+              "candidates_with_highest_observed_score": 5,
+              "variant_passing_raw_score": 16
+            }
+          ]
+        },
+        {
+          "subject_id": "literature",
+          "exam_language": "ka",
+          "naec_heading_ka": "ლიტერატურა",
+          "stated_exam_max_score": 70,
+          "equalised_competency_threshold": {
+            "operator": ">",
+            "value": 17.5
+          },
+          "passed_pct": 98.87,
+          "variants": [
+            {
+              "variant": "I",
+              "candidate_count": 1328,
+              "passed_count": 1313,
+              "passed_pct": 98.87,
+              "mean_raw_score": 42.54,
+              "mean_score_as_pct_of_max": 60.78,
+              "highest_observed_score": 65,
+              "candidates_with_highest_observed_score": 1,
+              "variant_passing_raw_score": 18
+            }
+          ]
+        },
+        {
+          "subject_id": "visual-applied-arts",
+          "exam_language": "ka",
+          "naec_heading_ka": "სახვითი და გამოყენებითი ხელოვნება",
+          "stated_exam_max_score": 70,
+          "equalised_competency_threshold": {
+            "operator": ">",
+            "value": 17.5
+          },
+          "passed_pct": 94.89,
+          "variants": [
+            {
+              "variant": "I",
+              "candidate_count": 235,
+              "passed_count": 223,
+              "passed_pct": 94.89,
+              "mean_raw_score": 39.6,
+              "mean_score_as_pct_of_max": 56.58,
+              "highest_observed_score": 65,
+              "candidates_with_highest_observed_score": 1,
+              "variant_passing_raw_score": 18
+            }
+          ]
+        },
+        {
+          "subject_id": "civic-education",
+          "exam_language": "ka",
+          "naec_heading_ka": "სამოქალაქო განათლება",
+          "stated_exam_max_score": 60,
+          "equalised_competency_threshold": {
+            "operator": ">",
+            "value": 15
+          },
+          "passed_pct": 82.19,
+          "variants": [
+            {
+              "variant": "I",
+              "candidate_count": 2442,
+              "passed_count": 2007,
+              "passed_pct": 82.19,
+              "mean_raw_score": 29.2,
+              "mean_score_as_pct_of_max": 48.67,
+              "highest_observed_score": 58,
+              "candidates_with_highest_observed_score": 3,
+              "variant_passing_raw_score": 16
+            }
+          ]
+        },
+        {
+          "subject_id": "ossetian-language",
+          "exam_language": "os",
+          "naec_heading_ka": "ოსური ენა",
+          "stated_exam_max_score": 60,
+          "equalised_competency_threshold": {
+            "operator": ">",
+            "value": 15
+          },
+          "passed_pct": 100,
+          "variants": [
+            {
+              "variant": "I",
+              "candidate_count": 3,
+              "passed_count": 3,
+              "passed_pct": 100,
+              "mean_raw_score": 47.33,
+              "mean_score_as_pct_of_max": 78.89,
+              "highest_observed_score": 48,
+              "candidates_with_highest_observed_score": 2,
+              "variant_passing_raw_score": 16
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "year": 2026,
+      "publisher": "NAEC",
+      "url": "https://naec.ge/uploads/postData/2026/%E1%83%90%E1%83%91%E1%83%98%E1%83%A2%E1%83%A3%E1%83%A0%E1%83%98%E1%83%94%E1%83%9C%E1%83%A2%E1%83%94%E1%83%91%E1%83%98%20-%20%E1%83%A8%E1%83%94%E1%83%93%E1%83%94%E1%83%92%E1%83%94%E1%83%91%E1%83%98/Final_Report.html",
+      "subject_language_count": 17,
+      "subjects": [
+        {
+          "subject_id": "georgian-language-literature",
+          "exam_language": "ka",
+          "naec_heading_ka": "ქართული ენა და ლიტერატურა",
+          "stated_exam_max_score": 60,
+          "equalised_competency_threshold": {
+            "operator": ">",
+            "value": 15
+          },
+          "passed_pct": 96.77,
+          "variants": [
+            {
+              "variant": "I",
+              "candidate_count": 8849,
+              "passed_count": 8562,
+              "passed_pct": 96.76,
+              "mean_raw_score": 39.83,
+              "mean_score_as_pct_of_max": 66.38,
+              "highest_observed_score": 60,
+              "candidates_with_highest_observed_score": 22,
+              "variant_passing_raw_score": 14
+            },
+            {
+              "variant": "II",
+              "candidate_count": 8805,
+              "passed_count": 8513,
+              "passed_pct": 96.68,
+              "mean_raw_score": 40.72,
+              "mean_score_as_pct_of_max": 67.86,
+              "highest_observed_score": 60,
+              "candidates_with_highest_observed_score": 51,
+              "variant_passing_raw_score": 16
+            },
+            {
+              "variant": "III",
+              "candidate_count": 8860,
+              "passed_count": 8571,
+              "passed_pct": 96.74,
+              "mean_raw_score": 38.01,
+              "mean_score_as_pct_of_max": 63.35,
+              "highest_observed_score": 60,
+              "candidates_with_highest_observed_score": 19,
+              "variant_passing_raw_score": 14
+            },
+            {
+              "variant": "IV",
+              "candidate_count": 8800,
+              "passed_count": 8528,
+              "passed_pct": 96.91,
+              "mean_raw_score": 38.56,
+              "mean_score_as_pct_of_max": 64.27,
+              "highest_observed_score": 60,
+              "candidates_with_highest_observed_score": 33,
+              "variant_passing_raw_score": 12
+            },
+            {
+              "variant": "V",
+              "candidate_count": 2,
+              "passed_count": 2,
+              "passed_pct": 100,
+              "mean_raw_score": 37.5,
+              "mean_score_as_pct_of_max": 62.5,
+              "highest_observed_score": 48,
+              "candidates_with_highest_observed_score": 1,
+              "variant_passing_raw_score": 16
+            }
+          ]
+        },
+        {
+          "subject_id": "general-skills",
+          "exam_language": "hy",
+          "naec_heading_ka": "ზოგადი უნარები (სომხურ ენაზე)",
+          "stated_exam_max_score": 80,
+          "equalised_competency_threshold": {
+            "operator": ">",
+            "value": 24
+          },
+          "passed_pct": 77.55,
+          "variants": [
+            {
+              "variant": "I",
+              "candidate_count": 637,
+              "passed_count": 494,
+              "passed_pct": 77.55,
+              "mean_raw_score": 36.79,
+              "mean_score_as_pct_of_max": 45.99,
+              "highest_observed_score": 71,
+              "candidates_with_highest_observed_score": 3,
+              "variant_passing_raw_score": 25
+            }
+          ]
+        },
+        {
+          "subject_id": "general-skills",
+          "exam_language": "az",
+          "naec_heading_ka": "ზოგადი უნარები (აზერბაიჯანულ ენაზე)",
+          "stated_exam_max_score": 80,
+          "equalised_competency_threshold": {
+            "operator": ">",
+            "value": 24
+          },
+          "passed_pct": 68.8,
+          "variants": [
+            {
+              "variant": "I",
+              "candidate_count": 1779,
+              "passed_count": 1224,
+              "passed_pct": 68.8,
+              "mean_raw_score": 34.61,
+              "mean_score_as_pct_of_max": 43.26,
+              "highest_observed_score": 75,
+              "candidates_with_highest_observed_score": 1,
+              "variant_passing_raw_score": 25
+            }
+          ]
+        },
+        {
+          "subject_id": "foreign-languages",
+          "exam_language": "en",
+          "naec_heading_ka": "ინგლისური ენა",
+          "stated_exam_max_score": 70,
+          "equalised_competency_threshold": {
+            "operator": ">",
+            "value": 14
+          },
+          "passed_pct": 96.68,
+          "variants": [
+            {
+              "variant": "I",
+              "candidate_count": 8469,
+              "passed_count": 8161,
+              "passed_pct": 96.36,
+              "mean_raw_score": 50.22,
+              "mean_score_as_pct_of_max": 71.75,
+              "highest_observed_score": 70,
+              "candidates_with_highest_observed_score": 260,
+              "variant_passing_raw_score": 15
+            },
+            {
+              "variant": "II",
+              "candidate_count": 8383,
+              "passed_count": 8133,
+              "passed_pct": 97.02,
+              "mean_raw_score": 50.55,
+              "mean_score_as_pct_of_max": 72.21,
+              "highest_observed_score": 70,
+              "candidates_with_highest_observed_score": 300,
+              "variant_passing_raw_score": 13
+            },
+            {
+              "variant": "III",
+              "candidate_count": 8359,
+              "passed_count": 8060,
+              "passed_pct": 96.42,
+              "mean_raw_score": 48.1,
+              "mean_score_as_pct_of_max": 68.72,
+              "highest_observed_score": 70,
+              "candidates_with_highest_observed_score": 304,
+              "variant_passing_raw_score": 14
+            },
+            {
+              "variant": "IV",
+              "candidate_count": 8429,
+              "passed_count": 8168,
+              "passed_pct": 96.9,
+              "mean_raw_score": 51.06,
+              "mean_score_as_pct_of_max": 72.94,
+              "highest_observed_score": 70,
+              "candidates_with_highest_observed_score": 350,
+              "variant_passing_raw_score": 14
+            },
+            {
+              "variant": "V",
+              "candidate_count": 3,
+              "passed_count": 3,
+              "passed_pct": 100,
+              "mean_raw_score": 59,
+              "mean_score_as_pct_of_max": 84.29,
+              "highest_observed_score": 63,
+              "candidates_with_highest_observed_score": 1,
+              "variant_passing_raw_score": 15
+            }
+          ]
+        },
+        {
+          "subject_id": "foreign-languages",
+          "exam_language": "ru",
+          "naec_heading_ka": "რუსული ენა",
+          "stated_exam_max_score": 70,
+          "equalised_competency_threshold": {
+            "operator": ">",
+            "value": 14
+          },
+          "passed_pct": 93.93,
+          "variants": [
+            {
+              "variant": "I",
+              "candidate_count": 1154,
+              "passed_count": 1084,
+              "passed_pct": 93.93,
+              "mean_raw_score": 51.85,
+              "mean_score_as_pct_of_max": 74.07,
+              "highest_observed_score": 70,
+              "candidates_with_highest_observed_score": 30,
+              "variant_passing_raw_score": 15
+            }
+          ]
+        },
+        {
+          "subject_id": "foreign-languages",
+          "exam_language": "de",
+          "naec_heading_ka": "გერმანული ენა",
+          "stated_exam_max_score": 70,
+          "equalised_competency_threshold": {
+            "operator": ">",
+            "value": 14
+          },
+          "passed_pct": 96.79,
+          "variants": [
+            {
+              "variant": "I",
+              "candidate_count": 187,
+              "passed_count": 181,
+              "passed_pct": 96.79,
+              "mean_raw_score": 52.17,
+              "mean_score_as_pct_of_max": 74.52,
+              "highest_observed_score": 70,
+              "candidates_with_highest_observed_score": 4,
+              "variant_passing_raw_score": 15
+            }
+          ]
+        },
+        {
+          "subject_id": "foreign-languages",
+          "exam_language": "fr",
+          "naec_heading_ka": "ფრანგული ენა",
+          "stated_exam_max_score": 70,
+          "equalised_competency_threshold": {
+            "operator": ">",
+            "value": 14
+          },
+          "passed_pct": 95.24,
+          "variants": [
+            {
+              "variant": "I",
+              "candidate_count": 21,
+              "passed_count": 20,
+              "passed_pct": 95.24,
+              "mean_raw_score": 45.95,
+              "mean_score_as_pct_of_max": 65.65,
+              "highest_observed_score": 67,
+              "candidates_with_highest_observed_score": 2,
+              "variant_passing_raw_score": 15
+            }
+          ]
+        },
+        {
+          "subject_id": "mathematics",
+          "exam_language": "ka",
+          "naec_heading_ka": "მათემატიკა",
+          "stated_exam_max_score": 51,
+          "equalised_competency_threshold": {
+            "operator": ">",
+            "value": 10.2
+          },
+          "passed_pct": 82.52,
+          "variants": [
+            {
+              "variant": "I",
+              "candidate_count": 7104,
+              "passed_count": 5776,
+              "passed_pct": 81.31,
+              "mean_raw_score": 20.3,
+              "mean_score_as_pct_of_max": 39.8,
+              "highest_observed_score": 51,
+              "candidates_with_highest_observed_score": 44,
+              "variant_passing_raw_score": 11
+            },
+            {
+              "variant": "II",
+              "candidate_count": 7145,
+              "passed_count": 5982,
+              "passed_pct": 83.72,
+              "mean_raw_score": 19.09,
+              "mean_score_as_pct_of_max": 37.44,
+              "highest_observed_score": 51,
+              "candidates_with_highest_observed_score": 23,
+              "variant_passing_raw_score": 10
+            }
+          ]
+        },
+        {
+          "subject_id": "history",
+          "exam_language": "ka",
+          "naec_heading_ka": "ისტორია",
+          "stated_exam_max_score": 60,
+          "equalised_competency_threshold": {
+            "operator": ">",
+            "value": 15
+          },
+          "passed_pct": 95.76,
+          "variants": [
+            {
+              "variant": "I",
+              "candidate_count": 6115,
+              "passed_count": 5893,
+              "passed_pct": 96.37,
+              "mean_raw_score": 30.04,
+              "mean_score_as_pct_of_max": 50.06,
+              "highest_observed_score": 60,
+              "candidates_with_highest_observed_score": 1,
+              "variant_passing_raw_score": 14
+            },
+            {
+              "variant": "II",
+              "candidate_count": 6177,
+              "passed_count": 5909,
+              "passed_pct": 95.66,
+              "mean_raw_score": 30.9,
+              "mean_score_as_pct_of_max": 51.5,
+              "highest_observed_score": 60,
+              "candidates_with_highest_observed_score": 8,
+              "variant_passing_raw_score": 14
+            },
+            {
+              "variant": "III",
+              "candidate_count": 6178,
+              "passed_count": 5884,
+              "passed_pct": 95.24,
+              "mean_raw_score": 30.26,
+              "mean_score_as_pct_of_max": 50.43,
+              "highest_observed_score": 60,
+              "candidates_with_highest_observed_score": 6,
+              "variant_passing_raw_score": 16
+            },
+            {
+              "variant": "IV",
+              "candidate_count": 2,
+              "passed_count": 2,
+              "passed_pct": 100,
+              "mean_raw_score": 26,
+              "mean_score_as_pct_of_max": 43.33,
+              "highest_observed_score": 29,
+              "candidates_with_highest_observed_score": 1,
+              "variant_passing_raw_score": 16
+            }
+          ]
+        },
+        {
+          "subject_id": "geography",
+          "exam_language": "ka",
+          "naec_heading_ka": "გეოგრაფია",
+          "stated_exam_max_score": 59,
+          "equalised_competency_threshold": {
+            "operator": ">",
+            "value": 14.75
+          },
+          "passed_pct": 76.7,
+          "variants": [
+            {
+              "variant": "I",
+              "candidate_count": 2206,
+              "passed_count": 1692,
+              "passed_pct": 76.7,
+              "mean_raw_score": 22.74,
+              "mean_score_as_pct_of_max": 38.55,
+              "highest_observed_score": 55,
+              "candidates_with_highest_observed_score": 1,
+              "variant_passing_raw_score": 15
+            }
+          ]
+        },
+        {
+          "subject_id": "biology",
+          "exam_language": "ka",
+          "naec_heading_ka": "ბიოლოგია",
+          "stated_exam_max_score": 70,
+          "equalised_competency_threshold": {
+            "operator": ">",
+            "value": 17.5
+          },
+          "passed_pct": 68.58,
+          "variants": [
+            {
+              "variant": "I",
+              "candidate_count": 3825,
+              "passed_count": 2623,
+              "passed_pct": 68.58,
+              "mean_raw_score": 30.54,
+              "mean_score_as_pct_of_max": 43.63,
+              "highest_observed_score": 70,
+              "candidates_with_highest_observed_score": 1,
+              "variant_passing_raw_score": 18
+            }
+          ]
+        },
+        {
+          "subject_id": "chemistry",
+          "exam_language": "ka",
+          "naec_heading_ka": "ქიმია",
+          "stated_exam_max_score": 63,
+          "equalised_competency_threshold": {
+            "operator": ">",
+            "value": 15.75
+          },
+          "passed_pct": 73.64,
+          "variants": [
+            {
+              "variant": "I",
+              "candidate_count": 2337,
+              "passed_count": 1721,
+              "passed_pct": 73.64,
+              "mean_raw_score": 29.85,
+              "mean_score_as_pct_of_max": 47.39,
+              "highest_observed_score": 63,
+              "candidates_with_highest_observed_score": 7,
+              "variant_passing_raw_score": 16
+            }
+          ]
+        },
+        {
+          "subject_id": "physics",
+          "exam_language": "ka",
+          "naec_heading_ka": "ფიზიკა",
+          "stated_exam_max_score": 63,
+          "equalised_competency_threshold": {
+            "operator": ">",
+            "value": 15.75
+          },
+          "passed_pct": 68.31,
+          "variants": [
+            {
+              "variant": "I",
+              "candidate_count": 994,
+              "passed_count": 679,
+              "passed_pct": 68.31,
+              "mean_raw_score": 27.71,
+              "mean_score_as_pct_of_max": 43.99,
+              "highest_observed_score": 63,
+              "candidates_with_highest_observed_score": 8,
+              "variant_passing_raw_score": 16
+            }
+          ]
+        },
+        {
+          "subject_id": "literature",
+          "exam_language": "ka",
+          "naec_heading_ka": "ლიტერატურა",
+          "stated_exam_max_score": 70,
+          "equalised_competency_threshold": {
+            "operator": ">",
+            "value": 17.5
+          },
+          "passed_pct": 98.55,
+          "variants": [
+            {
+              "variant": "I",
+              "candidate_count": 1590,
+              "passed_count": 1567,
+              "passed_pct": 98.55,
+              "mean_raw_score": 44.4,
+              "mean_score_as_pct_of_max": 63.43,
+              "highest_observed_score": 69,
+              "candidates_with_highest_observed_score": 1,
+              "variant_passing_raw_score": 18
+            }
+          ]
+        },
+        {
+          "subject_id": "visual-applied-arts",
+          "exam_language": "ka",
+          "naec_heading_ka": "სახვითი და გამოყენებითი ხელოვნება",
+          "stated_exam_max_score": 70,
+          "equalised_competency_threshold": {
+            "operator": ">",
+            "value": 17.5
+          },
+          "passed_pct": 92.68,
+          "variants": [
+            {
+              "variant": "I",
+              "candidate_count": 246,
+              "passed_count": 228,
+              "passed_pct": 92.68,
+              "mean_raw_score": 39.59,
+              "mean_score_as_pct_of_max": 56.56,
+              "highest_observed_score": 63,
+              "candidates_with_highest_observed_score": 2,
+              "variant_passing_raw_score": 18
+            }
+          ]
+        },
+        {
+          "subject_id": "civic-education",
+          "exam_language": "ka",
+          "naec_heading_ka": "სამოქალაქო განათლება",
+          "stated_exam_max_score": 60,
+          "equalised_competency_threshold": {
+            "operator": ">",
+            "value": 15
+          },
+          "passed_pct": 88.34,
+          "variants": [
+            {
+              "variant": "I",
+              "candidate_count": 2272,
+              "passed_count": 2007,
+              "passed_pct": 88.34,
+              "mean_raw_score": 31.61,
+              "mean_score_as_pct_of_max": 52.69,
+              "highest_observed_score": 60,
+              "candidates_with_highest_observed_score": 1,
+              "variant_passing_raw_score": 16
+            }
+          ]
+        },
+        {
+          "subject_id": "ossetian-language",
+          "exam_language": "os",
+          "naec_heading_ka": "ოსური ენა",
+          "stated_exam_max_score": 60,
+          "equalised_competency_threshold": {
+            "operator": ">",
+            "value": 15
+          },
+          "passed_pct": 100,
+          "variants": [
+            {
+              "variant": "I",
+              "candidate_count": 2,
+              "passed_count": 2,
+              "passed_pct": 100,
+              "mean_raw_score": 43,
+              "mean_score_as_pct_of_max": 71.67,
+              "highest_observed_score": 50,
+              "candidates_with_highest_observed_score": 1,
+              "variant_passing_raw_score": 16
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "statistics_notes_tr": "Ham varyant geçme puanı ile eşitlenmiş merkezî yeterlilik eşiği ayrı alanlardır. Eksik varyant ham puanı null."
+}
