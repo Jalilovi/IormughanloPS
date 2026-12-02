@@ -17,6 +17,7 @@ Proje klasöründe: `npx serve .` ve çıkan adresi aç. Dosyaya çift tıklayar
 - Her sınav kaydının tarayıcıda kaydedilen bir cevap kâğıdı vardır. Otomatik PDF puanlaması için soru referansları ve quiz tanımı da eklenir. PDF alıştırmaları yalnızca puanlaması kodlanmış soruları kapsar.
 - Yeni bir hazırlık programı eklemek için `src/services/practiceData.js` içindeki katalog kayıtlarına programın kimliğini ve veri dosyalarını ekleyin.
 - Ayrıntılı sınav programlarının konu kimlikleri NAEC veri paketine aittir. Mevcut Dersler sayfası kendi ilerleme kimliklerini kullanır. Quiz cevapları ve cevap kâğıtları bu tarayıcıda saklanır.
+- `verified-exam-keys.json` dosyası, sonradan resmî belgeye göre kontrol edilen cevapları sınav kayıtlarına bağlar. `question-translations.json` özgün IPS sorularının çevirilerini soru kimliğiyle tutar. Kitapçık görüntüleyicisi resmî PDF’yi kullanır ve cihazdan yerel bir PDF seçilmesine izin verir.
 
 ## Üniversite araması
 - universities.json içinde her üniversitenin `website` ve `aliases` alanı var. Kısaltmalar (gtu, tsu, tsmu...) rehberdeki resmî internet adreslerinden türetildi (durum: source-checked). İngilizce adlar taslaktır (draft), sadece TSU adı tsu.ge belgeleriyle doğrulandı.

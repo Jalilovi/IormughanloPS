@@ -1,0 +1,200 @@
+{
+  "general-skills.quantitative.arithmetic": {
+    "en": {
+      "explanation": "Write numbers in the same form before comparing them. Apply brackets first, then multiplication and division, then addition and subtraction.",
+      "example": "3 + 2 × 4 = 11, because 2 × 4 is evaluated first."
+    },
+    "tr": {
+      "explanation": "Karşılaştırmadan önce sayıları aynı biçimde yaz. Önce parantezleri, sonra çarpma ve bölmeyi, ardından toplama ve çıkarmayı yap.",
+      "example": "3 + 2 × 4 = 11. Çünkü önce 2 × 4 hesaplanır."
+    },
+    "az": {
+      "explanation": "Ədədləri müqayisə etməzdən əvvəl eyni formada yaz. Əvvəl mötərizə, sonra vurma və bölmə, sonda toplama və çıxma gəlir.",
+      "example": "3 + 2 × 4 = 11, çünki əvvəl 2 × 4 hesablanır."
+    },
+    "ka": {
+      "explanation": "შედარებამდე რიცხვები ერთ ფორმაში ჩაწერე. ჯერ ფრჩხილებში მოცემული მოქმედება შეასრულე, შემდეგ გამრავლება და გაყოფა, ბოლოს შეკრება და გამოკლება.",
+      "example": "3 + 2 × 4 = 11, რადგან ჯერ 2 × 4 გამოითვლება."
+    }
+  },
+  "general-skills.quantitative.percent": {
+    "en": {
+      "explanation": "A fraction compares a part to the whole. A percentage does the same out of 100. For a discount, calculate the amount removed from the original price.",
+      "example": "20% of 50 is 10. The discounted price is 50 − 10 = 40."
+    },
+    "tr": {
+      "explanation": "Kesir bir parçanın bütüne oranıdır. Yüzde bu oranı 100 üzerinden gösterir. İndirimde, düşülecek tutarı ilk fiyat üzerinden hesapla.",
+      "example": "50’nin %20’si 10’dur. İndirimli fiyat 50 − 10 = 40 olur."
+    },
+    "az": {
+      "explanation": "Kəsr hissənin bütövə nisbətidir. Faiz həmin nisbəti 100 üzərindən göstərir. Endirim məbləğini ilkin qiymətə görə hesabla.",
+      "example": "50-nin 20%-i 10-dur. Endirimli qiymət 50 − 10 = 40 olur."
+    },
+    "ka": {
+      "explanation": "წილადი ნაწილისა და მთელის შეფარდებას გვიჩვენებს. პროცენტი ამ შეფარდებას ასეულებში გამოხატავს. ფასდაკლება საწყისი ფასიდან გამოთვალე.",
+      "example": "50-ის 20% არის 10. ფასდაკლების შემდეგ ფასი იქნება 50 − 10 = 40."
+    }
+  },
+  "general-skills.quantitative.algebra": {
+    "en": {
+      "explanation": "Use a letter for the unknown. To keep an equation balanced, do the same operation to both sides. For a sequence, check how one term leads to the next.",
+      "example": "2x + 3 = 11. Subtract 3 from both sides, then divide by 2. The result is x = 4."
+    },
+    "tr": {
+      "explanation": "Bilinmeyeni bir harfle yaz. Denklemin dengesini korumak için iki tarafa aynı işlemi uygula. Dizide bir terimden sonrakine nasıl geçildiğini incele.",
+      "example": "2x + 3 = 11. İki taraftan 3 çıkar, sonra 2’ye böl. Sonuç x = 4."
+    },
+    "az": {
+      "explanation": "Məchulu hərflə göstər. Bərabərliyi qorumaq üçün tənliyin hər iki tərəfinə eyni əməliyyatı tətbiq et. Ardıcıllıqda bir həddən növbəti həddə necə keçildiyinə bax.",
+      "example": "2x + 3 = 11. Hər iki tərəfdən 3 çıx, sonra 2-yə böl. Nəticə x = 4."
+    },
+    "ka": {
+      "explanation": "უცნობი ასოთი აღნიშნე. ტოლობის შესანარჩუნებლად ორივე მხარეს ერთი და იგივე მოქმედება შეასრულე. მიმდევრობაში დააკვირდი, როგორ მიიღება მომდევნო წევრი.",
+      "example": "2x + 3 = 11. ორივე მხარეს გამოაკელი 3 და შემდეგ გაყავი 2-ზე. მიიღებ x = 4-ს."
+    }
+  },
+  "general-skills.quantitative.geometry": {
+    "en": {
+      "explanation": "Draw and label the figure. Perimeter measures the boundary, area measures the surface, and volume measures the space a solid occupies.",
+      "example": "A 6 cm by 4 cm rectangle has perimeter 20 cm and area 24 cm²."
+    },
+    "tr": {
+      "explanation": "Şekli çiz ve verilenleri işaretle. Çevre kenarların toplamı, alan yüzeyin ölçüsü, hacim cismin kapladığı yerin ölçüsüdür.",
+      "example": "Kenarları 6 cm ve 4 cm olan dikdörtgenin çevresi 20 cm, alanı 24 cm²’dir."
+    },
+    "az": {
+      "explanation": "Fiquru çək və verilənləri qeyd et. Perimetr sərhədin uzunluğunu, sahə səthin ölçüsünü, həcm isə cismin tutduğu yeri göstərir.",
+      "example": "Tərəfləri 6 sm və 4 sm olan düzbucaqlının perimetri 20 sm, sahəsi 24 sm²-dir."
+    },
+    "ka": {
+      "explanation": "ფიგურა დახაზე და მოცემული სიდიდეები მიაწერე. პერიმეტრი საზღვრის სიგრძეს, ფართობი ზედაპირს, მოცულობა კი სხეულის მიერ დაკავებულ სივრცეს ზომავს.",
+      "example": "6 სმ და 4 სმ გვერდების მქონე მართკუთხედის პერიმეტრია 20 სმ, ფართობი კი 24 სმ²."
+    }
+  },
+  "general-skills.quantitative.data": {
+    "en": {
+      "explanation": "Read the labels, units and scale first. Check whether the question asks for a total, a difference, a change or an average.",
+      "example": "If Monday had 12 visitors and Tuesday 18, the increase is 6 and the two-day average is 15."
+    },
+    "tr": {
+      "explanation": "Önce grafik etiketlerini, birimleri ve ölçeği oku. Sorunun toplamı, farkı, değişimi veya ortalamayı mı istediğini belirle.",
+      "example": "Pazartesi 12, salı 18 ziyaretçi varsa artış 6, iki günün ortalaması 15’tir."
+    },
+    "az": {
+      "explanation": "Əvvəl qrafikin başlıqlarını, ölçü vahidlərini və miqyasını oxu. Sualın cəmi, fərqi, dəyişməni, yoxsa ortanı istədiyini müəyyən et.",
+      "example": "Bazar ertəsi 12, çərşənbə axşamı 18 ziyarətçi olubsa, artım 6, iki günün ortası 15-dir."
+    },
+    "ka": {
+      "explanation": "ჯერ წარწერები, ერთეულები და მასშტაბი წაიკითხე. განსაზღვრე, ჯამს, სხვაობას, ცვლილებას თუ საშუალოს გეკითხებიან.",
+      "example": "თუ ორშაბათს 12 ვიზიტორი იყო, სამშაბათს კი 18, ზრდა 6-ია, ორი დღის საშუალო კი 15."
+    }
+  },
+  "general-skills.quantitative.probability": {
+    "en": {
+      "explanation": "When outcomes are equally likely, divide the number of favourable outcomes by the total number of outcomes.",
+      "example": "A bag has 2 red and 3 blue balls. The probability of picking red is 2/5."
+    },
+    "tr": {
+      "explanation": "Sonuçlar eş olasılıklıysa istenen durumların sayısını tüm olası durumların sayısına böl.",
+      "example": "Torbada 2 kırmızı ve 3 mavi top varsa kırmızı çekme olasılığı 2/5’tir."
+    },
+    "az": {
+      "explanation": "Nəticələr eyni ehtimallıdırsa, əlverişli halların sayını bütün mümkün halların sayına böl.",
+      "example": "Torbada 2 qırmızı və 3 mavi top varsa, qırmızı top seçmə ehtimalı 2/5-dir."
+    },
+    "ka": {
+      "explanation": "თუ შედეგები თანაბრად შესაძლებელია, ხელსაყრელი შედეგების რაოდენობა ყველა შედეგის რაოდენობაზე გაყავი.",
+      "example": "ტომარაში 2 წითელი და 3 ლურჯი ბურთია. წითელი ბურთის ამოღების ალბათობაა 2/5."
+    }
+  },
+  "general-skills.quantitative.units": {
+    "en": {
+      "explanation": "Convert measurements to the same unit before adding or comparing them. Area and volume use squared and cubed conversion factors.",
+      "example": "1.5 m + 40 cm = 150 cm + 40 cm = 190 cm."
+    },
+    "tr": {
+      "explanation": "Toplamadan veya karşılaştırmadan önce ölçüleri aynı birime çevir. Alan ve hacimde dönüşüm katsayısının karesi ve küpü kullanılır.",
+      "example": "1,5 m + 40 cm = 150 cm + 40 cm = 190 cm."
+    },
+    "az": {
+      "explanation": "Toplamadan və müqayisədən əvvəl ölçüləri eyni vahidə çevir. Sahə və həcm üçün çevirmə əmsalının kvadratı və kubu tətbiq olunur.",
+      "example": "1,5 m + 40 sm = 150 sm + 40 sm = 190 sm."
+    },
+    "ka": {
+      "explanation": "შეკრებამდე ან შედარებამდე სიდიდეები ერთ ერთეულში გადაიყვანე. ფართობისთვის გარდაქმნის კოეფიციენტი კვადრატდება, მოცულობისთვის კი კუბდება.",
+      "example": "1,5 მ + 40 სმ = 150 სმ + 40 სმ = 190 სმ."
+    }
+  },
+  "general-skills.verbal.analogies": {
+    "en": {
+      "explanation": "Describe the link between the first two words in a sentence. Test each option with that same link and in the same order.",
+      "example": "A thermometer measures temperature. A scale measures mass. Both pairs link a measuring tool to what it measures."
+    },
+    "tr": {
+      "explanation": "İlk iki kelime arasındaki ilişkiyi bir cümleyle anlat. Aynı ilişkiyi ve sırayı seçeneklerde ara.",
+      "example": "Termometre sıcaklığı, terazi kütleyi ölçer. İki çift de ölçüm aracını ölçtüğü büyüklükle eşleştirir."
+    },
+    "az": {
+      "explanation": "İlk iki söz arasındakı əlaqəni bir cümlə ilə ifadə et. Həmin əlaqəni və sıranı variantlarda yoxla.",
+      "example": "Termometr temperaturu, tərəzi kütləni ölçür. Hər iki cütdə ölçü aləti və onun ölçdüyü kəmiyyət verilib."
+    },
+    "ka": {
+      "explanation": "პირველ ორ სიტყვას შორის კავშირი ერთი წინადადებით აღწერე. ვარიანტებში იგივე კავშირი და სიტყვათა რიგი მოძებნე.",
+      "example": "თერმომეტრი ტემპერატურას ზომავს, სასწორი კი მასას. ორივე წყვილში მოცემულია ხელსაწყო და სიდიდე, რომელსაც ის ზომავს."
+    }
+  },
+  "general-skills.verbal.completion": {
+    "en": {
+      "explanation": "Read the whole sentence first. Clues such as contrast, cause and result help you predict the missing word.",
+      "example": "“The road was short, ___ it was hard to walk.” “But” shows the contrast."
+    },
+    "tr": {
+      "explanation": "Önce cümlenin tamamını oku. Karşıtlık, neden ve sonuç ipuçlarına bakarak boşluğu tahmin et.",
+      "example": "“Yol kısaydı, ___ yürümek zordu.” Karşıtlık için “ama” gelir."
+    },
+    "az": {
+      "explanation": "Əvvəl bütün cümləni oxu. Ziddiyyət, səbəb və nəticə ipuclarına əsasən boşluğu təxmin et.",
+      "example": "“Yol qısa idi, ___ getmək çətin idi.” Ziddiyyəti “amma” bildirir."
+    },
+    "ka": {
+      "explanation": "ჯერ მთელი წინადადება წაიკითხე. ცარიელი ადგილის შესავსებად მოძებნე დაპირისპირების, მიზეზისა და შედეგის მინიშნებები.",
+      "example": "„გზა მოკლე იყო, ___ გავლა რთული იყო.“ დაპირისპირებას „მაგრამ“ გამოხატავს."
+    }
+  },
+  "general-skills.verbal.logic": {
+    "en": {
+      "explanation": "Distinguish “all”, “some” and “none”. Choose a conclusion that must follow from the facts given.",
+      "example": "All club members are students. Some members are runners. Therefore, some students are runners."
+    },
+    "tr": {
+      "explanation": "“Tümü”, “bazıları” ve “hiçbiri” ifadelerini ayır. Yalnızca verilen bilgilerden kesin çıkan sonucu seç.",
+      "example": "Kulübün tüm üyeleri öğrencidir. Bazı üyeler koşucudur. Öyleyse bazı öğrenciler koşucudur."
+    },
+    "az": {
+      "explanation": "“Hamısı”, “bəziləri” və “heç biri” ifadələrini fərqləndir. Verilənlərdən mütləq çıxan nəticəni seç.",
+      "example": "Klubun bütün üzvləri şagirddir. Bəzi üzvlər qaçışçıdır. Deməli, bəzi şagirdlər qaçışçıdır."
+    },
+    "ka": {
+      "explanation": "განასხვავე „ყველა“, „ზოგი“ და „არცერთი“. აირჩიე დასკვნა, რომელიც მოცემული ფაქტებიდან აუცილებლად გამომდინარეობს.",
+      "example": "კლუბის ყველა წევრი მოსწავლეა. ზოგი წევრი მორბენალია. მაშასადამე, ზოგი მოსწავლე მორბენალია."
+    }
+  },
+  "general-skills.verbal.reading": {
+    "en": {
+      "explanation": "Identify the passage’s main claim. For each answer, look for a sentence or detail that supports it.",
+      "example": "If the text says more books were borrowed at lunch, it supports an increase at lunchtime. It says nothing about morning opening hours."
+    },
+    "tr": {
+      "explanation": "Metnin ana düşüncesini belirle. Her seçenek için onu destekleyen cümleyi veya ayrıntıyı bul.",
+      "example": "Metin öğle arasında daha çok kitap alındığını söylüyorsa öğle saatindeki artışı destekler. Sabah çalışma saatleri hakkında bilgi vermez."
+    },
+    "az": {
+      "explanation": "Mətnin əsas fikrini müəyyən et. Hər variant üçün mətndə onu dəstəkləyən cümlə və ya detalı tap.",
+      "example": "Mətndə günorta daha çox kitab götürüldüyü deyilirsə, bu, həmin saatlarda artımı göstərir. Səhər iş saatları haqqında məlumat vermir."
+    },
+    "ka": {
+      "explanation": "დაადგინე ტექსტის მთავარი სათქმელი. თითოეული ვარიანტისთვის მოძებნე წინადადება ან დეტალი, რომელიც მას ამყარებს.",
+      "example": "თუ ტექსტში წერია, რომ სადილის დროს მეტი წიგნი გაიტანეს, ეს სადილის დროინდელ ზრდას ადასტურებს. დილით მუშაობის საათებზე ინფორმაცია მოცემული არ არის."
+    }
+  }
+}

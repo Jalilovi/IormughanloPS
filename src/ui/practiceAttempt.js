@@ -1,7 +1,7 @@
 import { read, write } from '../services/storageService.js';
 import { t } from '../i18n/i18n.js';
 import { esc } from './dom.js';
-import { actions, assetLink, tx } from './practiceDom.js';
+import { actions, assetLink, questionContent, safeExternalUrl, tx } from './practiceDom.js';
 
 const memory = new Map();
 
@@ -42,11 +42,15 @@ function quizQuestion(q, index, attempt, lang) {
     <legend><span lang="${lang}">${tx('question', lang, { n: q.question_number ?? index + 1 })}</span>
       ${q.prompt ? `<span class="practice-prompt">${esc(q.prompt)}</span>` : ''}
     </legend>
+    ${q.supportHint ? `<p class="meta" lang="${lang}">${tx('readTarget', lang)}</p>` : ''}
     ${options.length ? options.map((opt) => `<label class="practice-option">
       <input type="radio" name="${esc(q.id)}" value="${esc(opt.id)}" data-answer="${esc(q.id)}"${answer === opt.id ? ' checked' : ''}>
       <span>${esc(opt.text)}</span>
     </label>`).join('') : isFullCredit(q) ? `<p lang="${lang}">${tx('fullCredit', lang)}</p>` :
-      `<label class="field practice-position" lang="${lang}"><span>${tx('yourAnswer', lang)}</span>
+      q.choice_labels ? `<label class="field practice-position" lang="${lang}"><span>${tx('yourAnswer', lang)}</span>
+        <select data-answer="${esc(q.id)}"><option value="">${tx('noAnswer', lang)}</option>${q.choice_labels.map((letter, i) =>
+          `<option value="${i + 1}"${answer === String(i + 1) ? ' selected' : ''}>${esc(letter)}</option>`).join('')}</select></label>`
+      : `<label class="field practice-position" lang="${lang}"><span>${tx('yourAnswer', lang)}</span>
       <input type="number" min="1" step="1" inputmode="numeric" data-answer="${esc(q.id)}" value="${esc(answer)}"></label>`}
   </fieldset>`;
 }
@@ -57,15 +61,17 @@ function quizResults(ordered, attempt, maximum, lang) {
     return total + (isFullCredit(q) || attempt.answers[q.id] === String(correct) ? (q.score_points ?? 0) : 0);
   }, 0);
   const review = ordered.map((q, index) => {
-    const correct = q.options?.find((o) => o.id === q.correct_option_id)?.text ?? q.correct_option_position;
-    const picked = q.options?.find((o) => o.id === attempt.answers[q.id])?.text ?? attempt.answers[q.id];
+    const answer = attempt.answers[q.id];
+    const correct = q.options?.find((o) => o.id === q.correct_option_id)?.text
+      ?? q.choice_labels?.[q.correct_option_position - 1] ?? q.correct_option_position;
+    const picked = q.options?.find((o) => o.id === answer)?.text ?? q.choice_labels?.[Number(answer) - 1] ?? answer;
     return `<li class="card">
       <h3>${tx('question', lang, { n: q.question_number ?? index + 1 })}</h3>
       ${q.prompt ? `<p lang="${esc(q.language)}">${esc(q.prompt)}</p>` : ''}
       ${isFullCredit(q) ? `<p>${tx('fullCredit', lang)}</p>` : `<dl class="practice-facts">
         <div><dt>${tx('yourAnswer', lang)}</dt><dd>${picked ? esc(picked) : tx('noAnswer', lang)}</dd></div>
         <div><dt>${tx('correctAnswer', lang)}</dt><dd>${esc(correct)}</dd></div></dl>`}
-      ${q.explanation && !isFullCredit(q) ? `<p lang="${esc(q.language)}">${esc(q.explanation)}</p>` : ''}
+      ${q.explanation && !isFullCredit(q) ? `<p lang="${esc(q.explanationLanguage)}">${esc(q.explanation)}</p>` : ''}
     </li>`;
   }).join('');
   return `<h2 id="quiz-result" tabindex="-1">${tx('score', lang, { score, total: maximum })}</h2>
@@ -82,6 +88,35 @@ export function examAssetLinks(exam, data, lang) {
   ]);
 }
 
+export function paperPanel(asset, lang) {
+  const url = safeExternalUrl(asset?.url);
+  return `<aside class="practice-paper card">
+    <h2>${tx('paperPreview', lang)}</h2>
+    ${!url ? `<p>${tx('missingPaper', lang)}</p>` : ''}
+    <iframe title="${tx('examPaper', lang)}" data-paper-frame${url ? ` src="${esc(url.href)}"` : ' hidden'}
+      loading="lazy" referrerpolicy="no-referrer"></iframe>
+    <p class="meta">${tx('paperFallback', lang)}</p>
+    ${assetLink(asset, 'examPaper', lang)}
+    <label class="field practice-file"><span>${tx('localPaper', lang)}</span>
+      <input type="file" data-paper-file accept="application/pdf,.pdf"></label>
+  </aside>`;
+}
+
+export function mountPaper(root) {
+  const input = root.querySelector('[data-paper-file]');
+  const frame = root.querySelector('[data-paper-frame]');
+  if (!input || !frame) return;
+  let fileUrl;
+  input.addEventListener('change', () => {
+    if (!input.files[0]) return;
+    if (fileUrl) URL.revokeObjectURL(fileUrl);
+    fileUrl = URL.createObjectURL(input.files[0]);
+    frame.src = fileUrl;
+    frame.hidden = false;
+  });
+  return () => { if (fileUrl) URL.revokeObjectURL(fileUrl); };
+}
+
 export function quizView(quiz, track, data, lang) {
   const pdf = Boolean(quiz.usable_question_ids);
   const questions = quizQuestions(quiz, data);
@@ -89,19 +124,24 @@ export function quizView(quiz, track, data, lang) {
   const maximum = questions.reduce((total, q) => total + (q.score_points ?? 0), 0);
   const duration = quiz.time_limit_seconds;
   const storage = attemptStorage(track.id, 'quiz', quiz.id);
-  const html = `${pdf ? `<p>${tx('pdfInstructions', lang)}</p>${actions([
-    assetLink(data.assets.get(quiz.paper_asset_id), 'examPaper', lang),
-    assetLink(data.assets.get(quiz.scoring_asset_id), 'scoringKey', lang),
-  ])}` : ''}
+  const hasGeorgian = !pdf && questions.some((q) => data.translations[q.id]?.ka?.prompt);
+  const body = `${pdf ? `<p>${tx('pdfInstructions', lang)}</p>` : ''}
   <p class="meta">${tx('questionsCount', lang, { n: questions.length })} · ${tx('points', lang)} ${maximum}
     ${duration ? ` · ${tx('minutes', lang)} ${Math.ceil(duration / 60)}` : ''}</p>
+  ${hasGeorgian ? `<label class="field practice-current-language"><span>${tx('displayLanguage', lang)}</span>
+    <select data-quiz-language><option value="original">${tx('useOriginal', lang)}</option>
+    <option value="ka"${lang === 'ka' ? ' selected' : ''}>${tx('translation', lang)}</option></select></label>` : ''}
   <p class="notice notice--error" data-save-error role="status" hidden>${tx('storageUnavailable', lang)}</p>
   <div data-quiz-content></div>`;
+  const html = pdf ? `<div class="practice-workspace">${paperPanel(data.assets.get(quiz.paper_asset_id), lang)}
+    <section>${body}</section></div>` : body;
 
   return {
     html,
     mount(root) {
       const content = root.querySelector('[data-quiz-content]');
+      const language = root.querySelector('[data-quiz-language]');
+      const unmountPaper = mountPaper(root);
       const saveError = root.querySelector('[data-save-error]');
       const byId = new Map(questions.map((q) => [q.id, q]));
       let attempt = storage.load();
@@ -131,7 +171,7 @@ export function quizView(quiz, track, data, lang) {
         };
         save();
         draw();
-        content.querySelector('input, [data-quiz-finish]')?.focus();
+        content.querySelector('input, select, [data-quiz-finish]')?.focus();
       }
       function remaining() { return Math.max(0, Math.ceil((attempt.deadline - Date.now()) / 1000)); }
       function answered() { return playable.filter((q) => attempt.answers[q.id]).length; }
@@ -146,9 +186,10 @@ export function quizView(quiz, track, data, lang) {
           finish(false);
           return;
         }
-        const ordered = attempt.order.map((id) => byId.get(id));
+        const ordered = attempt.order.map((id) => questionContent(byId.get(id), data, language?.value, lang));
         if (attempt.completed) {
-          content.innerHTML = quizResults(ordered, attempt, maximum, lang);
+          content.innerHTML = quizResults(ordered, attempt, maximum, lang)
+            + (pdf ? actions([assetLink(data.assets.get(quiz.scoring_asset_id), 'scoringKey', lang)]) : '');
           content.querySelector('[data-quiz-retry]').addEventListener('click', start);
           return;
         }
@@ -193,8 +234,9 @@ export function quizView(quiz, track, data, lang) {
         }
       }
 
+      language?.addEventListener('change', draw);
       draw();
-      return shutdown;
+      return () => { shutdown(); unmountPaper?.(); };
     },
   };
 }
@@ -207,10 +249,12 @@ export function sheetView(exam, track, data, lang) {
   const row = (answer, i) => `<li><label class="field"><span>${tx('question', lang, { n: i + 1 })}</span>
     <textarea rows="2" data-row="${i}">${esc(answer)}</textarea></label></li>`;
   return {
-    html: `<p>${tx('sheetInstructions', lang)}</p>${examAssetLinks(exam, data, lang)}
+    html: `<div class="practice-workspace">${paperPanel(data.assets.get(exam.paper_asset_id), lang)}
+      <section><h2>${tx('sheetTitle', lang)}</h2><p>${tx('sheetInstructions', lang)}</p>
+      <details class="practice-detail"><summary>${tx('officialDocuments', lang)}</summary>${examAssetLinks(exam, data, lang)}</details>
       <p class="notice" data-save-error role="status" hidden>${tx('storageUnavailable', lang)}</p>
       <ol class="practice-list practice-sheet" data-sheet>${draft.map(row).join('')}</ol>
-      <button class="btn btn-quiet" type="button" data-add-rows>${tx('addAnswers', lang)}</button>`,
+      <button class="btn btn-quiet" type="button" data-add-rows>${tx('addAnswers', lang)}</button></section></div>`,
     mount(root) {
       const sheet = root.querySelector('[data-sheet]');
       const error = root.querySelector('[data-save-error]');
@@ -228,6 +272,7 @@ export function sheetView(exam, track, data, lang) {
         save();
         sheet.querySelector(`[data-row="${start}"]`)?.focus();
       });
+      return mountPaper(root);
     },
   };
 }

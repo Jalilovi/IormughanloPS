@@ -1,6 +1,6 @@
-import { t } from '../i18n/i18n.js';
+import { pick, t } from '../i18n/i18n.js';
 import { esc } from './dom.js';
-import { actions, assetLink, detail, externalLink, labelFor, pathFor, subjectName, tx } from './practiceDom.js';
+import { actions, assetLink, detail, externalLink, labelFor, languageName, pathFor, questionContent, subjectName, tx } from './practiceDom.js';
 
 function syllabusSources(sourceIds, data, lang) {
   return actions(sourceIds.map((id) => {
@@ -12,24 +12,37 @@ function syllabusSources(sourceIds, data, lang) {
 function evidenceLink(evidence, data, lang) {
   const source = data.sources.get(evidence?.source_id);
   const pages = evidence?.pages ?? [];
-  const label = [t('practice.source', lang), pages.join(', ')].filter(Boolean).join(' · ');
+  const range = pages.length > 3 ? `${pages[0]}–${pages.at(-1)}` : pages.join(', ');
+  const label = [t('practice.source', lang), range].filter(Boolean).join(' · ');
   return externalLink(source?.url, label, pages[0]);
 }
 
-function renderTopics(topicRows, data, lang, parent = null) {
+function renderTopics(topicRows, data, track, lang, parent = null) {
   const children = topicRows.filter((topic) => topic.parent_topic_id === parent);
   if (!children.length) return '';
-  return `<ul class="practice-topics">${children.map((topic) => `<li>
-    ${esc(labelFor(topic, lang))} ${evidenceLink(topic.source, data, lang)}
-    ${renderTopics(topicRows, data, lang, topic.id)}</li>`).join('')}</ul>`;
+  return `<ul class="practice-topics">${children.map((topic) => {
+    const title = esc(labelFor(topic, lang));
+    const source = evidenceLink(topic.source, data, lang);
+    const lesson = pick(data.lessons[topic.id], lang);
+    return `<li>
+      ${lesson ? `<details class="practice-detail practice-study">
+        <summary>${title}</summary><p>${esc(lesson.explanation)}</p>
+        <div class="practice-study-example"><strong>${tx('studyExample', lang)}</strong><p>${esc(lesson.example)}</p></div>
+        ${actions([data.questionTopics.has(topic.id) ? `<a href="${pathFor(track.id, 'questions', topic.id)}">${tx('practiceTopic', lang)}</a>` : '',
+          source])}
+      </details>` : `<strong>${title}</strong>`}
+      ${renderTopics(topicRows, data, track, lang, topic.id)}
+    </li>`;
+  }).join('')}</ul>`;
 }
 
-export function curriculaView(data, lang) {
+export function curriculaView(data, track, lang, subjectId) {
   const authors = data.reading?.authors ?? [];
-  return `<div class="practice-list">${[...data.subjects.values()].map((subject) => {
+  const subjects = subjectId ? [data.subjects.get(subjectId)] : [...data.subjects.values()];
+  return `<div class="practice-list">${subjects.map((subject) => {
     const format = subject.format ?? {};
     const topicRows = [...data.topics.values()].filter((topic) => topic.subject_id === subject.id);
-    return `<details class="card practice-detail">
+    return `<details class="card practice-detail"${subjectId ? ' open' : ''}>
       <summary>${esc(labelFor(subject, lang))} <span class="meta">· ${topicRows.length}</span></summary>
       ${subject.coverage === 'format_only' ? `<p>${tx('formatOnly', lang)}</p>` : ''}
       ${subject.coverage === 'official_quantitative_syllabus_with_verbal_exam_observations' ? `<p>${tx('verbalObserved', lang)}</p>` : ''}
@@ -41,12 +54,19 @@ export function curriculaView(data, lang) {
         ${detail(t('practice.quantitative', lang) + ' · ' + t('practice.minutes', lang), format.section_durations_minutes?.quantitative)}
         ${detail(t('practice.optionCounts', lang), format.single_choice_options ?? format.mcq_option_counts?.join(' / '))}
       </dl>
-      ${syllabusSources([subject.curriculum_source_id, ...(subject.historical_curriculum_source_ids ?? [])], data, lang)}
-      ${actions((format.sources ?? []).map((evidence) => evidenceLink(evidence, data, lang)))}
-      ${renderTopics(topicRows, data, lang)}
+      ${subject.id === 'foreign-languages' ? `<p>${tx('languagesAvailable', lang)} · ${esc(subject.document_languages_in_catalog.map((code) => languageName(code, lang)).join(', '))}</p>` : ''}
+      ${renderTopics(topicRows, data, track, lang)}
+      <details class="practice-detail"><summary>${tx('sources', lang)}</summary>
+        ${syllabusSources([subject.curriculum_source_id, ...(subject.historical_curriculum_source_ids ?? [])], data, lang)}
+        ${actions((format.sources ?? []).map((evidence) => evidenceLink(evidence, data, lang)))}
+        ${actions(topicRows.filter((topic) => !data.lessons[topic.id]).map((topic) => {
+          const source = data.sources.get(topic.source?.source_id);
+          return externalLink(source?.url, labelFor(topic, lang), topic.source?.pages?.[0]);
+        }))}
+      </details>
     </details>`;
   }).join('')}</div>
-  ${authors.length ? `<details class="card practice-detail practice-block"><summary>${tx('reading', lang)}</summary>
+  ${authors.length && (!subjectId || ['literature', 'georgian-language-literature'].includes(subjectId)) ? `<details class="card practice-detail practice-block"><summary>${tx('reading', lang)}</summary>
     <ul class="practice-topics">${authors.map((author) => `<li>
       <strong lang="ka">${esc(author.author.ka)}</strong>
       ${author.author.latn ? ` <span class="meta">${esc(author.author.latn)}</span>` : ''}
@@ -108,16 +128,20 @@ export function resourcesView(data, lang, languageName) {
   </section>`;
 }
 
-export function originalQuestion(q, data, lang) {
+export function originalQuestion(raw, data, lang, selectedLanguage) {
+  const q = questionContent(raw, data, selectedLanguage || lang, lang);
   const answer = q.options?.find((option) => option.id === q.correct_option_id);
   const meta = [subjectName(data, q.subject_id, lang), ...q.topic_ids.map((id) => labelFor(data.topics.get(id), lang))];
   return `<li class="card">
     <p class="meta">${esc(meta.filter(Boolean).join(' · '))}</p>
+    <p class="meta">${esc(languageName(q.language, lang))}${q.language !== raw.language
+      ? ` · ${tx('translation', lang)} · ${tx('originalLanguage', lang, { language: languageName(raw.language, lang) })}` : ''}</p>
+    ${q.supportHint ? `<p class="meta">${tx('readTarget', lang)}</p>` : ''}
     <h3 lang="${esc(q.language)}">${esc(q.prompt)}</h3>
     <ol lang="${esc(q.language)}" type="A">${q.options.map((o) => `<li>${esc(o.text)}</li>`).join('')}</ol>
     <details class="practice-detail"><summary>${tx('solution', lang)}</summary>
       <p lang="${esc(q.language)}"><strong>${esc(answer?.text)}</strong></p>
-      <p lang="${esc(q.language)}">${esc(q.explanation)}</p>
+      <p lang="${esc(q.explanationLanguage)}">${esc(q.explanation)}</p>
       ${actions([evidenceLink(q.alignment_source, data, lang) ||
         externalLink(q.alignment_source?.url, t('practice.source', lang), q.alignment_source?.pages?.[0])])}
     </details>
@@ -126,7 +150,8 @@ export function originalQuestion(q, data, lang) {
 
 export function referencedQuestion(q, track, data, lang) {
   const { paper_asset_id, paper_pdf_page, scoring_asset_id, scoring_pdf_page, year, exam_variant } = q.source;
-  const meta = [subjectName(data, q.subject_id, lang), year, exam_variant, ...q.topic_ids.map((id) => labelFor(data.topics.get(id), lang))];
+  const meta = [subjectName(data, q.subject_id, lang), year, languageName(q.language, lang), exam_variant,
+    ...q.topic_ids.map((id) => labelFor(data.topics.get(id), lang))];
   return `<li class="card">
     <h3>${tx('question', lang, { n: q.question_number })}</h3>
     <p class="meta">${esc(meta.filter(Boolean).join(' · '))}</p>
@@ -138,7 +163,7 @@ export function referencedQuestion(q, track, data, lang) {
     ])}
     ${q.correct_option_position != null || q.scoring_rule === 'full_credit_for_all_candidates' ? `<details class="practice-detail">
       <summary>${tx('solution', lang)}</summary>
-      <p>${q.correct_option_position == null ? tx('fullCredit', lang) : `${tx('correctAnswer', lang)} ${esc(q.correct_option_position)}`}</p>
+      <p>${q.correct_option_position == null ? tx('fullCredit', lang) : `${tx('correctAnswer', lang)} ${esc(q.choice_labels?.[q.correct_option_position - 1] ?? q.correct_option_position)}`}</p>
     </details>` : ''}
   </li>`;
 }

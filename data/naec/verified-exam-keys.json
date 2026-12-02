@@ -1,0 +1,14 @@
+[
+  {
+    "exam_id": "naec-2024-general-skills-az-standard-unlabeled",
+    "scoring_asset_id": "naec-2024-asset-84",
+    "scoring_pdf_page": 1,
+    "choice_labels": ["a", "b", "c", "ç", "d"],
+    "answers_in_question_order": [
+      "b", "d", "ç", "d", "b", "c", "a", "ç", "c", "c", "ç", "c", "ç", "c", "a", "c", "b", "d", "ç", "a",
+      "b", "d", "d", "a", "a", "ç", "c", "ç", "a", "b", "c", "a", "ç", "b", "b", "d", "ç", "a", "c", "d",
+      "b", "a", "a", "ç", "b", "b", "ç", "c", "a", "c", "a", "c", "d", "d", "b", "b", "ç", "d", "d", "b",
+      "c", "c", "ç", "b", "c", "c", "ç", "b", "ç", "ç", "c", "ç", "ç", "d", "b", "a", "a", "a", "d", "a"
+    ]
+  }
+]

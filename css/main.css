@@ -12,6 +12,9 @@ main:focus { outline: none; }
 h1, h2, h3 { margin: 0 0 var(--space-3); line-height: 1.25; color: var(--color-primary); }
 h1 { font-size: var(--text-xl); }
 h2 { font-size: var(--text-lg); }
+html[lang="ka"] h1 { font-size: clamp(1.6rem, 1.15rem + 2.1vw, 2.5rem); }
+html[lang="ka"] h2 { font-size: 1.15rem; }
+html[lang="ka"] :is(.site-nav, .practice-nav) a { font-size: .94rem; }
 p { margin: 0 0 var(--space-3); max-width: var(--reading-width); }
 a { color: var(--color-primary); }
 :focus-visible { outline: 3px solid var(--color-secondary); outline-offset: 2px; }
@@ -25,13 +28,13 @@ a { color: var(--color-primary); }
 /* ---------- Header (mobile first) ---------- */
 .site-header { background: var(--color-surface); border-bottom: 1px solid var(--color-border); }
 .header-inner {
-  display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "brand toggle" "language language" "nav nav";
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "brand toggle" "nav nav" "language language";
   align-items: center; column-gap: var(--space-2); padding-block: var(--space-3);
 }
 .brand { grid-area: brand; justify-self: start; display: flex; align-items: center; gap: var(--space-2); text-align: left; text-decoration: none; color: var(--color-primary); }
 .brand-name { flex: none; white-space: nowrap; font-weight: 800; font-size: 1.05rem; line-height: 1.1; letter-spacing: 0.02em; }
 .brand-tag { min-width: 0; max-width: 22ch; font-size: 0.72rem; line-height: 1.25; color: var(--color-text-2); overflow-wrap: anywhere; }
-.lang-select { grid-area: language; justify-self: start; margin-top: var(--space-2); }
+.lang-select { grid-area: language; justify-self: end; margin-top: var(--space-2); }
 .header-inner .nav-toggle { grid-area: toggle; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; }
 .nav-toggle svg { width: 24px; height: 24px; }
 .site-nav { grid-area: nav; display: none; flex-direction: column; gap: var(--space-1); margin-top: var(--space-2); }
@@ -152,6 +155,20 @@ a.card:hover, .tile:hover { transform: translateY(-3px); border-color: var(--col
   padding: var(--space-2); font: inherit; color: var(--color-text); background: var(--color-surface);
 }
 .practice-sheet { max-width: var(--reading-width); }
+.practice-workspace { display: grid; gap: var(--space-3); align-items: start; }
+.practice-workspace > * { min-width: 0; }
+.practice-paper.card { padding: var(--space-3); height: auto; }
+.practice-paper iframe { display: block; width: 100%; height: clamp(18rem, 54vh, 35rem); margin-bottom: var(--space-2); border: var(--practice-border); border-radius: var(--radius); }
+.practice-file { margin-top: var(--space-2); }
+.practice-file input { min-width: 0; max-width: 100%; }
+.practice-exam-intro { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-bottom: var(--space-3); }
+.practice-catalog { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: var(--space-2); }
+.practice-catalog a.card { padding: var(--space-3); }
+.practice-catalog a.card h3 { margin-bottom: var(--space-1); }
+.practice-study { margin-block: var(--space-3); }
+.practice-study .practice-actions { margin-bottom: 0; }
+.practice-study-example { background: var(--color-surface-2); border-radius: var(--radius); padding: var(--space-2) var(--space-3); }
+.practice-current-language { margin-bottom: var(--space-2); }
 
 /* ---------- Subjects ---------- */
 .tile { display: block; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius); transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease; }

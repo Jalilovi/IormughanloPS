@@ -5,7 +5,7 @@
 }
 @media (min-width: 48em) {
   .card-grid--3 { grid-template-columns: repeat(3, 1fr); }
-  .header-inner { grid-template-columns: minmax(0, 1fr) auto auto; grid-template-areas: "brand language nav"; column-gap: var(--space-3); }
+  .header-inner { grid-template-columns: minmax(0, 1fr) auto auto; grid-template-areas: "brand nav language"; column-gap: var(--space-3); }
   .header-inner .nav-toggle { display: none; }
   .site-nav { display: flex; flex-direction: row; flex-wrap: wrap; justify-content: flex-end; margin-top: 0; max-width: 52vw; }
   .lang-select { margin-top: 0; }
@@ -19,4 +19,6 @@
 @media (min-width: 64em) {
   .card-grid--programs { grid-template-columns: repeat(3, 1fr); }
   #program-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .practice-workspace { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
+  .practice-workspace .practice-paper { position: sticky; top: var(--space-2); }
 }

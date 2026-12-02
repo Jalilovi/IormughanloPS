@@ -1,18 +1,18 @@
 import { esc } from './dom.js';
 import { t } from '../i18n/i18n.js';
 import { getPracticeData, practiceCatalog } from '../services/practiceData.js';
-import { examAssetLinks, quizView, sheetView } from './practiceAttempt.js';
+import { examAssetLinks, mountPaper, paperPanel, quizView, sheetView } from './practiceAttempt.js';
 import { actions, externalLink, filteredList, labelFor, languageName, optionField, pathFor, subjectName, tx } from './practiceDom.js';
 import { curriculaView, originalQuestion, referencedQuestion, resourcesView } from './practiceLibrary.js';
 
 const sections = ['quizzes', 'exams', 'questions', 'curricula', 'resources'];
 const datasets = {
-  quizzes: ['curriculum', 'quizzes', 'archive'],
+  quizzes: ['curriculum', 'quizzes', 'archive', 'bank', 'translations'],
   exams: ['curriculum', 'archive'],
-  questions: ['curriculum', 'archive', 'bank'],
-  curricula: ['curriculum'],
+  questions: ['curriculum', 'archive', 'bank', 'translations'],
+  curricula: ['curriculum', 'lessons', 'bank'],
   resources: ['curriculum', 'resources'],
-  quiz: ['curriculum', 'quizzes', 'bank', 'archive'],
+  quiz: ['curriculum', 'quizzes', 'bank', 'archive', 'translations'],
   exam: ['curriculum', 'archive', 'quizzes'],
   sheet: ['curriculum', 'archive', 'bank'],
 };
@@ -82,12 +82,18 @@ function archiveView(track, data, lang) {
 }
 
 function quizCatalogView(track, data, lang) {
-  const items = [...data.quizzes.values(), ...data.pdfQuizzes.values()];
+  const originals = [...data.quizzes.values()].map((quiz) => {
+    const translated = quiz.question_ids.some((id) => data.translations[id]?.ka?.prompt)
+      && quiz.question_ids.every((id) => data.questions.get(id)?.language === 'ka' || data.translations[id]?.ka?.prompt);
+    return translated ? { ...quiz, languages: [...new Set([...quiz.languages, 'ka'])] } : quiz;
+  });
+  if (lang === 'ka') originals.sort((a, b) => Number(b.languages.includes('ka')) - Number(a.languages.includes('ka')));
+  const items = [...originals, ...data.pdfQuizzes.values()];
   return filteredList({
     controls: optionField('mode', [
       ['original_practice', t('practice.quizPractice', lang)],
       ['official_pdf_practice', t('practice.pdfPractice', lang)],
-    ], lang) + subjectField(items, data, lang) + languageField(items, lang),
+    ], lang, 'quizMode') + subjectField(items, data, lang) + languageField(items, lang),
     items,
     matches: (row, options) => filterRow(row, options) && (!options.mode || row.mode === options.mode),
     lang,
@@ -106,8 +112,12 @@ function quizCatalogView(track, data, lang) {
   });
 }
 
-function bankView(track, data, lang) {
-  const items = [...data.questions.values(), ...data.references.values()];
+function bankView(track, data, lang, selectedTopic) {
+  const originals = [...data.questions.values()].map((q) => {
+    return data.translations[q.id]?.ka?.prompt ? { ...q, languages: [q.language, 'ka'] } : q;
+  });
+  if (lang === 'ka') originals.sort((a, b) => Number(b.language === 'ka') - Number(a.language === 'ka'));
+  const items = [...originals, ...data.references.values()];
   const topicIds = sorted(items.flatMap((question) => question.topic_ids));
   return filteredList({
     controls: optionField('mode', [
@@ -116,10 +126,11 @@ function bankView(track, data, lang) {
     ], lang) + subjectField(items, data, lang) + languageField(items, lang)
       + optionField('topic', topicIds.map((id) => [id, `${subjectName(data, data.topics.get(id)?.subject_id, lang)} · ${labelFor(data.topics.get(id), lang)}`]), lang),
     items,
+    initial: { topic: selectedTopic },
     matches: (row, options) => filterRow(row, options) && (!options.mode || row.source_type === options.mode)
       && (!options.topic || row.topic_ids.includes(options.topic)),
     lang,
-    render: (row) => row.source ? referencedQuestion(row, track, data, lang) : originalQuestion(row, data, lang),
+    render: (row, options) => row.source ? referencedQuestion(row, track, data, lang) : originalQuestion(row, data, lang, options.language),
   });
 }
 
@@ -127,10 +138,14 @@ export async function renderPractice(lang, segments) {
   const [trackId, section, encodedId] = segments;
   const title = (key) => t(`practice.${key}`, lang);
   if (!segments.length) {
-    return page(title('catalog'), lang, `<ul class="card-grid card-grid--2">
-      ${practiceCatalog.map((track) => `<li><a class="card" href="${pathFor(track.id, 'quizzes')}">
+    const descriptions = ['catalogQuizzes', 'catalogExams', 'catalogQuestions', 'catalogCurricula', 'catalogResources'];
+    return page(title('catalog'), lang, `<div class="practice-list">
+      ${practiceCatalog.map((track) => `<section class="card">
         <h2>${esc(track.name)}</h2><p>${tx(track.description, lang)}</p>
-      </a></li>`).join('')}</ul>`);
+        <div class="practice-catalog">${sections.map((section, i) => `<a class="card" href="${pathFor(track.id, section)}">
+          <h3>${tx(section, lang)}</h3><p class="meta">${tx(descriptions[i], lang)}</p>
+        </a>`).join('')}</div>
+      </section>`).join('')}</div>`);
   }
   const track = practiceCatalog.find((row) => row.id === trackId);
   const missing = () => page(title('catalog'), lang, `<p class="notice">${tx('notFound', lang)}</p>`, track);
@@ -143,8 +158,9 @@ export async function renderPractice(lang, segments) {
     switch (selected) {
       case 'quizzes': return page(title('quizzes'), lang, quizCatalogView(track, data, lang), track, selected);
       case 'exams': return page(title('exams'), lang, archiveView(track, data, lang), track, selected);
-      case 'questions': return page(title('questions'), lang, bankView(track, data, lang), track, selected);
-      case 'curricula': return page(title('curricula'), lang, curriculaView(data, lang), track, selected);
+      case 'questions': return id && !data.topics.has(id) ? missing() : page(title('questions'), lang, bankView(track, data, lang, id), track, selected);
+      case 'curricula': return id && !data.subjects.has(id) ? missing() : page(id ? subjectName(data, id, lang) : title('curricula'),
+        lang, curriculaView(data, track, lang, id), track, selected);
       case 'resources': return page(title('resources'), lang, resourcesView(data, lang, languageName), track, selected);
       case 'quiz': {
         const quiz = data.quizzes.get(id) ?? data.pdfQuizzes.get(id);
@@ -159,13 +175,16 @@ export async function renderPractice(lang, segments) {
         const exam = data.exams.get(id);
         if (!exam) return missing();
         const quiz = [...data.pdfQuizzes.values()].find((row) => row.exam_id === exam.id);
-        return page(examTitle(exam, data, lang), lang, examMeta(exam, lang)
-          + (!exam.paper_asset_id ? `<p class="notice">${tx('missingPaper', lang)}</p>` : '')
-          + examAssetLinks(exam, data, lang)
-          + actions([
-            linkTo(track, 'sheet', exam.id, tx('openSheet', lang)),
-            quiz && linkTo(track, 'quiz', quiz.id, tx('pdfPractice', lang)),
-          ]), track, 'exams');
+        const scoreLink = quiz ? `<a class="btn" href="${pathFor(track.id, 'quiz', quiz.id)}">${tx('startExam', lang)}</a>` : '';
+        const sheetLink = `<a class="btn${quiz ? ' btn-quiet' : ''}" href="${pathFor(track.id, 'sheet', exam.id)}">${tx('openSheet', lang)}</a>`;
+        return page(examTitle(exam, data, lang), lang, {
+          html: `${examMeta(exam, lang)}<div class="practice-exam-intro">${scoreLink}${sheetLink}</div>
+            <div class="practice-workspace">${paperPanel(data.assets.get(exam.paper_asset_id), lang)}
+              <section class="card"><h2>${tx('officialDocuments', lang)}</h2>
+                <p>${tx(quiz ? 'pdfInstructions' : 'manualMarking', lang)}</p>
+                ${examAssetLinks(exam, data, lang)}</section></div>`,
+          mount: mountPaper,
+        }, track, 'exams');
       }
       case 'sheet': {
         const exam = data.exams.get(id);
