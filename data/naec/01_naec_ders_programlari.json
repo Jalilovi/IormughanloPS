@@ -87,8 +87,7 @@
       },
       "track": "georgian_language_preparatory",
       "document_languages_in_catalog": [
-        "az",
-        "hy"
+        "az"
       ],
       "coverage": "official_quantitative_syllabus_with_verbal_exam_observations",
       "curriculum_source_id": "naec-2026-program-general-skills",

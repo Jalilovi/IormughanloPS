@@ -12,6 +12,9 @@ const catalog = [
       translations: 'question-translations.json',
       lessons: 'general-skills-lessons.json',
       verifiedKeys: 'verified-exam-keys.json',
+      teacherCatalog: '../teacher-catalog.json',
+      teacherStats: '../teacher-statistics.json',
+      azResources: '../az-resources.json',
     },
   },
 ];
@@ -84,5 +87,9 @@ export async function getPracticeData(track, keys) {
     lessons: data.lessons ?? {},
     schedule: data.resources?.schedule_2026 ?? [],
     statistics: data.resources?.statistics ?? [],
+    teacherExams: data.teacherCatalog?.exams ?? [],
+    teacherIndexes: data.teacherCatalog?.indexes ?? [],
+    teacherStats: data.teacherStats ?? [],
+    azResources: data.azResources ?? [],
   };
 }

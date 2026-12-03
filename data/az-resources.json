@@ -1,0 +1,32 @@
+[
+  {
+    "publisher": "DİM",
+    "key": "dimModels",
+    "url": "https://dim.gov.az/az/metbuat/xeberler/abituriyentlerin-nezerine-5"
+  },
+  {
+    "publisher": "DİM",
+    "key": "dimPractice",
+    "url": "https://dim.gov.az/az/fealiyyet/qebul-ve-imtahanlar/sinaq-imtahanlari"
+  },
+  {
+    "publisher": "ARTİ",
+    "key": "artiReading",
+    "url": "https://arti.edu.az/2024/11/25/pirls-2026-oxu-qiym%C9%99tl%C9%99ndirm%C9%99si-uzr%C9%99-c%C9%99rciv%C9%99-s%C9%99n%C9%99di/"
+  },
+  {
+    "publisher": "ARTİ",
+    "key": "artiMath",
+    "url": "https://arti.edu.az/wp-content/uploads/2026/05/Monitorinq-qiym%C9%99tl%C9%99ndirm%C9%99-c%C9%99rciv%C9%99-s%C9%99n%C9%99di_2026.pdf#page=6"
+  },
+  {
+    "publisher": "e-Dərslik",
+    "key": "textbookMath",
+    "url": "https://www.e-derslik.edu.az/portal/book.php?id=408"
+  },
+  {
+    "publisher": "e-Dərslik",
+    "key": "textbookSubjects",
+    "url": "https://www.e-derslik.edu.az/portal/"
+  }
+]

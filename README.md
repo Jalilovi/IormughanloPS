@@ -23,6 +23,19 @@ Proje klasöründe: `npx serve .` ve çıkan adresi aç. Dosyaya çift tıklayar
 - universities.json içinde her üniversitenin `website` ve `aliases` alanı var. Kısaltmalar (gtu, tsu, tsmu...) rehberdeki resmî internet adreslerinden türetildi (durum: source-checked). İngilizce adlar taslaktır (draft), sadece TSU adı tsu.ge belgeleriyle doğrulandı.
 - Kontrol edilmemiş alias kısa sorgularda kullanılmaz.
 
+## Hesap girişi ve eşitleme
+
+1. Supabase projesi açıp SQL Editor'da `supabase/study-state.sql` dosyasını bir kez çalıştırın. Tabloya erişim, oturum açan kullanıcının kendi kayıtlarıyla sınırlıdır.
+2. Authentication ayarlarında Site URL ve izinli yönlendirme adresi olarak `https://jalilovi.github.io/IormughanloPS/` adresini kullanın. Geliştirme adresini gerekiyorsa ayrıca ekleyin.
+3. Google Cloud OAuth web istemcisinin yönlendirme adresine Supabase'in gösterdiği proje callback adresini ekleyin. İstemci kimliği ve gizli anahtarını Supabase'deki Google sağlayıcısına girin. Google Cloud'daki yayın durumunu hedef kullanıcılarınıza göre ayarlayın.
+4. Supabase'de Email sağlayıcısını açın. Magic Link e-posta şablonunda OTP için `{{ .Token }}` değerini kullanın. Gerçek kullanıcılara e-posta göndermek için proje için SMTP yapılandırın.
+5. Proje URL ve **publishable** key değerlerini `src/auth-config.js` dosyasına yazın. Service role anahtarını, Google istemci sırrını veya SMTP bilgilerini depoya koymayın.
+6. Yayından sonra Google girişini ve e-posta kodunu ayrı ayrı deneyin. Bir test tamamlayıp konu işaretleyin ve aynı hesabı ikinci bir tarayıcıda açarak iki kaydın da geldiğini kontrol edin.
+
+Misafir kayıtları bu tarayıcıda kalır. Giriş yaptıktan sonraki denemeler, test sonuçları ve konu işaretleri hesaba kaydedilir.
+
+Kurulum kaynakları [Google giriş](https://supabase.com/docs/guides/auth/social-login/auth-google), [e-posta kodu](https://supabase.com/docs/guides/auth/auth-email-passwordless) ve [satır düzeyinde erişim](https://supabase.com/docs/guides/database/postgres/row-level-security).
+
 ## Notlar
 - İlerleme (konu işaretleri) sadece o tarayıcının localStorage'ında durur; veri silinirse sıfırlanır, cihazlar arası eşitleme yok.
 - Rusça kodda hazır, menüde gizli (src/i18n/i18n.js içinde MENU_LANGS).

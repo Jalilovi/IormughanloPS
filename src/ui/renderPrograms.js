@@ -2,6 +2,7 @@ import { t, pick } from '../i18n/i18n.js';
 import { getPrograms, getUniversities, getSubjects, getCategories, getProgramNames } from '../services/dataService.js';
 import { buildIndex, searchPrograms } from '../logic/searchFilter.js';
 import { esc } from './dom.js';
+import { actions, externalLink, languageName } from './practiceDom.js';
 
 const PAGE_SIZE = 24;
 // Georgian and foreign language are required almost everywhere.
@@ -14,31 +15,66 @@ function filterField(id, label, all, choices) {
     <select id="${id}"><option value="">${esc(all)}</option>${options}</select></label>`;
 }
 
-export async function renderPrograms(lang) {
+const badge = (value) => `<span class="badge catalog-badge">${esc(value)}</span>`;
+const cityName = (city, lang) => t(`city.${city}`, lang);
+const HANDBOOK = 'https://edu.aris.ge/news/wp-content/uploads/2026/04/%E1%83%AA%E1%83%9C%E1%83%9D%E1%83%91%E1%83%90%E1%83%A0%E1%83%98_2026_8.pdf';
+
+function catalogTabs(lang, universityPage) {
+  return `<nav class="practice-nav" aria-label="${esc(t('catalog.universities', lang))}">
+    <a href="#/programs"${universityPage ? '' : ' aria-current="page"'}>${esc(t('nav.programs', lang))}</a>
+    <a href="#/programs/universities"${universityPage ? ' aria-current="page"' : ''}>${esc(t('catalog.universities', lang))}</a>
+  </nav>`;
+}
+
+function universityCatalog(universities, programs, lang) {
+  const cards = universities.flatMap((u) => {
+    const entries = programs.filter((p) => p.universityId === u.id);
+    if (!entries.length) return [];
+    const cities = (u.cities ?? []).map((city) => cityName(city, lang));
+    const langs = [...new Set(entries.map((p) => p.teachingLang).filter(Boolean))].map((code) => languageName(code, lang));
+    const levels = [...new Set(entries.map((p) => p.degree).filter(Boolean))].map((level) => t(`degree.${level}`, lang));
+    const website = u.website ? externalLink(/^https?:\/\//i.test(u.website) ? u.website : `https://${u.website}`, t('catalog.website', lang)) : '';
+    return [`<li class="card university">
+      <h2 lang="ka">${esc(u.name.ka)}</h2>
+      <p class="university-counts meta">${esc(t('catalog.programCount', lang, { n: entries.length }))}</p>
+      <div class="badges">${[...cities, ...langs, ...levels].map(badge).join('')}</div>
+      ${actions([`<a href="#/programs/${encodeURIComponent(u.id)}">${esc(t('catalog.openPrograms', lang))}</a>`,
+        website, externalLink(HANDBOOK, t('catalog.handbook', lang), u.handbookPage)])}
+    </li>`];
+  });
+  return `<div class="container page">${catalogTabs(lang, true)}<h1>${esc(t('catalog.universities', lang))}</h1>
+    <ul class="card-grid card-grid--2">${cards.join('')}</ul></div>`;
+}
+
+export async function renderPrograms(lang, [universityId] = []) {
   const [programs, universities, subjects, categories, names] = await Promise.all([
     getPrograms(), getUniversities(), getSubjects(), getCategories(), getProgramNames(),
   ]);
   if (!programs.length) {
     return `<div class="container page"><p class="notice notice--error" role="alert">${esc(t('error.load', lang))}</p></div>`;
   }
+  if (universityId === 'universities') return universityCatalog(universities, programs, lang);
+  const chosen = universities.find((u) => u.id === universityId);
+  const visiblePrograms = chosen ? programs.filter((p) => p.universityId === chosen.id) : programs;
   ctx = {
     uniById: new Map(universities.map((u) => [u.id, u])),
     subjById: new Map(subjects.map((s) => [s.id, s])),
     catById: new Map(categories.map((c) => [c.id, c])),
     namesById: new Map(names.map((n) => [n.id, n.title])),
   };
-  ctx.index = buildIndex(programs, ctx);
+  ctx.index = buildIndex(visiblePrograms, ctx);
 
-  const usedCats = new Set(programs.flatMap((p) => p.categoryIds));
+  const usedCats = new Set(visiblePrograms.flatMap((p) => p.categoryIds));
   const catOptions = categories.filter((c) => usedCats.has(c.id))
     .map((c) => [c.id, pick(c.label, lang)]);
-  const usedSubj = new Set(programs.flatMap((p) => p.exams.map((e) => e.subjectId)));
+  const usedSubj = new Set(visiblePrograms.flatMap((p) => p.exams.map((e) => e.subjectId)));
   const subjOptions = subjects.filter((s) => usedSubj.has(s.id) && !SKIP_FILTER.has(s.id))
     .map((s) => [s.id, pick(s.title, lang)]);
   const all = t('filter.all', lang);
 
   return `<div class="container page">
-    <h1>${esc(t('programs.title', lang))}</h1>
+    ${catalogTabs(lang, false)}
+    <h1${chosen ? ' lang="ka"' : ''}>${esc(chosen?.name.ka ?? t('programs.title', lang))}</h1>
     <p>${esc(t('programs.lead', lang))}</p>
     <p class="notice">${esc(t('programs.notice', lang))}</p>
     <div class="program-toolbar">
@@ -95,14 +131,20 @@ function programCard(p, lang) {
   const oneOf = p.exams.filter((e) => e.group === 'oneOf');
   const title = titleOf(p, lang);
   const officialAsTitle = title === p.name.ka;
-  const uni = pick(ctx.uniById.get(p.universityId)?.name, lang);
+  const university = ctx.uniById.get(p.universityId);
+  const uni = pick(university?.name, lang);
   const fee = p.fee?.type === 'paid' && p.fee.amount != null ? t('fee.paid', lang, { n: p.fee.amount })
     : ['state', 'church'].includes(p.fee?.type) ? t(`fee.${p.fee.type}`, lang) : '';
   const badges = [
-    p.teachingLang ? t(`taught.${p.teachingLang}`, lang) : '',
+    p.teachingLang ? languageName(p.teachingLang, lang) : '',
+    p.city ? cityName(p.city, lang) : '',
+    !p.city && university?.cities?.length === 1 ? t('catalog.institutionLocation', lang, { city: cityName(university.cities[0], lang) }) : '',
+    p.degree ? t(`degree.${p.degree}`, lang) : '',
     fee,
     p.places != null ? `${t('program.places', lang)}: ${p.places}` : '',
-  ].filter(Boolean).map((value) => `<span class="badge badge--soon">${esc(value)}</span>`).join('');
+  ].filter(Boolean).map(badge).join('');
+  const location = !p.city && university?.cities?.length > 1
+    ? `<p class="meta">${esc(t('catalog.institutionLocation', lang, { city: university.cities.map((city) => cityName(city, lang)).join(' / ') }))}</p>` : '';
   const exams = fixed.length || oneOf.length ? `<dl class="exam-summary">
     ${examSummary(fixed, 'program.required', ', ', lang)}
     ${examSummary(oneOf, 'program.oneOf', ` ${t('program.or', lang)} `, lang)}
@@ -112,6 +154,7 @@ function programCard(p, lang) {
     <h2${officialAsTitle ? ' lang="ka"' : ''}>${esc(title)}</h2>
     ${uni ? `<p class="card-label" lang="ka">${esc(uni)}</p>` : ''}
     ${badges ? `<div class="badges">${badges}</div>` : ''}
+    ${location}
     ${p.teachingLanguageNeedsReview ? `<p class="card-label">${esc(t('program.languageCheck', lang))}</p>` : ''}
     ${exams}
     <details class="more">
@@ -119,8 +162,10 @@ function programCard(p, lang) {
       <dl class="facts">
         ${officialAsTitle ? '' : `<div><dt>${esc(t('program.official', lang))}</dt><dd lang="ka">${esc(p.name.ka)}</dd></div>`}
         ${p.code ? `<div><dt>${esc(t('program.code', lang))}</dt><dd>${esc(p.code)}</dd></div>` : ''}
+        ${p.qualificationKa ? `<div><dt>${esc(t('catalog.qualification', lang))}</dt><dd lang="ka">${esc(p.qualificationKa)}</dd></div>` : ''}
       </dl>
       ${examDetails(p.exams, lang)}
+      ${actions([externalLink(HANDBOOK, t('catalog.handbook', lang), p.handbookPage)])}
     </details>
   </li>`;
 }

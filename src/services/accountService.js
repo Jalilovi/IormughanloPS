@@ -1,0 +1,126 @@
+import { authConfig } from '../auth-config.js';
+import { onStudyWrite, read, setStorageAccount, write } from './storageService.js';
+
+export const accountEnabled = Boolean(authConfig.url && authConfig.publishableKey);
+const listeners = new Set();
+const queueKey = (id) => `sync-outbox:${id}`;
+let client;
+let user = null;
+let state = accountEnabled ? 'loading' : 'guest';
+let generation = 0;
+let flushTimer;
+let flushing = false;
+
+export function accountState() { return { user, state }; }
+export function onAccountChange(listener) { listeners.add(listener); }
+function announce() { listeners.forEach((listener) => listener()); }
+
+async function flush() {
+  if (flushing || !client || !user || state === 'syncing') return;
+  const id = user.id;
+  const key = queueKey(id);
+  const batch = read(key, []);
+  if (!batch.length) return;
+  flushing = true;
+  try {
+    const { error } = await client.from('study_state').upsert(batch.map(({ key, value }) => ({ user_id: id, key, value })));
+    if (error) throw error;
+    const sent = new Set(batch.map((item) => item.token));
+    write(key, read(key, []).filter((item) => !sent.has(item.token)));
+    if (user?.id === id && state === 'offline') { state = 'ready'; announce(); }
+  } catch {
+    if (user?.id === id) { state = 'offline'; announce(); }
+  } finally {
+    flushing = false;
+    if (user && (state !== 'offline' || user.id !== id) && read(queueKey(user.id), []).length) scheduleFlush();
+  }
+}
+
+function scheduleFlush() {
+  clearTimeout(flushTimer);
+  flushTimer = setTimeout(flush, 450);
+}
+
+onStudyWrite((id, key, value) => {
+  const outbox = queueKey(id);
+  write(outbox, [...read(outbox, []).filter((row) => row.key !== key), { key, value, token: crypto.randomUUID() }]);
+  scheduleFlush();
+});
+
+async function restore(session, retry = false) {
+  const next = session?.user ?? null;
+  if (!retry && next?.id && user?.id === next.id) return;
+  const run = ++generation;
+  user = next;
+  setStorageAccount(next?.id ?? null);
+  state = next ? 'syncing' : 'guest';
+  announce();
+  if (!next) return;
+  try {
+    const rows = [];
+    for (let start = 0; ; start += 250) {
+      const { data, error } = await client.from('study_state').select('key,value').eq('user_id', next.id)
+        .order('key').range(start, start + 249);
+      if (error) throw error;
+      if (generation !== run) return;
+      rows.push(...data);
+      if (data.length < 250) break;
+    }
+    const queued = new Set(read(queueKey(next.id), []).map((entry) => entry.key));
+    for (const row of rows) {
+      if (!queued.has(row.key)) write(row.key, row.value, { notify: false });
+    }
+    state = 'ready';
+    scheduleFlush();
+  } catch {
+    if (generation !== run) return;
+    state = 'offline';
+  }
+  announce();
+}
+
+export async function initAccounts() {
+  if (!accountEnabled) return;
+  try {
+    const { createClient } = await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.101.1/+esm');
+    client = createClient(authConfig.url, authConfig.publishableKey, {
+      auth: { flowType: 'pkce', detectSessionInUrl: true },
+    });
+    client.auth.onAuthStateChange((_event, session) => { setTimeout(() => restore(session), 0); });
+    addEventListener('online', async () => {
+      if (state !== 'offline') return scheduleFlush();
+      const { data } = await client.auth.getSession();
+      if (data?.session) restore(data.session, true);
+    });
+  } catch {
+    state = 'unavailable';
+    announce();
+  }
+}
+
+function service() {
+  if (!client) throw new Error('Authentication service unavailable');
+  return client.auth;
+}
+
+export async function signInGoogle() {
+  const redirectTo = location.origin + location.pathname;
+  const { error } = await service().signInWithOAuth({ provider: 'google', options: { redirectTo } });
+  if (error) throw error;
+}
+
+export async function sendEmailCode(email) {
+  const { error } = await service().signInWithOtp({ email });
+  if (error) throw error;
+}
+
+export async function verifyEmailCode(email, token) {
+  const { error } = await service().verifyOtp({ email, token, type: 'email' });
+  if (error) throw error;
+}
+
+export async function signOut() {
+  await flush();
+  const { error } = await service().signOut({ scope: 'local' });
+  if (error) throw error;
+}

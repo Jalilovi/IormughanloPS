@@ -1,697 +1,663 @@
 {
-"items": [
-{
-"id": "medicine",
-"label": {
-"ka": "მედიცინა",
-"en": "Medicine",
-"tr": "Tıp",
-"az": "Tibb",
-"ru": "Медицина"
-},
-"keywords": [
-"medicine",
-"medical",
-"doctor",
-"physician",
-"md",
-"hekim",
-"doktor",
-"tip",
-"saglik",
-"therapy",
-"terapi",
-"hekimlik",
-"tibb",
-"hekim",
-"vrach",
-"врач",
-"медицина",
-"მედიცინა"
-]
-},
-{
-"id": "dentistry",
-"label": {
-"ka": "სტომატოლოგია",
-"en": "Dentistry",
-"tr": "Diş Hekimliği",
-"az": "Stomatologiya",
-"ru": "Стоматология"
-},
-"keywords": [
-"dentistry",
-"dentist",
-"dental",
-"dis",
-"hekimligi",
-"dishekimi",
-"stomatolog",
-"stomatologiya",
-"стоматолог",
-"სტომატოლოგია"
-]
-},
-{
-"id": "pharmacy",
-"label": {
-"ka": "ფარმაცია",
-"en": "Pharmacy",
-"tr": "Eczacılık",
-"az": "Əczaçılıq",
-"ru": "Фармация"
-},
-"keywords": [
-"pharmacy",
-"pharmacist",
-"eczaci",
-"eczacilik",
-"aczaci",
-"фармация",
-"ფარმაცია"
-]
-},
-{
-"id": "nursing",
-"label": {
-"ka": "საექთნო და ჯანდაცვა",
-"en": "Nursing & Health",
-"tr": "Hemşirelik ve Sağlık",
-"az": "Tibb bacılığı və sağlamlıq",
-"ru": "Сестринское дело и здоровье"
-},
-"keywords": [
-"nursing",
-"nurse",
-"health",
-"hemsire",
-"hemsirelik",
-"saglik",
-"sagliq",
-"tibb",
-"bacisi",
-"медсестра",
-"здоровье",
-"საექთნო"
-]
-},
-{
-"id": "veterinary",
-"label": {
-"ka": "ვეტერინარია",
-"en": "Veterinary",
-"tr": "Veterinerlik",
-"az": "Baytarlıq",
-"ru": "Ветеринария"
-},
-"keywords": [
-"veterinary",
-"vet",
-"veteriner",
-"veterinerlik",
-"baytar",
-"ветеринар",
-"ვეტერინარია"
-]
-},
-{
-"id": "computer",
-"label": {
-"ka": "კომპიუტერი და IT",
-"en": "Computer & IT",
-"tr": "Bilgisayar ve Bilişim",
-"az": "Kompüter və İT",
-"ru": "Компьютеры и ИТ"
-},
-"keywords": [
-"computer",
-"computing",
-"cs",
-"it",
-"informatics",
-"software",
-"programming",
-"programmer",
-"coding",
-"pc",
-"ai",
-"artificial",
-"intelligence",
-"data",
-"cyber",
-"bilgisayar",
-"yazilim",
-"bilisim",
-"yapay",
-"zeka",
-"kompuyter",
-"kompyuter",
-"komputer",
-"proqramlasdirma",
-"компьютер",
-"информатика",
-"программирование",
-"ინფორმატიკა",
-"კომპიუტერი"
-]
-},
-{
-"id": "engineering",
-"label": {
-"ka": "ინჟინერია",
-"en": "Engineering",
-"tr": "Mühendislik",
-"az": "Mühəndislik",
-"ru": "Инженерия"
-},
-"keywords": [
-"engineering",
-"engineer",
-"technical",
-"technology",
-"energy",
-"electrical",
-"mechanical",
-"materials",
-"muhendis",
-"muhendislik",
-"mühendis",
-"teknoloji",
-"enerji",
-"elektrik",
-"makine",
-"muhendislik",
-"инженер",
-"техника",
-"технология",
-"ინჟინერია"
-]
-},
-{
-"id": "architecture",
-"label": {
-"ka": "არქიტექტურა და მშენებლობა",
-"en": "Architecture & Construction",
-"tr": "Mimarlık ve İnşaat",
-"az": "Memarlıq və tikinti",
-"ru": "Архитектура и строительство"
-},
-"keywords": [
-"architecture",
-"architect",
-"construction",
-"building",
-"civil",
-"urban",
-"mimar",
-"mimarlik",
-"insaat",
-"memar",
-"memarliq",
-"tikinti",
-"архитектура",
-"строительство",
-"არქიტექტურა"
-]
-},
-{
-"id": "business",
-"label": {
-"ka": "ბიზნესი და ეკონომიკა",
-"en": "Business & Economics",
-"tr": "İşletme ve Ekonomi",
-"az": "Biznes və iqtisadiyyat",
-"ru": "Бизнес и экономика"
-},
-"keywords": [
-"business",
-"management",
-"finance",
-"economics",
-"economy",
-"marketing",
-"accounting",
-"banking",
-"logistics",
-"isletme",
-"ekonomi",
-"yonetim",
-"menajment",
-"finans",
-"muhasebe",
-"lojistik",
-"biznes",
-"iqtisadiyyat",
-"menecment",
-"maliyye",
-"бизнес",
-"экономика",
-"менеджмент",
-"финансы",
-"ბიზნესი",
-"ეკონომიკა"
-]
-},
-{
-"id": "law",
-"label": {
-"ka": "სამართალი",
-"en": "Law",
-"tr": "Hukuk",
-"az": "Hüquq",
-"ru": "Право"
-},
-"keywords": [
-"law",
-"legal",
-"lawyer",
-"jurist",
-"hukuk",
-"avukat",
-"huquq",
-"vekil",
-"право",
-"юрист",
-"юриспруденция",
-"სამართალი",
-"იურისტი"
-]
-},
-{
-"id": "politics",
-"label": {
-"ka": "პოლიტიკა და საერთაშორისო ურთიერთობები",
-"en": "Politics & International Relations",
-"tr": "Siyaset ve Uluslararası İlişkiler",
-"az": "Siyasət və beynəlxalq münasibətlər",
-"ru": "Политика и международные отношения"
-},
-"keywords": [
-"politics",
-"political",
-"international",
-"relations",
-"diplomacy",
-"diplomat",
-"public",
-"administration",
-"siyaset",
-"diplomasi",
-"kamu",
-"yonetimi",
-"siyaset",
-"beynelxalq",
-"politologiya",
-"политика",
-"международные",
-"отношения",
-"дипломатия",
-"პოლიტიკა"
-]
-},
-{
-"id": "social",
-"label": {
-"ka": "სოციალური მეცნიერებები",
-"en": "Social Sciences",
-"tr": "Sosyal Bilimler",
-"az": "Sosial elmlər",
-"ru": "Социальные науки"
-},
-"keywords": [
-"psychology",
-"sociology",
-"social",
-"psikoloji",
-"sosyoloji",
-"psikolog",
-"psixologiya",
-"sosiologiya",
-"sosial",
-"психология",
-"социология",
-"ფსიქოლოგია"
-]
-},
-{
-"id": "education",
-"label": {
-"ka": "განათლება",
-"en": "Education",
-"tr": "Eğitim",
-"az": "Təhsil",
-"ru": "Образование"
-},
-"keywords": [
-"education",
-"teacher",
-"teaching",
-"pedagogy",
-"preschool",
-"egitim",
-"ogretmen",
-"ogretmenlik",
-"pedagoji",
-"tehsil",
-"muellim",
-"образование",
-"педагог",
-"учитель",
-"განათლება"
-]
-},
-{
-"id": "languages",
-"label": {
-"ka": "ენები და ფილოლოგია",
-"en": "Languages & Philology",
-"tr": "Dil ve Filoloji",
-"az": "Dillər və filologiya",
-"ru": "Языки и филология"
-},
-"keywords": [
-"language",
-"languages",
-"philology",
-"linguistics",
-"translation",
-"english",
-"german",
-"russian",
-"georgian",
-"turkish",
-"arabic",
-"dil",
-"filoloji",
-"ceviri",
-"ingilizce",
-"almanca",
-"dil",
-"dillər",
-"filologiya",
-"lingvistika",
-"tercume",
-"язык",
-"языки",
-"филология",
-"перевод",
-"ფილოლოგია"
-]
-},
-{
-"id": "media",
-"label": {
-"ka": "ჟურნალისტიკა და მედია",
-"en": "Journalism & Media",
-"tr": "Gazetecilik ve Medya",
-"az": "Jurnalistika və media",
-"ru": "Журналистика и медиа"
-},
-"keywords": [
-"journalism",
-"journalist",
-"media",
-"communication",
-"gazetecilik",
-"medya",
-"iletisim",
-"jurnalistika",
-"kommunikasiya",
-"журналистика",
-"медиа",
-"коммуникации",
-"ჟურნალისტიკა"
-]
-},
-{
-"id": "arts",
-"label": {
-"ka": "ხელოვნება და დიზაინი",
-"en": "Arts & Design",
-"tr": "Sanat ve Tasarım",
-"az": "İncəsənət və dizayn",
-"ru": "Искусство и дизайн"
-},
-"keywords": [
-"art",
-"arts",
-"design",
-"music",
-"theatre",
-"theater",
-"film",
-"cinema",
-"acting",
-"actor",
-"painting",
-"graphic",
-"fashion",
-"performing",
-"sanat",
-"tasarim",
-"muzik",
-"tiyatro",
-"sinema",
-"oyuncu",
-"incesenet",
-"dizayn",
-"musiqi",
-"teatr",
-"искусство",
-"дизайн",
-"музыка",
-"театр",
-"ხელოვნება",
-"დიზაინი"
-]
-},
-{
-"id": "humanities",
-"label": {
-"ka": "ჰუმანიტარული მეცნიერებები",
-"en": "Humanities",
-"tr": "Beşeri Bilimler",
-"az": "Humanitar elmlər",
-"ru": "Гуманитарные науки"
-},
-"keywords": [
-"humanities",
-"history",
-"philosophy",
-"archaeology",
-"religion",
-"theology",
-"tarih",
-"felsefe",
-"arkeoloji",
-"teoloji",
-"tarix",
-"felsefe",
-"fəlsəfə",
-"история",
-"философия",
-"археология",
-"ისტორია"
-]
-},
-{
-"id": "tourism",
-"label": {
-"ka": "ტურიზმი და სტუმართმოყვარეობა",
-"en": "Tourism & Hospitality",
-"tr": "Turizm ve Otelcilik",
-"az": "Turizm və qonaqpərvərlik",
-"ru": "Туризм и гостеприимство"
-},
-"keywords": [
-"tourism",
-"hotel",
-"hospitality",
-"travel",
-"gastronomy",
-"turizm",
-"otelcilik",
-"seyahat",
-"qonaqperverlik",
-"туризм",
-"гостиничное",
-"ტურიზმი"
-]
-},
-{
-"id": "natural",
-"label": {
-"ka": "საბუნებისმეტყველო მეცნიერებები",
-"en": "Natural Sciences",
-"tr": "Fen Bilimleri",
-"az": "Təbiət elmləri",
-"ru": "Естественные науки"
-},
-"keywords": [
-"science",
-"sciences",
-"biology",
-"chemistry",
-"physics",
-"mathematics",
-"math",
-"geography",
-"ecology",
-"geology",
-"environment",
-"fen",
-"biyoloji",
-"kimya",
-"fizik",
-"matematik",
-"cografya",
-"ekoloji",
-"bioloji",
-"riyaziyyat",
-"fizika",
-"coğrafiya",
-"биология",
-"химия",
-"физика",
-"математика",
-"география",
-"экология"
-]
-},
-{
-"id": "agriculture",
-"label": {
-"ka": "სოფლის მეურნეობა და სურსათი",
-"en": "Agriculture & Food",
-"tr": "Tarım ve Gıda",
-"az": "Kənd təsərrüfatı və ərzaq",
-"ru": "Сельское хозяйство и пищевая промышленность"
-},
-"keywords": [
-"agriculture",
-"agronomy",
-"food",
-"farming",
-"wine",
-"tarim",
-"ziraat",
-"gida",
-"agronomi",
-"aqronomiya",
-"kend",
-"teserrufati",
-"ərzaq",
-"сельское",
-"хозяйство",
-"пищевая"
-]
-},
-{
-"id": "sport",
-"label": {
-"ka": "სპორტი",
-"en": "Sports",
-"tr": "Spor",
-"az": "İdman",
-"ru": "Спорт"
-},
-"keywords": [
-"sport",
-"sports",
-"fitness",
-"coach",
-"spor",
-"antrenor",
-"idman",
-"məşqçi",
-"спорт",
-"тренер"
-]
-},
-{
-"id": "transport",
-"label": {
-"ka": "ტრანსპორტი და თავდაცვა",
-"en": "Transport & Defense",
-"tr": "Ulaşım ve Savunma",
-"az": "Nəqliyyat və müdafiə",
-"ru": "Транспорт и оборона"
-},
-"keywords": [
-"maritime",
-"marine",
-"ship",
-"aviation",
-"aircraft",
-"pilot",
-"navigation",
-"defense",
-"defence",
-"military",
-"security",
-"denizcilik",
-"havacilik",
-"savunma",
-"askeri",
-"deniz",
-"dəniz",
-"aviasiya",
-"müdafiə",
-"морской",
-"авиация",
-"оборона"
-]
-},
-{
-"id": "prep",
-"label": {
-"ka": "ქართული ენის მომზადება",
-"en": "Georgian Language Preparation",
-"tr": "Gürcüce Hazırlık",
-"az": "Gürcü dili hazırlığı",
-"ru": "Подготовка по грузинскому языку"
-},
-"keywords": [
-"preparation",
-"prep",
-"foundation",
-"georgian",
-"language",
-"azerbaijani",
-"armenian",
-"abkhaz",
-"ossetian",
-"hazirlik",
-"gurcuce",
-"azerbaycanca",
-"ermenice",
-"hazirliq",
-"azerbaycan",
-"gurcu",
-"dili",
-"подготовка",
-"грузинский",
-"азербайджанский",
-"армянский",
-"მომზადება"
-]
-},
-{
-"id": "other",
-"label": {
-"ka": "სხვა",
-"en": "Other",
-"tr": "Diğer",
-"az": "Digər",
-"ru": "Другое"
-},
-"keywords": [
-"other",
-"diger",
-"digər",
-"другое",
-"სხვა"
-]
-}
-]
+  "items": [
+    {
+      "id": "medicine",
+      "label": {
+        "ka": "მედიცინა",
+        "en": "Medicine",
+        "tr": "Tıp",
+        "az": "Tibb",
+        "ru": "Медицина"
+      },
+      "keywords": [
+        "medicine",
+        "medical",
+        "doctor",
+        "physician",
+        "md",
+        "hekim",
+        "doktor",
+        "tip",
+        "saglik",
+        "therapy",
+        "terapi",
+        "hekimlik",
+        "tibb",
+        "hekim",
+        "vrach",
+        "врач",
+        "медицина",
+        "მედიცინა"
+      ]
+    },
+    {
+      "id": "dentistry",
+      "label": {
+        "ka": "სტომატოლოგია",
+        "en": "Dentistry",
+        "tr": "Diş Hekimliği",
+        "az": "Stomatologiya",
+        "ru": "Стоматология"
+      },
+      "keywords": [
+        "dentistry",
+        "dentist",
+        "dental",
+        "dis",
+        "hekimligi",
+        "dishekimi",
+        "stomatolog",
+        "stomatologiya",
+        "стоматолог",
+        "სტომატოლოგია"
+      ]
+    },
+    {
+      "id": "pharmacy",
+      "label": {
+        "ka": "ფარმაცია",
+        "en": "Pharmacy",
+        "tr": "Eczacılık",
+        "az": "Əczaçılıq",
+        "ru": "Фармация"
+      },
+      "keywords": [
+        "pharmacy",
+        "pharmacist",
+        "eczaci",
+        "eczacilik",
+        "aczaci",
+        "фармация",
+        "ფარმაცია"
+      ]
+    },
+    {
+      "id": "nursing",
+      "label": {
+        "ka": "საექთნო და ჯანდაცვა",
+        "en": "Nursing & Health",
+        "tr": "Hemşirelik ve Sağlık",
+        "az": "Tibb bacılığı və sağlamlıq",
+        "ru": "Сестринское дело и здоровье"
+      },
+      "keywords": [
+        "nursing",
+        "nurse",
+        "health",
+        "hemsire",
+        "hemsirelik",
+        "saglik",
+        "sagliq",
+        "tibb",
+        "bacisi",
+        "медсестра",
+        "здоровье",
+        "საექთნო"
+      ]
+    },
+    {
+      "id": "veterinary",
+      "label": {
+        "ka": "ვეტერინარია",
+        "en": "Veterinary",
+        "tr": "Veterinerlik",
+        "az": "Baytarlıq",
+        "ru": "Ветеринария"
+      },
+      "keywords": [
+        "veterinary",
+        "vet",
+        "veteriner",
+        "veterinerlik",
+        "baytar",
+        "ветеринар",
+        "ვეტერინარია"
+      ]
+    },
+    {
+      "id": "computer",
+      "label": {
+        "ka": "კომპიუტერი და IT",
+        "en": "Computer & IT",
+        "tr": "Bilgisayar ve Bilişim",
+        "az": "Kompüter və İT",
+        "ru": "Компьютеры и ИТ"
+      },
+      "keywords": [
+        "computer",
+        "computing",
+        "cs",
+        "it",
+        "informatics",
+        "software",
+        "programming",
+        "programmer",
+        "coding",
+        "pc",
+        "ai",
+        "artificial",
+        "intelligence",
+        "data",
+        "cyber",
+        "bilgisayar",
+        "yazilim",
+        "bilisim",
+        "yapay",
+        "zeka",
+        "kompuyter",
+        "kompyuter",
+        "komputer",
+        "proqramlasdirma",
+        "компьютер",
+        "информатика",
+        "программирование",
+        "ინფორმატიკა",
+        "კომპიუტერი"
+      ]
+    },
+    {
+      "id": "engineering",
+      "label": {
+        "ka": "ინჟინერია",
+        "en": "Engineering",
+        "tr": "Mühendislik",
+        "az": "Mühəndislik",
+        "ru": "Инженерия"
+      },
+      "keywords": [
+        "engineering",
+        "engineer",
+        "technical",
+        "technology",
+        "energy",
+        "electrical",
+        "mechanical",
+        "materials",
+        "muhendis",
+        "muhendislik",
+        "mühendis",
+        "teknoloji",
+        "enerji",
+        "elektrik",
+        "makine",
+        "muhendislik",
+        "инженер",
+        "техника",
+        "технология",
+        "ინჟინერია"
+      ]
+    },
+    {
+      "id": "architecture",
+      "label": {
+        "ka": "არქიტექტურა და მშენებლობა",
+        "en": "Architecture & Construction",
+        "tr": "Mimarlık ve İnşaat",
+        "az": "Memarlıq və tikinti",
+        "ru": "Архитектура и строительство"
+      },
+      "keywords": [
+        "architecture",
+        "architect",
+        "construction",
+        "building",
+        "civil",
+        "urban",
+        "mimar",
+        "mimarlik",
+        "insaat",
+        "memar",
+        "memarliq",
+        "tikinti",
+        "архитектура",
+        "строительство",
+        "არქიტექტურა"
+      ]
+    },
+    {
+      "id": "business",
+      "label": {
+        "ka": "ბიზნესი და ეკონომიკა",
+        "en": "Business & Economics",
+        "tr": "İşletme ve Ekonomi",
+        "az": "Biznes və iqtisadiyyat",
+        "ru": "Бизнес и экономика"
+      },
+      "keywords": [
+        "business",
+        "management",
+        "finance",
+        "economics",
+        "economy",
+        "marketing",
+        "accounting",
+        "banking",
+        "logistics",
+        "isletme",
+        "ekonomi",
+        "yonetim",
+        "menajment",
+        "finans",
+        "muhasebe",
+        "lojistik",
+        "biznes",
+        "iqtisadiyyat",
+        "menecment",
+        "maliyye",
+        "бизнес",
+        "экономика",
+        "менеджмент",
+        "финансы",
+        "ბიზნესი",
+        "ეკონომიკა"
+      ]
+    },
+    {
+      "id": "law",
+      "label": {
+        "ka": "სამართალი",
+        "en": "Law",
+        "tr": "Hukuk",
+        "az": "Hüquq",
+        "ru": "Право"
+      },
+      "keywords": [
+        "law",
+        "legal",
+        "lawyer",
+        "jurist",
+        "hukuk",
+        "avukat",
+        "huquq",
+        "vekil",
+        "право",
+        "юрист",
+        "юриспруденция",
+        "სამართალი",
+        "იურისტი"
+      ]
+    },
+    {
+      "id": "politics",
+      "label": {
+        "ka": "პოლიტიკა და საერთაშორისო ურთიერთობები",
+        "en": "Politics & International Relations",
+        "tr": "Siyaset ve Uluslararası İlişkiler",
+        "az": "Siyasət və beynəlxalq münasibətlər",
+        "ru": "Политика и международные отношения"
+      },
+      "keywords": [
+        "politics",
+        "political",
+        "international",
+        "relations",
+        "diplomacy",
+        "diplomat",
+        "public",
+        "administration",
+        "siyaset",
+        "diplomasi",
+        "kamu",
+        "yonetimi",
+        "siyaset",
+        "beynelxalq",
+        "politologiya",
+        "политика",
+        "международные",
+        "отношения",
+        "дипломатия",
+        "პოლიტიკა"
+      ]
+    },
+    {
+      "id": "social",
+      "label": {
+        "ka": "სოციალური მეცნიერებები",
+        "en": "Social Sciences",
+        "tr": "Sosyal Bilimler",
+        "az": "Sosial elmlər",
+        "ru": "Социальные науки"
+      },
+      "keywords": [
+        "psychology",
+        "sociology",
+        "social",
+        "psikoloji",
+        "sosyoloji",
+        "psikolog",
+        "psixologiya",
+        "sosiologiya",
+        "sosial",
+        "психология",
+        "социология",
+        "ფსიქოლოგია"
+      ]
+    },
+    {
+      "id": "education",
+      "label": {
+        "ka": "განათლება",
+        "en": "Education",
+        "tr": "Eğitim",
+        "az": "Təhsil",
+        "ru": "Образование"
+      },
+      "keywords": [
+        "education",
+        "teacher",
+        "teaching",
+        "pedagogy",
+        "preschool",
+        "egitim",
+        "ogretmen",
+        "ogretmenlik",
+        "pedagoji",
+        "tehsil",
+        "muellim",
+        "образование",
+        "педагог",
+        "учитель",
+        "განათლება"
+      ]
+    },
+    {
+      "id": "languages",
+      "label": {
+        "ka": "ენები და ფილოლოგია",
+        "en": "Languages & Philology",
+        "tr": "Dil ve Filoloji",
+        "az": "Dillər və filologiya",
+        "ru": "Языки и филология"
+      },
+      "keywords": [
+        "language",
+        "languages",
+        "philology",
+        "linguistics",
+        "translation",
+        "english",
+        "german",
+        "russian",
+        "georgian",
+        "turkish",
+        "arabic",
+        "dil",
+        "filoloji",
+        "ceviri",
+        "ingilizce",
+        "almanca",
+        "dil",
+        "dillər",
+        "filologiya",
+        "lingvistika",
+        "tercume",
+        "язык",
+        "языки",
+        "филология",
+        "перевод",
+        "ფილოლოგია"
+      ]
+    },
+    {
+      "id": "media",
+      "label": {
+        "ka": "ჟურნალისტიკა და მედია",
+        "en": "Journalism & Media",
+        "tr": "Gazetecilik ve Medya",
+        "az": "Jurnalistika və media",
+        "ru": "Журналистика и медиа"
+      },
+      "keywords": [
+        "journalism",
+        "journalist",
+        "media",
+        "communication",
+        "gazetecilik",
+        "medya",
+        "iletisim",
+        "jurnalistika",
+        "kommunikasiya",
+        "журналистика",
+        "медиа",
+        "коммуникации",
+        "ჟურნალისტიკა"
+      ]
+    },
+    {
+      "id": "arts",
+      "label": {
+        "ka": "ხელოვნება და დიზაინი",
+        "en": "Arts & Design",
+        "tr": "Sanat ve Tasarım",
+        "az": "İncəsənət və dizayn",
+        "ru": "Искусство и дизайн"
+      },
+      "keywords": [
+        "art",
+        "arts",
+        "design",
+        "music",
+        "theatre",
+        "theater",
+        "film",
+        "cinema",
+        "acting",
+        "actor",
+        "painting",
+        "graphic",
+        "fashion",
+        "performing",
+        "sanat",
+        "tasarim",
+        "muzik",
+        "tiyatro",
+        "sinema",
+        "oyuncu",
+        "incesenet",
+        "dizayn",
+        "musiqi",
+        "teatr",
+        "искусство",
+        "дизайн",
+        "музыка",
+        "театр",
+        "ხელოვნება",
+        "დიზაინი"
+      ]
+    },
+    {
+      "id": "humanities",
+      "label": {
+        "ka": "ჰუმანიტარული მეცნიერებები",
+        "en": "Humanities",
+        "tr": "Beşeri Bilimler",
+        "az": "Humanitar elmlər",
+        "ru": "Гуманитарные науки"
+      },
+      "keywords": [
+        "humanities",
+        "history",
+        "philosophy",
+        "archaeology",
+        "religion",
+        "theology",
+        "tarih",
+        "felsefe",
+        "arkeoloji",
+        "teoloji",
+        "tarix",
+        "felsefe",
+        "fəlsəfə",
+        "история",
+        "философия",
+        "археология",
+        "ისტორია"
+      ]
+    },
+    {
+      "id": "tourism",
+      "label": {
+        "ka": "ტურიზმი და სტუმართმოყვარეობა",
+        "en": "Tourism & Hospitality",
+        "tr": "Turizm ve Otelcilik",
+        "az": "Turizm və qonaqpərvərlik",
+        "ru": "Туризм и гостеприимство"
+      },
+      "keywords": [
+        "tourism",
+        "hotel",
+        "hospitality",
+        "travel",
+        "gastronomy",
+        "turizm",
+        "otelcilik",
+        "seyahat",
+        "qonaqperverlik",
+        "туризм",
+        "гостиничное",
+        "ტურიზმი"
+      ]
+    },
+    {
+      "id": "natural",
+      "label": {
+        "ka": "საბუნებისმეტყველო მეცნიერებები",
+        "en": "Natural Sciences",
+        "tr": "Fen Bilimleri",
+        "az": "Təbiət elmləri",
+        "ru": "Естественные науки"
+      },
+      "keywords": [
+        "science",
+        "sciences",
+        "biology",
+        "chemistry",
+        "physics",
+        "mathematics",
+        "math",
+        "geography",
+        "ecology",
+        "geology",
+        "environment",
+        "fen",
+        "biyoloji",
+        "kimya",
+        "fizik",
+        "matematik",
+        "cografya",
+        "ekoloji",
+        "bioloji",
+        "riyaziyyat",
+        "fizika",
+        "coğrafiya",
+        "биология",
+        "химия",
+        "физика",
+        "математика",
+        "география",
+        "экология"
+      ]
+    },
+    {
+      "id": "agriculture",
+      "label": {
+        "ka": "სოფლის მეურნეობა და სურსათი",
+        "en": "Agriculture & Food",
+        "tr": "Tarım ve Gıda",
+        "az": "Kənd təsərrüfatı və ərzaq",
+        "ru": "Сельское хозяйство и пищевая промышленность"
+      },
+      "keywords": [
+        "agriculture",
+        "agronomy",
+        "food",
+        "farming",
+        "wine",
+        "tarim",
+        "ziraat",
+        "gida",
+        "agronomi",
+        "aqronomiya",
+        "kend",
+        "teserrufati",
+        "ərzaq",
+        "сельское",
+        "хозяйство",
+        "пищевая"
+      ]
+    },
+    {
+      "id": "sport",
+      "label": {
+        "ka": "სპორტი",
+        "en": "Sports",
+        "tr": "Spor",
+        "az": "İdman",
+        "ru": "Спорт"
+      },
+      "keywords": [
+        "sport",
+        "sports",
+        "fitness",
+        "coach",
+        "spor",
+        "antrenor",
+        "idman",
+        "məşqçi",
+        "спорт",
+        "тренер"
+      ]
+    },
+    {
+      "id": "transport",
+      "label": {
+        "ka": "ტრანსპორტი და თავდაცვა",
+        "en": "Transport & Defense",
+        "tr": "Ulaşım ve Savunma",
+        "az": "Nəqliyyat və müdafiə",
+        "ru": "Транспорт и оборона"
+      },
+      "keywords": [
+        "maritime",
+        "marine",
+        "ship",
+        "aviation",
+        "aircraft",
+        "pilot",
+        "navigation",
+        "defense",
+        "defence",
+        "military",
+        "security",
+        "denizcilik",
+        "havacilik",
+        "savunma",
+        "askeri",
+        "deniz",
+        "dəniz",
+        "aviasiya",
+        "müdafiə",
+        "морской",
+        "авиация",
+        "оборона"
+      ]
+    },
+    {
+      "id": "other",
+      "label": {
+        "ka": "სხვა",
+        "en": "Other",
+        "tr": "Diğer",
+        "az": "Digər",
+        "ru": "Другое"
+      },
+      "keywords": [
+        "other",
+        "diger",
+        "digər",
+        "другое",
+        "სხვა"
+      ]
+    }
+  ]
 }

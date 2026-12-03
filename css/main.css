@@ -12,6 +12,7 @@ main:focus { outline: none; }
 h1, h2, h3 { margin: 0 0 var(--space-3); line-height: 1.25; color: var(--color-primary); }
 h1 { font-size: var(--text-xl); }
 h2 { font-size: var(--text-lg); }
+.brand-logo { flex: none; width: clamp(1.6rem, 4vw, 2.25rem); height: auto; }
 html[lang="ka"] h1 { font-size: clamp(1.6rem, 1.15rem + 2.1vw, 2.5rem); }
 html[lang="ka"] h2 { font-size: 1.15rem; }
 html[lang="ka"] :is(.site-nav, .practice-nav) a { font-size: .94rem; }
@@ -169,6 +170,11 @@ a.card:hover, .tile:hover { transform: translateY(-3px); border-color: var(--col
 .practice-study .practice-actions { margin-bottom: 0; }
 .practice-study-example { background: var(--color-surface-2); border-radius: var(--radius); padding: var(--space-2) var(--space-3); }
 .practice-current-language { margin-bottom: var(--space-2); }
+.account-panel { display: grid; gap: var(--space-3); max-width: 29rem; height: auto; }
+.account-form { display: grid; gap: var(--space-2); }
+.account-form input { width: 100%; min-height: 44px; padding: var(--space-2); font: inherit; border: 1px solid var(--color-border); border-radius: var(--radius); }
+.program .catalog-badge, .university .catalog-badge { line-height: 1.35; padding: .22rem .48rem; background: var(--color-surface-2); border-color: var(--color-border); color: var(--color-primary); }
+.university-counts, .teacher-meta { margin-bottom: var(--space-2); }
 
 /* ---------- Subjects ---------- */
 .tile { display: block; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius); transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease; }

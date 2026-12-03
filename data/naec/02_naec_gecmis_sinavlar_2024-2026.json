@@ -24,21 +24,21 @@
   },
   "counts": {
     "2024": {
-      "exam_sessions": 35,
-      "official_paper_urls": 35,
-      "official_scoring_key_urls": 27,
+      "exam_sessions": 33,
+      "official_paper_urls": 33,
+      "official_scoring_key_urls": 25,
       "official_listening_audio_urls": 9
     },
     "2025": {
-      "exam_sessions": 30,
-      "official_paper_urls": 30,
-      "official_scoring_key_urls": 23,
+      "exam_sessions": 29,
+      "official_paper_urls": 29,
+      "official_scoring_key_urls": 22,
       "official_listening_audio_urls": 8
     },
     "2026": {
-      "exam_sessions": 29,
-      "official_paper_urls": 26,
-      "official_scoring_key_urls": 30,
+      "exam_sessions": 28,
+      "official_paper_urls": 25,
+      "official_scoring_key_urls": 29,
       "official_listening_audio_urls": 7
     }
   },
@@ -347,38 +347,6 @@
       "paper_asset_id": "naec-2024-asset-83",
       "scoring_asset_ids": [
         "naec-2024-asset-84"
-      ],
-      "listening_audio_asset_ids": [],
-      "writing_rubric_asset_ids": [],
-      "paper_status": "official_link_found",
-      "scoring_status": "official_link_found"
-    },
-    {
-      "id": "naec-2024-general-skills-hy-standard-unlabeled",
-      "year": 2024,
-      "subject_id": "general-skills",
-      "exam_language": "hy",
-      "session": "standard",
-      "variant": null,
-      "paper_asset_id": "naec-2024-asset-85",
-      "scoring_asset_ids": [
-        "naec-2024-asset-86"
-      ],
-      "listening_audio_asset_ids": [],
-      "writing_rubric_asset_ids": [],
-      "paper_status": "official_link_found",
-      "scoring_status": "official_link_found"
-    },
-    {
-      "id": "naec-2024-general-skills-hy-additional-unlabeled",
-      "year": 2024,
-      "subject_id": "general-skills",
-      "exam_language": "hy",
-      "session": "additional",
-      "variant": null,
-      "paper_asset_id": "naec-2024-asset-87",
-      "scoring_asset_ids": [
-        "naec-2024-asset-88"
       ],
       "listening_audio_asset_ids": [],
       "writing_rubric_asset_ids": [],
@@ -871,22 +839,6 @@
       "paper_asset_id": "naec-2025-asset-77",
       "scoring_asset_ids": [
         "naec-2025-asset-79"
-      ],
-      "listening_audio_asset_ids": [],
-      "writing_rubric_asset_ids": [],
-      "paper_status": "official_link_found",
-      "scoring_status": "official_link_found"
-    },
-    {
-      "id": "naec-2025-general-skills-hy-standard-unlabeled",
-      "year": 2025,
-      "subject_id": "general-skills",
-      "exam_language": "hy",
-      "session": "standard",
-      "variant": null,
-      "paper_asset_id": "naec-2025-asset-78",
-      "scoring_asset_ids": [
-        "naec-2025-asset-80"
       ],
       "listening_audio_asset_ids": [],
       "writing_rubric_asset_ids": [],
@@ -1525,22 +1477,6 @@
       "paper_asset_id": "naec-2026-asset-102",
       "scoring_asset_ids": [
         "naec-2026-asset-103"
-      ],
-      "listening_audio_asset_ids": [],
-      "writing_rubric_asset_ids": [],
-      "paper_status": "official_link_found",
-      "scoring_status": "official_link_found"
-    },
-    {
-      "id": "naec-2026-general-skills-hy-standard-unlabeled",
-      "year": 2026,
-      "subject_id": "general-skills",
-      "exam_language": "hy",
-      "session": "standard",
-      "variant": null,
-      "paper_asset_id": "naec-2026-asset-104",
-      "scoring_asset_ids": [
-        "naec-2026-asset-105"
       ],
       "listening_audio_asset_ids": [],
       "writing_rubric_asset_ids": [],
@@ -2187,70 +2123,6 @@
       "asset_type": "scoring_key",
       "label_ka": "ზოგადი უნარების ტესტი აზერბაიჯანულად – სწორი პასუხები",
       "url": "https://naec.ge/uploads/postData/20-24/%E1%83%90%E1%83%91%E1%83%98%E1%83%A2%E1%83%A3%E1%83%A0%E1%83%98%E1%83%94%E1%83%9C%E1%83%A2%E1%83%94%E1%83%91%E1%83%98%202024%20-%20%E1%83%A2%E1%83%94%E1%83%A1%E1%83%A2%E1%83%94%E1%83%91%E1%83%98/%E1%83%A8%E1%83%94%E1%83%A4%E1%83%90%E1%83%A1%E1%83%94%E1%83%91%E1%83%98%E1%83%A1%20%E1%83%A1%E1%83%A5%E1%83%94%E1%83%9B%E1%83%94%E1%83%91%E1%83%98/%E1%83%96%E1%83%9D%E1%83%92%E1%83%90%E1%83%93%E1%83%98%20%E1%83%A3%E1%83%9C%E1%83%90%E1%83%A0%E1%83%94%E1%83%91%E1%83%98/%E1%83%96%E1%83%9D%E1%83%92%E1%83%90%E1%83%93%E1%83%98%20%E1%83%A3%E1%83%9C%E1%83%90%E1%83%A0%E1%83%94%E1%83%91%E1%83%98%E1%83%A1%20%E1%83%A2%E1%83%94%E1%83%A1%E1%83%A2%E1%83%98%20%E1%83%90%E1%83%96%E1%83%94%E1%83%A0%E1%83%91%E1%83%90%E1%83%98%E1%83%AF%E1%83%90%E1%83%9C%E1%83%A3%E1%83%9A%E1%83%90%E1%83%93%20-%20%E1%83%A1%E1%83%AC%E1%83%9D%E1%83%A0%E1%83%98%20%E1%83%9E%E1%83%90%E1%83%A1%E1%83%A3%E1%83%AE%E1%83%94%E1%83%91%E1%83%98.pdf",
-      "mime_type": "application/pdf",
-      "page_count": 1,
-      "source_index_url": "https://edu.aris.ge/news/2024-wlis-ertian-erovnul-gamocdebze-gamoyenebuli-testebi.html",
-      "verification": "pdf_opened",
-      "notes_tr": null
-    },
-    {
-      "id": "naec-2024-asset-85",
-      "year": 2024,
-      "subject_id": "general-skills",
-      "exam_language": "hy",
-      "scope": "standard_session",
-      "variant": null,
-      "asset_type": "exam_paper",
-      "label_ka": "ზოგადი უნარების ტესტი სომხურად",
-      "url": "https://naec.ge/uploads/postData/20-24/%E1%83%90%E1%83%91%E1%83%98%E1%83%A2%E1%83%A3%E1%83%A0%E1%83%98%E1%83%94%E1%83%9C%E1%83%A2%E1%83%94%E1%83%91%E1%83%98%202024%20-%20%E1%83%A2%E1%83%94%E1%83%A1%E1%83%A2%E1%83%94%E1%83%91%E1%83%98/%E1%83%96%E1%83%9D%E1%83%92%E1%83%90%E1%83%93%E1%83%98%20%E1%83%A3%E1%83%9C%E1%83%90%E1%83%A0%E1%83%94%E1%83%91%E1%83%98%E1%83%A1%20%E1%83%A2%E1%83%94%E1%83%A1%E1%83%A2%E1%83%98%20%E1%83%A1%E1%83%9D%E1%83%9B%E1%83%AE%E1%83%A3%E1%83%A0%E1%83%90%E1%83%93.pdf",
-      "mime_type": "application/pdf",
-      "page_count": 99,
-      "source_index_url": "https://edu.aris.ge/news/2024-wlis-ertian-erovnul-gamocdebze-gamoyenebuli-testebi.html",
-      "verification": "pdf_opened",
-      "notes_tr": null
-    },
-    {
-      "id": "naec-2024-asset-86",
-      "year": 2024,
-      "subject_id": "general-skills",
-      "exam_language": "hy",
-      "scope": "standard_session",
-      "variant": null,
-      "asset_type": "scoring_key",
-      "label_ka": "ზოგადი უნარების ტესტი სომხურად – სწორი პასუხები",
-      "url": "https://naec.ge/uploads/postData/20-24/%E1%83%90%E1%83%91%E1%83%98%E1%83%A2%E1%83%A3%E1%83%A0%E1%83%98%E1%83%94%E1%83%9C%E1%83%A2%E1%83%94%E1%83%91%E1%83%98%202024%20-%20%E1%83%A2%E1%83%94%E1%83%A1%E1%83%A2%E1%83%94%E1%83%91%E1%83%98/%E1%83%A8%E1%83%94%E1%83%A4%E1%83%90%E1%83%A1%E1%83%94%E1%83%91%E1%83%98%E1%83%A1%20%E1%83%A1%E1%83%A5%E1%83%94%E1%83%9B%E1%83%94%E1%83%91%E1%83%98/%E1%83%96%E1%83%9D%E1%83%92%E1%83%90%E1%83%93%E1%83%98%20%E1%83%A3%E1%83%9C%E1%83%90%E1%83%A0%E1%83%94%E1%83%91%E1%83%98/%E1%83%96%E1%83%9D%E1%83%92%E1%83%90%E1%83%93%E1%83%98%20%E1%83%A3%E1%83%9C%E1%83%90%E1%83%A0%E1%83%94%E1%83%91%E1%83%98%E1%83%A1%20%E1%83%A2%E1%83%94%E1%83%A1%E1%83%A2%E1%83%98%20%E1%83%A1%E1%83%9D%E1%83%9B%E1%83%AE%E1%83%A3%E1%83%A0%E1%83%90%E1%83%93%20%20-%20%E1%83%A1%E1%83%AC%E1%83%9D%E1%83%A0%E1%83%98%20%E1%83%9E%E1%83%90%E1%83%A1%E1%83%A3%E1%83%AE%E1%83%94%E1%83%91%E1%83%98.pdf",
-      "mime_type": "application/pdf",
-      "page_count": 1,
-      "source_index_url": "https://edu.aris.ge/news/2024-wlis-ertian-erovnul-gamocdebze-gamoyenebuli-testebi.html",
-      "verification": "pdf_opened",
-      "notes_tr": null
-    },
-    {
-      "id": "naec-2024-asset-87",
-      "year": 2024,
-      "subject_id": "general-skills",
-      "exam_language": "hy",
-      "scope": "additional_session",
-      "variant": null,
-      "asset_type": "exam_paper",
-      "label_ka": "ზოგადი უნარების ტესტი სომხურად (დამატებითი სესია)",
-      "url": "https://naec.ge/uploads/postData/20-24/%E1%83%90%E1%83%91%E1%83%98%E1%83%A2%E1%83%A3%E1%83%A0%E1%83%98%E1%83%94%E1%83%9C%E1%83%A2%E1%83%94%E1%83%91%E1%83%98%202024%20-%20%E1%83%A2%E1%83%94%E1%83%A1%E1%83%A2%E1%83%94%E1%83%91%E1%83%98/%E1%83%96%E1%83%9D%E1%83%92%E1%83%90%E1%83%93%E1%83%98%20%E1%83%A3%E1%83%9C%E1%83%90%E1%83%A0%E1%83%94%E1%83%91%E1%83%98%20-%E1%83%A1%E1%83%9D%E1%83%9B%E1%83%AE%E1%83%A3%E1%83%A0%E1%83%98-%E1%83%93%E1%83%90%E1%83%9B%E1%83%90%E1%83%A2%E1%83%94%E1%83%91%E1%83%98%E1%83%97%E1%83%98%20%E1%83%A1%E1%83%94%E1%83%A1%E1%83%98%E1%83%90.pdf",
-      "mime_type": "application/pdf",
-      "page_count": 99,
-      "source_index_url": "https://edu.aris.ge/news/2024-wlis-ertian-erovnul-gamocdebze-gamoyenebuli-testebi.html",
-      "verification": "pdf_opened",
-      "notes_tr": null
-    },
-    {
-      "id": "naec-2024-asset-88",
-      "year": 2024,
-      "subject_id": "general-skills",
-      "exam_language": "hy",
-      "scope": "additional_session",
-      "variant": null,
-      "asset_type": "scoring_key",
-      "label_ka": "ზოგადი უნარების ტესტი სომხურად (დამატებითი სესია) – სწორი პასუხები",
-      "url": "https://naec.ge/uploads/postData/20-24/%E1%83%90%E1%83%91%E1%83%98%E1%83%A2%E1%83%A3%E1%83%A0%E1%83%98%E1%83%94%E1%83%9C%E1%83%A2%E1%83%94%E1%83%91%E1%83%98%202024%20-%20%E1%83%A2%E1%83%94%E1%83%A1%E1%83%A2%E1%83%94%E1%83%91%E1%83%98/%E1%83%A8%E1%83%94%E1%83%A4%E1%83%90%E1%83%A1%E1%83%94%E1%83%91%E1%83%98%E1%83%A1%20%E1%83%A1%E1%83%A5%E1%83%94%E1%83%9B%E1%83%94%E1%83%91%E1%83%98/%E1%83%96%E1%83%9D%E1%83%92%E1%83%90%E1%83%93%E1%83%98%20%E1%83%A3%E1%83%9C%E1%83%90%E1%83%A0%E1%83%94%E1%83%91%E1%83%98/%E1%83%96%E1%83%9D%E1%83%92%E1%83%90%E1%83%93%E1%83%98%20%E1%83%A3%E1%83%9C%E1%83%90%E1%83%A0%E1%83%94%E1%83%91%E1%83%98%E1%83%A1%20%E1%83%A2%E1%83%94%E1%83%A1%E1%83%A2%E1%83%98%20%E1%83%A1%E1%83%9D%E1%83%9B%E1%83%AE%E1%83%A3%E1%83%A0%E1%83%90%E1%83%93%20%28%E1%83%93%E1%83%90%E1%83%9B%E1%83%90%E1%83%A2%E1%83%94%E1%83%91%E1%83%98%E1%83%97%E1%83%98%20%E1%83%A1%E1%83%94%E1%83%A1%E1%83%98%E1%83%90%29%20-%20%E1%83%A1%E1%83%AC%E1%83%9D%E1%83%A0%E1%83%98%20%E1%83%9E%E1%83%90%E1%83%A1%E1%83%A3%E1%83%AE%E1%83%94%E1%83%91%E1%83%98.pdf",
       "mime_type": "application/pdf",
       "page_count": 1,
       "source_index_url": "https://edu.aris.ge/news/2024-wlis-ertian-erovnul-gamocdebze-gamoyenebuli-testebi.html",
@@ -3202,22 +3074,6 @@
       "notes_tr": null
     },
     {
-      "id": "naec-2025-asset-78",
-      "year": 2025,
-      "subject_id": "general-skills",
-      "exam_language": "hy",
-      "scope": "standard_session",
-      "variant": null,
-      "asset_type": "exam_paper",
-      "label_ka": "ზოგადი უნარების ტესტი სომხურად",
-      "url": "https://naec.ge/uploads/postData/20-25/%E1%83%90%E1%83%91%E1%83%98%E1%83%A2%E1%83%A3%E1%83%A0%E1%83%98%E1%83%94%E1%83%9C%E1%83%A2%E1%83%94%E1%83%91%E1%83%98%20-%20%E1%83%92%E1%83%90%E1%83%9B%E1%83%9D%E1%83%A7%E1%83%94%E1%83%9C%E1%83%94%E1%83%91%E1%83%A3%E1%83%9A%E1%83%98%20%E1%83%A2%E1%83%94%E1%83%A1%E1%83%A2%E1%83%94%E1%83%91%E1%83%98%202025/%E1%83%96%E1%83%9D%E1%83%92%E1%83%90%E1%83%93%E1%83%98%20%E1%83%A3%E1%83%9C%E1%83%90%E1%83%A0%E1%83%94%E1%83%91%E1%83%98/%E1%83%96%E1%83%9D%E1%83%92%E1%83%90%E1%83%93%E1%83%98%20%E1%83%A3%E1%83%9C%E1%83%90%E1%83%A0%E1%83%94%E1%83%91%E1%83%98%E1%83%A1%20%E1%83%A2%E1%83%94%E1%83%A1%E1%83%A2%E1%83%98%20%202025%20%E1%83%A1%E1%83%9D%E1%83%9B%E1%83%AE%E1%83%A3%E1%83%A0%E1%83%90%E1%83%93.pdf",
-      "mime_type": "application/pdf",
-      "page_count": 99,
-      "source_index_url": "https://edu.aris.ge/news/2025-wlis-ertian-erovnul-gamocdebze-gamoyenebuli-testebi.html",
-      "verification": "pdf_opened",
-      "notes_tr": null
-    },
-    {
       "id": "naec-2025-asset-79",
       "year": 2025,
       "subject_id": "general-skills",
@@ -3230,22 +3086,6 @@
       "mime_type": "application/pdf",
       "page_count": 1,
       "source_index_url": "https://edu.aris.ge/news/2025-wlis-ertian-erovnul-gamocdebze-gamoyenebuli-testebi.html",
-      "verification": "pdf_opened",
-      "notes_tr": null
-    },
-    {
-      "id": "naec-2025-asset-80",
-      "year": 2025,
-      "subject_id": "general-skills",
-      "exam_language": "hy",
-      "scope": "standard_session",
-      "variant": null,
-      "asset_type": "scoring_key",
-      "label_ka": "ზოგადი უნარების ტესტი სომხურად – შეფასების სქემა",
-      "url": "https://naec.ge/uploads/postData/20-25/%E1%83%90%E1%83%91%E1%83%98%E1%83%A2%E1%83%A3%E1%83%A0%E1%83%98%E1%83%94%E1%83%9C%E1%83%A2%E1%83%94%E1%83%91%E1%83%98%20-%20%E1%83%92%E1%83%90%E1%83%9B%E1%83%9D%E1%83%A7%E1%83%94%E1%83%9C%E1%83%94%E1%83%91%E1%83%A3%E1%83%9A%E1%83%98%20%E1%83%A2%E1%83%94%E1%83%A1%E1%83%A2%E1%83%94%E1%83%91%E1%83%98%202025/%E1%83%96%E1%83%9D%E1%83%92%E1%83%90%E1%83%93%E1%83%98%20%E1%83%A3%E1%83%9C%E1%83%90%E1%83%A0%E1%83%94%E1%83%91%E1%83%98/%E1%83%96%E1%83%9D%E1%83%92%E1%83%90%E1%83%93%E1%83%98%20%E1%83%A3%E1%83%9C%E1%83%90%E1%83%A0%E1%83%94%E1%83%91%E1%83%98%20%E1%83%A1%E1%83%9D%E1%83%9B%E1%83%AE%E1%83%A3%E1%83%A0%E1%83%90%E1%83%93-2025-%E1%83%A8%E1%83%94%E1%83%A4%E1%83%90%E1%83%A1%E1%83%94%E1%83%91%E1%83%98%E1%83%A1%20%E1%83%A1%E1%83%A5%E1%83%94%E1%83%9B%E1%83%90%20%282%29.pdf",
-      "mime_type": "application/pdf",
-      "page_count": 1,
-      "source_index_url": "https://www.aiedu.ge/2025/09/2025.html",
       "verification": "pdf_opened",
       "notes_tr": null
     },
@@ -4507,38 +4347,6 @@
       "asset_type": "scoring_key",
       "label_ka": "ზოგადი უნარები აზერბაიჯანულ ენაზე – შეფასების სქემა",
       "url": "https://www.naec.ge/uploads/postData/2026/%E1%83%90%E1%83%91%E1%83%98%E1%83%A2%E1%83%A3%E1%83%A0%E1%83%98%E1%83%94%E1%83%9C%E1%83%A2%E1%83%94%E1%83%91%E1%83%98%20-%20%E1%83%A8%E1%83%94%E1%83%A4%E1%83%90%E1%83%A1%E1%83%94%E1%83%91%E1%83%98%E1%83%A1%20%E1%83%A1%E1%83%A5%E1%83%94%E1%83%9B%E1%83%94%E1%83%91%E1%83%98/%E1%83%96%E1%83%9D%E1%83%92%E1%83%90%E1%83%93%E1%83%98%20%E1%83%A3%E1%83%9C%E1%83%90%E1%83%A0%E1%83%94%E1%83%91%E1%83%98/%E1%83%96%E1%83%9D%E1%83%92%E1%83%90%E1%83%93%E1%83%98%20%E1%83%A3%E1%83%9C%E1%83%90%E1%83%A0%E1%83%94%E1%83%91%E1%83%98%20%28%E1%83%90%E1%83%96%E1%83%94%E1%83%A0%E1%83%91%E1%83%90%E1%83%98%E1%83%AF%E1%83%90%E1%83%9C%E1%83%A3%E1%83%9A%20%E1%83%94%E1%83%9C%E1%83%90%E1%83%96%E1%83%94%29%20%20%E1%83%A8%E1%83%94%E1%83%A4%E1%83%90%E1%83%A1%E1%83%94%E1%83%91%E1%83%98%E1%83%A1%20%E1%83%A1%E1%83%A5%E1%83%94%E1%83%9B%E1%83%90.pdf",
-      "mime_type": "application/pdf",
-      "page_count": 1,
-      "source_index_url": "https://edu.aris.ge/news/2026-wlis-ertian-erovnul-gamocdebze-gamoyenebuli-testebi.html",
-      "verification": "pdf_opened",
-      "notes_tr": null
-    },
-    {
-      "id": "naec-2026-asset-104",
-      "year": 2026,
-      "subject_id": "general-skills",
-      "exam_language": "hy",
-      "scope": "standard_session",
-      "variant": null,
-      "asset_type": "exam_paper",
-      "label_ka": "ზოგადი უნარების ტესტი სომხურ ენაზე",
-      "url": "https://www.naec.ge/uploads/postData/2026/%E1%83%90%E1%83%91%E1%83%98%E1%83%A2%E1%83%A3%E1%83%A0%E1%83%98%E1%83%94%E1%83%9C%E1%83%A2%E1%83%94%E1%83%91%E1%83%98%20-%20%E1%83%92%E1%83%90%E1%83%9B%E1%83%9D%E1%83%A7%E1%83%94%E1%83%9C%E1%83%94%E1%83%91%E1%83%A3%E1%83%9A%E1%83%98%20%E1%83%A2%E1%83%94%E1%83%A1%E1%83%A2%E1%83%94%E1%83%91%E1%83%98/%E1%83%96%E1%83%9D%E1%83%92%E1%83%90%E1%83%93%E1%83%98%20%E1%83%A3%E1%83%9C%E1%83%90%E1%83%A0%E1%83%94%E1%83%91%E1%83%98/2026-%E1%83%96.%E1%83%A3%E1%83%9C%E1%83%90%E1%83%A0%E1%83%94%E1%83%91%E1%83%98-%E1%83%A1%E1%83%9D%E1%83%9B%E1%83%AE_%E1%83%9B%E1%83%97%E1%83%9A%E1%83%98%E1%83%90%E1%83%9C%E1%83%98%20%282%29.pdf",
-      "mime_type": "application/pdf",
-      "page_count": 99,
-      "source_index_url": "https://edu.aris.ge/news/2026-wlis-ertian-erovnul-gamocdebze-gamoyenebuli-testebi.html",
-      "verification": "pdf_opened",
-      "notes_tr": null
-    },
-    {
-      "id": "naec-2026-asset-105",
-      "year": 2026,
-      "subject_id": "general-skills",
-      "exam_language": "hy",
-      "scope": "standard_session",
-      "variant": null,
-      "asset_type": "scoring_key",
-      "label_ka": "ზოგადი უნარები სომხურ ენაზე – შეფასების სქემა",
-      "url": "https://www.naec.ge/uploads/postData/2026/%E1%83%90%E1%83%91%E1%83%98%E1%83%A2%E1%83%A3%E1%83%A0%E1%83%98%E1%83%94%E1%83%9C%E1%83%A2%E1%83%94%E1%83%91%E1%83%98%20-%20%E1%83%A8%E1%83%94%E1%83%A4%E1%83%90%E1%83%A1%E1%83%94%E1%83%91%E1%83%98%E1%83%A1%20%E1%83%A1%E1%83%A5%E1%83%94%E1%83%9B%E1%83%94%E1%83%91%E1%83%98/%E1%83%96%E1%83%9D%E1%83%92%E1%83%90%E1%83%93%E1%83%98%20%E1%83%A3%E1%83%9C%E1%83%90%E1%83%A0%E1%83%94%E1%83%91%E1%83%98/%E1%83%96%E1%83%9D%E1%83%92%E1%83%90%E1%83%93%E1%83%98%20%E1%83%A3%E1%83%9C%E1%83%90%E1%83%A0%E1%83%94%E1%83%91%E1%83%98%20%28%E1%83%A1%E1%83%9D%E1%83%9B%E1%83%AE%E1%83%A3%E1%83%A0%20%E1%83%94%E1%83%9C%E1%83%90%E1%83%96%E1%83%94%29%20%E1%83%A8%E1%83%94%E1%83%A4%E1%83%90%E1%83%A1%E1%83%94%E1%83%91%E1%83%98%E1%83%A1%20%E1%83%A1%E1%83%A5%E1%83%94%E1%83%9B%E1%83%90.pdf",
       "mime_type": "application/pdf",
       "page_count": 1,
       "source_index_url": "https://edu.aris.ge/news/2026-wlis-ertian-erovnul-gamocdebze-gamoyenebuli-testebi.html",

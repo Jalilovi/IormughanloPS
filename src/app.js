@@ -6,9 +6,11 @@ import { renderHome } from './ui/renderHome.js';
 import { renderPrograms, mountPrograms } from './ui/renderPrograms.js';
 import { renderSubjects, mountSubjects } from './ui/renderSubjects.js';
 import { renderPractice } from './ui/renderPractice.js';
+import { mountAccount, renderAccount } from './ui/renderAccount.js';
+import { accountState, initAccounts, onAccountChange } from './services/accountService.js';
 
-const views = { home: renderHome, programs: renderPrograms, subjects: renderSubjects, practice: renderPractice };
-const mounts = { programs: mountPrograms, subjects: mountSubjects };
+const views = { home: renderHome, programs: renderPrograms, subjects: renderSubjects, practice: renderPractice, account: renderAccount };
+const mounts = { programs: mountPrograms, subjects: mountSubjects, account: mountAccount };
 
 const main = document.getElementById('main');
 const langSelect = document.getElementById('lang-select');
@@ -68,6 +70,7 @@ async function render() {
 
   unmountView?.();
   main.innerHTML = typeof view === 'string' ? view : view.html;
+  main.inert = false;
   const cleanup = typeof view === 'string' ? mounts[page]?.(main, lang) : view.mount?.(main);
   unmountView = typeof cleanup === 'function' ? cleanup : undefined;
   applyChrome({ lang, route: page });
@@ -88,6 +91,19 @@ async function render() {
 function init() {
   setState({ lang: detectLang(), route: currentRoute() });
   subscribe(render);
+  let previousAccount = accountState();
+  onAccountChange(() => {
+    const next = accountState();
+    const changedUser = previousAccount.user?.id !== next.user?.id;
+    if (changedUser) {
+      unmountView?.();
+      unmountView = undefined;
+      main.inert = true;
+    }
+    if (currentRoute() === 'account' || changedUser || previousAccount.state === 'syncing') render();
+    previousAccount = next;
+  });
+  initAccounts();
   initRouter((route) => setState({ route }));
 
   langSelect.addEventListener('change', () => changeLang(langSelect.value));

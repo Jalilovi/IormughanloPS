@@ -1,5 +1,6 @@
 import { pick, t } from '../i18n/i18n.js';
 import { esc } from './dom.js';
+import { read, write } from '../services/storageService.js';
 import { actions, assetLink, detail, externalLink, labelFor, languageName, pathFor, questionContent, subjectName, tx } from './practiceDom.js';
 
 function syllabusSources(sourceIds, data, lang) {
@@ -17,29 +18,33 @@ function evidenceLink(evidence, data, lang) {
   return externalLink(source?.url, label, pages[0]);
 }
 
-function renderTopics(topicRows, data, track, lang, parent = null) {
+function renderTopics(topicRows, data, track, lang, parent = null, selected) {
   const children = topicRows.filter((topic) => topic.parent_topic_id === parent);
   if (!children.length) return '';
   return `<ul class="practice-topics">${children.map((topic) => {
     const title = esc(labelFor(topic, lang));
     const source = evidenceLink(topic.source, data, lang);
     const lesson = pick(data.lessons[topic.id], lang);
+    const key = `topic:${track.id}:${topic.id}`;
+    const childTopics = renderTopics(topicRows, data, track, lang, topic.id, selected);
     return `<li>
-      ${lesson ? `<details class="practice-detail practice-study">
-        <summary>${title}</summary><p>${esc(lesson.explanation)}</p>
-        <div class="practice-study-example"><strong>${tx('studyExample', lang)}</strong><p>${esc(lesson.example)}</p></div>
+      <details id="curriculum-${esc(topic.id)}" class="practice-detail${lesson ? ' practice-study' : ' practice-topic'}"${selected === topic.id || (selected && selected.startsWith(topic.id + '.')) ? ' open' : ''}>
+        <summary>${title}</summary>${lesson ? `<p>${esc(lesson.explanation)}</p>
+        <div class="practice-study-example"><strong>${tx('studyExample', lang)}</strong><p>${esc(lesson.example)}</p></div>` : ''}
         ${actions([data.questionTopics.has(topic.id) ? `<a href="${pathFor(track.id, 'questions', topic.id)}">${tx('practiceTopic', lang)}</a>` : '',
           source])}
-      </details>` : `<strong>${title}</strong>`}
-      ${renderTopics(topicRows, data, track, lang, topic.id)}
+        <label class="practice-option"><input type="checkbox" data-study-topic="${esc(key)}"${read(key) ? ' checked' : ''}>
+          <span>${tx('studied', lang)}</span></label>
+        ${childTopics}
+      </details>
     </li>`;
   }).join('')}</ul>`;
 }
 
-export function curriculaView(data, track, lang, subjectId) {
+export function curriculaView(data, track, lang, subjectId, selectedTopic) {
   const authors = data.reading?.authors ?? [];
   const subjects = subjectId ? [data.subjects.get(subjectId)] : [...data.subjects.values()];
-  return `<div class="practice-list">${subjects.map((subject) => {
+  const html = `<div class="practice-list">${subjects.map((subject) => {
     const format = subject.format ?? {};
     const topicRows = [...data.topics.values()].filter((topic) => topic.subject_id === subject.id);
     return `<details class="card practice-detail"${subjectId ? ' open' : ''}>
@@ -55,7 +60,7 @@ export function curriculaView(data, track, lang, subjectId) {
         ${detail(t('practice.optionCounts', lang), format.single_choice_options ?? format.mcq_option_counts?.join(' / '))}
       </dl>
       ${subject.id === 'foreign-languages' ? `<p>${tx('languagesAvailable', lang)} · ${esc(subject.document_languages_in_catalog.map((code) => languageName(code, lang)).join(', '))}</p>` : ''}
-      ${renderTopics(topicRows, data, track, lang)}
+      ${renderTopics(topicRows, data, track, lang, null, selectedTopic)}
       <details class="practice-detail"><summary>${tx('sources', lang)}</summary>
         ${syllabusSources([subject.curriculum_source_id, ...(subject.historical_curriculum_source_ids ?? [])], data, lang)}
         ${actions((format.sources ?? []).map((evidence) => evidenceLink(evidence, data, lang)))}
@@ -64,6 +69,11 @@ export function curriculaView(data, track, lang, subjectId) {
           return externalLink(source?.url, labelFor(topic, lang), topic.source?.pages?.[0]);
         }))}
       </details>
+      <div class="practice-exam-intro">
+        ${[...data.exams.values()].some((exam) => exam.subject_id === subject.id)
+          ? `<a class="btn" href="${pathFor(track.id, 'exams', subject.id)}">${tx('openExam', lang)}</a>`
+          : `<button class="btn btn-quiet" type="button" disabled>${tx('examUnavailable', lang)}</button>`}
+      </div>
     </details>`;
   }).join('')}</div>
   ${authors.length && (!subjectId || ['literature', 'georgian-language-literature'].includes(subjectId)) ? `<details class="card practice-detail practice-block"><summary>${tx('reading', lang)}</summary>
@@ -75,6 +85,18 @@ export function curriculaView(data, track, lang, subjectId) {
       ${actions((author.sources ?? []).map((evidence) => evidenceLink(evidence, data, lang)))}
     </li>`).join('')}</ul>
   </details>` : ''}`;
+  return { html, mount(root) {
+    const controller = new AbortController();
+    root.addEventListener('change', (event) => {
+      const input = event.target;
+      if (input.matches('[data-study-topic]')) write(input.dataset.studyTopic, input.checked);
+    }, { signal: controller.signal });
+    const selected = selectedTopic && document.getElementById(`curriculum-${selectedTopic}`);
+    if (selected) requestAnimationFrame(() => {
+      if (selected.isConnected) { selected.scrollIntoView({ block: 'start' }); selected.querySelector('summary')?.focus({ preventScroll: true }); }
+    });
+    return () => controller.abort();
+  } };
 }
 
 function statDetail(row, lang) {

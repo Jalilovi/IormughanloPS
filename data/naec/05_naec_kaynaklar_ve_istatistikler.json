@@ -350,15 +350,6 @@
     },
     {
       "subject_id": "general-skills",
-      "reported_language": "hy",
-      "date": "2026-07-17",
-      "sessions": [
-        1
-      ],
-      "source_id": "naec-2026-schedule"
-    },
-    {
-      "subject_id": "general-skills",
       "reported_language": "az",
       "date": "2026-07-17",
       "sessions": [
@@ -408,7 +399,7 @@
       "year": 2024,
       "publisher": "NAEC",
       "url": "https://naec.ge/uploads/postData/20-24/%E1%83%A1%E1%83%A2%E1%83%90%E1%83%A2%E1%83%98%E1%83%A1%E1%83%A2%E1%83%98%E1%83%99%E1%83%A3%E1%83%A0%E1%83%98%20%E1%83%90%E1%83%9C%E1%83%90%E1%83%9A%E1%83%98%E1%83%96%E1%83%98/exams_report_2024%20%282%29.html",
-      "subject_language_count": 17,
+      "subject_language_count": 16,
       "subjects": [
         {
           "subject_id": "georgian-language-literature",
@@ -484,41 +475,6 @@
               "mean_raw_score": 41.4,
               "mean_score_as_pct_of_max": 69,
               "highest_observed_score": 57,
-              "candidates_with_highest_observed_score": 1,
-              "variant_passing_raw_score": null
-            }
-          ]
-        },
-        {
-          "subject_id": "general-skills",
-          "exam_language": "hy",
-          "naec_heading_ka": "ზოგადი უნარები (სომხურ ენაზე)",
-          "stated_exam_max_score": 80,
-          "equalised_competency_threshold": {
-            "operator": ">",
-            "value": 24
-          },
-          "passed_pct": 79.78,
-          "variants": [
-            {
-              "variant": "I",
-              "candidate_count": 627,
-              "passed_count": 500,
-              "passed_pct": 79.74,
-              "mean_raw_score": 38.95,
-              "mean_score_as_pct_of_max": 48.69,
-              "highest_observed_score": 74,
-              "candidates_with_highest_observed_score": 1,
-              "variant_passing_raw_score": null
-            },
-            {
-              "variant": "II",
-              "candidate_count": 1,
-              "passed_count": 1,
-              "passed_pct": 100,
-              "mean_raw_score": 41,
-              "mean_score_as_pct_of_max": 51.25,
-              "highest_observed_score": 41,
               "candidates_with_highest_observed_score": 1,
               "variant_passing_raw_score": null
             }
@@ -1022,7 +978,7 @@
       "year": 2025,
       "publisher": "NAEC",
       "url": "https://naec.ge/uploads/postData/20-25/%E1%83%A1%E1%83%A2%E1%83%90%E1%83%A2%E1%83%98%E1%83%A1%E1%83%A2%E1%83%98%E1%83%99%E1%83%A3%E1%83%A0%E1%83%98%20%E1%83%90%E1%83%9C%E1%83%90%E1%83%9A%E1%83%98%E1%83%96%E1%83%98%20-%202025.html",
-      "subject_language_count": 17,
+      "subject_language_count": 16,
       "subjects": [
         {
           "subject_id": "georgian-language-literature",
@@ -1089,30 +1045,6 @@
               "highest_observed_score": 50,
               "candidates_with_highest_observed_score": 1,
               "variant_passing_raw_score": 16
-            }
-          ]
-        },
-        {
-          "subject_id": "general-skills",
-          "exam_language": "hy",
-          "naec_heading_ka": "ზოგადი უნარები (სომხურ ენაზე)",
-          "stated_exam_max_score": 80,
-          "equalised_competency_threshold": {
-            "operator": ">",
-            "value": 24
-          },
-          "passed_pct": 84.97,
-          "variants": [
-            {
-              "variant": "I",
-              "candidate_count": 612,
-              "passed_count": 520,
-              "passed_pct": 84.97,
-              "mean_raw_score": 38.61,
-              "mean_score_as_pct_of_max": 48.27,
-              "highest_observed_score": 71,
-              "candidates_with_highest_observed_score": 1,
-              "variant_passing_raw_score": 25
             }
           ]
         },
@@ -1581,7 +1513,7 @@
       "year": 2026,
       "publisher": "NAEC",
       "url": "https://naec.ge/uploads/postData/2026/%E1%83%90%E1%83%91%E1%83%98%E1%83%A2%E1%83%A3%E1%83%A0%E1%83%98%E1%83%94%E1%83%9C%E1%83%A2%E1%83%94%E1%83%91%E1%83%98%20-%20%E1%83%A8%E1%83%94%E1%83%93%E1%83%94%E1%83%92%E1%83%94%E1%83%91%E1%83%98/Final_Report.html",
-      "subject_language_count": 17,
+      "subject_language_count": 16,
       "subjects": [
         {
           "subject_id": "georgian-language-literature",
@@ -1648,30 +1580,6 @@
               "highest_observed_score": 48,
               "candidates_with_highest_observed_score": 1,
               "variant_passing_raw_score": 16
-            }
-          ]
-        },
-        {
-          "subject_id": "general-skills",
-          "exam_language": "hy",
-          "naec_heading_ka": "ზოგადი უნარები (სომხურ ენაზე)",
-          "stated_exam_max_score": 80,
-          "equalised_competency_threshold": {
-            "operator": ">",
-            "value": 24
-          },
-          "passed_pct": 77.55,
-          "variants": [
-            {
-              "variant": "I",
-              "candidate_count": 637,
-              "passed_count": 494,
-              "passed_pct": 77.55,
-              "mean_raw_score": 36.79,
-              "mean_score_as_pct_of_max": 45.99,
-              "highest_observed_score": 71,
-              "candidates_with_highest_observed_score": 3,
-              "variant_passing_raw_score": 25
             }
           ]
         },

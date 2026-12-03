@@ -4,14 +4,17 @@ import { getPracticeData, practiceCatalog } from '../services/practiceData.js';
 import { examAssetLinks, mountPaper, paperPanel, quizView, sheetView } from './practiceAttempt.js';
 import { actions, externalLink, filteredList, labelFor, languageName, optionField, pathFor, subjectName, tx } from './practiceDom.js';
 import { curriculaView, originalQuestion, referencedQuestion, resourcesView } from './practiceLibrary.js';
+import { azerbaijaniResources, teacherCatalog, teacherQuiz, teacherStatistics } from './teacherLibrary.js';
 
-const sections = ['quizzes', 'exams', 'questions', 'curricula', 'resources'];
+const sections = ['quizzes', 'exams', 'questions', 'curricula', 'resources', 'teachers'];
 const datasets = {
   quizzes: ['curriculum', 'quizzes', 'archive', 'bank', 'translations'],
   exams: ['curriculum', 'archive'],
   questions: ['curriculum', 'archive', 'bank', 'translations'],
-  curricula: ['curriculum', 'lessons', 'bank'],
-  resources: ['curriculum', 'resources'],
+  curricula: ['curriculum', 'lessons', 'bank', 'archive'],
+  resources: ['curriculum', 'resources', 'teacherStats', 'azResources'],
+  teachers: ['curriculum', 'teacherCatalog'],
+  'teacher-quiz': ['curriculum', 'teacherCatalog'],
   quiz: ['curriculum', 'quizzes', 'bank', 'archive', 'translations'],
   exam: ['curriculum', 'archive', 'quizzes'],
   sheet: ['curriculum', 'archive', 'bank'],
@@ -64,11 +67,12 @@ function examMeta(exam, lang) {
   return `<p class="meta">${esc(items.filter(Boolean).join(' · '))}</p>`;
 }
 
-function archiveView(track, data, lang) {
+function archiveView(track, data, lang, selectedSubject) {
   const exams = [...data.exams.values()].sort((a, b) => b.year - a.year);
   const listing = filteredList({
     controls: yearField(exams, lang) + subjectField(exams, data, lang) + languageField(exams, lang),
     items: exams, matches: filterRow, lang,
+    initial: { subject: selectedSubject },
     render: (exam) => `<li class="card">
       <h2>${linkTo(track, 'exam', exam.id, esc(examTitle(exam, data, lang)))}</h2>
       ${examMeta(exam, lang)}
@@ -135,10 +139,10 @@ function bankView(track, data, lang, selectedTopic) {
 }
 
 export async function renderPractice(lang, segments) {
-  const [trackId, section, encodedId] = segments;
+  const [trackId, section, encodedId, encodedTopic] = segments;
   const title = (key) => t(`practice.${key}`, lang);
   if (!segments.length) {
-    const descriptions = ['catalogQuizzes', 'catalogExams', 'catalogQuestions', 'catalogCurricula', 'catalogResources'];
+    const descriptions = ['catalogQuizzes', 'catalogExams', 'catalogQuestions', 'catalogCurricula', 'catalogResources', 'catalogTeachers'];
     return page(title('catalog'), lang, `<div class="practice-list">
       ${practiceCatalog.map((track) => `<section class="card">
         <h2>${esc(track.name)}</h2><p>${tx(track.description, lang)}</p>
@@ -149,19 +153,32 @@ export async function renderPractice(lang, segments) {
   }
   const track = practiceCatalog.find((row) => row.id === trackId);
   const missing = () => page(title('catalog'), lang, `<p class="notice">${tx('notFound', lang)}</p>`, track);
-  if (!track || segments.length > 3 || (section && !Object.hasOwn(datasets, section))) return missing();
+  if (!track || segments.length > 4 || (encodedTopic && section !== 'curricula') || (section && !Object.hasOwn(datasets, section))) return missing();
   const selected = section || 'quizzes';
   let id;
-  try { id = encodedId && decodeURIComponent(encodedId); } catch { return missing(); }
+  let topic;
+  try { id = encodedId && decodeURIComponent(encodedId); topic = encodedTopic && decodeURIComponent(encodedTopic); } catch { return missing(); }
   try {
     const data = await getPracticeData(track, datasets[selected]);
     switch (selected) {
       case 'quizzes': return page(title('quizzes'), lang, quizCatalogView(track, data, lang), track, selected);
-      case 'exams': return page(title('exams'), lang, archiveView(track, data, lang), track, selected);
+      case 'exams': return id && !data.subjects.has(id) ? missing() : page(title('exams'), lang, archiveView(track, data, lang, id), track, selected);
       case 'questions': return id && !data.topics.has(id) ? missing() : page(title('questions'), lang, bankView(track, data, lang, id), track, selected);
-      case 'curricula': return id && !data.subjects.has(id) ? missing() : page(id ? subjectName(data, id, lang) : title('curricula'),
-        lang, curriculaView(data, track, lang, id), track, selected);
-      case 'resources': return page(title('resources'), lang, resourcesView(data, lang, languageName), track, selected);
+      case 'curricula': return (id && !data.subjects.has(id)) || (topic && data.topics.get(topic)?.subject_id !== id)
+        ? missing() : page(id ? subjectName(data, id, lang) : title('curricula'), lang, curriculaView(data, track, lang, id, topic), track, selected);
+      case 'resources': return page(title('resources'), lang,
+        actions([
+          `<a href="#/practice/${track.id}/resources/az">${tx('azResources', lang)}</a>`,
+          `<a href="#/practice/${track.id}/resources/teachers">${tx('teacherStats', lang)}</a>`,
+        ]) + (id === 'az' ? azerbaijaniResources(data, lang) : id === 'teachers' ? teacherStatistics(data, lang)
+          : azerbaijaniResources(data, lang) + teacherStatistics(data, lang) + resourcesView(data, lang, languageName)), track, selected);
+      case 'teachers': return page(title('teachers'), lang, teacherCatalog(track, data, lang), track, selected);
+      case 'teacher-quiz': {
+        const record = data.teacherExams.find((exam) => exam.id === id);
+        if (!record?.answers?.length) return missing();
+        const item = teacherQuiz(record, track, data, lang);
+        return page(item.title, lang, item.view, track, 'teachers');
+      }
       case 'quiz': {
         const quiz = data.quizzes.get(id) ?? data.pdfQuizzes.get(id);
         if (!quiz) return missing();

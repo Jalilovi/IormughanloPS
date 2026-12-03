@@ -1,18 +1,13 @@
 import { read, write } from '../services/storageService.js';
 import { t } from '../i18n/i18n.js';
 import { esc } from './dom.js';
-import { actions, assetLink, questionContent, safeExternalUrl, tx } from './practiceDom.js';
-
-const memory = new Map();
+import { actions, assetLink, labelFor, questionContent, safeExternalUrl, subjectName, tx } from './practiceDom.js';
 
 function attemptStorage(track, kind, id) {
   const key = `practice:${track}:${kind}:${id}`;
   return {
-    load: () => memory.has(key) ? memory.get(key) : read(key),
-    save(value) {
-      memory.set(key, value);
-      return write(key, value);
-    },
+    load: () => read(key),
+    save: (value) => write(key, value),
   };
 }
 
@@ -55,11 +50,15 @@ function quizQuestion(q, index, attempt, lang) {
   </fieldset>`;
 }
 
-function quizResults(ordered, attempt, maximum, lang) {
-  const score = ordered.reduce((total, q) => {
+function calculateScore(ordered, attempt) {
+  return ordered.reduce((total, q) => {
     const correct = q.options ? q.correct_option_id : q.correct_option_position;
     return total + (isFullCredit(q) || attempt.answers[q.id] === String(correct) ? (q.score_points ?? 0) : 0);
   }, 0);
+}
+
+function quizResults(ordered, attempt, maximum, lang) {
+  const score = calculateScore(ordered, attempt);
   const review = ordered.map((q, index) => {
     const answer = attempt.answers[q.id];
     const correct = q.options?.find((o) => o.id === q.correct_option_id)?.text
@@ -156,13 +155,21 @@ export function quizView(quiz, track, data, lang) {
       const save = () => { saveError.hidden = storage.save(attempt); };
       function shutdown() { clearInterval(interval); }
       function finish(focusResult) {
+        if (attempt.completed) return;
         attempt.completed = true;
+        attempt.id ??= crypto.randomUUID();
+        const title = quiz.labels ? labelFor(quiz, lang) : [subjectName(data, quiz.subject_id, lang), quiz.year].filter(Boolean).join(' · ');
+        write(`quiz-history:${attempt.id}`, {
+          track: track.id, quiz: quiz.id, title, at: new Date().toISOString(),
+          score: calculateScore(questions, attempt), total: maximum,
+        });
         save();
         draw();
         if (focusResult) content.querySelector('#quiz-result')?.focus();
       }
       function start() {
         attempt = {
+          id: crypto.randomUUID(),
           order: shuffle(questions.map((q) => q.id), quiz.shuffle_questions),
           options: Object.fromEntries(questions.map((q) => [q.id, shuffle((q.options ?? []).map((o) => o.id), quiz.shuffle_options)])),
           answers: {},
