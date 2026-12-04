@@ -9,8 +9,9 @@ import { renderPractice } from './ui/renderPractice.js';
 import { mountAccount, renderAccount } from './ui/renderAccount.js';
 import { accountEnabled, accountState, initAccounts, onAccountChange } from './services/accountService.js';
 import { mountSavedButtons } from './ui/savedItems.js';
+import { renderAdmin } from './ui/renderAdmin.js';
 
-const views = { home: renderHome, programs: renderPrograms, subjects: renderSubjects, practice: renderPractice, account: renderAccount };
+const views = { home: renderHome, programs: renderPrograms, subjects: renderSubjects, practice: renderPractice, account: renderAccount, admin: renderAdmin };
 const mounts = { programs: mountPrograms, account: mountAccount };
 
 const main = document.getElementById('main');
@@ -25,8 +26,13 @@ let lastRoute = null;
 let lastLang = null;
 let unmountView;
 let viewAnimation;
+let introAnimations = [];
 
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const fadeIn = [{ opacity: 0, transform: 'translateY(4px)' }, { opacity: 1, transform: 'translateY(0)' }];
+reducedMotion.addEventListener('change', () => {
+  if (reducedMotion.matches) main.getAnimations({ subtree: true }).forEach((animation) => animation.cancel());
+});
 
 function detectLang() {
   const saved = read('lang', null);
@@ -70,6 +76,11 @@ async function render() {
   const id = ++renderId; // ignore outdated renders if the user clicks fast
   const { lang, route } = getState();
   const [page, ...segments] = route.split('/');
+  viewAnimation?.cancel();
+  if (lastRoute !== null && lastRoute !== route) {
+    introAnimations.forEach((animation) => animation.cancel());
+    introAnimations = [];
+  }
   await loadLocale(lang);
   if (id !== renderId) return;
   // The home content is static for a language. Auth only changes its header.
@@ -80,6 +91,14 @@ async function render() {
   }
   const view = await views[page](lang, segments);
   if (id !== renderId) return;
+  const first = lastRoute === null;
+  const navigated = !first && lastRoute !== route;
+  if (navigated && !reducedMotion.matches && !main.inert) {
+    viewAnimation = main.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 85, fill: 'forwards' });
+    await viewAnimation.finished.catch(() => {});
+    if (id !== renderId) return;
+    viewAnimation.cancel();
+  }
 
   unmountView?.();
   main.innerHTML = typeof view === 'string' ? view : view.html;
@@ -88,11 +107,15 @@ async function render() {
   unmountView = typeof cleanup === 'function' ? cleanup : undefined;
   applyChrome({ lang, route: page });
 
-  if (lastRoute !== null && lastRoute !== route) {
-    viewAnimation?.cancel();
-    if (!reducedMotion.matches) {
-      viewAnimation = main.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 280, easing: 'ease-out' });
+  if (!reducedMotion.matches) {
+    if (first) {
+      const intro = page === 'home' ? [...main.querySelectorAll('.hero h1, .hero p, .hero .btn, .hero-cards li')] : [main];
+      introAnimations = intro.map((node, index) => node.animate(fadeIn, { delay: index * 26, duration: 175, easing: 'ease-out', fill: 'backwards' }));
+    } else if (navigated) {
+      viewAnimation = main.animate(fadeIn, { duration: 145, easing: 'ease-out' });
     }
+  }
+  if (navigated) {
     window.scrollTo(0, 0);
     main.focus({ preventScroll: true });
     setNavOpen(false);
@@ -126,7 +149,7 @@ function init() {
     previousPreference = preference;
     if ((changedUser || preferenceChanged) && MENU_LANGS.includes(preference) && preference !== getState().lang) changeLang(preference);
     else if (changedUser && !next.user && detectLang() !== getState().lang) changeLang(detectLang());
-    else if (currentRoute() === 'account' || changedUser || restored) render();
+    else if (currentRoute() === 'account' || currentRoute() === 'admin' || changedUser || restored) render();
   });
   initAccounts();
   initRouter((route) => setState({ route }));

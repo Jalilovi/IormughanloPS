@@ -36,6 +36,22 @@ Misafir kayıtları bu tarayıcıda kalır. Giriş yaptıktan sonraki denemeler,
 
 Kurulum kaynakları [Google giriş](https://supabase.com/docs/guides/auth/social-login/auth-google), [e-posta kodu](https://supabase.com/docs/guides/auth/auth-email-passwordless) ve [satır düzeyinde erişim](https://supabase.com/docs/guides/database/postgres/row-level-security).
 
+## İçerik yönetimi
+
+Yeni bir Supabase projesinde [yönetim şemasını](supabase/content-admin.sql) SQL Editor üzerinden kurun. Yönetici olarak seçilen kişi önce IPS’de Google ile giriş yapmalı. Ardından aşağıdaki sorguda yer tutucuyu onaylanan e-posta adresiyle değiştirin. Sorgu yalnızca Supabase’in e-posta adresini doğruladığı hesabı ekler. Atama sonucunda bir kullanıcı kaydı dönmelidir.
+
+```sql
+insert into private.ips_admin_users (user_id, verified_email)
+select id, lower(email) from auth.users
+where lower(email) = lower('<onaylanan e-posta>')
+  and email_confirmed_at is not null
+  and deleted_at is null
+on conflict (user_id) do update set verified_email = excluded.verified_email
+returning user_id;
+```
+
+Yöneticiler `#/admin` sayfasında içerik dosyalarını düzenleyebilir. Taslaklar yöneticiye görünür. Yayımlanan sürümler, ziyaretçinin bir sonraki sayfa yüklemesinde kullanılır. Sayfa, Supabase’e ulaşılamazsa GitHub Pages’teki içeriği kullanır.
+
 ## Notlar
 - Misafir ilerlemesi yalnızca kullanılan tarayıcıda tutulur.
 - Rusça kodda hazır, menüde gizli (src/i18n/i18n.js içinde MENU_LANGS).

@@ -1,4 +1,4 @@
-import { read, write } from '../services/storageService.js';
+import { read, studyKeys, write } from '../services/storageService.js';
 import { t } from '../i18n/i18n.js';
 import { esc } from './dom.js';
 import { actions, assetLink, labelFor, questionContent, subjectName, tx } from './practiceDom.js';
@@ -58,6 +58,11 @@ function calculateScore(ordered, attempt) {
   }, 0);
 }
 
+function correctCount(ordered, attempt) {
+  return ordered.filter((q) => !isFullCredit(q) &&
+    attempt.answers[q.id] === String(q.options ? q.correct_option_id : q.correct_option_position)).length;
+}
+
 function quizResults(ordered, attempt, maximum, lang) {
   const score = calculateScore(ordered, attempt);
   const review = ordered.map((q, index) => {
@@ -91,17 +96,22 @@ export function examAssetLinks(exam, data, lang) {
 export function quizView(quiz, track, data, lang) {
   const pdf = Boolean(quiz.usable_question_ids);
   const questions = quizQuestions(quiz, data);
-  const playable = questions.filter((q) => !isFullCredit(q));
   const maximum = questions.reduce((total, q) => total + (q.score_points ?? 0), 0);
   const duration = quiz.time_limit_seconds;
   const storage = attemptStorage(track.id, 'quiz', quiz.id);
-  const hasGeorgian = !pdf && questions.some((q) => data.translations[q.id]?.ka?.prompt);
+  const title = quiz.labels ? labelFor(quiz, lang) : [subjectName(data, quiz.subject_id, lang), quiz.year].filter(Boolean).join(' · ');
+  const seenPrefix = `practice:${track.id}:seen:`;
+  const seenKey = seenPrefix + quiz.id;
+  const languages = pdf ? [] : ['az', 'ka', 'tr', 'en'].filter((code) => questions.some((q) => data.translations[q.id]?.[code]?.prompt));
+  const modeButtons = pdf ? `<button class="btn" type="button" data-quiz-start="full">${tx('quizStart', lang)}</button>` :
+    `<div class="tile-actions"><button class="btn" type="button" data-quiz-start="short">${tx('shortQuiz', lang, { n: Math.min(10, questions.length) })}</button>
+    <button class="btn btn-quiet" type="button" data-quiz-start="full">${tx('fullQuiz', lang, { n: questions.length })}</button></div>`;
   const body = `${pdf ? `<p>${tx('pdfInstructions', lang)}</p>` : ''}
   <p class="meta">${tx('questionsCount', lang, { n: questions.length })} · ${tx('points', lang)} ${maximum}
     ${duration ? ` · ${tx('minutes', lang)} ${Math.ceil(duration / 60)}` : ''}</p>
-  ${hasGeorgian ? `<label class="field practice-current-language"><span>${tx('displayLanguage', lang)}</span>
+  ${languages.length ? `<label class="field practice-current-language"><span>${tx('displayLanguage', lang)}</span>
     <select data-quiz-language><option value="original">${tx('useOriginal', lang)}</option>
-    <option value="ka"${lang === 'ka' ? ' selected' : ''}>${tx('translation', lang)}</option></select></label>` : ''}
+    ${languages.map((code) => `<option value="${code}"${lang === code ? ' selected' : ''}>${tx(`languages.${code}`, lang)}</option>`).join('')}</select></label>` : ''}
   <p class="notice notice--error" data-save-error role="status" hidden>${tx('storageUnavailable', lang)}</p>
   <div data-quiz-content></div>`;
   const documents = [{ key: 'examPaper', asset: data.assets.get(quiz.paper_asset_id) }];
@@ -118,59 +128,87 @@ export function quizView(quiz, track, data, lang) {
       const byId = new Map(questions.map((q) => [q.id, q]));
       let attempt = storage.load();
       let interval;
-      // A newly published quiz definition starts a new attempt if its question or option IDs changed.
-      if (attempt && (attempt.order?.length !== questions.length || !attempt.order.every((id) => {
+      // Older attempts keep their original size when the question bank grows.
+      if (!pdf && attempt && !attempt.mode && Array.isArray(attempt.order)) {
+        for (const id of attempt.order) {
+          if (!byId.has(id) && data.questions.has(id)) byId.set(id, data.questions.get(id));
+        }
+      }
+      if (attempt && (!Array.isArray(attempt.order) || !attempt.order.length || new Set(attempt.order).size !== attempt.order.length || !attempt.order.every((id) => {
         const q = byId.get(id);
         const options = attempt.options?.[id] ?? [];
         return q && options.length === (q.options?.length ?? 0) && options.every((option) => q.options.some((o) => o.id === option));
       }))) attempt = null;
 
-      const save = () => { saveError.hidden = storage.save(attempt); };
+      const save = () => {
+        attempt.updatedAt = new Date().toISOString();
+        attempt.title = title;
+        saveError.hidden = storage.save(attempt);
+      };
+      const selectedQuestions = () => attempt.order.map((id) => byId.get(id));
       function shutdown() { clearInterval(interval); }
       function finish(focusResult) {
         if (attempt.completed) return;
         attempt.completed = true;
         attempt.id ??= crypto.randomUUID();
-        const title = quiz.labels ? labelFor(quiz, lang) : [subjectName(data, quiz.subject_id, lang), quiz.year].filter(Boolean).join(' · ');
+        const selected = selectedQuestions();
         write(`quiz-history:${attempt.id}`, {
           track: track.id, quiz: quiz.id, title, at: new Date().toISOString(),
-          score: calculateScore(questions, attempt), total: maximum,
+          score: calculateScore(selected, attempt), total: selected.reduce((n, q) => n + (q.score_points ?? 0), 0),
+          correct: correctCount(selected, attempt), questionCount: selected.filter((q) => !isFullCredit(q)).length,
         });
         save();
         draw();
         if (focusResult) content.querySelector('#quiz-result')?.focus();
       }
-      function start() {
+      function start(mode) {
+        const ids = shuffle(questions.map((q) => q.id), quiz.shuffle_questions);
+        const seen = new Set(mode === 'short' ? studyKeys(seenPrefix).flatMap((key) => {
+          const row = read(key, []);
+          return Array.isArray(row) ? row : [];
+        }) : []);
+        const order = mode === 'short' ? [...ids.filter((id) => !seen.has(id)), ...ids.filter((id) => seen.has(id))].slice(0, 10) : ids;
         attempt = {
           id: crypto.randomUUID(),
-          order: shuffle(questions.map((q) => q.id), quiz.shuffle_questions),
-          options: Object.fromEntries(questions.map((q) => [q.id, shuffle((q.options ?? []).map((o) => o.id), quiz.shuffle_options)])),
+          mode,
+          order,
+          options: Object.fromEntries(order.map((id) => [id, shuffle((byId.get(id).options ?? []).map((o) => o.id), quiz.shuffle_options)])),
           answers: {},
-          deadline: duration ? Date.now() + duration * 1000 : null,
+          deadline: duration && mode === 'full' ? Date.now() + duration * 1000 : null,
           completed: false,
         };
+        if (!pdf) {
+          const previous = read(seenKey, []);
+          write(seenKey, [...new Set([...(Array.isArray(previous) ? previous : []), ...order])]);
+        }
         save();
         draw();
         content.querySelector('input, select, [data-quiz-finish]')?.focus();
       }
       function remaining() { return Math.max(0, Math.ceil((attempt.deadline - Date.now()) / 1000)); }
-      function answered() { return playable.filter((q) => attempt.answers[q.id]).length; }
+      function mountModes() {
+        content.querySelectorAll('[data-quiz-start]').forEach((button) => {
+          button.addEventListener('click', () => start(button.dataset.quizStart));
+        });
+      }
       function draw() {
         shutdown();
         if (!attempt) {
-          content.innerHTML = `<button class="btn" type="button" data-quiz-start>${tx('quizStart', lang)}</button>`;
-          content.querySelector('button').addEventListener('click', start);
+          content.innerHTML = modeButtons;
+          mountModes();
           return;
         }
         if (!attempt.completed && attempt.deadline && remaining() === 0) {
           finish(false);
           return;
         }
-        const ordered = attempt.order.map((id) => questionContent(byId.get(id), data, language?.value, lang));
+        const ordered = selectedQuestions().map((q) => questionContent(q, data, language?.value, lang));
         if (attempt.completed) {
-          content.innerHTML = quizResults(ordered, attempt, maximum, lang)
-            + (pdf ? actions([assetLink(data.assets.get(quiz.scoring_asset_id), 'scoringKey', lang)]) : '');
-          content.querySelector('[data-quiz-retry]').addEventListener('click', start);
+          content.innerHTML = quizResults(ordered, attempt, ordered.reduce((n, q) => n + (q.score_points ?? 0), 0), lang)
+            + (pdf ? actions([assetLink(data.assets.get(quiz.scoring_asset_id), 'scoringKey', lang)]) : modeButtons);
+          const retry = content.querySelector('[data-quiz-retry]');
+          if (pdf) retry.addEventListener('click', () => start('full'));
+          else { retry.parentElement.remove(); mountModes(); }
           return;
         }
 
@@ -184,7 +222,10 @@ export function quizView(quiz, track, data, lang) {
         </form>`;
         const form = content.querySelector('form');
         const count = content.querySelector('[data-answered]');
-        function updateCount() { count.textContent = t('practice.answered', lang, { n: answered(), total: playable.length }); }
+        const playable = ordered.filter((q) => !isFullCredit(q));
+        function updateCount() {
+          count.textContent = t('practice.answered', lang, { n: playable.filter((q) => attempt.answers[q.id]).length, total: playable.length });
+        }
         form.addEventListener('input', (event) => {
           const id = event.target.dataset.answer;
           if (!id) return;
@@ -232,6 +273,7 @@ export function sheetView(exam, track, data, lang) {
   if (exam.exam_language === 'az' && exam.subject_id === 'general-skills') {
     for (const n of questions.keys()) if (generalSkillsFour(n)) questions.set(n, alphabet.slice(0, 4));
   }
+  for (const [index] of (exam.verifiedAnswers ?? []).entries()) questions.set(index + 1, exam.choiceLabels);
   // NAEC's scoring schemes use the same structure for these Georgian forms.
   const georgianSchemes = ['naec-2024-asset-57', 'naec-2025-asset-55', 'naec-2026-asset-55', 'naec-2026-asset-56', 'naec-2026-asset-57', 'naec-2026-asset-58'];
   if (exam.subject_id === 'georgian-language-literature' && exam.scoring_asset_ids.some((id) => georgianSchemes.includes(id))) {
@@ -266,19 +308,40 @@ export function sheetView(exam, track, data, lang) {
       ${notes[i] ? `<details class="practice-detail"><summary>${tx('savedWritten', lang)}</summary><p>${esc(notes[i])}</p></details>` : ''}</li>`;
   };
   return {
-    html: `<div class="practice-workspace">${paperPanel(paperDocuments(exam, data), lang)}
+    html: `<nav class="sheet-jump" aria-label="${tx('officialDocuments', lang)}">
+      <button type="button" class="btn btn-quiet" data-sheet-jump=".practice-paper">${tx('examPaper', lang)}</button>
+      <button type="button" class="btn btn-quiet" data-sheet-jump=".sheet-card">${tx('sheetTitle', lang)}</button></nav>
+      <div class="practice-workspace">${paperPanel(paperDocuments(exam, data), lang)}
       <section class="card sheet-card"><h2>${tx('sheetTitle', lang)}</h2><p>${tx('sheetInstructions', lang)}</p>
+      ${exam.officialLinks ?? ''}
+      ${exam.verifiedAnswers?.length ? `<div class="tile-actions"><button class="btn" type="button" data-sheet-grade>${tx('gradeChoices', lang)}</button>
+        <span data-sheet-score role="status"></span></div>` : ''}
       ${exam.listening_audio_asset_ids.length ? actions(exam.listening_audio_asset_ids.map((id) => assetLink(data.assets.get(id), 'audio', lang))) : ''}
       <p class="notice" data-save-error role="status" hidden>${tx('storageUnavailable', lang)}</p>
       <ol class="practice-list practice-sheet" data-sheet>${Array.from({ length: count }, (_, i) => row(i)).join('')}</ol>
-      ${known ? '' : `<button class="btn btn-quiet" type="button" data-add-rows>${tx('addAnswers', lang)}</button>`}</section></div>`,
+      ${known && !exam.allowMore ? '' : `<button class="btn btn-quiet" type="button" data-add-rows>${tx('addAnswers', lang)}</button>`}</section></div>`,
     mount(root) {
       const sheet = root.querySelector('[data-sheet]');
       const error = root.querySelector('[data-save-error]');
+      const score = root.querySelector('[data-sheet-score]');
       const save = () => { error.hidden = storage.save({ answers, formats, notes }); };
+      root.querySelectorAll('[data-sheet-jump]').forEach((button) => {
+        button.addEventListener('click', () => {
+          const heading = root.querySelector(`${button.dataset.sheetJump} h2`);
+          heading.tabIndex = -1;
+          heading.focus();
+          heading.scrollIntoView({ block: 'start' });
+        });
+      });
+      root.querySelector('[data-sheet-grade]')?.addEventListener('click', () => {
+        const total = exam.verifiedAnswers.length;
+        const points = exam.verifiedAnswers.filter((answer, index) => answers[index] === answer).length;
+        score.textContent = t('practice.score', lang, { score: points, total });
+      });
       sheet.addEventListener('input', (e) => {
         if (e.target.dataset.row == null) return;
         answers[Number(e.target.dataset.row)] = e.target.value;
+        if (score) score.textContent = '';
         save();
       });
       sheet.addEventListener('click', (event) => {

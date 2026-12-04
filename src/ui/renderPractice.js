@@ -6,7 +6,7 @@ import { examAssetLinks, quizView, sheetView } from './practiceAttempt.js';
 import { mountPaper, paperDocuments, paperPanel } from './paperReader.js';
 import { actions, externalLink, filteredList, labelFor, languageName, optionField, pathFor, subjectName, tx } from './practiceDom.js';
 import { curriculaView, originalQuestion, referencedQuestion, resourcesView } from './practiceLibrary.js';
-import { azerbaijaniResources, teacherCatalog, teacherQuiz, teacherStatistics } from './teacherLibrary.js';
+import { azerbaijaniResources, teacherCatalog, teacherQuiz, teacherSheet, teacherStatistics } from './teacherLibrary.js';
 import { savedButton } from './savedItems.js';
 
 const sections = ['quizzes', 'exams', 'questions', 'curricula', 'resources', 'teachers'];
@@ -18,6 +18,7 @@ const datasets = {
   resources: ['curriculum', 'resources', 'teacherStats', 'azResources'],
   teachers: ['curriculum', 'teacherCatalog'],
   'teacher-quiz': ['curriculum', 'teacherCatalog'],
+  'teacher-sheet': ['curriculum', 'teacherCatalog'],
   quiz: ['curriculum', 'quizzes', 'bank', 'archive', 'translations'],
   exam: ['curriculum', 'archive', 'quizzes'],
   sheet: ['curriculum', 'archive', 'bank'],
@@ -177,9 +178,16 @@ export async function renderPractice(lang, segments) {
           `<a href="${pathFor(track.id, 'resources')}${key ? `/${key}` : ''}"${key === active ? ' aria-current="page"' : ''}>${tx(label, lang)}</a>`).join('')}</nav>`;
         const content = active === 'az' ? azerbaijaniResources(data, lang) : active === 'teachers' ? teacherStatistics(data, lang)
           : resourcesView(data, lang, languageName, active === 'students');
-        return page(title('resources'), lang, nav + content, track, selected);
+        const view = typeof content === 'string' ? { html: content } : content;
+        return page(title('resources'), lang, { ...view, html: nav + view.html }, track, selected);
       }
       case 'teachers': return page(title('teachers'), lang, teacherCatalog(track, data, lang), track, selected);
+      case 'teacher-sheet': {
+        const record = data.teacherExams.find((exam) => exam.id === id);
+        if (!record) return missing();
+        const { title: examTitle, view } = teacherSheet(record, track, data, lang);
+        return page(examTitle, lang, view, track, 'teachers');
+      }
       case 'teacher-quiz': {
         const record = data.teacherExams.find((exam) => exam.id === id);
         if (!record?.answers?.length) return missing();

@@ -102,5 +102,21 @@
     },
     "source": "https://www.sao.ge/Uploads/2021/4/%E1%83%9B%E1%83%90%E1%83%A1%E1%83%AC%E1%83%90%E1%83%95%E1%83%9A%E1%83%94%E1%83%91%E1%83%94%E1%83%9A%E1%83%97%E1%83%90%20%E1%83%9E%E1%83%A0%E1%83%9D%E1%83%A4%E1%83%94%E1%83%A1%E1%83%98%E1%83%A3%E1%83%9A%E1%83%98%20%E1%83%92%E1%83%90%E1%83%9C%E1%83%95%E1%83%98%E1%83%97%E1%83%90%E1%83%A0%E1%83%94%E1%83%91%E1%83%98%E1%83%A1%202017%20%E2%80%93%202019%20%E1%83%AC%E1%83%9A%E1%83%94%E1%83%91%E1%83%98%E1%83%A1%20%E1%83%94%E1%83%A4%E1%83%94%E1%83%A5%E1%83%A2%E1%83%98%E1%83%90%E1%83%9C%E1%83%9D%E1%83%91%E1%83%98%E1%83%A1%20%E1%83%90%E1%83%A3....pdf",
     "scope": "historical"
+  },
+  {
+    "year": 2026,
+    "branch": "aggregate",
+    "type": "aggregate",
+    "registered": 29000,
+    "registeredLowerBound": true,
+    "source": "https://mes.gov.ge/oldmes/content.php?id=14769&lang=geo"
+  },
+  {
+    "year": 2022,
+    "branch": "aggregate",
+    "type": "aggregate",
+    "participants": 34500,
+    "participantsLowerBound": true,
+    "source": "https://www.naec.ge/uploads/postData/20-23/%E1%83%90%E1%83%9C%E1%83%92%E1%83%90%E1%83%A0%E1%83%98%E1%83%A8%E1%83%98-Agenda-2022-GEO.pdf#page=30"
   }
 ]

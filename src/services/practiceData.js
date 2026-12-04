@@ -1,3 +1,5 @@
+import { loadContent } from './contentService.js';
+
 const catalog = [
   {
     id: 'naec',
@@ -25,10 +27,7 @@ export const practiceCatalog = catalog;
 async function readDataset(track, key) {
   const path = `data/${track.id}/${track.datasets[key]}`;
   if (!requests.has(path)) {
-    const pending = fetch(path).then((response) => {
-      if (!response.ok) throw new Error(`Could not load ${path}: ${response.status}`);
-      return response.json();
-    }).catch((error) => {
+    const pending = loadContent(path).catch((error) => {
       requests.delete(path);
       throw error;
     });

@@ -1,5 +1,5 @@
 // Hash routing keeps links working on static hosts.
-const ROUTES = ['home', 'programs', 'subjects', 'practice', 'account'];
+const ROUTES = ['home', 'programs', 'subjects', 'practice', 'account', 'admin'];
 
 export function currentRoute() {
   const name = location.hash.replace(/^#\/?/, '') || 'home';

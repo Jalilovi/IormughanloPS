@@ -1,12 +1,11 @@
 // The only place that fetches educational content. UI code calls these functions.
+import { loadContent } from './contentService.js';
 const cache = new Map();
 
 async function loadItems(name) {
   if (cache.has(name)) return cache.get(name);
   try {
-    const res = await fetch(`data/${name}.json`);
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const items = (await res.json()).items ?? [];
+    const items = (await loadContent(`data/${name}.json`)).items ?? [];
     cache.set(name, items);
     return items;
   } catch (err) {

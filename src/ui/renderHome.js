@@ -14,6 +14,7 @@ export function renderHome(lang) {
       <div class="container">
         <h1>${esc(t('home.title', lang))}</h1>
         <p>${esc(t('home.lead', lang))}</p>
+        <a class="btn" href="#/practice">${esc(t('home.prepare', lang))}</a>
       </div>
     </section>
     <div class="container hero-cards">
@@ -21,6 +22,7 @@ export function renderHome(lang) {
         ${card('#/programs', 'programs', 'home.card.programs.title', 'home.card.programs.text', lang)}
         ${card('#/subjects', 'subjects', 'home.card.subjects.title', 'home.card.subjects.text', lang)}
         ${card('#/practice', 'practice', 'home.card.practice.title', 'home.card.practice.text', lang)}
+        ${card('#/practice/naec/teachers', 'practice', 'practice.teachers', 'practice.catalogTeachers', lang)}
       </ul>
     </div>`;
 }

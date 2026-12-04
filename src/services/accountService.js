@@ -17,6 +17,29 @@ export function accountState() { return { user, state }; }
 export function onAccountChange(listener) { listeners.add(listener); }
 function announce() { listeners.forEach((listener) => listener()); }
 
+export async function isContentAdmin() {
+  if (!user || !client) return false;
+  const id = user.id;
+  try {
+    const { data, error } = await client.rpc('ips_is_admin');
+    return user?.id === id && !error && data === true;
+  } catch {
+    return false;
+  }
+}
+
+export async function getContentVersions(dataset) {
+  const { data, error } = await client.from('ips_content_overrides')
+    .select('state,document,updated_at').eq('dataset', dataset);
+  if (error) throw error;
+  return Object.fromEntries(data.map((row) => [row.state, row]));
+}
+
+export async function saveContentVersion(dataset, state, document) {
+  const { error } = await client.from('ips_content_overrides').upsert({ dataset, state, document });
+  if (error) throw error;
+}
+
 async function loadGoogleAvailability() {
   if (authConfig.googleEnabled !== 'auto') return;
   const controller = new AbortController();

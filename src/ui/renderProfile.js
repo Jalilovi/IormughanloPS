@@ -77,6 +77,11 @@ export async function renderProfile(user, lang, history) {
   monday.setDate(monday.getDate() - ((monday.getDay() + 6) % 7));
   const thisWeek = history.filter(({ at }) => Date.parse(at) >= monday.getTime()).length;
   const latest = history[0];
+  const scored = history.filter((row) => Number.isInteger(row.questionCount) && row.questionCount > 0 &&
+    Number.isInteger(row.correct) && row.correct >= 0 && row.correct <= row.questionCount);
+  const answeredCount = scored.reduce((sum, row) => sum + row.questionCount, 0);
+  const correctRatio = answeredCount ? new Intl.NumberFormat(lang, { style: 'percent', maximumFractionDigits: 1 })
+    .format(scored.reduce((sum, row) => sum + row.correct, 0) / answeredCount) : '–';
   const saved = savedItems();
   function subjectRows(ids, title) {
     if (!ids.length) return '';
@@ -96,6 +101,7 @@ export async function renderProfile(user, lang, history) {
   <dl class="profile-metrics">
     <div><dt>${text('studied')}</dt><dd>${done}</dd></div><div><dt>${text('tests')}</dt><dd>${history.length}</dd></div>
     <div><dt>${text('latest')}</dt><dd>${latest ? `${latest.score} / ${latest.total}` : '–'}</dd></div>
+    <div><dt>${text('accuracy')}</dt><dd>${esc(correctRatio)}</dd></div>
   </dl>
   <div class="profile-grid">
     <details class="card profile-panel profile-target" open>

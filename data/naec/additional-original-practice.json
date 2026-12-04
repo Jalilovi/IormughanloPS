@@ -1,0 +1,3844 @@
+[
+  {
+    "id": "ips-2026-12-mat-01",
+    "subject_id": "mathematics",
+    "topic_ids": [
+      "mathematics.numbers.sets"
+    ],
+    "language": "az",
+    "difficulty": "medium",
+    "source_type": "original_practice",
+    "question_type": "single_choice",
+    "prompt": "Bir qrupda 24 nəfərdən 15-i şahmat, 13-ü voleybol oynayır. 6 nəfər hər iki oyunu oynayır. Heç birini oynamayanların sayı neçədir?",
+    "options": [
+      {
+        "id": "a",
+        "text": "4"
+      },
+      {
+        "id": "b",
+        "text": "6"
+      },
+      {
+        "id": "c",
+        "text": "8"
+      },
+      {
+        "id": "d",
+        "text": "2"
+      }
+    ],
+    "correct_option_id": "d",
+    "explanation": "İki dəfə sayılan 6 nəfəri çıxırıq. Ən az birini oynayan 15 + 13 − 6 = 22 nəfərdir, qalan 2 nəfərdir.",
+    "score_points": 1,
+    "assets": [],
+    "verified_on": "2026-12-04",
+    "alignment_source": {
+      "source_id": "naec-2026-program-mathematics",
+      "pages": [
+        1
+      ],
+      "section": "1",
+      "url": "https://naec.ge/uploads/postData/2026/%E1%83%9E%E1%83%A0%E1%83%9D%E1%83%92%E1%83%A0%E1%83%90%E1%83%9B%E1%83%94%E1%83%91%E1%83%98/%E1%83%9B%E1%83%90%E1%83%97%E1%83%94%E1%83%9B%E1%83%90%E1%83%A2%E1%83%98%E1%83%99%E1%83%98%E1%83%A1%20%E1%83%9B%E1%83%98%E1%83%9B%E1%83%90%E1%83%A0%E1%83%97%E1%83%A3%E1%83%9A%E1%83%94%E1%83%91%E1%83%90.pdf"
+    }
+  },
+  {
+    "id": "ips-2026-12-mat-02",
+    "subject_id": "mathematics",
+    "topic_ids": [
+      "mathematics.numbers.divisibility"
+    ],
+    "language": "az",
+    "difficulty": "medium",
+    "source_type": "original_practice",
+    "question_type": "single_choice",
+    "prompt": "6, 8 və 15-ə tam bölünən ən kiçik üçrəqəmli ədəd hansıdır?",
+    "options": [
+      {
+        "id": "a",
+        "text": "112"
+      },
+      {
+        "id": "b",
+        "text": "108"
+      },
+      {
+        "id": "c",
+        "text": "120"
+      },
+      {
+        "id": "d",
+        "text": "240"
+      }
+    ],
+    "correct_option_id": "c",
+    "explanation": "Ən kiçik ortaq bölünən 2³ × 3 × 5 = 120-dir və artıq üçrəqəmlidir.",
+    "score_points": 1,
+    "assets": [],
+    "verified_on": "2026-12-04",
+    "alignment_source": {
+      "source_id": "naec-2026-program-mathematics",
+      "pages": [
+        1
+      ],
+      "section": "2",
+      "url": "https://naec.ge/uploads/postData/2026/%E1%83%9E%E1%83%A0%E1%83%9D%E1%83%92%E1%83%A0%E1%83%90%E1%83%9B%E1%83%94%E1%83%91%E1%83%98/%E1%83%9B%E1%83%90%E1%83%97%E1%83%94%E1%83%9B%E1%83%90%E1%83%A2%E1%83%98%E1%83%99%E1%83%98%E1%83%A1%20%E1%83%9B%E1%83%98%E1%83%9B%E1%83%90%E1%83%A0%E1%83%97%E1%83%A3%E1%83%9A%E1%83%94%E1%83%91%E1%83%90.pdf"
+    }
+  },
+  {
+    "id": "ips-2026-12-mat-03",
+    "subject_id": "mathematics",
+    "topic_ids": [
+      "mathematics.numbers.integers"
+    ],
+    "language": "az",
+    "difficulty": "easy",
+    "source_type": "original_practice",
+    "question_type": "single_choice",
+    "prompt": "Gecə temperatur −8 °C idi. Səhər 11 °C artdı, axşam 6 °C azaldı. Axşam neçə dərəcə idi?",
+    "options": [
+      {
+        "id": "a",
+        "text": "3 °C"
+      },
+      {
+        "id": "b",
+        "text": "−3 °C"
+      },
+      {
+        "id": "c",
+        "text": "−5 °C"
+      },
+      {
+        "id": "d",
+        "text": "9 °C"
+      }
+    ],
+    "correct_option_id": "b",
+    "explanation": "İşarələr dəyişmənin istiqamətini göstərir. −8 + 11 − 6 = −3.",
+    "score_points": 1,
+    "assets": [],
+    "verified_on": "2026-12-04",
+    "alignment_source": {
+      "source_id": "naec-2026-program-mathematics",
+      "pages": [
+        1
+      ],
+      "section": "3",
+      "url": "https://naec.ge/uploads/postData/2026/%E1%83%9E%E1%83%A0%E1%83%9D%E1%83%92%E1%83%A0%E1%83%90%E1%83%9B%E1%83%94%E1%83%91%E1%83%98/%E1%83%9B%E1%83%90%E1%83%97%E1%83%94%E1%83%9B%E1%83%90%E1%83%A2%E1%83%98%E1%83%99%E1%83%98%E1%83%A1%20%E1%83%9B%E1%83%98%E1%83%9B%E1%83%90%E1%83%A0%E1%83%97%E1%83%A3%E1%83%9A%E1%83%94%E1%83%91%E1%83%90.pdf"
+    }
+  },
+  {
+    "id": "ips-2026-12-mat-04",
+    "subject_id": "mathematics",
+    "topic_ids": [
+      "mathematics.numbers.rational-irrational"
+    ],
+    "language": "az",
+    "difficulty": "medium",
+    "source_type": "original_practice",
+    "question_type": "single_choice",
+    "prompt": "Hansı ifadənin qiyməti irrasionaldır?",
+    "options": [
+      {
+        "id": "a",
+        "text": "√18 / √2"
+      },
+      {
+        "id": "b",
+        "text": "√18 / 2"
+      },
+      {
+        "id": "c",
+        "text": "√4 + √9"
+      },
+      {
+        "id": "d",
+        "text": "√(1/25)"
+      }
+    ],
+    "correct_option_id": "b",
+    "explanation": "√18 / 2 = 3√2 / 2 irrasionaldır. Digər ifadələr uyğun olaraq 3, 5 və 1/5-dir.",
+    "score_points": 1,
+    "assets": [],
+    "verified_on": "2026-12-04",
+    "alignment_source": {
+      "source_id": "naec-2026-program-mathematics",
+      "pages": [
+        1
+      ],
+      "section": "4–5",
+      "url": "https://naec.ge/uploads/postData/2026/%E1%83%9E%E1%83%A0%E1%83%9D%E1%83%92%E1%83%A0%E1%83%90%E1%83%9B%E1%83%94%E1%83%91%E1%83%98/%E1%83%9B%E1%83%90%E1%83%97%E1%83%94%E1%83%9B%E1%83%90%E1%83%A2%E1%83%98%E1%83%99%E1%83%98%E1%83%A1%20%E1%83%9B%E1%83%98%E1%83%9B%E1%83%90%E1%83%A0%E1%83%97%E1%83%A3%E1%83%9A%E1%83%94%E1%83%91%E1%83%90.pdf"
+    }
+  },
+  {
+    "id": "ips-2026-12-mat-05",
+    "subject_id": "mathematics",
+    "topic_ids": [
+      "mathematics.numbers.intervals"
+    ],
+    "language": "az",
+    "difficulty": "medium",
+    "source_type": "original_practice",
+    "question_type": "single_choice",
+    "prompt": "∣2x − 5∣ < 3 bərabərsizliyinin həlli hansı aralıqdır?",
+    "options": [
+      {
+        "id": "a",
+        "text": "1 < x < 4"
+      },
+      {
+        "id": "b",
+        "text": "−1 < x < 4"
+      },
+      {
+        "id": "c",
+        "text": "x < 1 və ya x > 4"
+      },
+      {
+        "id": "d",
+        "text": "1 ≤ x ≤ 4"
+      }
+    ],
+    "correct_option_id": "a",
+    "explanation": "−3 < 2x − 5 < 3 olduğuna görə 2 < 2x < 8 və 1 < x < 4.",
+    "score_points": 1,
+    "assets": [],
+    "verified_on": "2026-12-04",
+    "alignment_source": {
+      "source_id": "naec-2026-program-mathematics",
+      "pages": [
+        1
+      ],
+      "section": "6–8",
+      "url": "https://naec.ge/uploads/postData/2026/%E1%83%9E%E1%83%A0%E1%83%9D%E1%83%92%E1%83%A0%E1%83%90%E1%83%9B%E1%83%94%E1%83%91%E1%83%98/%E1%83%9B%E1%83%90%E1%83%97%E1%83%94%E1%83%9B%E1%83%90%E1%83%A2%E1%83%98%E1%83%99%E1%83%98%E1%83%A1%20%E1%83%9B%E1%83%98%E1%83%9B%E1%83%90%E1%83%A0%E1%83%97%E1%83%A3%E1%83%9A%E1%83%94%E1%83%91%E1%83%90.pdf"
+    }
+  },
+  {
+    "id": "ips-2026-12-mat-06",
+    "subject_id": "mathematics",
+    "topic_ids": [
+      "mathematics.numbers.bases"
+    ],
+    "language": "az",
+    "difficulty": "easy",
+    "source_type": "original_practice",
+    "question_type": "single_choice",
+    "prompt": "İkilik say sistemində 11010₂ ədədi onluq sistemdə neçədir?",
+    "options": [
+      {
+        "id": "a",
+        "text": "24"
+      },
+      {
+        "id": "b",
+        "text": "28"
+      },
+      {
+        "id": "c",
+        "text": "30"
+      },
+      {
+        "id": "d",
+        "text": "26"
+      }
+    ],
+    "correct_option_id": "d",
+    "explanation": "Mərtəbələrin qiymətlərini toplayırıq. 16 + 8 + 2 = 26.",
+    "score_points": 1,
+    "assets": [],
+    "verified_on": "2026-12-04",
+    "alignment_source": {
+      "source_id": "naec-2026-program-mathematics",
+      "pages": [
+        1
+      ],
+      "section": "9",
+      "url": "https://naec.ge/uploads/postData/2026/%E1%83%9E%E1%83%A0%E1%83%9D%E1%83%92%E1%83%A0%E1%83%90%E1%83%9B%E1%83%94%E1%83%91%E1%83%98/%E1%83%9B%E1%83%90%E1%83%97%E1%83%94%E1%83%9B%E1%83%90%E1%83%A2%E1%83%98%E1%83%99%E1%83%98%E1%83%A1%20%E1%83%9B%E1%83%98%E1%83%9B%E1%83%90%E1%83%A0%E1%83%97%E1%83%A3%E1%83%9A%E1%83%94%E1%83%91%E1%83%90.pdf"
+    }
+  },
+  {
+    "id": "ips-2026-12-mat-07",
+    "subject_id": "mathematics",
+    "topic_ids": [
+      "mathematics.numbers.proportion"
+    ],
+    "language": "az",
+    "difficulty": "medium",
+    "source_type": "original_practice",
+    "question_type": "single_choice",
+    "prompt": "Eyni sürətlə işləyən 6 nasos boş hovuzu 8 saata doldurur. Belə 4 nasos hovuzu neçə saata doldurar?",
+    "options": [
+      {
+        "id": "a",
+        "text": "10"
+      },
+      {
+        "id": "b",
+        "text": "16"
+      },
+      {
+        "id": "c",
+        "text": "12"
+      },
+      {
+        "id": "d",
+        "text": "5⅓"
+      }
+    ],
+    "correct_option_id": "c",
+    "explanation": "İş 6 × 8 = 48 nasos-saatdır. Dörd nasosa 48 ÷ 4 = 12 saat lazımdır.",
+    "score_points": 1,
+    "assets": [],
+    "verified_on": "2026-12-04",
+    "alignment_source": {
+      "source_id": "naec-2026-program-mathematics",
+      "pages": [
+        1
+      ],
+      "section": "10",
+      "url": "https://naec.ge/uploads/postData/2026/%E1%83%9E%E1%83%A0%E1%83%9D%E1%83%92%E1%83%A0%E1%83%90%E1%83%9B%E1%83%94%E1%83%91%E1%83%98/%E1%83%9B%E1%83%90%E1%83%97%E1%83%94%E1%83%9B%E1%83%90%E1%83%A2%E1%83%98%E1%83%99%E1%83%98%E1%83%A1%20%E1%83%9B%E1%83%98%E1%83%9B%E1%83%90%E1%83%A0%E1%83%97%E1%83%A3%E1%83%9A%E1%83%94%E1%83%91%E1%83%90.pdf"
+    }
+  },
+  {
+    "id": "ips-2026-12-mat-08",
+    "subject_id": "mathematics",
+    "topic_ids": [
+      "mathematics.numbers.percent"
+    ],
+    "language": "az",
+    "difficulty": "medium",
+    "source_type": "original_practice",
+    "question_type": "single_choice",
+    "prompt": "Məhsul əvvəl 20% ucuzlaşdı, sonra yeni qiymət 25% artdı. Son qiymət ilkin qiymətə nisbətən necə dəyişdi?",
+    "options": [
+      {
+        "id": "a",
+        "text": "5% artdı"
+      },
+      {
+        "id": "b",
+        "text": "5% azaldı"
+      },
+      {
+        "id": "c",
+        "text": "Dəyişmədi"
+      },
+      {
+        "id": "d",
+        "text": "10% artdı"
+      }
+    ],
+    "correct_option_id": "c",
+    "explanation": "Qiymət ardıcıl olaraq 0,80 və 1,25-ə vurulur. 0,80 × 1,25 = 1.",
+    "score_points": 1,
+    "assets": [],
+    "verified_on": "2026-12-04",
+    "alignment_source": {
+      "source_id": "naec-2026-program-mathematics",
+      "pages": [
+        1
+      ],
+      "section": "11",
+      "url": "https://naec.ge/uploads/postData/2026/%E1%83%9E%E1%83%A0%E1%83%9D%E1%83%92%E1%83%A0%E1%83%90%E1%83%9B%E1%83%94%E1%83%91%E1%83%98/%E1%83%9B%E1%83%90%E1%83%97%E1%83%94%E1%83%9B%E1%83%90%E1%83%A2%E1%83%98%E1%83%99%E1%83%98%E1%83%A1%20%E1%83%9B%E1%83%98%E1%83%9B%E1%83%90%E1%83%A0%E1%83%97%E1%83%A3%E1%83%9A%E1%83%94%E1%83%91%E1%83%90.pdf"
+    }
+  },
+  {
+    "id": "ips-2026-12-mat-09",
+    "subject_id": "mathematics",
+    "topic_ids": [
+      "mathematics.numbers.mean"
+    ],
+    "language": "az",
+    "difficulty": "medium",
+    "source_type": "original_practice",
+    "question_type": "single_choice",
+    "prompt": "12 şagirdin balının ortası 14, digər 8 şagirdin ortası 19-dur. 20 şagirdin ümumi ortası neçədir?",
+    "options": [
+      {
+        "id": "a",
+        "text": "16,5"
+      },
+      {
+        "id": "b",
+        "text": "16"
+      },
+      {
+        "id": "c",
+        "text": "17"
+      },
+      {
+        "id": "d",
+        "text": "15"
+      }
+    ],
+    "correct_option_id": "b",
+    "explanation": "Ümumi bal 12 × 14 + 8 × 19 = 320-dir. 320 ÷ 20 = 16.",
+    "score_points": 1,
+    "assets": [],
+    "verified_on": "2026-12-04",
+    "alignment_source": {
+      "source_id": "naec-2026-program-mathematics",
+      "pages": [
+        2
+      ],
+      "section": "12",
+      "url": "https://naec.ge/uploads/postData/2026/%E1%83%9E%E1%83%A0%E1%83%9D%E1%83%92%E1%83%A0%E1%83%90%E1%83%9B%E1%83%94%E1%83%91%E1%83%98/%E1%83%9B%E1%83%90%E1%83%97%E1%83%94%E1%83%9B%E1%83%90%E1%83%A2%E1%83%98%E1%83%99%E1%83%98%E1%83%A1%20%E1%83%9B%E1%83%98%E1%83%9B%E1%83%90%E1%83%A0%E1%83%97%E1%83%A3%E1%83%9A%E1%83%94%E1%83%91%E1%83%90.pdf"
+    }
+  },
+  {
+    "id": "ips-2026-12-mat-10",
+    "subject_id": "mathematics",
+    "topic_ids": [
+      "mathematics.algebra.powers"
+    ],
+    "language": "az",
+    "difficulty": "medium",
+    "source_type": "original_practice",
+    "question_type": "single_choice",
+    "prompt": "a > 0 olduqda (a³ × a⁻⁵)² ifadəsi nəyə bərabərdir?",
+    "options": [
+      {
+        "id": "a",
+        "text": "a⁻⁴"
+      },
+      {
+        "id": "b",
+        "text": "a⁻²"
+      },
+      {
+        "id": "c",
+        "text": "a⁴"
+      },
+      {
+        "id": "d",
+        "text": "a⁻¹⁰"
+      }
+    ],
+    "correct_option_id": "a",
+    "explanation": "Eyni əsasın qüvvətlərində üstlər toplanır. (a³⁻⁵)² = (a⁻²)² = a⁻⁴.",
+    "score_points": 1,
+    "assets": [],
+    "verified_on": "2026-12-04",
+    "alignment_source": {
+      "source_id": "naec-2026-program-mathematics",
+      "pages": [
+        2
+      ],
+      "section": "13,18–19",
+      "url": "https://naec.ge/uploads/postData/2026/%E1%83%9E%E1%83%A0%E1%83%9D%E1%83%92%E1%83%A0%E1%83%90%E1%83%9B%E1%83%94%E1%83%91%E1%83%98/%E1%83%9B%E1%83%90%E1%83%97%E1%83%94%E1%83%9B%E1%83%90%E1%83%A2%E1%83%98%E1%83%99%E1%83%98%E1%83%A1%20%E1%83%9B%E1%83%98%E1%83%9B%E1%83%90%E1%83%A0%E1%83%97%E1%83%A3%E1%83%9A%E1%83%94%E1%83%91%E1%83%90.pdf"
+    }
+  },
+  {
+    "id": "ips-2026-12-mat-11",
+    "subject_id": "mathematics",
+    "topic_ids": [
+      "mathematics.algebra.polynomials"
+    ],
+    "language": "az",
+    "difficulty": "medium",
+    "source_type": "original_practice",
+    "question_type": "single_choice",
+    "prompt": "x³ − 4x çoxhədlisinin tam vuruqlara ayrılışı hansıdır?",
+    "options": [
+      {
+        "id": "a",
+        "text": "x(x − 4)(x + 4)"
+      },
+      {
+        "id": "b",
+        "text": "(x − 2)²(x + 2)"
+      },
+      {
+        "id": "c",
+        "text": "x(x² + 4)"
+      },
+      {
+        "id": "d",
+        "text": "x(x − 2)(x + 2)"
+      }
+    ],
+    "correct_option_id": "d",
+    "explanation": "x-i ortaq vuruq kimi çıxarıb x² − 4 kvadratlar fərqini açırıq.",
+    "score_points": 1,
+    "assets": [],
+    "verified_on": "2026-12-04",
+    "alignment_source": {
+      "source_id": "naec-2026-program-mathematics",
+      "pages": [
+        2
+      ],
+      "section": "14–16",
+      "url": "https://naec.ge/uploads/postData/2026/%E1%83%9E%E1%83%A0%E1%83%9D%E1%83%92%E1%83%A0%E1%83%90%E1%83%9B%E1%83%94%E1%83%91%E1%83%98/%E1%83%9B%E1%83%90%E1%83%97%E1%83%94%E1%83%9B%E1%83%90%E1%83%A2%E1%83%98%E1%83%99%E1%83%98%E1%83%A1%20%E1%83%9B%E1%83%98%E1%83%9B%E1%83%90%E1%83%A0%E1%83%97%E1%83%A3%E1%83%9A%E1%83%94%E1%83%91%E1%83%90.pdf"
+    }
+  },
+  {
+    "id": "ips-2026-12-mat-12",
+    "subject_id": "mathematics",
+    "topic_ids": [
+      "mathematics.algebra.rational-expressions"
+    ],
+    "language": "az",
+    "difficulty": "medium",
+    "source_type": "original_practice",
+    "question_type": "single_choice",
+    "prompt": "(x² − 9)/(x − 3) ifadəsi sadələşdirildikdə düzgün nəticə hansıdır?",
+    "options": [
+      {
+        "id": "a",
+        "text": "x + 3, bütün həqiqi x-lər"
+      },
+      {
+        "id": "b",
+        "text": "x − 3, x ≠ 3"
+      },
+      {
+        "id": "c",
+        "text": "x + 3, x ≠ −3"
+      },
+      {
+        "id": "d",
+        "text": "x + 3, x ≠ 3"
+      }
+    ],
+    "correct_option_id": "d",
+    "explanation": "Surətdə (x − 3)(x + 3) alınır. İxtisar məxrəcin ilkin məhdudiyyətini aradan qaldırmır.",
+    "score_points": 1,
+    "assets": [],
+    "verified_on": "2026-12-04",
+    "alignment_source": {
+      "source_id": "naec-2026-program-mathematics",
+      "pages": [
+        2
+      ],
+      "section": "17,20",
+      "url": "https://naec.ge/uploads/postData/2026/%E1%83%9E%E1%83%A0%E1%83%9D%E1%83%92%E1%83%A0%E1%83%90%E1%83%9B%E1%83%94%E1%83%91%E1%83%98/%E1%83%9B%E1%83%90%E1%83%97%E1%83%94%E1%83%9B%E1%83%90%E1%83%A2%E1%83%98%E1%83%99%E1%83%98%E1%83%A1%20%E1%83%9B%E1%83%98%E1%83%9B%E1%83%90%E1%83%A0%E1%83%97%E1%83%A3%E1%83%9A%E1%83%94%E1%83%91%E1%83%90.pdf"
+    }
+  },
+  {
+    "id": "ips-2026-12-mat-13",
+    "subject_id": "mathematics",
+    "topic_ids": [
+      "mathematics.algebra.logarithms"
+    ],
+    "language": "az",
+    "difficulty": "medium",
+    "source_type": "original_practice",
+    "question_type": "single_choice",
+    "prompt": "log₂(x − 1) = 3 tənliyində x neçədir?",
+    "options": [
+      {
+        "id": "a",
+        "text": "7"
+      },
+      {
+        "id": "b",
+        "text": "8"
+      },
+      {
+        "id": "c",
+        "text": "9"
+      },
+      {
+        "id": "d",
+        "text": "6"
+      }
+    ],
+    "correct_option_id": "c",
+    "explanation": "Loqarifmin tərifinə görə x − 1 = 2³ = 8. Buradan x = 9, yəni x − 1 müsbətdir.",
+    "score_points": 1,
+    "assets": [],
+    "verified_on": "2026-12-04",
+    "alignment_source": {
+      "source_id": "naec-2026-program-mathematics",
+      "pages": [
+        2
+      ],
+      "section": "21",
+      "url": "https://naec.ge/uploads/postData/2026/%E1%83%9E%E1%83%A0%E1%83%9D%E1%83%92%E1%83%A0%E1%83%90%E1%83%9B%E1%83%94%E1%83%91%E1%83%98/%E1%83%9B%E1%83%90%E1%83%97%E1%83%94%E1%83%9B%E1%83%90%E1%83%A2%E1%83%98%E1%83%99%E1%83%98%E1%83%A1%20%E1%83%9B%E1%83%98%E1%83%9B%E1%83%90%E1%83%A0%E1%83%97%E1%83%A3%E1%83%9A%E1%83%94%E1%83%91%E1%83%90.pdf"
+    }
+  },
+  {
+    "id": "ips-2026-12-mat-14",
+    "subject_id": "mathematics",
+    "topic_ids": [
+      "mathematics.algebra.functions"
+    ],
+    "language": "az",
+    "difficulty": "medium",
+    "source_type": "original_practice",
+    "question_type": "single_choice",
+    "prompt": "y = −2x + 6 düz xətti koordinat oxları ilə üçbucaq yaradır. Üçbucağın sahəsi neçədir?",
+    "options": [
+      {
+        "id": "a",
+        "text": "18"
+      },
+      {
+        "id": "b",
+        "text": "9"
+      },
+      {
+        "id": "c",
+        "text": "6"
+      },
+      {
+        "id": "d",
+        "text": "12"
+      }
+    ],
+    "correct_option_id": "b",
+    "explanation": "Kəsişmələr (3, 0) və (0, 6)-dır. Dik üçbucağın sahəsi 3 × 6 ÷ 2 = 9.",
+    "score_points": 1,
+    "assets": [],
+    "verified_on": "2026-12-04",
+    "alignment_source": {
+      "source_id": "naec-2026-program-mathematics",
+      "pages": [
+        2
+      ],
+      "section": "22–23",
+      "url": "https://naec.ge/uploads/postData/2026/%E1%83%9E%E1%83%A0%E1%83%9D%E1%83%92%E1%83%A0%E1%83%90%E1%83%9B%E1%83%94%E1%83%91%E1%83%98/%E1%83%9B%E1%83%90%E1%83%97%E1%83%94%E1%83%9B%E1%83%90%E1%83%A2%E1%83%98%E1%83%99%E1%83%98%E1%83%A1%20%E1%83%9B%E1%83%98%E1%83%9B%E1%83%90%E1%83%A0%E1%83%97%E1%83%A3%E1%83%9A%E1%83%94%E1%83%91%E1%83%90.pdf"
+    }
+  },
+  {
+    "id": "ips-2026-12-mat-15",
+    "subject_id": "mathematics",
+    "topic_ids": [
+      "mathematics.algebra.trigonometry"
+    ],
+    "language": "az",
+    "difficulty": "medium",
+    "source_type": "original_practice",
+    "question_type": "single_choice",
+    "prompt": "α ikinci rübdədir və sin α = 3/5. cos α neçədir?",
+    "options": [
+      {
+        "id": "a",
+        "text": "−4/5"
+      },
+      {
+        "id": "b",
+        "text": "4/5"
+      },
+      {
+        "id": "c",
+        "text": "−3/5"
+      },
+      {
+        "id": "d",
+        "text": "3/5"
+      }
+    ],
+    "correct_option_id": "a",
+    "explanation": "sin² α + cos² α = 1, deməli cos² α = 16/25. İkinci rübdə cos α mənfidir.",
+    "score_points": 1,
+    "assets": [],
+    "verified_on": "2026-12-04",
+    "alignment_source": {
+      "source_id": "naec-2026-program-mathematics",
+      "pages": [
+        3
+      ],
+      "section": "24–25",
+      "url": "https://naec.ge/uploads/postData/2026/%E1%83%9E%E1%83%A0%E1%83%9D%E1%83%92%E1%83%A0%E1%83%90%E1%83%9B%E1%83%94%E1%83%91%E1%83%98/%E1%83%9B%E1%83%90%E1%83%97%E1%83%94%E1%83%9B%E1%83%90%E1%83%A2%E1%83%98%E1%83%99%E1%83%98%E1%83%A1%20%E1%83%9B%E1%83%98%E1%83%9B%E1%83%90%E1%83%A0%E1%83%97%E1%83%A3%E1%83%9A%E1%83%94%E1%83%91%E1%83%90.pdf"
+    }
+  },
+  {
+    "id": "ips-2026-12-mat-16",
+    "subject_id": "mathematics",
+    "topic_ids": [
+      "mathematics.algebra.linear-equations"
+    ],
+    "language": "az",
+    "difficulty": "medium",
+    "source_type": "original_practice",
+    "question_type": "single_choice",
+    "prompt": "İlk taksi 4 manat açılış və hər kilometrə 0,80 manat alır. İkinci taksi 7 manat açılış və hər kilometrə 0,50 manat alır. Hansı məsafədə qiymətlər eynidir?",
+    "options": [
+      {
+        "id": "a",
+        "text": "10 km"
+      },
+      {
+        "id": "b",
+        "text": "8 km"
+      },
+      {
+        "id": "c",
+        "text": "12 km"
+      },
+      {
+        "id": "d",
+        "text": "15 km"
+      }
+    ],
+    "correct_option_id": "a",
+    "explanation": "4 + 0,80x = 7 + 0,50x, deməli 0,30x = 3 və x = 10.",
+    "score_points": 1,
+    "assets": [],
+    "verified_on": "2026-12-04",
+    "alignment_source": {
+      "source_id": "naec-2026-program-mathematics",
+      "pages": [
+        3
+      ],
+      "section": "26–27",
+      "url": "https://naec.ge/uploads/postData/2026/%E1%83%9E%E1%83%A0%E1%83%9D%E1%83%92%E1%83%A0%E1%83%90%E1%83%9B%E1%83%94%E1%83%91%E1%83%98/%E1%83%9B%E1%83%90%E1%83%97%E1%83%94%E1%83%9B%E1%83%90%E1%83%A2%E1%83%98%E1%83%99%E1%83%98%E1%83%A1%20%E1%83%9B%E1%83%98%E1%83%9B%E1%83%90%E1%83%A0%E1%83%97%E1%83%A3%E1%83%9A%E1%83%94%E1%83%91%E1%83%90.pdf"
+    }
+  },
+  {
+    "id": "ips-2026-12-mat-17",
+    "subject_id": "mathematics",
+    "topic_ids": [
+      "mathematics.algebra.quadratic-equations"
+    ],
+    "language": "az",
+    "difficulty": "medium",
+    "source_type": "original_practice",
+    "question_type": "single_choice",
+    "prompt": "x² − 7x + 10 = 0 tənliyinin iki kökü arasındakı məsafə neçədir?",
+    "options": [
+      {
+        "id": "a",
+        "text": "2"
+      },
+      {
+        "id": "b",
+        "text": "4"
+      },
+      {
+        "id": "c",
+        "text": "7"
+      },
+      {
+        "id": "d",
+        "text": "3"
+      }
+    ],
+    "correct_option_id": "d",
+    "explanation": "(x − 2)(x − 5) = 0 olduğuna görə köklər 2 və 5, məsafə 3-dür.",
+    "score_points": 1,
+    "assets": [],
+    "verified_on": "2026-12-04",
+    "alignment_source": {
+      "source_id": "naec-2026-program-mathematics",
+      "pages": [
+        3
+      ],
+      "section": "28–29",
+      "url": "https://naec.ge/uploads/postData/2026/%E1%83%9E%E1%83%A0%E1%83%9D%E1%83%92%E1%83%A0%E1%83%90%E1%83%9B%E1%83%94%E1%83%91%E1%83%98/%E1%83%9B%E1%83%90%E1%83%97%E1%83%94%E1%83%9B%E1%83%90%E1%83%A2%E1%83%98%E1%83%99%E1%83%98%E1%83%A1%20%E1%83%9B%E1%83%98%E1%83%9B%E1%83%90%E1%83%A0%E1%83%97%E1%83%A3%E1%83%9A%E1%83%94%E1%83%91%E1%83%90.pdf"
+    }
+  },
+  {
+    "id": "ips-2026-12-mat-18",
+    "subject_id": "mathematics",
+    "topic_ids": [
+      "mathematics.algebra.systems"
+    ],
+    "language": "az",
+    "difficulty": "medium",
+    "source_type": "original_practice",
+    "question_type": "single_choice",
+    "prompt": "Bilet kassasında 14 bilet satıldı. Böyük bileti 5 manat, uşaq bileti 3 manatdır. Cəmi 58 manat tutulubsa, neçə böyük bileti satılıb?",
+    "options": [
+      {
+        "id": "a",
+        "text": "6"
+      },
+      {
+        "id": "b",
+        "text": "7"
+      },
+      {
+        "id": "c",
+        "text": "8"
+      },
+      {
+        "id": "d",
+        "text": "9"
+      }
+    ],
+    "correct_option_id": "c",
+    "explanation": "Hamısı uşaq bileti olsaydı, 42 manat alınardı. Fərq 16 manatdır və hər böyük bileti fərqi 2 manat artırır, yəni 8 bilet.",
+    "score_points": 1,
+    "assets": [],
+    "verified_on": "2026-12-04",
+    "alignment_source": {
+      "source_id": "naec-2026-program-mathematics",
+      "pages": [
+        3
+      ],
+      "section": "26,30–31",
+      "url": "https://naec.ge/uploads/postData/2026/%E1%83%9E%E1%83%A0%E1%83%9D%E1%83%92%E1%83%A0%E1%83%90%E1%83%9B%E1%83%94%E1%83%91%E1%83%98/%E1%83%9B%E1%83%90%E1%83%97%E1%83%94%E1%83%9B%E1%83%90%E1%83%A2%E1%83%98%E1%83%99%E1%83%98%E1%83%A1%20%E1%83%9B%E1%83%98%E1%83%9B%E1%83%90%E1%83%A0%E1%83%97%E1%83%A3%E1%83%9A%E1%83%94%E1%83%91%E1%83%90.pdf"
+    }
+  },
+  {
+    "id": "ips-2026-12-mat-19",
+    "subject_id": "mathematics",
+    "topic_ids": [
+      "mathematics.algebra.inequalities"
+    ],
+    "language": "az",
+    "difficulty": "medium",
+    "source_type": "original_practice",
+    "question_type": "single_choice",
+    "prompt": "−3(x − 2) ≥ 12 bərabərsizliyinin həlli hansıdır?",
+    "options": [
+      {
+        "id": "a",
+        "text": "x ≥ −2"
+      },
+      {
+        "id": "b",
+        "text": "x ≤ −2"
+      },
+      {
+        "id": "c",
+        "text": "x ≤ 6"
+      },
+      {
+        "id": "d",
+        "text": "x ≥ 6"
+      }
+    ],
+    "correct_option_id": "b",
+    "explanation": "−3-ə böləndə işarə çevrilir və x − 2 ≤ −4, yəni x ≤ −2.",
+    "score_points": 1,
+    "assets": [],
+    "verified_on": "2026-12-04",
+    "alignment_source": {
+      "source_id": "naec-2026-program-mathematics",
+      "pages": [
+        3,
+        4
+      ],
+      "section": "32–35",
+      "url": "https://naec.ge/uploads/postData/2026/%E1%83%9E%E1%83%A0%E1%83%9D%E1%83%92%E1%83%A0%E1%83%90%E1%83%9B%E1%83%94%E1%83%91%E1%83%98/%E1%83%9B%E1%83%90%E1%83%97%E1%83%94%E1%83%9B%E1%83%90%E1%83%A2%E1%83%98%E1%83%99%E1%83%98%E1%83%A1%20%E1%83%9B%E1%83%98%E1%83%9B%E1%83%90%E1%83%A0%E1%83%97%E1%83%A3%E1%83%9A%E1%83%94%E1%83%91%E1%83%90.pdf"
+    }
+  },
+  {
+    "id": "ips-2026-12-mat-20",
+    "subject_id": "mathematics",
+    "topic_ids": [
+      "mathematics.algebra.advanced-equations"
+    ],
+    "language": "az",
+    "difficulty": "hard",
+    "source_type": "original_practice",
+    "question_type": "single_choice",
+    "prompt": "√(x + 5) = x − 1 tənliyinin həlli hansıdır?",
+    "options": [
+      {
+        "id": "a",
+        "text": "−1"
+      },
+      {
+        "id": "b",
+        "text": "4"
+      },
+      {
+        "id": "c",
+        "text": "−1 və 4"
+      },
+      {
+        "id": "d",
+        "text": "3"
+      }
+    ],
+    "correct_option_id": "b",
+    "explanation": "Kvadrata yüksəldəndə x² − 3x − 4 = 0 alınır. Namizədlər −1 və 4-dür, lakin sağ tərəf mənfi ola bilməz. Yalnız 4 qalır.",
+    "score_points": 1,
+    "assets": [],
+    "verified_on": "2026-12-04",
+    "alignment_source": {
+      "source_id": "naec-2026-program-mathematics",
+      "pages": [
+        4
+      ],
+      "section": "36–39",
+      "url": "https://naec.ge/uploads/postData/2026/%E1%83%9E%E1%83%A0%E1%83%9D%E1%83%92%E1%83%A0%E1%83%90%E1%83%9B%E1%83%94%E1%83%91%E1%83%98/%E1%83%9B%E1%83%90%E1%83%97%E1%83%94%E1%83%9B%E1%83%90%E1%83%A2%E1%83%98%E1%83%99%E1%83%98%E1%83%A1%20%E1%83%9B%E1%83%98%E1%83%9B%E1%83%90%E1%83%A0%E1%83%97%E1%83%A3%E1%83%9A%E1%83%94%E1%83%91%E1%83%90.pdf"
+    }
+  },
+  {
+    "id": "ips-2026-12-mat-21",
+    "subject_id": "mathematics",
+    "topic_ids": [
+      "mathematics.algebra.sequences"
+    ],
+    "language": "az",
+    "difficulty": "medium",
+    "source_type": "original_practice",
+    "question_type": "single_choice",
+    "prompt": "Həndəsi silsilənin ikinci həddi 6, dördüncü həddi 54-dür. Vuruq müsbətdirsə, beşinci hədd neçədir?",
+    "options": [
+      {
+        "id": "a",
+        "text": "162"
+      },
+      {
+        "id": "b",
+        "text": "108"
+      },
+      {
+        "id": "c",
+        "text": "216"
+      },
+      {
+        "id": "d",
+        "text": "72"
+      }
+    ],
+    "correct_option_id": "a",
+    "explanation": "İki addımda hədd 9 dəfə artdığına görə vuruq 3-dür. Beşinci hədd 54 × 3 = 162-dir.",
+    "score_points": 1,
+    "assets": [],
+    "verified_on": "2026-12-04",
+    "alignment_source": {
+      "source_id": "naec-2026-program-mathematics",
+      "pages": [
+        4
+      ],
+      "section": "40–42",
+      "url": "https://naec.ge/uploads/postData/2026/%E1%83%9E%E1%83%A0%E1%83%9D%E1%83%92%E1%83%A0%E1%83%90%E1%83%9B%E1%83%94%E1%83%91%E1%83%98/%E1%83%9B%E1%83%90%E1%83%97%E1%83%94%E1%83%9B%E1%83%90%E1%83%A2%E1%83%98%E1%83%99%E1%83%98%E1%83%A1%20%E1%83%9B%E1%83%98%E1%83%9B%E1%83%90%E1%83%A0%E1%83%97%E1%83%A3%E1%83%9A%E1%83%94%E1%83%91%E1%83%90.pdf"
+    }
+  },
+  {
+    "id": "ips-2026-12-mat-22",
+    "subject_id": "mathematics",
+    "topic_ids": [
+      "mathematics.algebra.combinatorics"
+    ],
+    "language": "az",
+    "difficulty": "medium",
+    "source_type": "original_practice",
+    "question_type": "single_choice",
+    "prompt": "Dörd şagird sıraya düzülür. Aysu ilə Murad yan-yana durmalıdırsa, neçə müxtəlif sıra mümkündür?",
+    "options": [
+      {
+        "id": "a",
+        "text": "6"
+      },
+      {
+        "id": "b",
+        "text": "8"
+      },
+      {
+        "id": "c",
+        "text": "24"
+      },
+      {
+        "id": "d",
+        "text": "12"
+      }
+    ],
+    "correct_option_id": "d",
+    "explanation": "Aysu və Muradı bir blok kimi götürəndə üç vahid 3! üsulla düzülür. Blok daxilində iki ardıcıllıq var. 3! × 2 = 12.",
+    "score_points": 1,
+    "assets": [],
+    "verified_on": "2026-12-04",
+    "alignment_source": {
+      "source_id": "naec-2026-program-mathematics",
+      "pages": [
+        4
+      ],
+      "section": "43",
+      "url": "https://naec.ge/uploads/postData/2026/%E1%83%9E%E1%83%A0%E1%83%9D%E1%83%92%E1%83%A0%E1%83%90%E1%83%9B%E1%83%94%E1%83%91%E1%83%98/%E1%83%9B%E1%83%90%E1%83%97%E1%83%94%E1%83%9B%E1%83%90%E1%83%A2%E1%83%98%E1%83%99%E1%83%98%E1%83%A1%20%E1%83%9B%E1%83%98%E1%83%9B%E1%83%90%E1%83%A0%E1%83%97%E1%83%A3%E1%83%9A%E1%83%94%E1%83%91%E1%83%90.pdf"
+    }
+  },
+  {
+    "id": "ips-2026-12-mat-23",
+    "subject_id": "mathematics",
+    "topic_ids": [
+      "mathematics.plane.polygons"
+    ],
+    "language": "az",
+    "difficulty": "medium",
+    "source_type": "original_practice",
+    "question_type": "single_choice",
+    "prompt": "Düzgün çoxbucaqlının xarici bucağı 24°-dir. Çoxbucaqlının neçə tərəfi var?",
+    "options": [
+      {
+        "id": "a",
+        "text": "12"
+      },
+      {
+        "id": "b",
+        "text": "16"
+      },
+      {
+        "id": "c",
+        "text": "15"
+      },
+      {
+        "id": "d",
+        "text": "18"
+      }
+    ],
+    "correct_option_id": "c",
+    "explanation": "Xarici bucaqların cəmi 360°-dir. 360 ÷ 24 = 15.",
+    "score_points": 1,
+    "assets": [],
+    "verified_on": "2026-12-04",
+    "alignment_source": {
+      "source_id": "naec-2026-program-mathematics",
+      "pages": [
+        5,
+        8
+      ],
+      "section": "9–10,40",
+      "url": "https://naec.ge/uploads/postData/2026/%E1%83%9E%E1%83%A0%E1%83%9D%E1%83%92%E1%83%A0%E1%83%90%E1%83%9B%E1%83%94%E1%83%91%E1%83%98/%E1%83%9B%E1%83%90%E1%83%97%E1%83%94%E1%83%9B%E1%83%90%E1%83%A2%E1%83%98%E1%83%99%E1%83%98%E1%83%A1%20%E1%83%9B%E1%83%98%E1%83%9B%E1%83%90%E1%83%A0%E1%83%97%E1%83%A3%E1%83%9A%E1%83%94%E1%83%91%E1%83%90.pdf"
+    }
+  },
+  {
+    "id": "ips-2026-12-mat-24",
+    "subject_id": "mathematics",
+    "topic_ids": [
+      "mathematics.plane.similarity"
+    ],
+    "language": "az",
+    "difficulty": "medium",
+    "source_type": "original_practice",
+    "question_type": "single_choice",
+    "prompt": "İki oxşar fiqurun uyğun tərəflərinin nisbəti kiçikdən böyüyə 2:3-dür. Kiçik fiqurun sahəsi 36 sm²-dirsə, böyük fiqurun sahəsi neçədir?",
+    "options": [
+      {
+        "id": "a",
+        "text": "54 sm²"
+      },
+      {
+        "id": "b",
+        "text": "72 sm²"
+      },
+      {
+        "id": "c",
+        "text": "81 sm²"
+      },
+      {
+        "id": "d",
+        "text": "90 sm²"
+      }
+    ],
+    "correct_option_id": "c",
+    "explanation": "Sahə xətti nisbətin kvadratı qədər dəyişir. 36 × (3/2)² = 81.",
+    "score_points": 1,
+    "assets": [],
+    "verified_on": "2026-12-04",
+    "alignment_source": {
+      "source_id": "naec-2026-program-mathematics",
+      "pages": [
+        7
+      ],
+      "section": "22–24",
+      "url": "https://naec.ge/uploads/postData/2026/%E1%83%9E%E1%83%A0%E1%83%9D%E1%83%92%E1%83%A0%E1%83%90%E1%83%9B%E1%83%94%E1%83%91%E1%83%98/%E1%83%9B%E1%83%90%E1%83%97%E1%83%94%E1%83%9B%E1%83%90%E1%83%A2%E1%83%98%E1%83%99%E1%83%98%E1%83%A1%20%E1%83%9B%E1%83%98%E1%83%9B%E1%83%90%E1%83%A0%E1%83%97%E1%83%A3%E1%83%9A%E1%83%94%E1%83%91%E1%83%90.pdf"
+    }
+  },
+  {
+    "id": "ips-2026-12-mat-25",
+    "subject_id": "mathematics",
+    "topic_ids": [
+      "mathematics.plane.triangle-solving"
+    ],
+    "language": "az",
+    "difficulty": "hard",
+    "source_type": "original_practice",
+    "question_type": "single_choice",
+    "prompt": "İki tərəfi 5 və 8 olan üçbucaqda bu tərəflər arasındakı bucaq 60°-dir. Üçüncü tərəf neçədir?",
+    "options": [
+      {
+        "id": "a",
+        "text": "√89"
+      },
+      {
+        "id": "b",
+        "text": "7"
+      },
+      {
+        "id": "c",
+        "text": "9"
+      },
+      {
+        "id": "d",
+        "text": "11"
+      }
+    ],
+    "correct_option_id": "b",
+    "explanation": "Kosinus teoreminə görə c² = 25 + 64 − 2 × 5 × 8 × 1/2 = 49.",
+    "score_points": 1,
+    "assets": [],
+    "verified_on": "2026-12-04",
+    "alignment_source": {
+      "source_id": "naec-2026-program-mathematics",
+      "pages": [
+        7
+      ],
+      "section": "25–27",
+      "url": "https://naec.ge/uploads/postData/2026/%E1%83%9E%E1%83%A0%E1%83%9D%E1%83%92%E1%83%A0%E1%83%90%E1%83%9B%E1%83%94%E1%83%91%E1%83%98/%E1%83%9B%E1%83%90%E1%83%97%E1%83%94%E1%83%9B%E1%83%90%E1%83%A2%E1%83%98%E1%83%99%E1%83%98%E1%83%A1%20%E1%83%9B%E1%83%98%E1%83%9B%E1%83%90%E1%83%A0%E1%83%97%E1%83%A3%E1%83%9A%E1%83%94%E1%83%91%E1%83%90.pdf"
+    }
+  },
+  {
+    "id": "ips-2026-12-mat-26",
+    "subject_id": "mathematics",
+    "topic_ids": [
+      "mathematics.plane.quadrilaterals"
+    ],
+    "language": "az",
+    "difficulty": "medium",
+    "source_type": "original_practice",
+    "question_type": "single_choice",
+    "prompt": "Trapesiyanın oturacaqları 9 sm və 15 sm, sahəsi 84 sm²-dir. Hündürlüyü neçədir?",
+    "options": [
+      {
+        "id": "a",
+        "text": "7 sm"
+      },
+      {
+        "id": "b",
+        "text": "6 sm"
+      },
+      {
+        "id": "c",
+        "text": "8 sm"
+      },
+      {
+        "id": "d",
+        "text": "12 sm"
+      }
+    ],
+    "correct_option_id": "a",
+    "explanation": "Oturacaqların ortası (9 + 15)/2 = 12-dir. 84 ÷ 12 = 7.",
+    "score_points": 1,
+    "assets": [],
+    "verified_on": "2026-12-04",
+    "alignment_source": {
+      "source_id": "naec-2026-program-mathematics",
+      "pages": [
+        7,
+        8
+      ],
+      "section": "28–33",
+      "url": "https://naec.ge/uploads/postData/2026/%E1%83%9E%E1%83%A0%E1%83%9D%E1%83%92%E1%83%A0%E1%83%90%E1%83%9B%E1%83%94%E1%83%91%E1%83%98/%E1%83%9B%E1%83%90%E1%83%97%E1%83%94%E1%83%9B%E1%83%90%E1%83%A2%E1%83%98%E1%83%99%E1%83%98%E1%83%A1%20%E1%83%9B%E1%83%98%E1%83%9B%E1%83%90%E1%83%A0%E1%83%97%E1%83%A3%E1%83%9A%E1%83%94%E1%83%91%E1%83%90.pdf"
+    }
+  },
+  {
+    "id": "ips-2026-12-mat-27",
+    "subject_id": "mathematics",
+    "topic_ids": [
+      "mathematics.plane.area"
+    ],
+    "language": "az",
+    "difficulty": "medium",
+    "source_type": "original_practice",
+    "question_type": "single_choice",
+    "prompt": "Radiusu 6 sm və mərkəzi bucağı 120° olan dairə sektorunun sahəsi neçədir?",
+    "options": [
+      {
+        "id": "a",
+        "text": "6π sm²"
+      },
+      {
+        "id": "b",
+        "text": "18π sm²"
+      },
+      {
+        "id": "c",
+        "text": "24π sm²"
+      },
+      {
+        "id": "d",
+        "text": "12π sm²"
+      }
+    ],
+    "correct_option_id": "d",
+    "explanation": "120° tam bucağın üçdə biridir. Dairənin 36π sahəsinin üçdə biri 12π-dir.",
+    "score_points": 1,
+    "assets": [],
+    "verified_on": "2026-12-04",
+    "alignment_source": {
+      "source_id": "naec-2026-program-mathematics",
+      "pages": [
+        8,
+        9
+      ],
+      "section": "34–35,41–42",
+      "url": "https://naec.ge/uploads/postData/2026/%E1%83%9E%E1%83%A0%E1%83%9D%E1%83%92%E1%83%A0%E1%83%90%E1%83%9B%E1%83%94%E1%83%91%E1%83%98/%E1%83%9B%E1%83%90%E1%83%97%E1%83%94%E1%83%9B%E1%83%90%E1%83%A2%E1%83%98%E1%83%99%E1%83%98%E1%83%A1%20%E1%83%9B%E1%83%98%E1%83%9B%E1%83%90%E1%83%A0%E1%83%97%E1%83%A3%E1%83%9A%E1%83%94%E1%83%91%E1%83%90.pdf"
+    }
+  },
+  {
+    "id": "ips-2026-12-mat-28",
+    "subject_id": "mathematics",
+    "topic_ids": [
+      "mathematics.plane.circle"
+    ],
+    "language": "az",
+    "difficulty": "medium",
+    "source_type": "original_practice",
+    "question_type": "single_choice",
+    "prompt": "Toxunma nöqtəsinə çəkilən radius 5 sm, çevrənin mərkəzindən xarici nöqtəyə məsafə 13 sm-dir. Xarici nöqtədən toxunma nöqtəsinədək məsafə neçədir?",
+    "options": [
+      {
+        "id": "a",
+        "text": "8 sm"
+      },
+      {
+        "id": "b",
+        "text": "10 sm"
+      },
+      {
+        "id": "c",
+        "text": "18 sm"
+      },
+      {
+        "id": "d",
+        "text": "12 sm"
+      }
+    ],
+    "correct_option_id": "d",
+    "explanation": "Radius toxunana perpendikulyardır. Axtarılan katet √(13² − 5²) = 12-dir.",
+    "score_points": 1,
+    "assets": [],
+    "verified_on": "2026-12-04",
+    "alignment_source": {
+      "source_id": "naec-2026-program-mathematics",
+      "pages": [
+        8
+      ],
+      "section": "36–39",
+      "url": "https://naec.ge/uploads/postData/2026/%E1%83%9E%E1%83%A0%E1%83%9D%E1%83%92%E1%83%A0%E1%83%90%E1%83%9B%E1%83%94%E1%83%91%E1%83%98/%E1%83%9B%E1%83%90%E1%83%97%E1%83%94%E1%83%9B%E1%83%90%E1%83%A2%E1%83%98%E1%83%99%E1%83%98%E1%83%A1%20%E1%83%9B%E1%83%98%E1%83%9B%E1%83%90%E1%83%A0%E1%83%97%E1%83%A3%E1%83%9A%E1%83%94%E1%83%91%E1%83%90.pdf"
+    }
+  },
+  {
+    "id": "ips-2026-12-mat-29",
+    "subject_id": "mathematics",
+    "topic_ids": [
+      "mathematics.plane.transformations"
+    ],
+    "language": "az",
+    "difficulty": "medium",
+    "source_type": "original_practice",
+    "question_type": "single_choice",
+    "prompt": "(−3, 2) nöqtəsi koordinat başlanğıcı ətrafında saat əqrəbinin əksinə 90° döndərilir. Yeni nöqtə hansıdır?",
+    "options": [
+      {
+        "id": "a",
+        "text": "(2, 3)"
+      },
+      {
+        "id": "b",
+        "text": "(3, −2)"
+      },
+      {
+        "id": "c",
+        "text": "(−2, −3)"
+      },
+      {
+        "id": "d",
+        "text": "(2, −3)"
+      }
+    ],
+    "correct_option_id": "c",
+    "explanation": "90° müsbət dönmə (x, y) nöqtəsini (−y, x) nöqtəsinə keçirir.",
+    "score_points": 1,
+    "assets": [],
+    "verified_on": "2026-12-04",
+    "alignment_source": {
+      "source_id": "naec-2026-program-mathematics",
+      "pages": [
+        9
+      ],
+      "section": "43",
+      "url": "https://naec.ge/uploads/postData/2026/%E1%83%9E%E1%83%A0%E1%83%9D%E1%83%92%E1%83%A0%E1%83%90%E1%83%9B%E1%83%94%E1%83%91%E1%83%98/%E1%83%9B%E1%83%90%E1%83%97%E1%83%94%E1%83%9B%E1%83%90%E1%83%A2%E1%83%98%E1%83%99%E1%83%98%E1%83%A1%20%E1%83%9B%E1%83%98%E1%83%9B%E1%83%90%E1%83%A0%E1%83%97%E1%83%A3%E1%83%9A%E1%83%94%E1%83%91%E1%83%90.pdf"
+    }
+  },
+  {
+    "id": "ips-2026-12-mat-30",
+    "subject_id": "mathematics",
+    "topic_ids": [
+      "mathematics.space.polyhedra"
+    ],
+    "language": "az",
+    "difficulty": "medium",
+    "source_type": "original_practice",
+    "question_type": "single_choice",
+    "prompt": "Üçbucaqlı prizmanın neçə tili var?",
+    "options": [
+      {
+        "id": "a",
+        "text": "6"
+      },
+      {
+        "id": "b",
+        "text": "9"
+      },
+      {
+        "id": "c",
+        "text": "8"
+      },
+      {
+        "id": "d",
+        "text": "12"
+      }
+    ],
+    "correct_option_id": "b",
+    "explanation": "İki üçbucaqlı oturacağın hərəsinin 3 tili və onları birləşdirən 3 til var.",
+    "score_points": 1,
+    "assets": [],
+    "verified_on": "2026-12-04",
+    "alignment_source": {
+      "source_id": "naec-2026-program-mathematics",
+      "pages": [
+        10,
+        11
+      ],
+      "section": "12–16",
+      "url": "https://naec.ge/uploads/postData/2026/%E1%83%9E%E1%83%A0%E1%83%9D%E1%83%92%E1%83%A0%E1%83%90%E1%83%9B%E1%83%94%E1%83%91%E1%83%98/%E1%83%9B%E1%83%90%E1%83%97%E1%83%94%E1%83%9B%E1%83%90%E1%83%A2%E1%83%98%E1%83%99%E1%83%98%E1%83%A1%20%E1%83%9B%E1%83%98%E1%83%9B%E1%83%90%E1%83%A0%E1%83%97%E1%83%A3%E1%83%9A%E1%83%94%E1%83%91%E1%83%90.pdf"
+    }
+  },
+  {
+    "id": "ips-2026-12-mat-31",
+    "subject_id": "mathematics",
+    "topic_ids": [
+      "mathematics.space.round-solids"
+    ],
+    "language": "az",
+    "difficulty": "medium",
+    "source_type": "original_practice",
+    "question_type": "single_choice",
+    "prompt": "Kürənin radiusu iki dəfə artırılsa, həcmi neçə dəfə artar?",
+    "options": [
+      {
+        "id": "a",
+        "text": "8"
+      },
+      {
+        "id": "b",
+        "text": "2"
+      },
+      {
+        "id": "c",
+        "text": "4"
+      },
+      {
+        "id": "d",
+        "text": "6"
+      }
+    ],
+    "correct_option_id": "a",
+    "explanation": "Həcm radiusun kubu ilə mütənasibdir, buna görə 2³ = 8.",
+    "score_points": 1,
+    "assets": [],
+    "verified_on": "2026-12-04",
+    "alignment_source": {
+      "source_id": "naec-2026-program-mathematics",
+      "pages": [
+        11
+      ],
+      "section": "17–20",
+      "url": "https://naec.ge/uploads/postData/2026/%E1%83%9E%E1%83%A0%E1%83%9D%E1%83%92%E1%83%A0%E1%83%90%E1%83%9B%E1%83%94%E1%83%91%E1%83%98/%E1%83%9B%E1%83%90%E1%83%97%E1%83%94%E1%83%9B%E1%83%90%E1%83%A2%E1%83%98%E1%83%99%E1%83%98%E1%83%A1%20%E1%83%9B%E1%83%98%E1%83%9B%E1%83%90%E1%83%A0%E1%83%97%E1%83%A3%E1%83%9A%E1%83%94%E1%83%91%E1%83%90.pdf"
+    }
+  },
+  {
+    "id": "ips-2026-12-mat-32",
+    "subject_id": "mathematics",
+    "topic_ids": [
+      "mathematics.space.vectors"
+    ],
+    "language": "az",
+    "difficulty": "medium",
+    "source_type": "original_practice",
+    "question_type": "single_choice",
+    "prompt": "u = (2, −1), v = (3, 4) olduqda u və v vektorlarının skalyar hasili neçədir?",
+    "options": [
+      {
+        "id": "a",
+        "text": "2"
+      },
+      {
+        "id": "b",
+        "text": "10"
+      },
+      {
+        "id": "c",
+        "text": "−2"
+      },
+      {
+        "id": "d",
+        "text": "5"
+      }
+    ],
+    "correct_option_id": "a",
+    "explanation": "Uyğun koordinatları vurub toplayırıq. 2 × 3 + (−1) × 4 = 2.",
+    "score_points": 1,
+    "assets": [],
+    "verified_on": "2026-12-04",
+    "alignment_source": {
+      "source_id": "naec-2026-program-mathematics",
+      "pages": [
+        12
+      ],
+      "section": "23",
+      "url": "https://naec.ge/uploads/postData/2026/%E1%83%9E%E1%83%A0%E1%83%9D%E1%83%92%E1%83%A0%E1%83%90%E1%83%9B%E1%83%94%E1%83%91%E1%83%98/%E1%83%9B%E1%83%90%E1%83%97%E1%83%94%E1%83%9B%E1%83%90%E1%83%A2%E1%83%98%E1%83%99%E1%83%98%E1%83%A1%20%E1%83%9B%E1%83%98%E1%83%9B%E1%83%90%E1%83%A0%E1%83%97%E1%83%A3%E1%83%9A%E1%83%94%E1%83%91%E1%83%90.pdf"
+    }
+  },
+  {
+    "id": "ips-2026-12-mat-33",
+    "subject_id": "mathematics",
+    "topic_ids": [
+      "mathematics.data.descriptive"
+    ],
+    "language": "az",
+    "difficulty": "medium",
+    "source_type": "original_practice",
+    "question_type": "single_choice",
+    "prompt": "Bir qrupda 6, 7, 9, 9, 11, 20 qiymətləri var. 20 qiyməti 50 ilə əvəz olunsa, hansı göstərici dəyişməz?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Ədədi orta"
+      },
+      {
+        "id": "b",
+        "text": "Ən böyük qiymət"
+      },
+      {
+        "id": "c",
+        "text": "Ən böyük və ən kiçik qiymətlərin fərqi"
+      },
+      {
+        "id": "d",
+        "text": "Median"
+      }
+    ],
+    "correct_option_id": "d",
+    "explanation": "Median ortadakı iki qiymətin (9 və 9) ortasıdır və son qiymət dəyişəndə sabit qalır.",
+    "score_points": 1,
+    "assets": [],
+    "verified_on": "2026-12-04",
+    "alignment_source": {
+      "source_id": "naec-2026-program-mathematics",
+      "pages": [
+        13
+      ],
+      "section": "1–2",
+      "url": "https://naec.ge/uploads/postData/2026/%E1%83%9E%E1%83%A0%E1%83%9D%E1%83%92%E1%83%A0%E1%83%90%E1%83%9B%E1%83%94%E1%83%91%E1%83%98/%E1%83%9B%E1%83%90%E1%83%97%E1%83%94%E1%83%9B%E1%83%90%E1%83%A2%E1%83%98%E1%83%99%E1%83%98%E1%83%A1%20%E1%83%9B%E1%83%98%E1%83%9B%E1%83%90%E1%83%A0%E1%83%97%E1%83%A3%E1%83%9A%E1%83%94%E1%83%91%E1%83%90.pdf"
+    }
+  },
+  {
+    "id": "ips-2026-12-mat-34",
+    "subject_id": "mathematics",
+    "topic_ids": [
+      "mathematics.data.probability"
+    ],
+    "language": "az",
+    "difficulty": "medium",
+    "source_type": "original_practice",
+    "question_type": "single_choice",
+    "prompt": "İki ədalətli zər eyni vaxtda atılır. Xalların cəminin 9 olması ehtimalı neçədir?",
+    "options": [
+      {
+        "id": "a",
+        "text": "1/6"
+      },
+      {
+        "id": "b",
+        "text": "1/12"
+      },
+      {
+        "id": "c",
+        "text": "1/9"
+      },
+      {
+        "id": "d",
+        "text": "1/4"
+      }
+    ],
+    "correct_option_id": "c",
+    "explanation": "36 bərabər ehtimallı haldan dördü (3,6), (4,5), (5,4), (6,3) cəmi 9 verir.",
+    "score_points": 1,
+    "assets": [],
+    "verified_on": "2026-12-04",
+    "alignment_source": {
+      "source_id": "naec-2026-program-mathematics",
+      "pages": [
+        13
+      ],
+      "section": "3",
+      "url": "https://naec.ge/uploads/postData/2026/%E1%83%9E%E1%83%A0%E1%83%9D%E1%83%92%E1%83%A0%E1%83%90%E1%83%9B%E1%83%94%E1%83%91%E1%83%98/%E1%83%9B%E1%83%90%E1%83%97%E1%83%94%E1%83%9B%E1%83%90%E1%83%A2%E1%83%98%E1%83%99%E1%83%98%E1%83%A1%20%E1%83%9B%E1%83%98%E1%83%9B%E1%83%90%E1%83%A0%E1%83%97%E1%83%A3%E1%83%9A%E1%83%94%E1%83%91%E1%83%90.pdf"
+    }
+  },
+  {
+    "id": "ips-2026-12-mat-35",
+    "subject_id": "mathematics",
+    "topic_ids": [
+      "mathematics.data.probability"
+    ],
+    "language": "az",
+    "difficulty": "hard",
+    "source_type": "original_practice",
+    "question_type": "single_choice",
+    "prompt": "Qutuda 4 ağ və 3 qara kürə var. Qaytarmadan iki kürə götürülür. Hər ikisinin ağ olması ehtimalı neçədir?",
+    "options": [
+      {
+        "id": "a",
+        "text": "4/7"
+      },
+      {
+        "id": "b",
+        "text": "2/7"
+      },
+      {
+        "id": "c",
+        "text": "16/49"
+      },
+      {
+        "id": "d",
+        "text": "3/7"
+      }
+    ],
+    "correct_option_id": "b",
+    "explanation": "Birinci ağ üçün ehtimal 4/7, ondan sonra ikinci ağ üçün 3/6-dır. Hasil 2/7-dir.",
+    "score_points": 1,
+    "assets": [],
+    "verified_on": "2026-12-04",
+    "alignment_source": {
+      "source_id": "naec-2026-program-mathematics",
+      "pages": [
+        13
+      ],
+      "section": "3",
+      "url": "https://naec.ge/uploads/postData/2026/%E1%83%9E%E1%83%A0%E1%83%9D%E1%83%92%E1%83%A0%E1%83%90%E1%83%9B%E1%83%94%E1%83%91%E1%83%98/%E1%83%9B%E1%83%90%E1%83%97%E1%83%94%E1%83%9B%E1%83%90%E1%83%A2%E1%83%98%E1%83%99%E1%83%98%E1%83%A1%20%E1%83%9B%E1%83%98%E1%83%9B%E1%83%90%E1%83%A0%E1%83%97%E1%83%A3%E1%83%9A%E1%83%94%E1%83%91%E1%83%90.pdf"
+    }
+  },
+  {
+    "id": "ips-2026-12-mat-36",
+    "subject_id": "mathematics",
+    "topic_ids": [
+      "mathematics.units"
+    ],
+    "language": "az",
+    "difficulty": "easy",
+    "source_type": "original_practice",
+    "question_type": "single_choice",
+    "prompt": "0,35 m² neçə kvadrat santimetrdir?",
+    "options": [
+      {
+        "id": "a",
+        "text": "35 sm²"
+      },
+      {
+        "id": "b",
+        "text": "3500 sm²"
+      },
+      {
+        "id": "c",
+        "text": "350 sm²"
+      },
+      {
+        "id": "d",
+        "text": "35000 sm²"
+      }
+    ],
+    "correct_option_id": "b",
+    "explanation": "Bir metr 100 santimetrdir, ona görə 1 m² = 10000 sm². 0,35 × 10000 = 3500.",
+    "score_points": 1,
+    "assets": [],
+    "verified_on": "2026-12-04",
+    "alignment_source": {
+      "source_id": "naec-2026-program-mathematics",
+      "pages": [
+        14
+      ],
+      "section": "1–6",
+      "url": "https://naec.ge/uploads/postData/2026/%E1%83%9E%E1%83%A0%E1%83%9D%E1%83%92%E1%83%A0%E1%83%90%E1%83%9B%E1%83%94%E1%83%91%E1%83%98/%E1%83%9B%E1%83%90%E1%83%97%E1%83%94%E1%83%9B%E1%83%90%E1%83%A2%E1%83%98%E1%83%99%E1%83%98%E1%83%A1%20%E1%83%9B%E1%83%98%E1%83%9B%E1%83%90%E1%83%A0%E1%83%97%E1%83%A3%E1%83%9A%E1%83%94%E1%83%91%E1%83%90.pdf"
+    }
+  },
+  {
+    "id": "ips-2026-12-mat-37",
+    "subject_id": "mathematics",
+    "topic_ids": [
+      "mathematics.numbers.sets"
+    ],
+    "language": "az",
+    "difficulty": "hard",
+    "source_type": "original_practice",
+    "question_type": "single_choice",
+    "prompt": "A çoxluğunda 4, B çoxluğunda 5 element var. B-nin A-da olmayan 3 elementi varsa, A və B-nin hər ikisində olan elementləri çıxardıqdan sonra birləşmədə neçə element qalır?",
+    "options": [
+      {
+        "id": "a",
+        "text": "5"
+      },
+      {
+        "id": "b",
+        "text": "2"
+      },
+      {
+        "id": "c",
+        "text": "6"
+      },
+      {
+        "id": "d",
+        "text": "7"
+      }
+    ],
+    "correct_option_id": "a",
+    "explanation": "Kəsişmə 5 − 3 = 2 elementdir. Yalnız A-da 4 − 2 = 2, yalnız B-də 3 element var. Nəticə 5-dir.",
+    "score_points": 1,
+    "assets": [],
+    "verified_on": "2026-12-04",
+    "alignment_source": {
+      "source_id": "naec-2026-program-mathematics",
+      "pages": [
+        1
+      ],
+      "section": "1",
+      "url": "https://naec.ge/uploads/postData/2026/%E1%83%9E%E1%83%A0%E1%83%9D%E1%83%92%E1%83%A0%E1%83%90%E1%83%9B%E1%83%94%E1%83%91%E1%83%98/%E1%83%9B%E1%83%90%E1%83%97%E1%83%94%E1%83%9B%E1%83%90%E1%83%A2%E1%83%98%E1%83%99%E1%83%98%E1%83%A1%20%E1%83%9B%E1%83%98%E1%83%9B%E1%83%90%E1%83%A0%E1%83%97%E1%83%A3%E1%83%9A%E1%83%94%E1%83%91%E1%83%90.pdf"
+    }
+  },
+  {
+    "id": "ips-2026-12-mat-38",
+    "subject_id": "mathematics",
+    "topic_ids": [
+      "mathematics.algebra.functions"
+    ],
+    "language": "az",
+    "difficulty": "medium",
+    "source_type": "original_practice",
+    "question_type": "single_choice",
+    "prompt": "f(x) = 1/(x − 2) və g(x) = x² olduqda f(g(x)) hansı həqiqi x qiymətlərində təyin olunmur?",
+    "options": [
+      {
+        "id": "a",
+        "text": "x = −2 və x = 2"
+      },
+      {
+        "id": "b",
+        "text": "yalnız x = √2"
+      },
+      {
+        "id": "c",
+        "text": "yalnız x = 2"
+      },
+      {
+        "id": "d",
+        "text": "x = −√2 və x = √2"
+      }
+    ],
+    "correct_option_id": "d",
+    "explanation": "Məxrəc x² − 2-dir. x² = 2 tənliyinin hər iki kökü məxrəci sıfır edir.",
+    "score_points": 1,
+    "assets": [],
+    "verified_on": "2026-12-04",
+    "alignment_source": {
+      "source_id": "naec-2026-program-mathematics",
+      "pages": [
+        2
+      ],
+      "section": "22–23",
+      "url": "https://naec.ge/uploads/postData/2026/%E1%83%9E%E1%83%A0%E1%83%9D%E1%83%92%E1%83%A0%E1%83%90%E1%83%9B%E1%83%94%E1%83%91%E1%83%98/%E1%83%9B%E1%83%90%E1%83%97%E1%83%94%E1%83%9B%E1%83%90%E1%83%A2%E1%83%98%E1%83%99%E1%83%98%E1%83%A1%20%E1%83%9B%E1%83%98%E1%83%9B%E1%83%90%E1%83%A0%E1%83%97%E1%83%A3%E1%83%9A%E1%83%94%E1%83%91%E1%83%90.pdf"
+    }
+  },
+  {
+    "id": "ips-2026-12-mat-39",
+    "subject_id": "mathematics",
+    "topic_ids": [
+      "mathematics.algebra.trigonometry"
+    ],
+    "language": "az",
+    "difficulty": "medium",
+    "source_type": "original_practice",
+    "question_type": "single_choice",
+    "prompt": "225° bucağı radianla necə yazılır?",
+    "options": [
+      {
+        "id": "a",
+        "text": "3π/4"
+      },
+      {
+        "id": "b",
+        "text": "7π/6"
+      },
+      {
+        "id": "c",
+        "text": "5π/4"
+      },
+      {
+        "id": "d",
+        "text": "3π/2"
+      }
+    ],
+    "correct_option_id": "c",
+    "explanation": "180° = π radian olduğuna görə 225 × π/180 = 5π/4.",
+    "score_points": 1,
+    "assets": [],
+    "verified_on": "2026-12-04",
+    "alignment_source": {
+      "source_id": "naec-2026-program-mathematics",
+      "pages": [
+        3
+      ],
+      "section": "24–25",
+      "url": "https://naec.ge/uploads/postData/2026/%E1%83%9E%E1%83%A0%E1%83%9D%E1%83%92%E1%83%A0%E1%83%90%E1%83%9B%E1%83%94%E1%83%91%E1%83%98/%E1%83%9B%E1%83%90%E1%83%97%E1%83%94%E1%83%9B%E1%83%90%E1%83%A2%E1%83%98%E1%83%99%E1%83%98%E1%83%A1%20%E1%83%9B%E1%83%98%E1%83%9B%E1%83%90%E1%83%A0%E1%83%97%E1%83%A3%E1%83%9A%E1%83%94%E1%83%91%E1%83%90.pdf"
+    }
+  },
+  {
+    "id": "ips-2026-12-mat-40",
+    "subject_id": "mathematics",
+    "topic_ids": [
+      "mathematics.plane.triangles"
+    ],
+    "language": "az",
+    "difficulty": "medium",
+    "source_type": "original_practice",
+    "question_type": "single_choice",
+    "prompt": "Tərəfləri 4 sm və 9 sm olan üçbucağın üçüncü tərəfi hansı qiyməti ala bilər?",
+    "options": [
+      {
+        "id": "a",
+        "text": "5 sm"
+      },
+      {
+        "id": "b",
+        "text": "13 sm"
+      },
+      {
+        "id": "c",
+        "text": "8 sm"
+      },
+      {
+        "id": "d",
+        "text": "14 sm"
+      }
+    ],
+    "correct_option_id": "c",
+    "explanation": "Üçüncü tərəf 9 − 4-dən böyük, 9 + 4-dən kiçik olmalıdır. Yalnız 8 bu aralıqdadır.",
+    "score_points": 1,
+    "assets": [],
+    "verified_on": "2026-12-04",
+    "alignment_source": {
+      "source_id": "naec-2026-program-mathematics",
+      "pages": [
+        5,
+        6,
+        7
+      ],
+      "section": "11–27",
+      "url": "https://naec.ge/uploads/postData/2026/%E1%83%9E%E1%83%A0%E1%83%9D%E1%83%92%E1%83%A0%E1%83%90%E1%83%9B%E1%83%94%E1%83%91%E1%83%98/%E1%83%9B%E1%83%90%E1%83%97%E1%83%94%E1%83%9B%E1%83%90%E1%83%A2%E1%83%98%E1%83%99%E1%83%98%E1%83%A1%20%E1%83%9B%E1%83%98%E1%83%9B%E1%83%90%E1%83%A0%E1%83%97%E1%83%A3%E1%83%9A%E1%83%94%E1%83%91%E1%83%90.pdf"
+    }
+  },
+  {
+    "id": "ips-2026-12-mat-41",
+    "subject_id": "mathematics",
+    "topic_ids": [
+      "mathematics.space.measurement"
+    ],
+    "language": "az",
+    "difficulty": "medium",
+    "source_type": "original_practice",
+    "question_type": "single_choice",
+    "prompt": "Tili 5 sm olan kubun bütün üzləri örtük kağızı ilə örtüləcək. Üst-üstə düşən hissələri nəzərə almasaq, neçə kvadrat santimetr kağız lazımdır?",
+    "options": [
+      {
+        "id": "a",
+        "text": "125 sm²"
+      },
+      {
+        "id": "b",
+        "text": "150 sm²"
+      },
+      {
+        "id": "c",
+        "text": "100 sm²"
+      },
+      {
+        "id": "d",
+        "text": "120 sm²"
+      }
+    ],
+    "correct_option_id": "b",
+    "explanation": "Kubun altı üzünün hər birinin sahəsi 5² = 25 sm²-dir. 6 × 25 = 150.",
+    "score_points": 1,
+    "assets": [],
+    "verified_on": "2026-12-04",
+    "alignment_source": {
+      "source_id": "naec-2026-program-mathematics",
+      "pages": [
+        11,
+        12
+      ],
+      "section": "21–22",
+      "url": "https://naec.ge/uploads/postData/2026/%E1%83%9E%E1%83%A0%E1%83%9D%E1%83%92%E1%83%A0%E1%83%90%E1%83%9B%E1%83%94%E1%83%91%E1%83%98/%E1%83%9B%E1%83%90%E1%83%97%E1%83%94%E1%83%9B%E1%83%90%E1%83%A2%E1%83%98%E1%83%99%E1%83%98%E1%83%A1%20%E1%83%9B%E1%83%98%E1%83%9B%E1%83%90%E1%83%A0%E1%83%97%E1%83%A3%E1%83%9A%E1%83%94%E1%83%91%E1%83%90.pdf"
+    }
+  },
+  {
+    "id": "ips-2026-12-mat-42",
+    "subject_id": "mathematics",
+    "topic_ids": [
+      "mathematics.data.probability"
+    ],
+    "language": "az",
+    "difficulty": "medium",
+    "source_type": "original_practice",
+    "question_type": "single_choice",
+    "prompt": "Zər bir dəfə atılır. «Cüt xal» və «xal 4-dən böyükdür» hadisələrindən azı birinin baş verməsi ehtimalı neçədir?",
+    "options": [
+      {
+        "id": "a",
+        "text": "2/3"
+      },
+      {
+        "id": "b",
+        "text": "1/2"
+      },
+      {
+        "id": "c",
+        "text": "5/6"
+      },
+      {
+        "id": "d",
+        "text": "1/3"
+      }
+    ],
+    "correct_option_id": "a",
+    "explanation": "Uyğun nəticələr 2, 4, 5 və 6-dır. Altı nəticədən dördü uyğun gəlir.",
+    "score_points": 1,
+    "assets": [],
+    "verified_on": "2026-12-04",
+    "alignment_source": {
+      "source_id": "naec-2026-program-mathematics",
+      "pages": [
+        13
+      ],
+      "section": "3",
+      "url": "https://naec.ge/uploads/postData/2026/%E1%83%9E%E1%83%A0%E1%83%9D%E1%83%92%E1%83%A0%E1%83%90%E1%83%9B%E1%83%94%E1%83%91%E1%83%98/%E1%83%9B%E1%83%90%E1%83%97%E1%83%94%E1%83%9B%E1%83%90%E1%83%A2%E1%83%98%E1%83%99%E1%83%98%E1%83%A1%20%E1%83%9B%E1%83%98%E1%83%9B%E1%83%90%E1%83%A0%E1%83%97%E1%83%A3%E1%83%9A%E1%83%94%E1%83%91%E1%83%90.pdf"
+    }
+  },
+  {
+    "id": "ips-2026-12-mat-43",
+    "subject_id": "mathematics",
+    "topic_ids": [
+      "mathematics.algebra.sequences"
+    ],
+    "language": "az",
+    "difficulty": "hard",
+    "source_type": "original_practice",
+    "question_type": "single_choice",
+    "prompt": "Ədədi silsilənin ilk üç həddi 7, 11 və 15-dir. Bu silsilənin ilk 10 həddinin cəmi neçədir?",
+    "options": [
+      {
+        "id": "a",
+        "text": "215"
+      },
+      {
+        "id": "b",
+        "text": "243"
+      },
+      {
+        "id": "c",
+        "text": "275"
+      },
+      {
+        "id": "d",
+        "text": "250"
+      }
+    ],
+    "correct_option_id": "d",
+    "explanation": "Onuncu hədd 7 + 9 × 4 = 43-dür. Orta 25, on həddin cəmi 250-dir.",
+    "score_points": 1,
+    "assets": [],
+    "verified_on": "2026-12-04",
+    "alignment_source": {
+      "source_id": "naec-2026-program-mathematics",
+      "pages": [
+        4
+      ],
+      "section": "40–42",
+      "url": "https://naec.ge/uploads/postData/2026/%E1%83%9E%E1%83%A0%E1%83%9D%E1%83%92%E1%83%A0%E1%83%90%E1%83%9B%E1%83%94%E1%83%91%E1%83%98/%E1%83%9B%E1%83%90%E1%83%97%E1%83%94%E1%83%9B%E1%83%90%E1%83%A2%E1%83%98%E1%83%99%E1%83%98%E1%83%A1%20%E1%83%9B%E1%83%98%E1%83%9B%E1%83%90%E1%83%A0%E1%83%97%E1%83%A3%E1%83%9A%E1%83%94%E1%83%91%E1%83%90.pdf"
+    }
+  },
+  {
+    "id": "ips-2026-12-mat-44",
+    "subject_id": "mathematics",
+    "topic_ids": [
+      "mathematics.plane.lines-angles"
+    ],
+    "language": "az",
+    "difficulty": "medium",
+    "source_type": "original_practice",
+    "question_type": "single_choice",
+    "prompt": "İki paralel düz xətti kəsən üçüncü xəttdə eyni tərəfli daxili bucaqlardan biri digərinin üç qatıdır. Kiçik bucaq neçə dərəcədir?",
+    "options": [
+      {
+        "id": "a",
+        "text": "30°"
+      },
+      {
+        "id": "b",
+        "text": "60°"
+      },
+      {
+        "id": "c",
+        "text": "135°"
+      },
+      {
+        "id": "d",
+        "text": "45°"
+      }
+    ],
+    "correct_option_id": "d",
+    "explanation": "Eyni tərəfli daxili bucaqların cəmi 180°-dir. x + 3x = 180° olduqda x = 45°.",
+    "score_points": 1,
+    "assets": [],
+    "verified_on": "2026-12-04",
+    "alignment_source": {
+      "source_id": "naec-2026-program-mathematics",
+      "pages": [
+        5
+      ],
+      "section": "1–8",
+      "url": "https://naec.ge/uploads/postData/2026/%E1%83%9E%E1%83%A0%E1%83%9D%E1%83%92%E1%83%A0%E1%83%90%E1%83%9B%E1%83%94%E1%83%91%E1%83%98/%E1%83%9B%E1%83%90%E1%83%97%E1%83%94%E1%83%9B%E1%83%90%E1%83%A2%E1%83%98%E1%83%99%E1%83%98%E1%83%A1%20%E1%83%9B%E1%83%98%E1%83%9B%E1%83%90%E1%83%A0%E1%83%97%E1%83%A3%E1%83%9A%E1%83%94%E1%83%91%E1%83%90.pdf"
+    }
+  },
+  {
+    "id": "ips-2026-12-skills-01",
+    "subject_id": "general-skills",
+    "topic_ids": [
+      "general-skills.quantitative.arithmetic"
+    ],
+    "language": "az",
+    "difficulty": "easy",
+    "source_type": "original_practice",
+    "question_type": "single_choice",
+    "prompt": "Saat 14:47-də yola çıxan avtobus 38 dəqiqə getdi, 19 dəqiqə dayandı və yenə 26 dəqiqə getdi. Saat neçədə çatdı?",
+    "options": [
+      {
+        "id": "a",
+        "text": "15:50"
+      },
+      {
+        "id": "b",
+        "text": "16:00"
+      },
+      {
+        "id": "c",
+        "text": "16:20"
+      },
+      {
+        "id": "d",
+        "text": "16:10"
+      }
+    ],
+    "correct_option_id": "d",
+    "explanation": "Cəmi 38 + 19 + 26 = 83 dəqiqə, yəni 1 saat 23 dəqiqə keçib.",
+    "score_points": 1,
+    "assets": [],
+    "verified_on": "2026-12-04",
+    "alignment_source": {
+      "source_id": "naec-2026-program-general-skills",
+      "pages": [
+        1
+      ],
+      "section": "1.1–1.2",
+      "url": "https://naec.ge/uploads/postData/2026/%E1%83%9E%E1%83%A0%E1%83%9D%E1%83%92%E1%83%A0%E1%83%90%E1%83%9B%E1%83%94%E1%83%91%E1%83%98/%E1%83%96%E1%83%9D%E1%83%92%E1%83%90%E1%83%93%E1%83%98%20%E1%83%A3%E1%83%9C%E1%83%90%E1%83%A0%E1%83%94%E1%83%91%E1%83%98%E1%83%A1%20%E1%83%9B%E1%83%98%E1%83%9B%E1%83%90%E1%83%A0%E1%83%97%E1%83%A3%E1%83%9A%E1%83%94%E1%83%91%E1%83%90.pdf"
+    }
+  },
+  {
+    "id": "ips-2026-12-skills-02",
+    "subject_id": "general-skills",
+    "topic_ids": [
+      "general-skills.quantitative.arithmetic"
+    ],
+    "language": "az",
+    "difficulty": "medium",
+    "source_type": "original_practice",
+    "question_type": "single_choice",
+    "prompt": "Eyni uzunluqlu lentdən 18 sm-lik 9 parça kəsəndə 13 sm qalır. Bu lentdən qalıqsız 25 sm-lik neçə bütöv parça kəsmək olar?",
+    "options": [
+      {
+        "id": "a",
+        "text": "6"
+      },
+      {
+        "id": "b",
+        "text": "8"
+      },
+      {
+        "id": "c",
+        "text": "7"
+      },
+      {
+        "id": "d",
+        "text": "9"
+      }
+    ],
+    "correct_option_id": "c",
+    "explanation": "Lent 9 × 18 + 13 = 175 sm-dir. 175 ÷ 25 = 7.",
+    "score_points": 1,
+    "assets": [],
+    "verified_on": "2026-12-04",
+    "alignment_source": {
+      "source_id": "naec-2026-program-general-skills",
+      "pages": [
+        1
+      ],
+      "section": "1.1–1.2",
+      "url": "https://naec.ge/uploads/postData/2026/%E1%83%9E%E1%83%A0%E1%83%9D%E1%83%92%E1%83%A0%E1%83%90%E1%83%9B%E1%83%94%E1%83%91%E1%83%98/%E1%83%96%E1%83%9D%E1%83%92%E1%83%90%E1%83%93%E1%83%98%20%E1%83%A3%E1%83%9C%E1%83%90%E1%83%A0%E1%83%94%E1%83%91%E1%83%98%E1%83%A1%20%E1%83%9B%E1%83%98%E1%83%9B%E1%83%90%E1%83%A0%E1%83%97%E1%83%A3%E1%83%9A%E1%83%94%E1%83%91%E1%83%90.pdf"
+    }
+  },
+  {
+    "id": "ips-2026-12-skills-03",
+    "subject_id": "general-skills",
+    "topic_ids": [
+      "general-skills.quantitative.arithmetic"
+    ],
+    "language": "az",
+    "difficulty": "medium",
+    "source_type": "original_practice",
+    "question_type": "single_choice",
+    "prompt": "Klub 47 kitabı beş qutuya elə bölmək istəyir ki, hər qutuda tək sayda kitab olsun. Dörd qutuda 5, 7, 9 və 11 kitab var. Son qutuya neçə kitab düşür?",
+    "options": [
+      {
+        "id": "a",
+        "text": "13"
+      },
+      {
+        "id": "b",
+        "text": "15"
+      },
+      {
+        "id": "c",
+        "text": "17"
+      },
+      {
+        "id": "d",
+        "text": "19"
+      }
+    ],
+    "correct_option_id": "b",
+    "explanation": "Dörd qutuda cəmi 32 kitab var. 47 − 32 = 15 və 15 təkdir.",
+    "score_points": 1,
+    "assets": [],
+    "verified_on": "2026-12-04",
+    "alignment_source": {
+      "source_id": "naec-2026-program-general-skills",
+      "pages": [
+        1
+      ],
+      "section": "1.1–1.2",
+      "url": "https://naec.ge/uploads/postData/2026/%E1%83%9E%E1%83%A0%E1%83%9D%E1%83%92%E1%83%A0%E1%83%90%E1%83%9B%E1%83%94%E1%83%91%E1%83%98/%E1%83%96%E1%83%9D%E1%83%92%E1%83%90%E1%83%93%E1%83%98%20%E1%83%A3%E1%83%9C%E1%83%90%E1%83%A0%E1%83%94%E1%83%91%E1%83%98%E1%83%A1%20%E1%83%9B%E1%83%98%E1%83%9B%E1%83%90%E1%83%A0%E1%83%97%E1%83%A3%E1%83%9A%E1%83%94%E1%83%91%E1%83%90.pdf"
+    }
+  },
+  {
+    "id": "ips-2026-12-skills-04",
+    "subject_id": "general-skills",
+    "topic_ids": [
+      "general-skills.quantitative.arithmetic"
+    ],
+    "language": "az",
+    "difficulty": "medium",
+    "source_type": "original_practice",
+    "question_type": "single_choice",
+    "prompt": "Parkda hər piknik qrupu üçün 6 yerlik bir skamya ayrılır. 41 nəfərin yerləşməsi üçün ən az neçə skamya lazımdır?",
+    "options": [
+      {
+        "id": "a",
+        "text": "6"
+      },
+      {
+        "id": "b",
+        "text": "7"
+      },
+      {
+        "id": "c",
+        "text": "8"
+      },
+      {
+        "id": "d",
+        "text": "9"
+      }
+    ],
+    "correct_option_id": "b",
+    "explanation": "Altı skamya 36 nəfəri tutur. Qalan beş nəfər yeddinci skamyada oturur.",
+    "score_points": 1,
+    "assets": [],
+    "verified_on": "2026-12-04",
+    "alignment_source": {
+      "source_id": "naec-2026-program-general-skills",
+      "pages": [
+        1
+      ],
+      "section": "1.1–1.2",
+      "url": "https://naec.ge/uploads/postData/2026/%E1%83%9E%E1%83%A0%E1%83%9D%E1%83%92%E1%83%A0%E1%83%90%E1%83%9B%E1%83%94%E1%83%91%E1%83%98/%E1%83%96%E1%83%9D%E1%83%92%E1%83%90%E1%83%93%E1%83%98%20%E1%83%A3%E1%83%9C%E1%83%90%E1%83%A0%E1%83%94%E1%83%91%E1%83%98%E1%83%A1%20%E1%83%9B%E1%83%98%E1%83%9B%E1%83%90%E1%83%A0%E1%83%97%E1%83%A3%E1%83%9A%E1%83%94%E1%83%91%E1%83%90.pdf"
+    }
+  },
+  {
+    "id": "ips-2026-12-skills-05",
+    "subject_id": "general-skills",
+    "topic_ids": [
+      "general-skills.quantitative.percent"
+    ],
+    "language": "az",
+    "difficulty": "easy",
+    "source_type": "original_practice",
+    "question_type": "single_choice",
+    "prompt": "Kitabxana fondunun 3/8-i bədii kitabdır. Bədii kitabların sayı 45-dirsə, fondun hamısında neçə kitab var?",
+    "options": [
+      {
+        "id": "a",
+        "text": "120"
+      },
+      {
+        "id": "b",
+        "text": "108"
+      },
+      {
+        "id": "c",
+        "text": "135"
+      },
+      {
+        "id": "d",
+        "text": "180"
+      }
+    ],
+    "correct_option_id": "a",
+    "explanation": "Fondun 1/8-i 45 ÷ 3 = 15 kitabdır. Səkkiz belə hissə 120 kitab edir.",
+    "score_points": 1,
+    "assets": [],
+    "verified_on": "2026-12-04",
+    "alignment_source": {
+      "source_id": "naec-2026-program-general-skills",
+      "pages": [
+        1
+      ],
+      "section": "1.3–1.4",
+      "url": "https://naec.ge/uploads/postData/2026/%E1%83%9E%E1%83%A0%E1%83%9D%E1%83%92%E1%83%A0%E1%83%90%E1%83%9B%E1%83%94%E1%83%91%E1%83%98/%E1%83%96%E1%83%9D%E1%83%92%E1%83%90%E1%83%93%E1%83%98%20%E1%83%A3%E1%83%9C%E1%83%90%E1%83%A0%E1%83%94%E1%83%91%E1%83%98%E1%83%A1%20%E1%83%9B%E1%83%98%E1%83%9B%E1%83%90%E1%83%A0%E1%83%97%E1%83%A3%E1%83%9A%E1%83%94%E1%83%91%E1%83%90.pdf"
+    }
+  },
+  {
+    "id": "ips-2026-12-skills-06",
+    "subject_id": "general-skills",
+    "topic_ids": [
+      "general-skills.quantitative.percent"
+    ],
+    "language": "az",
+    "difficulty": "medium",
+    "source_type": "original_practice",
+    "question_type": "single_choice",
+    "prompt": "İki sinifdə şagirdlərin sayı 3:4 nisbətindədir. Böyük sinifdən kiçik sinfə 3 şagird keçəndə saylar bərabər olur. İki sinifdə cəmi neçə şagird var?",
+    "options": [
+      {
+        "id": "a",
+        "text": "21"
+      },
+      {
+        "id": "b",
+        "text": "28"
+      },
+      {
+        "id": "c",
+        "text": "49"
+      },
+      {
+        "id": "d",
+        "text": "42"
+      }
+    ],
+    "correct_option_id": "d",
+    "explanation": "Bir sinif 3 nəfər azalır, o biri 3 nəfər artır. İlkin 6 nəfərlik fərq nisbətdə bir paydır. Yeddi pay 42-dir.",
+    "score_points": 1,
+    "assets": [],
+    "verified_on": "2026-12-04",
+    "alignment_source": {
+      "source_id": "naec-2026-program-general-skills",
+      "pages": [
+        1
+      ],
+      "section": "1.3–1.4",
+      "url": "https://naec.ge/uploads/postData/2026/%E1%83%9E%E1%83%A0%E1%83%9D%E1%83%92%E1%83%A0%E1%83%90%E1%83%9B%E1%83%94%E1%83%91%E1%83%98/%E1%83%96%E1%83%9D%E1%83%92%E1%83%90%E1%83%93%E1%83%98%20%E1%83%A3%E1%83%9C%E1%83%90%E1%83%A0%E1%83%94%E1%83%91%E1%83%98%E1%83%A1%20%E1%83%9B%E1%83%98%E1%83%9B%E1%83%90%E1%83%A0%E1%83%97%E1%83%A3%E1%83%9A%E1%83%94%E1%83%91%E1%83%90.pdf"
+    }
+  },
+  {
+    "id": "ips-2026-12-skills-07",
+    "subject_id": "general-skills",
+    "topic_ids": [
+      "general-skills.quantitative.percent"
+    ],
+    "language": "az",
+    "difficulty": "medium",
+    "source_type": "original_practice",
+    "question_type": "single_choice",
+    "prompt": "400 nəfərlik məktəbdə şagirdlərin 30%-i yarışa yazılıb. Məktəbdə ümumi şagird sayı dəyişmədən 20 nəfər də yarışa yazılır. Yeni faiz neçədir?",
+    "options": [
+      {
+        "id": "a",
+        "text": "32%"
+      },
+      {
+        "id": "b",
+        "text": "37%"
+      },
+      {
+        "id": "c",
+        "text": "35%"
+      },
+      {
+        "id": "d",
+        "text": "50%"
+      }
+    ],
+    "correct_option_id": "c",
+    "explanation": "Əvvəl 120 nəfər yazılmışdı. 140-ın 400-ə nisbəti 0,35-dir.",
+    "score_points": 1,
+    "assets": [],
+    "verified_on": "2026-12-04",
+    "alignment_source": {
+      "source_id": "naec-2026-program-general-skills",
+      "pages": [
+        1
+      ],
+      "section": "1.3–1.4",
+      "url": "https://naec.ge/uploads/postData/2026/%E1%83%9E%E1%83%A0%E1%83%9D%E1%83%92%E1%83%A0%E1%83%90%E1%83%9B%E1%83%94%E1%83%91%E1%83%98/%E1%83%96%E1%83%9D%E1%83%92%E1%83%90%E1%83%93%E1%83%98%20%E1%83%A3%E1%83%9C%E1%83%90%E1%83%A0%E1%83%94%E1%83%91%E1%83%98%E1%83%A1%20%E1%83%9B%E1%83%98%E1%83%9B%E1%83%90%E1%83%A0%E1%83%97%E1%83%A3%E1%83%9A%E1%83%94%E1%83%91%E1%83%90.pdf"
+    }
+  },
+  {
+    "id": "ips-2026-12-skills-08",
+    "subject_id": "general-skills",
+    "topic_ids": [
+      "general-skills.quantitative.algebra"
+    ],
+    "language": "az",
+    "difficulty": "medium",
+    "source_type": "original_practice",
+    "question_type": "single_choice",
+    "prompt": "Nağd pul kartı 20 manatla doldurulub. Hər gediş 1,20 manatdır. Kartda azı 5 manat qalmalıdırsa, ən çox neçə gediş etmək olar?",
+    "options": [
+      {
+        "id": "a",
+        "text": "13"
+      },
+      {
+        "id": "b",
+        "text": "14"
+      },
+      {
+        "id": "c",
+        "text": "12"
+      },
+      {
+        "id": "d",
+        "text": "15"
+      }
+    ],
+    "correct_option_id": "c",
+    "explanation": "Xərclənə bilən 15 manatdır. 12 gediş 14,40, 13 gediş isə 15,60 manat edir.",
+    "score_points": 1,
+    "assets": [],
+    "verified_on": "2026-12-04",
+    "alignment_source": {
+      "source_id": "naec-2026-program-general-skills",
+      "pages": [
+        1
+      ],
+      "section": "1.5–1.11",
+      "url": "https://naec.ge/uploads/postData/2026/%E1%83%9E%E1%83%A0%E1%83%9D%E1%83%92%E1%83%A0%E1%83%90%E1%83%9B%E1%83%94%E1%83%91%E1%83%98/%E1%83%96%E1%83%9D%E1%83%92%E1%83%90%E1%83%93%E1%83%98%20%E1%83%A3%E1%83%9C%E1%83%90%E1%83%A0%E1%83%94%E1%83%91%E1%83%98%E1%83%A1%20%E1%83%9B%E1%83%98%E1%83%9B%E1%83%90%E1%83%A0%E1%83%97%E1%83%A3%E1%83%9A%E1%83%94%E1%83%91%E1%83%90.pdf"
+    }
+  },
+  {
+    "id": "ips-2026-12-skills-09",
+    "subject_id": "general-skills",
+    "topic_ids": [
+      "general-skills.quantitative.algebra"
+    ],
+    "language": "az",
+    "difficulty": "medium",
+    "source_type": "original_practice",
+    "question_type": "single_choice",
+    "prompt": "Bir naxışda hər yeni sıra əvvəlkindən iki kvadrat uzundur. İlk sıra 4, ikinci 6 kvadratdır. İlk altı sırada cəmi neçə kvadrat var?",
+    "options": [
+      {
+        "id": "a",
+        "text": "48"
+      },
+      {
+        "id": "b",
+        "text": "54"
+      },
+      {
+        "id": "c",
+        "text": "60"
+      },
+      {
+        "id": "d",
+        "text": "66"
+      }
+    ],
+    "correct_option_id": "b",
+    "explanation": "Sıralar 4, 6, 8, 10, 12 və 14 kvadratdır. Cəmi 54 edir.",
+    "score_points": 1,
+    "assets": [],
+    "verified_on": "2026-12-04",
+    "alignment_source": {
+      "source_id": "naec-2026-program-general-skills",
+      "pages": [
+        1
+      ],
+      "section": "1.5–1.11",
+      "url": "https://naec.ge/uploads/postData/2026/%E1%83%9E%E1%83%A0%E1%83%9D%E1%83%92%E1%83%A0%E1%83%90%E1%83%9B%E1%83%94%E1%83%91%E1%83%98/%E1%83%96%E1%83%9D%E1%83%92%E1%83%90%E1%83%93%E1%83%98%20%E1%83%A3%E1%83%9C%E1%83%90%E1%83%A0%E1%83%94%E1%83%91%E1%83%98%E1%83%A1%20%E1%83%9B%E1%83%98%E1%83%9B%E1%83%90%E1%83%A0%E1%83%97%E1%83%A3%E1%83%9A%E1%83%94%E1%83%91%E1%83%90.pdf"
+    }
+  },
+  {
+    "id": "ips-2026-12-skills-10",
+    "subject_id": "general-skills",
+    "topic_ids": [
+      "general-skills.quantitative.algebra"
+    ],
+    "language": "az",
+    "difficulty": "hard",
+    "source_type": "original_practice",
+    "question_type": "single_choice",
+    "prompt": "Üç mağazanın hər birinə eyni sayda dəftər paylanıb. İkinci mağazaya əlavə 18 dəftər gətirildikdən sonra onun sayı birinci mağazadakının iki qatıdır. İndi üç mağazada cəmi neçə dəftər var?",
+    "options": [
+      {
+        "id": "a",
+        "text": "72"
+      },
+      {
+        "id": "b",
+        "text": "54"
+      },
+      {
+        "id": "c",
+        "text": "90"
+      },
+      {
+        "id": "d",
+        "text": "108"
+      }
+    ],
+    "correct_option_id": "a",
+    "explanation": "İlkin say x olarsa, x + 18 = 2x, yəni x = 18. Yeni ümumi say 18 + 36 + 18 = 72-dir.",
+    "score_points": 1,
+    "assets": [],
+    "verified_on": "2026-12-04",
+    "alignment_source": {
+      "source_id": "naec-2026-program-general-skills",
+      "pages": [
+        1
+      ],
+      "section": "1.5–1.11",
+      "url": "https://naec.ge/uploads/postData/2026/%E1%83%9E%E1%83%A0%E1%83%9D%E1%83%92%E1%83%A0%E1%83%90%E1%83%9B%E1%83%94%E1%83%91%E1%83%98/%E1%83%96%E1%83%9D%E1%83%92%E1%83%90%E1%83%93%E1%83%98%20%E1%83%A3%E1%83%9C%E1%83%90%E1%83%A0%E1%83%94%E1%83%91%E1%83%98%E1%83%A1%20%E1%83%9B%E1%83%98%E1%83%9B%E1%83%90%E1%83%A0%E1%83%97%E1%83%A3%E1%83%9A%E1%83%94%E1%83%91%E1%83%90.pdf"
+    }
+  },
+  {
+    "id": "ips-2026-12-skills-11",
+    "subject_id": "general-skills",
+    "topic_ids": [
+      "general-skills.quantitative.geometry"
+    ],
+    "language": "az",
+    "difficulty": "medium",
+    "source_type": "original_practice",
+    "question_type": "single_choice",
+    "prompt": "Düzbucaqlı meydançanın ölçüləri 8 m və 5 m-dir. Meydançanın kənarına hasar çəkiləcək, qapı üçün 2 m boş qalacaq. Neçə metr hasar lazımdır?",
+    "options": [
+      {
+        "id": "a",
+        "text": "26"
+      },
+      {
+        "id": "b",
+        "text": "22"
+      },
+      {
+        "id": "c",
+        "text": "30"
+      },
+      {
+        "id": "d",
+        "text": "24"
+      }
+    ],
+    "correct_option_id": "d",
+    "explanation": "Perimetr 2 × (8 + 5) = 26 metrdir. Qapı üçün 2 metr çıxılır.",
+    "score_points": 1,
+    "assets": [],
+    "verified_on": "2026-12-04",
+    "alignment_source": {
+      "source_id": "naec-2026-program-general-skills",
+      "pages": [
+        2
+      ],
+      "section": "2",
+      "url": "https://naec.ge/uploads/postData/2026/%E1%83%9E%E1%83%A0%E1%83%9D%E1%83%92%E1%83%A0%E1%83%90%E1%83%9B%E1%83%94%E1%83%91%E1%83%98/%E1%83%96%E1%83%9D%E1%83%92%E1%83%90%E1%83%93%E1%83%98%20%E1%83%A3%E1%83%9C%E1%83%90%E1%83%A0%E1%83%94%E1%83%91%E1%83%98%E1%83%A1%20%E1%83%9B%E1%83%98%E1%83%9B%E1%83%90%E1%83%A0%E1%83%97%E1%83%A3%E1%83%9A%E1%83%94%E1%83%91%E1%83%90.pdf"
+    }
+  },
+  {
+    "id": "ips-2026-12-skills-12",
+    "subject_id": "general-skills",
+    "topic_ids": [
+      "general-skills.quantitative.geometry"
+    ],
+    "language": "az",
+    "difficulty": "medium",
+    "source_type": "original_practice",
+    "question_type": "single_choice",
+    "prompt": "3 × 3 kvadrat torun mərkəzi xanası çıxarılıb. Qalan fiqurun neçə simmetriya oxu var?",
+    "options": [
+      {
+        "id": "a",
+        "text": "0"
+      },
+      {
+        "id": "b",
+        "text": "2"
+      },
+      {
+        "id": "c",
+        "text": "8"
+      },
+      {
+        "id": "d",
+        "text": "4"
+      }
+    ],
+    "correct_option_id": "d",
+    "explanation": "Fiqur üfüqi, şaquli və hər iki diaqonal ox üzrə öz üzərinə düşür.",
+    "score_points": 1,
+    "assets": [],
+    "verified_on": "2026-12-04",
+    "alignment_source": {
+      "source_id": "naec-2026-program-general-skills",
+      "pages": [
+        2
+      ],
+      "section": "2",
+      "url": "https://naec.ge/uploads/postData/2026/%E1%83%9E%E1%83%A0%E1%83%9D%E1%83%92%E1%83%A0%E1%83%90%E1%83%9B%E1%83%94%E1%83%91%E1%83%98/%E1%83%96%E1%83%9D%E1%83%92%E1%83%90%E1%83%93%E1%83%98%20%E1%83%A3%E1%83%9C%E1%83%90%E1%83%A0%E1%83%94%E1%83%91%E1%83%98%E1%83%A1%20%E1%83%9B%E1%83%98%E1%83%9B%E1%83%90%E1%83%A0%E1%83%97%E1%83%A3%E1%83%9A%E1%83%94%E1%83%91%E1%83%90.pdf"
+    }
+  },
+  {
+    "id": "ips-2026-12-skills-13",
+    "subject_id": "general-skills",
+    "topic_ids": [
+      "general-skills.quantitative.geometry"
+    ],
+    "language": "az",
+    "difficulty": "medium",
+    "source_type": "original_practice",
+    "question_type": "single_choice",
+    "prompt": "Bir böyük kub 27 eyni kiçik kubdan yığılıb və xaricdən boyanıb. Tam iki üzü boyanan neçə kiçik kub var?",
+    "options": [
+      {
+        "id": "a",
+        "text": "8"
+      },
+      {
+        "id": "b",
+        "text": "6"
+      },
+      {
+        "id": "c",
+        "text": "12"
+      },
+      {
+        "id": "d",
+        "text": "24"
+      }
+    ],
+    "correct_option_id": "c",
+    "explanation": "Hər tilin ortasında tam iki üzü boyanan bir kub var. Böyük kubun 12 tili var.",
+    "score_points": 1,
+    "assets": [],
+    "verified_on": "2026-12-04",
+    "alignment_source": {
+      "source_id": "naec-2026-program-general-skills",
+      "pages": [
+        2
+      ],
+      "section": "2",
+      "url": "https://naec.ge/uploads/postData/2026/%E1%83%9E%E1%83%A0%E1%83%9D%E1%83%92%E1%83%A0%E1%83%90%E1%83%9B%E1%83%94%E1%83%91%E1%83%98/%E1%83%96%E1%83%9D%E1%83%92%E1%83%90%E1%83%93%E1%83%98%20%E1%83%A3%E1%83%9C%E1%83%90%E1%83%A0%E1%83%94%E1%83%91%E1%83%98%E1%83%A1%20%E1%83%9B%E1%83%98%E1%83%9B%E1%83%90%E1%83%A0%E1%83%97%E1%83%A3%E1%83%9A%E1%83%94%E1%83%91%E1%83%90.pdf"
+    }
+  },
+  {
+    "id": "ips-2026-12-skills-14",
+    "subject_id": "general-skills",
+    "topic_ids": [
+      "general-skills.quantitative.data"
+    ],
+    "language": "az",
+    "difficulty": "easy",
+    "source_type": "original_practice",
+    "question_type": "single_choice",
+    "prompt": "Mağazanın həftəlik satışları bazar ertəsi 12, çərşənbə axşamı 18, çərşənbə 15 və cümə axşamı 21 ədəddir. Hansı gün əvvəlki günə nisbətən satış azalıb?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Çərşənbə axşamı"
+      },
+      {
+        "id": "b",
+        "text": "Çərşənbə"
+      },
+      {
+        "id": "c",
+        "text": "Cümə axşamı"
+      },
+      {
+        "id": "d",
+        "text": "Heç bir gün"
+      }
+    ],
+    "correct_option_id": "b",
+    "explanation": "18-dən 15-ə düşmə yalnız çərşənbə günü olub.",
+    "score_points": 1,
+    "assets": [],
+    "verified_on": "2026-12-04",
+    "alignment_source": {
+      "source_id": "naec-2026-program-general-skills",
+      "pages": [
+        3
+      ],
+      "section": "3",
+      "url": "https://naec.ge/uploads/postData/2026/%E1%83%9E%E1%83%A0%E1%83%9D%E1%83%92%E1%83%A0%E1%83%90%E1%83%9B%E1%83%94%E1%83%91%E1%83%98/%E1%83%96%E1%83%9D%E1%83%92%E1%83%90%E1%83%93%E1%83%98%20%E1%83%A3%E1%83%9C%E1%83%90%E1%83%A0%E1%83%94%E1%83%91%E1%83%98%E1%83%A1%20%E1%83%9B%E1%83%98%E1%83%9B%E1%83%90%E1%83%A0%E1%83%97%E1%83%A3%E1%83%9A%E1%83%94%E1%83%91%E1%83%90.pdf"
+    }
+  },
+  {
+    "id": "ips-2026-12-skills-15",
+    "subject_id": "general-skills",
+    "topic_ids": [
+      "general-skills.quantitative.data"
+    ],
+    "language": "az",
+    "difficulty": "medium",
+    "source_type": "original_practice",
+    "question_type": "single_choice",
+    "prompt": "30 kitabın 12-si tarix, 9-u elm, qalanı bədii ədəbiyyatdır. Bədii ədəbiyyat dairəvi diaqramda neçə dərəcəlik sektor tutur?",
+    "options": [
+      {
+        "id": "a",
+        "text": "108°"
+      },
+      {
+        "id": "b",
+        "text": "90°"
+      },
+      {
+        "id": "c",
+        "text": "120°"
+      },
+      {
+        "id": "d",
+        "text": "144°"
+      }
+    ],
+    "correct_option_id": "a",
+    "explanation": "Qalan 9 kitab cəmin 9/30 hissəsidir. 360° × 9/30 = 108°.",
+    "score_points": 1,
+    "assets": [],
+    "verified_on": "2026-12-04",
+    "alignment_source": {
+      "source_id": "naec-2026-program-general-skills",
+      "pages": [
+        3
+      ],
+      "section": "3",
+      "url": "https://naec.ge/uploads/postData/2026/%E1%83%9E%E1%83%A0%E1%83%9D%E1%83%92%E1%83%A0%E1%83%90%E1%83%9B%E1%83%94%E1%83%91%E1%83%98/%E1%83%96%E1%83%9D%E1%83%92%E1%83%90%E1%83%93%E1%83%98%20%E1%83%A3%E1%83%9C%E1%83%90%E1%83%A0%E1%83%94%E1%83%91%E1%83%98%E1%83%A1%20%E1%83%9B%E1%83%98%E1%83%9B%E1%83%90%E1%83%A0%E1%83%97%E1%83%A3%E1%83%9A%E1%83%94%E1%83%91%E1%83%90.pdf"
+    }
+  },
+  {
+    "id": "ips-2026-12-skills-16",
+    "subject_id": "general-skills",
+    "topic_ids": [
+      "general-skills.quantitative.probability"
+    ],
+    "language": "az",
+    "difficulty": "medium",
+    "source_type": "original_practice",
+    "question_type": "single_choice",
+    "prompt": "Qutuda 2 qırmızı, 3 göy və 5 yaşıl düymə var. Təsadüfən çıxarılan düymənin yaşıl olmaması ehtimalı nədir?",
+    "options": [
+      {
+        "id": "a",
+        "text": "1/2"
+      },
+      {
+        "id": "b",
+        "text": "1/5"
+      },
+      {
+        "id": "c",
+        "text": "3/10"
+      },
+      {
+        "id": "d",
+        "text": "2/3"
+      }
+    ],
+    "correct_option_id": "a",
+    "explanation": "Yaşıl olmayan düymələrin sayı 2 + 3 = 5, ümumi say 10-dur.",
+    "score_points": 1,
+    "assets": [],
+    "verified_on": "2026-12-04",
+    "alignment_source": {
+      "source_id": "naec-2026-program-general-skills",
+      "pages": [
+        3
+      ],
+      "section": "4",
+      "url": "https://naec.ge/uploads/postData/2026/%E1%83%9E%E1%83%A0%E1%83%9D%E1%83%92%E1%83%A0%E1%83%90%E1%83%9B%E1%83%94%E1%83%91%E1%83%98/%E1%83%96%E1%83%9D%E1%83%92%E1%83%90%E1%83%93%E1%83%98%20%E1%83%A3%E1%83%9C%E1%83%90%E1%83%A0%E1%83%94%E1%83%91%E1%83%98%E1%83%A1%20%E1%83%9B%E1%83%98%E1%83%9B%E1%83%90%E1%83%A0%E1%83%97%E1%83%A3%E1%83%9A%E1%83%94%E1%83%91%E1%83%90.pdf"
+    }
+  },
+  {
+    "id": "ips-2026-12-skills-17",
+    "subject_id": "general-skills",
+    "topic_ids": [
+      "general-skills.quantitative.probability"
+    ],
+    "language": "az",
+    "difficulty": "medium",
+    "source_type": "original_practice",
+    "question_type": "single_choice",
+    "prompt": "1-dən 30-a qədər olan tam ədədlərdən biri təsadüfən seçilir. Onun həm 2-yə, həm də 5-ə bölünmə ehtimalı neçədir?",
+    "options": [
+      {
+        "id": "a",
+        "text": "1/5"
+      },
+      {
+        "id": "b",
+        "text": "1/6"
+      },
+      {
+        "id": "c",
+        "text": "1/15"
+      },
+      {
+        "id": "d",
+        "text": "1/10"
+      }
+    ],
+    "correct_option_id": "d",
+    "explanation": "Hər iki şərti yalnız 10, 20 və 30 ödəyir. Ehtimal 3/30 = 1/10-dur.",
+    "score_points": 1,
+    "assets": [],
+    "verified_on": "2026-12-04",
+    "alignment_source": {
+      "source_id": "naec-2026-program-general-skills",
+      "pages": [
+        3
+      ],
+      "section": "4",
+      "url": "https://naec.ge/uploads/postData/2026/%E1%83%9E%E1%83%A0%E1%83%9D%E1%83%92%E1%83%A0%E1%83%90%E1%83%9B%E1%83%94%E1%83%91%E1%83%98/%E1%83%96%E1%83%9D%E1%83%92%E1%83%90%E1%83%93%E1%83%98%20%E1%83%A3%E1%83%9C%E1%83%90%E1%83%A0%E1%83%94%E1%83%91%E1%83%98%E1%83%A1%20%E1%83%9B%E1%83%98%E1%83%9B%E1%83%90%E1%83%A0%E1%83%97%E1%83%A3%E1%83%9A%E1%83%94%E1%83%91%E1%83%90.pdf"
+    }
+  },
+  {
+    "id": "ips-2026-12-skills-18",
+    "subject_id": "general-skills",
+    "topic_ids": [
+      "general-skills.quantitative.units"
+    ],
+    "language": "az",
+    "difficulty": "easy",
+    "source_type": "original_practice",
+    "question_type": "single_choice",
+    "prompt": "1,5 litrlik qabdan 250 ml çay süzüldü. Qab dolu idisə, neçə millilitr qaldı?",
+    "options": [
+      {
+        "id": "a",
+        "text": "1050 ml"
+      },
+      {
+        "id": "b",
+        "text": "1300 ml"
+      },
+      {
+        "id": "c",
+        "text": "1250 ml"
+      },
+      {
+        "id": "d",
+        "text": "1450 ml"
+      }
+    ],
+    "correct_option_id": "c",
+    "explanation": "1,5 litr 1500 millilitrdir. 1500 − 250 = 1250 ml.",
+    "score_points": 1,
+    "assets": [],
+    "verified_on": "2026-12-04",
+    "alignment_source": {
+      "source_id": "naec-2026-program-general-skills",
+      "pages": [
+        3
+      ],
+      "section": "5",
+      "url": "https://naec.ge/uploads/postData/2026/%E1%83%9E%E1%83%A0%E1%83%9D%E1%83%92%E1%83%A0%E1%83%90%E1%83%9B%E1%83%94%E1%83%91%E1%83%98/%E1%83%96%E1%83%9D%E1%83%92%E1%83%90%E1%83%93%E1%83%98%20%E1%83%A3%E1%83%9C%E1%83%90%E1%83%A0%E1%83%94%E1%83%91%E1%83%98%E1%83%A1%20%E1%83%9B%E1%83%98%E1%83%9B%E1%83%90%E1%83%A0%E1%83%97%E1%83%A3%E1%83%9A%E1%83%94%E1%83%91%E1%83%90.pdf"
+    }
+  },
+  {
+    "id": "ips-2026-12-skills-19",
+    "subject_id": "general-skills",
+    "topic_ids": [
+      "general-skills.quantitative.units"
+    ],
+    "language": "az",
+    "difficulty": "medium",
+    "source_type": "original_practice",
+    "question_type": "single_choice",
+    "prompt": "Xəritədə 1 sm gerçəkdə 250 m-i göstərir. Xəritədə 7,2 sm olan məsafə gerçəkdə neçə kilometrdir?",
+    "options": [
+      {
+        "id": "a",
+        "text": "0,18 km"
+      },
+      {
+        "id": "b",
+        "text": "1,8 km"
+      },
+      {
+        "id": "c",
+        "text": "1,4 km"
+      },
+      {
+        "id": "d",
+        "text": "2,8 km"
+      }
+    ],
+    "correct_option_id": "b",
+    "explanation": "7,2 × 250 = 1800 metr, yəni 1,8 kilometr.",
+    "score_points": 1,
+    "assets": [],
+    "verified_on": "2026-12-04",
+    "alignment_source": {
+      "source_id": "naec-2026-program-general-skills",
+      "pages": [
+        3
+      ],
+      "section": "5",
+      "url": "https://naec.ge/uploads/postData/2026/%E1%83%9E%E1%83%A0%E1%83%9D%E1%83%92%E1%83%A0%E1%83%90%E1%83%9B%E1%83%94%E1%83%91%E1%83%98/%E1%83%96%E1%83%9D%E1%83%92%E1%83%90%E1%83%93%E1%83%98%20%E1%83%A3%E1%83%9C%E1%83%90%E1%83%A0%E1%83%94%E1%83%91%E1%83%98%E1%83%A1%20%E1%83%9B%E1%83%98%E1%83%9B%E1%83%90%E1%83%A0%E1%83%97%E1%83%A3%E1%83%9A%E1%83%94%E1%83%91%E1%83%90.pdf"
+    }
+  },
+  {
+    "id": "ips-2026-12-skills-20",
+    "subject_id": "general-skills",
+    "topic_ids": [
+      "general-skills.verbal.analogies"
+    ],
+    "language": "az",
+    "difficulty": "medium",
+    "source_type": "original_practice",
+    "question_type": "single_choice",
+    "prompt": "«Lüğət : sözün izahı» münasibətinə ən yaxın cütü seç.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Qələm : mürəkkəb"
+      },
+      {
+        "id": "b",
+        "text": "Atlas : coğrafi xəritə"
+      },
+      {
+        "id": "c",
+        "text": "Vağzal : sərnişin"
+      },
+      {
+        "id": "d",
+        "text": "Musiqiçi : səhnə"
+      }
+    ],
+    "correct_option_id": "b",
+    "explanation": "Lüğət sözlərin izahlarını, atlas isə coğrafi xəritələri bir yerdə təqdim edən mənbədir.",
+    "score_points": 1,
+    "assets": [],
+    "verified_on": "2026-12-04",
+    "alignment_source": {
+      "source_id": "naec-2026-general-skills-az-paper",
+      "pages": [
+        23
+      ],
+      "section": "task_family",
+      "url": "https://www.naec.ge/uploads/postData/2026/%E1%83%90%E1%83%91%E1%83%98%E1%83%A2%E1%83%A3%E1%83%A0%E1%83%98%E1%83%94%E1%83%9C%E1%83%A2%E1%83%94%E1%83%91%E1%83%98%20-%20%E1%83%92%E1%83%90%E1%83%9B%E1%83%9D%E1%83%A7%E1%83%94%E1%83%9C%E1%83%94%E1%83%91%E1%83%A3%E1%83%9A%E1%83%98%20%E1%83%A2%E1%83%94%E1%83%A1%E1%83%A2%E1%83%94%E1%83%91%E1%83%98/%E1%83%96%E1%83%9D%E1%83%92%E1%83%90%E1%83%93%E1%83%98%20%E1%83%A3%E1%83%9C%E1%83%90%E1%83%A0%E1%83%94%E1%83%91%E1%83%98/2026-%E1%83%96.%E1%83%A3%E1%83%9C%E1%83%90%E1%83%A0%E1%83%94%E1%83%91%E1%83%98-%E1%83%90%E1%83%96%E1%83%94%E1%83%A0%E1%83%91%E1%83%90%E1%83%98%E1%83%AF_%E1%83%9B%E1%83%97%E1%83%9A%E1%83%98%E1%83%90%E1%83%9C%E1%83%98%20%285%29.pdf"
+    }
+  },
+  {
+    "id": "ips-2026-12-skills-21",
+    "subject_id": "general-skills",
+    "topic_ids": [
+      "general-skills.verbal.analogies"
+    ],
+    "language": "az",
+    "difficulty": "medium",
+    "source_type": "original_practice",
+    "question_type": "single_choice",
+    "prompt": "«Buz : ərimək» münasibətinə ən yaxın cütü seç.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Su buxarı : kondensasiya etmək"
+      },
+      {
+        "id": "b",
+        "text": "Şüşə : sınmaq"
+      },
+      {
+        "id": "c",
+        "text": "Taxta : alışmaq"
+      },
+      {
+        "id": "d",
+        "text": "Daş : cilalanmaq"
+      }
+    ],
+    "correct_option_id": "a",
+    "explanation": "Ərimə suyun bərk haldan maye hala, kondensasiya isə su buxarının qaz halından maye hala keçməsidir.",
+    "score_points": 1,
+    "assets": [],
+    "verified_on": "2026-12-04",
+    "alignment_source": {
+      "source_id": "naec-2026-general-skills-az-paper",
+      "pages": [
+        23
+      ],
+      "section": "task_family",
+      "url": "https://www.naec.ge/uploads/postData/2026/%E1%83%90%E1%83%91%E1%83%98%E1%83%A2%E1%83%A3%E1%83%A0%E1%83%98%E1%83%94%E1%83%9C%E1%83%A2%E1%83%94%E1%83%91%E1%83%98%20-%20%E1%83%92%E1%83%90%E1%83%9B%E1%83%9D%E1%83%A7%E1%83%94%E1%83%9C%E1%83%94%E1%83%91%E1%83%A3%E1%83%9A%E1%83%98%20%E1%83%A2%E1%83%94%E1%83%A1%E1%83%A2%E1%83%94%E1%83%91%E1%83%98/%E1%83%96%E1%83%9D%E1%83%92%E1%83%90%E1%83%93%E1%83%98%20%E1%83%A3%E1%83%9C%E1%83%90%E1%83%A0%E1%83%94%E1%83%91%E1%83%98/2026-%E1%83%96.%E1%83%A3%E1%83%9C%E1%83%90%E1%83%A0%E1%83%94%E1%83%91%E1%83%98-%E1%83%90%E1%83%96%E1%83%94%E1%83%A0%E1%83%91%E1%83%90%E1%83%98%E1%83%AF_%E1%83%9B%E1%83%97%E1%83%9A%E1%83%98%E1%83%90%E1%83%9C%E1%83%98%20%285%29.pdf"
+    }
+  },
+  {
+    "id": "ips-2026-12-skills-22",
+    "subject_id": "general-skills",
+    "topic_ids": [
+      "general-skills.verbal.analogies"
+    ],
+    "language": "az",
+    "difficulty": "medium",
+    "source_type": "original_practice",
+    "question_type": "single_choice",
+    "prompt": "«Rejissor : tamaşa» münasibətinə ən yaxın cütü seç.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Məşqçi : yarışı izləyən tamaşaçı"
+      },
+      {
+        "id": "b",
+        "text": "Oxucu : roman"
+      },
+      {
+        "id": "c",
+        "text": "Alıcı : qəbz"
+      },
+      {
+        "id": "d",
+        "text": "Memar : bina layihəsi"
+      }
+    ],
+    "correct_option_id": "d",
+    "explanation": "Rejissor tamaşanın quruluşunu, memar isə bina layihəsini yaradır.",
+    "score_points": 1,
+    "assets": [],
+    "verified_on": "2026-12-04",
+    "alignment_source": {
+      "source_id": "naec-2026-general-skills-az-paper",
+      "pages": [
+        23
+      ],
+      "section": "task_family",
+      "url": "https://www.naec.ge/uploads/postData/2026/%E1%83%90%E1%83%91%E1%83%98%E1%83%A2%E1%83%A3%E1%83%A0%E1%83%98%E1%83%94%E1%83%9C%E1%83%A2%E1%83%94%E1%83%91%E1%83%98%20-%20%E1%83%92%E1%83%90%E1%83%9B%E1%83%9D%E1%83%A7%E1%83%94%E1%83%9C%E1%83%94%E1%83%91%E1%83%A3%E1%83%9A%E1%83%98%20%E1%83%A2%E1%83%94%E1%83%A1%E1%83%A2%E1%83%94%E1%83%91%E1%83%98/%E1%83%96%E1%83%9D%E1%83%92%E1%83%90%E1%83%93%E1%83%98%20%E1%83%A3%E1%83%9C%E1%83%90%E1%83%A0%E1%83%94%E1%83%91%E1%83%98/2026-%E1%83%96.%E1%83%A3%E1%83%9C%E1%83%90%E1%83%A0%E1%83%94%E1%83%91%E1%83%98-%E1%83%90%E1%83%96%E1%83%94%E1%83%A0%E1%83%91%E1%83%90%E1%83%98%E1%83%AF_%E1%83%9B%E1%83%97%E1%83%9A%E1%83%98%E1%83%90%E1%83%9C%E1%83%98%20%285%29.pdf"
+    }
+  },
+  {
+    "id": "ips-2026-12-skills-23",
+    "subject_id": "general-skills",
+    "topic_ids": [
+      "general-skills.verbal.completion"
+    ],
+    "language": "az",
+    "difficulty": "medium",
+    "source_type": "original_practice",
+    "question_type": "single_choice",
+    "prompt": "Cümləni tamamla. «Mənbələrdə tarix fərqli göstərildiyinə görə tədqiqatçı nəticəni elan etməzdən əvvəl ___.»",
+    "options": [
+      {
+        "id": "a",
+        "text": "hamıdan nəticəni qəbul etməyi istədi"
+      },
+      {
+        "id": "b",
+        "text": "məsələni qəti sübut olunmuş saydı"
+      },
+      {
+        "id": "c",
+        "text": "iki mənbənin ilkin sənədlərini müqayisə etdi"
+      },
+      {
+        "id": "d",
+        "text": "tarix fərqini mövzuya aid hesab etmədi"
+      }
+    ],
+    "correct_option_id": "c",
+    "explanation": "Fərqin səbəbini araşdırmağa imkan verən addım ilkin sənədləri müqayisə etməkdir.",
+    "score_points": 1,
+    "assets": [],
+    "verified_on": "2026-12-04",
+    "alignment_source": {
+      "source_id": "naec-2026-general-skills-az-paper",
+      "pages": [
+        9
+      ],
+      "section": "task_family",
+      "url": "https://www.naec.ge/uploads/postData/2026/%E1%83%90%E1%83%91%E1%83%98%E1%83%A2%E1%83%A3%E1%83%A0%E1%83%98%E1%83%94%E1%83%9C%E1%83%A2%E1%83%94%E1%83%91%E1%83%98%20-%20%E1%83%92%E1%83%90%E1%83%9B%E1%83%9D%E1%83%A7%E1%83%94%E1%83%9C%E1%83%94%E1%83%91%E1%83%A3%E1%83%9A%E1%83%98%20%E1%83%A2%E1%83%94%E1%83%A1%E1%83%A2%E1%83%94%E1%83%91%E1%83%98/%E1%83%96%E1%83%9D%E1%83%92%E1%83%90%E1%83%93%E1%83%98%20%E1%83%A3%E1%83%9C%E1%83%90%E1%83%A0%E1%83%94%E1%83%91%E1%83%98/2026-%E1%83%96.%E1%83%A3%E1%83%9C%E1%83%90%E1%83%A0%E1%83%94%E1%83%91%E1%83%98-%E1%83%90%E1%83%96%E1%83%94%E1%83%A0%E1%83%91%E1%83%90%E1%83%98%E1%83%AF_%E1%83%9B%E1%83%97%E1%83%9A%E1%83%98%E1%83%90%E1%83%9C%E1%83%98%20%285%29.pdf"
+    }
+  },
+  {
+    "id": "ips-2026-12-skills-24",
+    "subject_id": "general-skills",
+    "topic_ids": [
+      "general-skills.verbal.completion"
+    ],
+    "language": "az",
+    "difficulty": "medium",
+    "source_type": "original_practice",
+    "question_type": "single_choice",
+    "prompt": "«Avtobus gecikmişdi, ___ komanda yarışın açılışına vaxtında çatdı.» Hansı bağlayıcı məna əlaqəsini düzgün verir?",
+    "options": [
+      {
+        "id": "a",
+        "text": "çünki"
+      },
+      {
+        "id": "b",
+        "text": "yəni"
+      },
+      {
+        "id": "c",
+        "text": "buna baxmayaraq"
+      },
+      {
+        "id": "d",
+        "text": "ona görə də"
+      }
+    ],
+    "correct_option_id": "c",
+    "explanation": "Gecikməyə rəğmən vaxtında çatmaq gözlənilən nəticəyə ziddir. «Buna baxmayaraq» bu qarşılaşdırmanı bildirir.",
+    "score_points": 1,
+    "assets": [],
+    "verified_on": "2026-12-04",
+    "alignment_source": {
+      "source_id": "naec-2026-general-skills-az-paper",
+      "pages": [
+        9
+      ],
+      "section": "task_family",
+      "url": "https://www.naec.ge/uploads/postData/2026/%E1%83%90%E1%83%91%E1%83%98%E1%83%A2%E1%83%A3%E1%83%A0%E1%83%98%E1%83%94%E1%83%9C%E1%83%A2%E1%83%94%E1%83%91%E1%83%98%20-%20%E1%83%92%E1%83%90%E1%83%9B%E1%83%9D%E1%83%A7%E1%83%94%E1%83%9C%E1%83%94%E1%83%91%E1%83%A3%E1%83%9A%E1%83%98%20%E1%83%A2%E1%83%94%E1%83%A1%E1%83%A2%E1%83%94%E1%83%91%E1%83%98/%E1%83%96%E1%83%9D%E1%83%92%E1%83%90%E1%83%93%E1%83%98%20%E1%83%A3%E1%83%9C%E1%83%90%E1%83%A0%E1%83%94%E1%83%91%E1%83%98/2026-%E1%83%96.%E1%83%A3%E1%83%9C%E1%83%90%E1%83%A0%E1%83%94%E1%83%91%E1%83%98-%E1%83%90%E1%83%96%E1%83%94%E1%83%A0%E1%83%91%E1%83%90%E1%83%98%E1%83%AF_%E1%83%9B%E1%83%97%E1%83%9A%E1%83%98%E1%83%90%E1%83%9C%E1%83%98%20%285%29.pdf"
+    }
+  },
+  {
+    "id": "ips-2026-12-skills-25",
+    "subject_id": "general-skills",
+    "topic_ids": [
+      "general-skills.verbal.logic"
+    ],
+    "language": "az",
+    "difficulty": "medium",
+    "source_type": "original_practice",
+    "question_type": "single_choice",
+    "prompt": "Muzeyin iş günləri bazar ertəsindən cüməyə qədərdir. Bir məktəb gəzintisi çərşənbədən sonra, cümədən əvvəl və muzeyin iş günü keçiriləcək. Hansı gün seçilməlidir?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Çərşənbə"
+      },
+      {
+        "id": "b",
+        "text": "Cümə axşamı"
+      },
+      {
+        "id": "c",
+        "text": "Cümə"
+      },
+      {
+        "id": "d",
+        "text": "Şənbə"
+      }
+    ],
+    "correct_option_id": "b",
+    "explanation": "Çərşənbədən sonrakı və cümədən əvvəlki yeganə gün cümə axşamıdır.",
+    "score_points": 1,
+    "assets": [],
+    "verified_on": "2026-12-04",
+    "alignment_source": {
+      "source_id": "naec-2026-general-skills-az-paper",
+      "pages": [
+        3,
+        29
+      ],
+      "section": "task_family",
+      "url": "https://www.naec.ge/uploads/postData/2026/%E1%83%90%E1%83%91%E1%83%98%E1%83%A2%E1%83%A3%E1%83%A0%E1%83%98%E1%83%94%E1%83%9C%E1%83%A2%E1%83%94%E1%83%91%E1%83%98%20-%20%E1%83%92%E1%83%90%E1%83%9B%E1%83%9D%E1%83%A7%E1%83%94%E1%83%9C%E1%83%94%E1%83%91%E1%83%A3%E1%83%9A%E1%83%98%20%E1%83%A2%E1%83%94%E1%83%A1%E1%83%A2%E1%83%94%E1%83%91%E1%83%98/%E1%83%96%E1%83%9D%E1%83%92%E1%83%90%E1%83%93%E1%83%98%20%E1%83%A3%E1%83%9C%E1%83%90%E1%83%A0%E1%83%94%E1%83%91%E1%83%98/2026-%E1%83%96.%E1%83%A3%E1%83%9C%E1%83%90%E1%83%A0%E1%83%94%E1%83%91%E1%83%98-%E1%83%90%E1%83%96%E1%83%94%E1%83%A0%E1%83%91%E1%83%90%E1%83%98%E1%83%AF_%E1%83%9B%E1%83%97%E1%83%9A%E1%83%98%E1%83%90%E1%83%9C%E1%83%98%20%285%29.pdf"
+    }
+  },
+  {
+    "id": "ips-2026-12-skills-26",
+    "subject_id": "general-skills",
+    "topic_ids": [
+      "general-skills.verbal.logic"
+    ],
+    "language": "az",
+    "difficulty": "medium",
+    "source_type": "original_practice",
+    "question_type": "single_choice",
+    "prompt": "Məktəb qaydasına görə açarlı şkafdan istifadə edən hər kəs açarı katibdən götürür. Elvin açarı katibdən götürməyib. Qaydaya əməl olunursa, hansı nəticə çıxır?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Elvin açarlı şkafdan istifadə etməyib."
+      },
+      {
+        "id": "b",
+        "text": "Elvin mütləq başqa şkafdan istifadə edib."
+      },
+      {
+        "id": "c",
+        "text": "Katib məktəbdə olmayıb."
+      },
+      {
+        "id": "d",
+        "text": "Elvin açarı evdə unudub."
+      }
+    ],
+    "correct_option_id": "a",
+    "explanation": "Açarlı şkafdan istifadə üçün açarı katibdən götürmək zəruri şərtdir. Şərt ödənməyibsə, istifadə baş verməyib.",
+    "score_points": 1,
+    "assets": [],
+    "verified_on": "2026-12-04",
+    "alignment_source": {
+      "source_id": "naec-2026-general-skills-az-paper",
+      "pages": [
+        3,
+        29
+      ],
+      "section": "task_family",
+      "url": "https://www.naec.ge/uploads/postData/2026/%E1%83%90%E1%83%91%E1%83%98%E1%83%A2%E1%83%A3%E1%83%A0%E1%83%98%E1%83%94%E1%83%9C%E1%83%A2%E1%83%94%E1%83%91%E1%83%98%20-%20%E1%83%92%E1%83%90%E1%83%9B%E1%83%9D%E1%83%A7%E1%83%94%E1%83%9C%E1%83%94%E1%83%91%E1%83%A3%E1%83%9A%E1%83%98%20%E1%83%A2%E1%83%94%E1%83%A1%E1%83%A2%E1%83%94%E1%83%91%E1%83%98/%E1%83%96%E1%83%9D%E1%83%92%E1%83%90%E1%83%93%E1%83%98%20%E1%83%A3%E1%83%9C%E1%83%90%E1%83%A0%E1%83%94%E1%83%91%E1%83%98/2026-%E1%83%96.%E1%83%A3%E1%83%9C%E1%83%90%E1%83%A0%E1%83%94%E1%83%91%E1%83%98-%E1%83%90%E1%83%96%E1%83%94%E1%83%A0%E1%83%91%E1%83%90%E1%83%98%E1%83%AF_%E1%83%9B%E1%83%97%E1%83%9A%E1%83%98%E1%83%90%E1%83%9C%E1%83%98%20%285%29.pdf"
+    }
+  },
+  {
+    "id": "ips-2026-12-skills-27",
+    "subject_id": "general-skills",
+    "topic_ids": [
+      "general-skills.verbal.logic"
+    ],
+    "language": "az",
+    "difficulty": "medium",
+    "source_type": "original_practice",
+    "question_type": "single_choice",
+    "prompt": "Üç kitab eyni rəfdədir. Tarix kitabı ədəbiyyat kitabının solundadır. Kimya kitabı tarix kitabının solundadır. Ortada hansı kitabdır?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Ədəbiyyat"
+      },
+      {
+        "id": "b",
+        "text": "Kimya"
+      },
+      {
+        "id": "c",
+        "text": "Müəyyən etmək olmur."
+      },
+      {
+        "id": "d",
+        "text": "Tarix"
+      }
+    ],
+    "correct_option_id": "d",
+    "explanation": "Soldan sağa ardıcıllıq kimya, tarix və ədəbiyyatdır.",
+    "score_points": 1,
+    "assets": [],
+    "verified_on": "2026-12-04",
+    "alignment_source": {
+      "source_id": "naec-2026-general-skills-az-paper",
+      "pages": [
+        3,
+        29
+      ],
+      "section": "task_family",
+      "url": "https://www.naec.ge/uploads/postData/2026/%E1%83%90%E1%83%91%E1%83%98%E1%83%A2%E1%83%A3%E1%83%A0%E1%83%98%E1%83%94%E1%83%9C%E1%83%A2%E1%83%94%E1%83%91%E1%83%98%20-%20%E1%83%92%E1%83%90%E1%83%9B%E1%83%9D%E1%83%A7%E1%83%94%E1%83%9C%E1%83%94%E1%83%91%E1%83%A3%E1%83%9A%E1%83%98%20%E1%83%A2%E1%83%94%E1%83%A1%E1%83%A2%E1%83%94%E1%83%91%E1%83%98/%E1%83%96%E1%83%9D%E1%83%92%E1%83%90%E1%83%93%E1%83%98%20%E1%83%A3%E1%83%9C%E1%83%90%E1%83%A0%E1%83%94%E1%83%91%E1%83%98/2026-%E1%83%96.%E1%83%A3%E1%83%9C%E1%83%90%E1%83%A0%E1%83%94%E1%83%91%E1%83%98-%E1%83%90%E1%83%96%E1%83%94%E1%83%A0%E1%83%91%E1%83%90%E1%83%98%E1%83%AF_%E1%83%9B%E1%83%97%E1%83%9A%E1%83%98%E1%83%90%E1%83%9C%E1%83%98%20%285%29.pdf"
+    }
+  },
+  {
+    "id": "ips-2026-12-skills-28",
+    "subject_id": "general-skills",
+    "topic_ids": [
+      "general-skills.verbal.logic"
+    ],
+    "language": "az",
+    "difficulty": "hard",
+    "source_type": "original_practice",
+    "question_type": "single_choice",
+    "prompt": "Musiqi dərnəyindəki bütün şagirdlər ən azı bir alətdə çalır. Dərnəkdəki bəzi şagirdlər xor oxuyur. Hansı nəticə mütləq doğrudur?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Dərnəkdəki bütün şagirdlər xor oxuyur."
+      },
+      {
+        "id": "b",
+        "text": "Alətdə çalan hər kəs dərnəkdədir."
+      },
+      {
+        "id": "c",
+        "text": "Xor oxuyan heç kəs alətdə çalmır."
+      },
+      {
+        "id": "d",
+        "text": "Xor oxuyan bəzi şagirdlər ən azı bir alətdə çalır."
+      }
+    ],
+    "correct_option_id": "d",
+    "explanation": "Dərnəkdəki xor üzvləri də «dərnəkdəki bütün şagirdlər» qrupuna daxildir.",
+    "score_points": 1,
+    "assets": [],
+    "verified_on": "2026-12-04",
+    "alignment_source": {
+      "source_id": "naec-2026-general-skills-az-paper",
+      "pages": [
+        3,
+        29
+      ],
+      "section": "task_family",
+      "url": "https://www.naec.ge/uploads/postData/2026/%E1%83%90%E1%83%91%E1%83%98%E1%83%A2%E1%83%A3%E1%83%A0%E1%83%98%E1%83%94%E1%83%9C%E1%83%A2%E1%83%94%E1%83%91%E1%83%98%20-%20%E1%83%92%E1%83%90%E1%83%9B%E1%83%9D%E1%83%A7%E1%83%94%E1%83%9C%E1%83%94%E1%83%91%E1%83%A3%E1%83%9A%E1%83%98%20%E1%83%A2%E1%83%94%E1%83%A1%E1%83%A2%E1%83%94%E1%83%91%E1%83%98/%E1%83%96%E1%83%9D%E1%83%92%E1%83%90%E1%83%93%E1%83%98%20%E1%83%A3%E1%83%9C%E1%83%90%E1%83%A0%E1%83%94%E1%83%91%E1%83%98/2026-%E1%83%96.%E1%83%A3%E1%83%9C%E1%83%90%E1%83%A0%E1%83%94%E1%83%91%E1%83%98-%E1%83%90%E1%83%96%E1%83%94%E1%83%A0%E1%83%91%E1%83%90%E1%83%98%E1%83%AF_%E1%83%9B%E1%83%97%E1%83%9A%E1%83%98%E1%83%90%E1%83%9C%E1%83%98%20%285%29.pdf"
+    }
+  },
+  {
+    "id": "ips-2026-12-skills-29",
+    "subject_id": "general-skills",
+    "topic_ids": [
+      "general-skills.verbal.reading"
+    ],
+    "language": "az",
+    "difficulty": "medium",
+    "source_type": "original_practice",
+    "question_type": "single_choice",
+    "prompt": "«Parkda su sərfini azaltmaq üçün çox su tələb edən ağaclar dəyişdirilmədi. Əvəzində torpaq malçla örtüldü və suvarma səhərə keçirildi.» Mətnə görə hansı dəyişiklik edildi?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Su tələb edən ağaclar çıxarıldı."
+      },
+      {
+        "id": "b",
+        "text": "Parkda suvarma ləğv edildi."
+      },
+      {
+        "id": "c",
+        "text": "Suvarmanın vaxtı dəyişdirildi."
+      },
+      {
+        "id": "d",
+        "text": "Torpaq örtüyü götürüldü."
+      }
+    ],
+    "correct_option_id": "c",
+    "explanation": "Mətndə suvarmanın səhərə keçirildiyi açıq yazılıb.",
+    "score_points": 1,
+    "assets": [],
+    "verified_on": "2026-12-04",
+    "alignment_source": {
+      "source_id": "naec-2026-general-skills-az-paper",
+      "pages": [
+        14
+      ],
+      "section": "task_family",
+      "url": "https://www.naec.ge/uploads/postData/2026/%E1%83%90%E1%83%91%E1%83%98%E1%83%A2%E1%83%A3%E1%83%A0%E1%83%98%E1%83%94%E1%83%9C%E1%83%A2%E1%83%94%E1%83%91%E1%83%98%20-%20%E1%83%92%E1%83%90%E1%83%9B%E1%83%9D%E1%83%A7%E1%83%94%E1%83%9C%E1%83%94%E1%83%91%E1%83%A3%E1%83%9A%E1%83%98%20%E1%83%A2%E1%83%94%E1%83%A1%E1%83%A2%E1%83%94%E1%83%91%E1%83%98/%E1%83%96%E1%83%9D%E1%83%92%E1%83%90%E1%83%93%E1%83%98%20%E1%83%A3%E1%83%9C%E1%83%90%E1%83%A0%E1%83%94%E1%83%91%E1%83%98/2026-%E1%83%96.%E1%83%A3%E1%83%9C%E1%83%90%E1%83%A0%E1%83%94%E1%83%91%E1%83%98-%E1%83%90%E1%83%96%E1%83%94%E1%83%A0%E1%83%91%E1%83%90%E1%83%98%E1%83%AF_%E1%83%9B%E1%83%97%E1%83%9A%E1%83%98%E1%83%90%E1%83%9C%E1%83%98%20%285%29.pdf"
+    }
+  },
+  {
+    "id": "ips-2026-12-skills-30",
+    "subject_id": "general-skills",
+    "topic_ids": [
+      "general-skills.verbal.reading"
+    ],
+    "language": "az",
+    "difficulty": "medium",
+    "source_type": "original_practice",
+    "question_type": "single_choice",
+    "prompt": "«İki sinif eyni mövzunu öyrəndi. Bir sinif xəritələrlə, digəri isə şifahi təsvirlə işlədi. Testdə xəritəli sinif daha yüksək bal topladı, amma onun ilkin biliyi ölçülməmişdi.» Hansı nəticə əsaslandırılıb?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Xəritə bütün təlim üsullarından üstündür."
+      },
+      {
+        "id": "b",
+        "text": "Nəticə fərqlidir, səbəbi müəyyən etmək üçün əlavə məlumat lazımdır."
+      },
+      {
+        "id": "c",
+        "text": "Şifahi təsvir biliyi azaldır."
+      },
+      {
+        "id": "d",
+        "text": "İki sinfin ilkin biliyi eyni idi."
+      }
+    ],
+    "correct_option_id": "b",
+    "explanation": "İlkin bilik məlum olmadığından müşahidə edilən fərq təkbaşına səbəbiyyət göstərmir.",
+    "score_points": 1,
+    "assets": [],
+    "verified_on": "2026-12-04",
+    "alignment_source": {
+      "source_id": "naec-2026-general-skills-az-paper",
+      "pages": [
+        14
+      ],
+      "section": "task_family",
+      "url": "https://www.naec.ge/uploads/postData/2026/%E1%83%90%E1%83%91%E1%83%98%E1%83%A2%E1%83%A3%E1%83%A0%E1%83%98%E1%83%94%E1%83%9C%E1%83%A2%E1%83%94%E1%83%91%E1%83%98%20-%20%E1%83%92%E1%83%90%E1%83%9B%E1%83%9D%E1%83%A7%E1%83%94%E1%83%9C%E1%83%94%E1%83%91%E1%83%A3%E1%83%9A%E1%83%98%20%E1%83%A2%E1%83%94%E1%83%A1%E1%83%A2%E1%83%94%E1%83%91%E1%83%98/%E1%83%96%E1%83%9D%E1%83%92%E1%83%90%E1%83%93%E1%83%98%20%E1%83%A3%E1%83%9C%E1%83%90%E1%83%A0%E1%83%94%E1%83%91%E1%83%98/2026-%E1%83%96.%E1%83%A3%E1%83%9C%E1%83%90%E1%83%A0%E1%83%94%E1%83%91%E1%83%98-%E1%83%90%E1%83%96%E1%83%94%E1%83%A0%E1%83%91%E1%83%90%E1%83%98%E1%83%AF_%E1%83%9B%E1%83%97%E1%83%9A%E1%83%98%E1%83%90%E1%83%9C%E1%83%98%20%285%29.pdf"
+    }
+  },
+  {
+    "id": "ips-2026-12-skills-31",
+    "subject_id": "general-skills",
+    "topic_ids": [
+      "general-skills.verbal.reading"
+    ],
+    "language": "az",
+    "difficulty": "medium",
+    "source_type": "original_practice",
+    "question_type": "single_choice",
+    "prompt": "«Kənddə yeni körpü istifadəyə veriləndə köhnə keçid bağlanmadı. Velosipedçilər hələ də köhnə yoldan gedir, yük maşınları isə yeni körpüdən keçir.» Hansı fikir mətnə uyğundur?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Köhnə və yeni keçidlər eyni vaxtda istifadə olunur."
+      },
+      {
+        "id": "b",
+        "text": "Köhnə yoldan heç kim istifadə etmir."
+      },
+      {
+        "id": "c",
+        "text": "Yük maşınları hər iki keçiddən eyni sayda keçir."
+      },
+      {
+        "id": "d",
+        "text": "Yeni körpü yalnız velosiped üçündür."
+      }
+    ],
+    "correct_option_id": "a",
+    "explanation": "Mətn hər iki keçiddən fərqli istifadəçilərin yararlandığını bildirir.",
+    "score_points": 1,
+    "assets": [],
+    "verified_on": "2026-12-04",
+    "alignment_source": {
+      "source_id": "naec-2026-general-skills-az-paper",
+      "pages": [
+        14
+      ],
+      "section": "task_family",
+      "url": "https://www.naec.ge/uploads/postData/2026/%E1%83%90%E1%83%91%E1%83%98%E1%83%A2%E1%83%A3%E1%83%A0%E1%83%98%E1%83%94%E1%83%9C%E1%83%A2%E1%83%94%E1%83%91%E1%83%98%20-%20%E1%83%92%E1%83%90%E1%83%9B%E1%83%9D%E1%83%A7%E1%83%94%E1%83%9C%E1%83%94%E1%83%91%E1%83%A3%E1%83%9A%E1%83%98%20%E1%83%A2%E1%83%94%E1%83%A1%E1%83%A2%E1%83%94%E1%83%91%E1%83%98/%E1%83%96%E1%83%9D%E1%83%92%E1%83%90%E1%83%93%E1%83%98%20%E1%83%A3%E1%83%9C%E1%83%90%E1%83%A0%E1%83%94%E1%83%91%E1%83%98/2026-%E1%83%96.%E1%83%A3%E1%83%9C%E1%83%90%E1%83%A0%E1%83%94%E1%83%91%E1%83%98-%E1%83%90%E1%83%96%E1%83%94%E1%83%A0%E1%83%91%E1%83%90%E1%83%98%E1%83%AF_%E1%83%9B%E1%83%97%E1%83%9A%E1%83%98%E1%83%90%E1%83%9C%E1%83%98%20%285%29.pdf"
+    }
+  },
+  {
+    "id": "ips-2026-12-skills-32",
+    "subject_id": "general-skills",
+    "topic_ids": [
+      "general-skills.verbal.reading"
+    ],
+    "language": "az",
+    "difficulty": "medium",
+    "source_type": "original_practice",
+    "question_type": "single_choice",
+    "prompt": "«Aysel bazarda üç eyni çəkili düyü paketinin qiymətini müqayisə etdi. Birinci və ikinci paketin qiyməti eyni, üçüncü paketinki daha aşağı idi. Aysel üçüncü paketi aldı.» Mətndən hansı nəticə çıxır?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Üçüncü paketin kiloqram qiyməti daha aşağı idi."
+      },
+      {
+        "id": "b",
+        "text": "Üçüncü paket daha ağır idi."
+      },
+      {
+        "id": "c",
+        "text": "Birinci paket ikincidən ucuz idi."
+      },
+      {
+        "id": "d",
+        "text": "Paketlərin keyfiyyəti eyni idi."
+      }
+    ],
+    "correct_option_id": "a",
+    "explanation": "Çəkilər eyni olduğuna görə aşağı ümumi qiymət aşağı kiloqram qiyməti deməkdir.",
+    "score_points": 1,
+    "assets": [],
+    "verified_on": "2026-12-04",
+    "alignment_source": {
+      "source_id": "naec-2026-general-skills-az-paper",
+      "pages": [
+        14
+      ],
+      "section": "task_family",
+      "url": "https://www.naec.ge/uploads/postData/2026/%E1%83%90%E1%83%91%E1%83%98%E1%83%A2%E1%83%A3%E1%83%A0%E1%83%98%E1%83%94%E1%83%9C%E1%83%A2%E1%83%94%E1%83%91%E1%83%98%20-%20%E1%83%92%E1%83%90%E1%83%9B%E1%83%9D%E1%83%A7%E1%83%94%E1%83%9C%E1%83%94%E1%83%91%E1%83%A3%E1%83%9A%E1%83%98%20%E1%83%A2%E1%83%94%E1%83%A1%E1%83%A2%E1%83%94%E1%83%91%E1%83%98/%E1%83%96%E1%83%9D%E1%83%92%E1%83%90%E1%83%93%E1%83%98%20%E1%83%A3%E1%83%9C%E1%83%90%E1%83%A0%E1%83%94%E1%83%91%E1%83%98/2026-%E1%83%96.%E1%83%A3%E1%83%9C%E1%83%90%E1%83%A0%E1%83%94%E1%83%91%E1%83%98-%E1%83%90%E1%83%96%E1%83%94%E1%83%A0%E1%83%91%E1%83%90%E1%83%98%E1%83%AF_%E1%83%9B%E1%83%97%E1%83%9A%E1%83%98%E1%83%90%E1%83%9C%E1%83%98%20%285%29.pdf"
+    }
+  },
+  {
+    "id": "ips-2026-12-skills-33",
+    "subject_id": "general-skills",
+    "topic_ids": [
+      "general-skills.verbal.analogies"
+    ],
+    "language": "az",
+    "difficulty": "medium",
+    "source_type": "original_practice",
+    "question_type": "single_choice",
+    "prompt": "«Fəsil : kitab» münasibətinə ən yaxın cütü seç.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Müəllif : qələm"
+      },
+      {
+        "id": "b",
+        "text": "Mövzu : mübahisə"
+      },
+      {
+        "id": "c",
+        "text": "Cümlə : sual"
+      },
+      {
+        "id": "d",
+        "text": "Bənd : şeir"
+      }
+    ],
+    "correct_option_id": "d",
+    "explanation": "Fəsillər kitabı, bəndlər isə şeiri təşkil edən hissələrdir.",
+    "score_points": 1,
+    "assets": [],
+    "verified_on": "2026-12-04",
+    "alignment_source": {
+      "source_id": "naec-2026-general-skills-az-paper",
+      "pages": [
+        23
+      ],
+      "section": "task_family",
+      "url": "https://www.naec.ge/uploads/postData/2026/%E1%83%90%E1%83%91%E1%83%98%E1%83%A2%E1%83%A3%E1%83%A0%E1%83%98%E1%83%94%E1%83%9C%E1%83%A2%E1%83%94%E1%83%91%E1%83%98%20-%20%E1%83%92%E1%83%90%E1%83%9B%E1%83%9D%E1%83%A7%E1%83%94%E1%83%9C%E1%83%94%E1%83%91%E1%83%A3%E1%83%9A%E1%83%98%20%E1%83%A2%E1%83%94%E1%83%A1%E1%83%A2%E1%83%94%E1%83%91%E1%83%98/%E1%83%96%E1%83%9D%E1%83%92%E1%83%90%E1%83%93%E1%83%98%20%E1%83%A3%E1%83%9C%E1%83%90%E1%83%A0%E1%83%94%E1%83%91%E1%83%98/2026-%E1%83%96.%E1%83%A3%E1%83%9C%E1%83%90%E1%83%A0%E1%83%94%E1%83%91%E1%83%98-%E1%83%90%E1%83%96%E1%83%94%E1%83%A0%E1%83%91%E1%83%90%E1%83%98%E1%83%AF_%E1%83%9B%E1%83%97%E1%83%9A%E1%83%98%E1%83%90%E1%83%9C%E1%83%98%20%285%29.pdf"
+    }
+  },
+  {
+    "id": "ips-2026-12-skills-34",
+    "subject_id": "general-skills",
+    "topic_ids": [
+      "general-skills.verbal.logic"
+    ],
+    "language": "az",
+    "difficulty": "medium",
+    "source_type": "original_practice",
+    "question_type": "single_choice",
+    "prompt": "Elektron müraciət yalnız imza və tarix olduqda tam sayılır. Samirin müraciətində imza var, tarix göstərilməyib. Qaydaya görə nə demək olar?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Müraciət tam sayılır."
+      },
+      {
+        "id": "b",
+        "text": "Müraciət təsdiqlənib."
+      },
+      {
+        "id": "c",
+        "text": "Müraciət tam sayılmır."
+      },
+      {
+        "id": "d",
+        "text": "Samirin imzası etibarsızdır."
+      }
+    ],
+    "correct_option_id": "c",
+    "explanation": "Tamlıq üçün iki şərt birlikdə yerinə yetirilməlidir. Tarix çatışmır.",
+    "score_points": 1,
+    "assets": [],
+    "verified_on": "2026-12-04",
+    "alignment_source": {
+      "source_id": "naec-2026-general-skills-az-paper",
+      "pages": [
+        3,
+        29
+      ],
+      "section": "task_family",
+      "url": "https://www.naec.ge/uploads/postData/2026/%E1%83%90%E1%83%91%E1%83%98%E1%83%A2%E1%83%A3%E1%83%A0%E1%83%98%E1%83%94%E1%83%9C%E1%83%A2%E1%83%94%E1%83%91%E1%83%98%20-%20%E1%83%92%E1%83%90%E1%83%9B%E1%83%9D%E1%83%A7%E1%83%94%E1%83%9C%E1%83%94%E1%83%91%E1%83%A3%E1%83%9A%E1%83%98%20%E1%83%A2%E1%83%94%E1%83%A1%E1%83%A2%E1%83%94%E1%83%91%E1%83%98/%E1%83%96%E1%83%9D%E1%83%92%E1%83%90%E1%83%93%E1%83%98%20%E1%83%A3%E1%83%9C%E1%83%90%E1%83%A0%E1%83%94%E1%83%91%E1%83%98/2026-%E1%83%96.%E1%83%A3%E1%83%9C%E1%83%90%E1%83%A0%E1%83%94%E1%83%91%E1%83%98-%E1%83%90%E1%83%96%E1%83%94%E1%83%A0%E1%83%91%E1%83%90%E1%83%98%E1%83%AF_%E1%83%9B%E1%83%97%E1%83%9A%E1%83%98%E1%83%90%E1%83%9C%E1%83%98%20%285%29.pdf"
+    }
+  },
+  {
+    "id": "ips-2026-12-skills-35",
+    "subject_id": "general-skills",
+    "topic_ids": [
+      "general-skills.verbal.logic"
+    ],
+    "language": "az",
+    "difficulty": "hard",
+    "source_type": "original_practice",
+    "question_type": "single_choice",
+    "prompt": "Lalə, Orxan və Nigar şahmat, rəsm və üzgüçülükdən hərəsəsi fərqli birini seçdi. Lalə rəsm çəkmir. Orxan üzmür. Nigar şahmat oynamır və üzmür. Lalə nəyi seçib?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Şahmat"
+      },
+      {
+        "id": "b",
+        "text": "Üzgüçülük"
+      },
+      {
+        "id": "c",
+        "text": "Rəsm"
+      },
+      {
+        "id": "d",
+        "text": "Müəyyən etmək olmur."
+      }
+    ],
+    "correct_option_id": "b",
+    "explanation": "Nigar rəsm seçib. Orxan üzmədiyinə və rəsm tutulduğuna görə şahmat seçib. Laləyə üzgüçülük qalır.",
+    "score_points": 1,
+    "assets": [],
+    "verified_on": "2026-12-04",
+    "alignment_source": {
+      "source_id": "naec-2026-general-skills-az-paper",
+      "pages": [
+        3,
+        29
+      ],
+      "section": "task_family",
+      "url": "https://www.naec.ge/uploads/postData/2026/%E1%83%90%E1%83%91%E1%83%98%E1%83%A2%E1%83%A3%E1%83%A0%E1%83%98%E1%83%94%E1%83%9C%E1%83%A2%E1%83%94%E1%83%91%E1%83%98%20-%20%E1%83%92%E1%83%90%E1%83%9B%E1%83%9D%E1%83%A7%E1%83%94%E1%83%9C%E1%83%94%E1%83%91%E1%83%A3%E1%83%9A%E1%83%98%20%E1%83%A2%E1%83%94%E1%83%A1%E1%83%A2%E1%83%94%E1%83%91%E1%83%98/%E1%83%96%E1%83%9D%E1%83%92%E1%83%90%E1%83%93%E1%83%98%20%E1%83%A3%E1%83%9C%E1%83%90%E1%83%A0%E1%83%94%E1%83%91%E1%83%98/2026-%E1%83%96.%E1%83%A3%E1%83%9C%E1%83%90%E1%83%A0%E1%83%94%E1%83%91%E1%83%98-%E1%83%90%E1%83%96%E1%83%94%E1%83%A0%E1%83%91%E1%83%90%E1%83%98%E1%83%AF_%E1%83%9B%E1%83%97%E1%83%9A%E1%83%98%E1%83%90%E1%83%9C%E1%83%98%20%285%29.pdf"
+    }
+  },
+  {
+    "id": "ips-2026-12-skills-36",
+    "subject_id": "general-skills",
+    "topic_ids": [
+      "general-skills.verbal.reading"
+    ],
+    "language": "az",
+    "difficulty": "medium",
+    "source_type": "original_practice",
+    "question_type": "single_choice",
+    "prompt": "«Məktəbin bağı yazda açıqdır. Güclü külək olduqda təhlükəsizlik üçün bağ həmin gün bağlanır. Bu gün yaz günüdür və bağa giriş qadağandır.» Hansı nəticə mümkündür, lakin mətndən qəti çıxmır?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Bu gün bağa giriş qadağandır."
+      },
+      {
+        "id": "b",
+        "text": "Bu gün güclü külək olub."
+      },
+      {
+        "id": "c",
+        "text": "Bu gün yaz günüdür."
+      },
+      {
+        "id": "d",
+        "text": "Güclü külək olanda bağ bağlanır."
+      }
+    ],
+    "correct_option_id": "b",
+    "explanation": "Külək bağın bağlı olmasını izah edə bilər. Mətn bağın yalnız küləyə görə bağlana biləcəyini demir.",
+    "score_points": 1,
+    "assets": [],
+    "verified_on": "2026-12-04",
+    "alignment_source": {
+      "source_id": "naec-2026-general-skills-az-paper",
+      "pages": [
+        14
+      ],
+      "section": "task_family",
+      "url": "https://www.naec.ge/uploads/postData/2026/%E1%83%90%E1%83%91%E1%83%98%E1%83%A2%E1%83%A3%E1%83%A0%E1%83%98%E1%83%94%E1%83%9C%E1%83%A2%E1%83%94%E1%83%91%E1%83%98%20-%20%E1%83%92%E1%83%90%E1%83%9B%E1%83%9D%E1%83%A7%E1%83%94%E1%83%9C%E1%83%94%E1%83%91%E1%83%A3%E1%83%9A%E1%83%98%20%E1%83%A2%E1%83%94%E1%83%A1%E1%83%A2%E1%83%94%E1%83%91%E1%83%98/%E1%83%96%E1%83%9D%E1%83%92%E1%83%90%E1%83%93%E1%83%98%20%E1%83%A3%E1%83%9C%E1%83%90%E1%83%A0%E1%83%94%E1%83%91%E1%83%98/2026-%E1%83%96.%E1%83%A3%E1%83%9C%E1%83%90%E1%83%A0%E1%83%94%E1%83%91%E1%83%98-%E1%83%90%E1%83%96%E1%83%94%E1%83%A0%E1%83%91%E1%83%90%E1%83%98%E1%83%AF_%E1%83%9B%E1%83%97%E1%83%9A%E1%83%98%E1%83%90%E1%83%9C%E1%83%98%20%285%29.pdf"
+    }
+  },
+  {
+    "id": "ips-2026-12-skills-37",
+    "subject_id": "general-skills",
+    "topic_ids": [
+      "general-skills.quantitative.data"
+    ],
+    "language": "az",
+    "difficulty": "medium",
+    "source_type": "original_practice",
+    "question_type": "single_choice",
+    "prompt": "Beş gündə qatarın gecikməsi dəqiqələrlə 0, 0, 3, 8 və 9 olub. Qatar neçə gün ən azı 3 dəqiqə gecikib?",
+    "options": [
+      {
+        "id": "a",
+        "text": "3"
+      },
+      {
+        "id": "b",
+        "text": "2"
+      },
+      {
+        "id": "c",
+        "text": "4"
+      },
+      {
+        "id": "d",
+        "text": "5"
+      }
+    ],
+    "correct_option_id": "a",
+    "explanation": "«Ən azı 3» şərtini 3, 8 və 9 dəqiqə ödəyir. Bu, üç gündür.",
+    "score_points": 1,
+    "assets": [],
+    "verified_on": "2026-12-04",
+    "alignment_source": {
+      "source_id": "naec-2026-program-general-skills",
+      "pages": [
+        3
+      ],
+      "section": "3",
+      "url": "https://naec.ge/uploads/postData/2026/%E1%83%9E%E1%83%A0%E1%83%9D%E1%83%92%E1%83%A0%E1%83%90%E1%83%9B%E1%83%94%E1%83%91%E1%83%98/%E1%83%96%E1%83%9D%E1%83%92%E1%83%90%E1%83%93%E1%83%98%20%E1%83%A3%E1%83%9C%E1%83%90%E1%83%A0%E1%83%94%E1%83%91%E1%83%98%E1%83%A1%20%E1%83%9B%E1%83%98%E1%83%9B%E1%83%90%E1%83%A0%E1%83%97%E1%83%A3%E1%83%9A%E1%83%94%E1%83%91%E1%83%90.pdf"
+    }
+  },
+  {
+    "id": "ips-2026-12-skills-38",
+    "subject_id": "general-skills",
+    "topic_ids": [
+      "general-skills.quantitative.geometry"
+    ],
+    "language": "az",
+    "difficulty": "medium",
+    "source_type": "original_practice",
+    "question_type": "single_choice",
+    "prompt": "Düzbucaqlı kağızın bir küncündə kəsik aparılıb. Kəsik küncün iki qonşu kənarını birləşdirən düz xəttdir. Qalan fiqurun neçə küncü var?",
+    "options": [
+      {
+        "id": "a",
+        "text": "3"
+      },
+      {
+        "id": "b",
+        "text": "4"
+      },
+      {
+        "id": "c",
+        "text": "6"
+      },
+      {
+        "id": "d",
+        "text": "5"
+      }
+    ],
+    "correct_option_id": "d",
+    "explanation": "Bir köhnə künc çıxarılır, yerində kəsiyin ucları olan iki yeni künc yaranır. 4 − 1 + 2 = 5.",
+    "score_points": 1,
+    "assets": [],
+    "verified_on": "2026-12-04",
+    "alignment_source": {
+      "source_id": "naec-2026-program-general-skills",
+      "pages": [
+        2
+      ],
+      "section": "2",
+      "url": "https://naec.ge/uploads/postData/2026/%E1%83%9E%E1%83%A0%E1%83%9D%E1%83%92%E1%83%A0%E1%83%90%E1%83%9B%E1%83%94%E1%83%91%E1%83%98/%E1%83%96%E1%83%9D%E1%83%92%E1%83%90%E1%83%93%E1%83%98%20%E1%83%A3%E1%83%9C%E1%83%90%E1%83%A0%E1%83%94%E1%83%91%E1%83%98%E1%83%A1%20%E1%83%9B%E1%83%98%E1%83%9B%E1%83%90%E1%83%A0%E1%83%97%E1%83%A3%E1%83%9A%E1%83%94%E1%83%91%E1%83%90.pdf"
+    }
+  },
+  {
+    "id": "ips-2026-12-skills-39",
+    "subject_id": "general-skills",
+    "topic_ids": [
+      "general-skills.quantitative.units"
+    ],
+    "language": "az",
+    "difficulty": "medium",
+    "source_type": "original_practice",
+    "question_type": "single_choice",
+    "prompt": "Hər biri 0,75 kq olan 8 qabın kütləsi 10 kq-lıq yükləmə həddindən neçə qram azdır?",
+    "options": [
+      {
+        "id": "a",
+        "text": "400 q"
+      },
+      {
+        "id": "b",
+        "text": "6000 q"
+      },
+      {
+        "id": "c",
+        "text": "4000 q"
+      },
+      {
+        "id": "d",
+        "text": "7500 q"
+      }
+    ],
+    "correct_option_id": "c",
+    "explanation": "Səkkiz qab 6 kq-dır. Fərq 4 kq, yəni 4000 qramdır.",
+    "score_points": 1,
+    "assets": [],
+    "verified_on": "2026-12-04",
+    "alignment_source": {
+      "source_id": "naec-2026-program-general-skills",
+      "pages": [
+        3
+      ],
+      "section": "5",
+      "url": "https://naec.ge/uploads/postData/2026/%E1%83%9E%E1%83%A0%E1%83%9D%E1%83%92%E1%83%A0%E1%83%90%E1%83%9B%E1%83%94%E1%83%91%E1%83%98/%E1%83%96%E1%83%9D%E1%83%92%E1%83%90%E1%83%93%E1%83%98%20%E1%83%A3%E1%83%9C%E1%83%90%E1%83%A0%E1%83%94%E1%83%91%E1%83%98%E1%83%A1%20%E1%83%9B%E1%83%98%E1%83%9B%E1%83%90%E1%83%A0%E1%83%97%E1%83%A3%E1%83%9A%E1%83%94%E1%83%91%E1%83%90.pdf"
+    }
+  },
+  {
+    "id": "ips-2026-12-skills-40",
+    "subject_id": "general-skills",
+    "topic_ids": [
+      "general-skills.quantitative.percent"
+    ],
+    "language": "az",
+    "difficulty": "medium",
+    "source_type": "original_practice",
+    "question_type": "single_choice",
+    "prompt": "Səyahət qrupunda hər 5 nəfərdən 2-si tələbədir. Tələbə olmayanlar 18 nəfərdirsə, tələbələr neçə nəfərdir?",
+    "options": [
+      {
+        "id": "a",
+        "text": "10"
+      },
+      {
+        "id": "b",
+        "text": "15"
+      },
+      {
+        "id": "c",
+        "text": "12"
+      },
+      {
+        "id": "d",
+        "text": "27"
+      }
+    ],
+    "correct_option_id": "c",
+    "explanation": "Tələbə olmayanlar 5 paydan 3 paydır. Bir pay 18 ÷ 3 = 6, iki pay isə 12-dir.",
+    "score_points": 1,
+    "assets": [],
+    "verified_on": "2026-12-04",
+    "alignment_source": {
+      "source_id": "naec-2026-program-general-skills",
+      "pages": [
+        1
+      ],
+      "section": "1.3–1.4",
+      "url": "https://naec.ge/uploads/postData/2026/%E1%83%9E%E1%83%A0%E1%83%9D%E1%83%92%E1%83%A0%E1%83%90%E1%83%9B%E1%83%94%E1%83%91%E1%83%98/%E1%83%96%E1%83%9D%E1%83%92%E1%83%90%E1%83%93%E1%83%98%20%E1%83%A3%E1%83%9C%E1%83%90%E1%83%A0%E1%83%94%E1%83%91%E1%83%98%E1%83%A1%20%E1%83%9B%E1%83%98%E1%83%9B%E1%83%90%E1%83%A0%E1%83%97%E1%83%A3%E1%83%9A%E1%83%94%E1%83%91%E1%83%90.pdf"
+    }
+  },
+  {
+    "id": "ips-2026-12-skills-41",
+    "subject_id": "general-skills",
+    "topic_ids": [
+      "general-skills.quantitative.data"
+    ],
+    "language": "az",
+    "difficulty": "medium",
+    "source_type": "original_practice",
+    "question_type": "single_choice",
+    "prompt": "Dörd ağacın hündürlüyü 3, 4, 6 və 11 metrdir. Yalnız 11 metrlik ağac çıxarılsa, qalanların orta hündürlüyü necə olar?",
+    "options": [
+      {
+        "id": "a",
+        "text": "4 m"
+      },
+      {
+        "id": "b",
+        "text": "4⅓ m"
+      },
+      {
+        "id": "c",
+        "text": "5 m"
+      },
+      {
+        "id": "d",
+        "text": "6 m"
+      }
+    ],
+    "correct_option_id": "b",
+    "explanation": "Qalan hündürlüklərin cəmi 13 metrdir. Orta 13 ÷ 3 = 4⅓ metrdir.",
+    "score_points": 1,
+    "assets": [],
+    "verified_on": "2026-12-04",
+    "alignment_source": {
+      "source_id": "naec-2026-program-general-skills",
+      "pages": [
+        3
+      ],
+      "section": "3",
+      "url": "https://naec.ge/uploads/postData/2026/%E1%83%9E%E1%83%A0%E1%83%9D%E1%83%92%E1%83%A0%E1%83%90%E1%83%9B%E1%83%94%E1%83%91%E1%83%98/%E1%83%96%E1%83%9D%E1%83%92%E1%83%90%E1%83%93%E1%83%98%20%E1%83%A3%E1%83%9C%E1%83%90%E1%83%A0%E1%83%94%E1%83%91%E1%83%98%E1%83%A1%20%E1%83%9B%E1%83%98%E1%83%9B%E1%83%90%E1%83%A0%E1%83%97%E1%83%A3%E1%83%9A%E1%83%94%E1%83%91%E1%83%90.pdf"
+    }
+  },
+  {
+    "id": "ips-2026-12-skills-42",
+    "subject_id": "general-skills",
+    "topic_ids": [
+      "general-skills.quantitative.units"
+    ],
+    "language": "az",
+    "difficulty": "medium",
+    "source_type": "original_practice",
+    "question_type": "single_choice",
+    "prompt": "Film 1 saat 24 dəqiqə çəkir. Səkkiz dəqiqəlik reklam filmin müddətinə əlavə olunur. 2 saatlıq seans vaxtından neçə dəqiqə qalır?",
+    "options": [
+      {
+        "id": "a",
+        "text": "28"
+      },
+      {
+        "id": "b",
+        "text": "32"
+      },
+      {
+        "id": "c",
+        "text": "36"
+      },
+      {
+        "id": "d",
+        "text": "40"
+      }
+    ],
+    "correct_option_id": "a",
+    "explanation": "Film və reklam birlikdə 84 + 8 = 92 dəqiqədir. 120 − 92 = 28.",
+    "score_points": 1,
+    "assets": [],
+    "verified_on": "2026-12-04",
+    "alignment_source": {
+      "source_id": "naec-2026-program-general-skills",
+      "pages": [
+        3
+      ],
+      "section": "5",
+      "url": "https://naec.ge/uploads/postData/2026/%E1%83%9E%E1%83%A0%E1%83%9D%E1%83%92%E1%83%A0%E1%83%90%E1%83%9B%E1%83%94%E1%83%91%E1%83%98/%E1%83%96%E1%83%9D%E1%83%92%E1%83%90%E1%83%93%E1%83%98%20%E1%83%A3%E1%83%9C%E1%83%90%E1%83%A0%E1%83%94%E1%83%91%E1%83%98%E1%83%A1%20%E1%83%9B%E1%83%98%E1%83%9B%E1%83%90%E1%83%A0%E1%83%97%E1%83%A3%E1%83%9A%E1%83%94%E1%83%91%E1%83%90.pdf"
+    }
+  },
+  {
+    "id": "ips-2026-12-skills-43",
+    "subject_id": "general-skills",
+    "topic_ids": [
+      "general-skills.verbal.logic"
+    ],
+    "language": "az",
+    "difficulty": "hard",
+    "source_type": "original_practice",
+    "question_type": "single_choice",
+    "prompt": "Üç qutudan yalnız birində açar var. A qutusunda «açar buradadır», B-də «açar burada deyil», C-də «açar A-da deyil» yazılıb. Yalnız bir yazı doğrudursa, açar haradadır?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A qutusunda"
+      },
+      {
+        "id": "b",
+        "text": "C qutusunda"
+      },
+      {
+        "id": "c",
+        "text": "Müəyyən etmək olmur."
+      },
+      {
+        "id": "d",
+        "text": "B qutusunda"
+      }
+    ],
+    "correct_option_id": "d",
+    "explanation": "A ilə C hər yerdə bir-birinin əksidir. Onlardan onsuz da biri doğrudur. Deməli, B-dəki yazı yanlışdır və açar B-dədir.",
+    "score_points": 1,
+    "assets": [],
+    "verified_on": "2026-12-04",
+    "alignment_source": {
+      "source_id": "naec-2026-general-skills-az-paper",
+      "pages": [
+        3,
+        29
+      ],
+      "section": "task_family",
+      "url": "https://www.naec.ge/uploads/postData/2026/%E1%83%90%E1%83%91%E1%83%98%E1%83%A2%E1%83%A3%E1%83%A0%E1%83%98%E1%83%94%E1%83%9C%E1%83%A2%E1%83%94%E1%83%91%E1%83%98%20-%20%E1%83%92%E1%83%90%E1%83%9B%E1%83%9D%E1%83%A7%E1%83%94%E1%83%9C%E1%83%94%E1%83%91%E1%83%A3%E1%83%9A%E1%83%98%20%E1%83%A2%E1%83%94%E1%83%A1%E1%83%A2%E1%83%94%E1%83%91%E1%83%98/%E1%83%96%E1%83%9D%E1%83%92%E1%83%90%E1%83%93%E1%83%98%20%E1%83%A3%E1%83%9C%E1%83%90%E1%83%A0%E1%83%94%E1%83%91%E1%83%98/2026-%E1%83%96.%E1%83%A3%E1%83%9C%E1%83%90%E1%83%A0%E1%83%94%E1%83%91%E1%83%98-%E1%83%90%E1%83%96%E1%83%94%E1%83%A0%E1%83%91%E1%83%90%E1%83%98%E1%83%AF_%E1%83%9B%E1%83%97%E1%83%9A%E1%83%98%E1%83%90%E1%83%9C%E1%83%98%20%285%29.pdf"
+    }
+  },
+  {
+    "id": "ips-2026-12-skills-44",
+    "subject_id": "general-skills",
+    "topic_ids": [
+      "general-skills.verbal.completion"
+    ],
+    "language": "az",
+    "difficulty": "medium",
+    "source_type": "original_practice",
+    "question_type": "single_choice",
+    "prompt": "Cümləni tamamla. «Təkər dəyişdirildikdən sonra velosipedin əyləci sürtürdü. Usta təkərin çərçivədə mərkəzdə olmadığını görüb ___.»",
+    "options": [
+      {
+        "id": "a",
+        "text": "daha qalın əyləc yastığı taxdı"
+      },
+      {
+        "id": "b",
+        "text": "zənciri çıxarıb saxladı"
+      },
+      {
+        "id": "c",
+        "text": "oturacağı aşağı endirdi"
+      },
+      {
+        "id": "d",
+        "text": "təkərin mövqeyini düzəltdi"
+      }
+    ],
+    "correct_option_id": "d",
+    "explanation": "Mətndə müşahidə olunan problem təkərin mövqeyidir. Onu düzəltmək bu tapıntıya birbaşa cavabdır.",
+    "score_points": 1,
+    "assets": [],
+    "verified_on": "2026-12-04",
+    "alignment_source": {
+      "source_id": "naec-2026-general-skills-az-paper",
+      "pages": [
+        9
+      ],
+      "section": "task_family",
+      "url": "https://www.naec.ge/uploads/postData/2026/%E1%83%90%E1%83%91%E1%83%98%E1%83%A2%E1%83%A3%E1%83%A0%E1%83%98%E1%83%94%E1%83%9C%E1%83%A2%E1%83%94%E1%83%91%E1%83%98%20-%20%E1%83%92%E1%83%90%E1%83%9B%E1%83%9D%E1%83%A7%E1%83%94%E1%83%9C%E1%83%94%E1%83%91%E1%83%A3%E1%83%9A%E1%83%98%20%E1%83%A2%E1%83%94%E1%83%A1%E1%83%A2%E1%83%94%E1%83%91%E1%83%98/%E1%83%96%E1%83%9D%E1%83%92%E1%83%90%E1%83%93%E1%83%98%20%E1%83%A3%E1%83%9C%E1%83%90%E1%83%A0%E1%83%94%E1%83%91%E1%83%98/2026-%E1%83%96.%E1%83%A3%E1%83%9C%E1%83%90%E1%83%A0%E1%83%94%E1%83%91%E1%83%98-%E1%83%90%E1%83%96%E1%83%94%E1%83%A0%E1%83%91%E1%83%90%E1%83%98%E1%83%AF_%E1%83%9B%E1%83%97%E1%83%9A%E1%83%98%E1%83%90%E1%83%9C%E1%83%98%20%285%29.pdf"
+    }
+  },
+  {
+    "id": "ips-2026-12-skills-45",
+    "subject_id": "general-skills",
+    "topic_ids": [
+      "general-skills.verbal.reading"
+    ],
+    "language": "az",
+    "difficulty": "medium",
+    "source_type": "original_practice",
+    "question_type": "single_choice",
+    "prompt": "«Məktəb dərnəklərinin hamısı pulsuzdur. Robotika dərnəyinə isə yalnız əvvəlcədən qeydiyyatdan keçənlər qatılır.» Hansı fikir mətnlə ziddiyyət təşkil edir?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Robotika dərnəyinə qeydiyyat tələb olunur."
+      },
+      {
+        "id": "b",
+        "text": "Bəzi dərnəklərdə qeydiyyat tələbi ola bilər."
+      },
+      {
+        "id": "c",
+        "text": "Robotika dərnəyinə qatılmaq üçün ödəniş tələb olunur."
+      },
+      {
+        "id": "d",
+        "text": "Şagirdlər dərnəklərə ödənişsiz qatıla bilərlər."
+      }
+    ],
+    "correct_option_id": "c",
+    "explanation": "Robotika da məktəb dərnəyidir. Bütün dərnəklərin pulsuz olması onun ödənişli olması ilə ziddiyyət təşkil edir.",
+    "score_points": 1,
+    "assets": [],
+    "verified_on": "2026-12-04",
+    "alignment_source": {
+      "source_id": "naec-2026-general-skills-az-paper",
+      "pages": [
+        14
+      ],
+      "section": "task_family",
+      "url": "https://www.naec.ge/uploads/postData/2026/%E1%83%90%E1%83%91%E1%83%98%E1%83%A2%E1%83%A3%E1%83%A0%E1%83%98%E1%83%94%E1%83%9C%E1%83%A2%E1%83%94%E1%83%91%E1%83%98%20-%20%E1%83%92%E1%83%90%E1%83%9B%E1%83%9D%E1%83%A7%E1%83%94%E1%83%9C%E1%83%94%E1%83%91%E1%83%A3%E1%83%9A%E1%83%98%20%E1%83%A2%E1%83%94%E1%83%A1%E1%83%A2%E1%83%94%E1%83%91%E1%83%98/%E1%83%96%E1%83%9D%E1%83%92%E1%83%90%E1%83%93%E1%83%98%20%E1%83%A3%E1%83%9C%E1%83%90%E1%83%A0%E1%83%94%E1%83%91%E1%83%98/2026-%E1%83%96.%E1%83%A3%E1%83%9C%E1%83%90%E1%83%A0%E1%83%94%E1%83%91%E1%83%98-%E1%83%90%E1%83%96%E1%83%94%E1%83%A0%E1%83%91%E1%83%90%E1%83%98%E1%83%AF_%E1%83%9B%E1%83%97%E1%83%9A%E1%83%98%E1%83%90%E1%83%9C%E1%83%98%20%285%29.pdf"
+    }
+  }
+]

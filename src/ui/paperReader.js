@@ -56,6 +56,7 @@ export function mountPaper(root, lang) {
   const mobile = matchMedia('(max-width: 63.99em), (pointer: coarse)');
   let loadingTask;
   let renderTask;
+  let paperRequest;
   let pdf;
   let page = 1;
   let revision = 0;
@@ -71,6 +72,8 @@ export function mountPaper(root, lang) {
     ++revision;
     ++renderRevision;
     renderTask?.cancel();
+    paperRequest?.abort();
+    paperRequest = undefined;
     if (loadingTask) loadingTask.destroy().catch(() => {});
     loadingTask = renderTask = pdf = undefined;
     view.hidden = frame.hidden = true;
@@ -139,7 +142,13 @@ export function mountPaper(root, lang) {
     if (authConfig.pdfReaderUrl) {
       const relay = new URL(authConfig.pdfReaderUrl);
       relay.searchParams.set('url', doc.value);
-      load({ url: relay.href, httpHeaders: { apikey: authConfig.publishableKey }, disableRange: true }, doc.value);
+      paperRequest = new AbortController();
+      const parameters = fetch(relay.href, { headers: { apikey: authConfig.publishableKey }, signal: paperRequest.signal })
+        .then((response) => {
+          if (!response.ok) throw new Error(`PDF request failed: ${response.status}`);
+          return response.arrayBuffer();
+        }).then((bytes) => ({ data: new Uint8Array(bytes) }));
+      load(parameters, doc.value);
     } else {
       nativePreview(doc.value);
     }

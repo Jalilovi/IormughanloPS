@@ -728,6 +728,16 @@
         "ru": "Культурный туризм"
       },
       "status": "draft"
+    },
+    {
+      "id": "ეთნოლოგია",
+      "title": {
+        "ka": "ეთნოლოგია",
+        "az": "Etnologiya",
+        "tr": "Etnoloji",
+        "en": "Ethnology",
+        "ru": "Этнология"
+      }
     }
   ]
 }

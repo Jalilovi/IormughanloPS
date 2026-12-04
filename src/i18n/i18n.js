@@ -1,3 +1,5 @@
+import { loadContent } from '../services/contentService.js';
+
 export const LANGS = ['en', 'az', 'ka', 'ru', 'tr']; // all languages the code supports
 export const MENU_LANGS = ['en', 'az', 'ka', 'tr'];   // languages shown to users (ru hidden for now)
 export const DEFAULT_LANG = 'en';
@@ -7,9 +9,7 @@ const dictionaries = {};
 async function fetchLocale(lang) {
   if (dictionaries[lang]) return;
   try {
-    const res = await fetch(`locales/${lang}.json`);
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    dictionaries[lang] = await res.json();
+    dictionaries[lang] = await loadContent(`locales/${lang}.json`);
   } catch (err) {
     console.error(`Could not load locale ${lang}`, err);
     dictionaries[lang] = {};
