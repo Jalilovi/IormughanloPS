@@ -23,6 +23,9 @@ const footerLangs = document.querySelectorAll('.footer-langs button');
 let renderId = 0;
 let lastRoute = null;
 let unmountView;
+let viewAnimation;
+
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
 function detectLang() {
   const saved = read('lang', null);
@@ -78,10 +81,11 @@ async function render() {
   unmountView = typeof cleanup === 'function' ? cleanup : undefined;
   applyChrome({ lang, route: page });
 
-  if (lastRoute !== route) { // soft fade-in only when the page changes
-    main.classList.remove('view-enter');
-    void main.offsetWidth; // restart the animation
-    main.classList.add('view-enter');
+  if (lastRoute !== route) {
+    viewAnimation?.cancel();
+    if (!reducedMotion.matches) {
+      viewAnimation = main.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 280, easing: 'ease-out' });
+    }
   }
   if (lastRoute !== null && lastRoute !== route) {
     window.scrollTo(0, 0);

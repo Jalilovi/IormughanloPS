@@ -313,13 +313,7 @@ a.card:hover, .tile:hover { transform: translateY(-3px); border-color: var(--col
 .footer-note { flex: 1 0 100%; opacity: .85; }
 
 /* ---------- Light motion (opacity/transform only) ---------- */
-@keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
 @keyframes grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-.view-enter > * { animation: rise .4s ease-out both; }
-.card-grid:not(.no-anim) > li { animation: rise .45s ease-out both; }
-.card-grid > li:nth-child(2) { animation-delay: .06s; } .card-grid > li:nth-child(3) { animation-delay: .12s; }
-.card-grid > li:nth-child(4) { animation-delay: .18s; } .card-grid > li:nth-child(5) { animation-delay: .24s; }
-.card-grid > li:nth-child(n+6) { animation-delay: .3s; }
 .bar > i { animation: grow .7s ease-out both; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
