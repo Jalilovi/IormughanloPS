@@ -345,5 +345,12 @@
   "profile.noSaved": "აქ გამოჩნდება შენახული უნივერსიტეტები, პროგრამები და ტესტები.",
   "profile.saveItem": "შენახვა",
   "profile.unsave": "შენახულებიდან ამოღება",
-  "profile.googleLinked": "Google ანგარიში დაკავშირებულია"
+  "profile.googleLinked": "Google ანგარიში დაკავშირებულია",
+  "weekday.0": "კვირა",
+  "weekday.1": "ორშაბათი",
+  "weekday.2": "სამშაბათი",
+  "weekday.3": "ოთხშაბათი",
+  "weekday.4": "ხუთშაბათი",
+  "weekday.5": "პარასკევი",
+  "weekday.6": "შაბათი"
 }

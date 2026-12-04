@@ -131,5 +131,12 @@
   "profile.noSaved": "Здесь появятся сохранённые университеты, программы и тесты.",
   "profile.saveItem": "Сохранить",
   "profile.unsave": "Удалить из сохранённого",
-  "profile.googleLinked": "Аккаунт Google подключён"
+  "profile.googleLinked": "Аккаунт Google подключён",
+  "weekday.0": "Воскресенье",
+  "weekday.1": "Понедельник",
+  "weekday.2": "Вторник",
+  "weekday.3": "Среда",
+  "weekday.4": "Четверг",
+  "weekday.5": "Пятница",
+  "weekday.6": "Суббота"
 }

@@ -345,5 +345,12 @@
   "profile.noSaved": "Saxladığın universitetlər, proqramlar və testlər burada görünəcək.",
   "profile.saveItem": "Yadda saxla",
   "profile.unsave": "Saxlanılanlardan çıxar",
-  "profile.googleLinked": "Google hesabı bağlıdır"
+  "profile.googleLinked": "Google hesabı bağlıdır",
+  "weekday.0": "Bazar",
+  "weekday.1": "Bazar ertəsi",
+  "weekday.2": "Çərşənbə axşamı",
+  "weekday.3": "Çərşənbə",
+  "weekday.4": "Cümə axşamı",
+  "weekday.5": "Cümə",
+  "weekday.6": "Şənbə"
 }

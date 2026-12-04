@@ -15,7 +15,7 @@ const hrefForProgram = (program) => `#/programs/${encodeURIComponent(program.uni
 const asArray = (value) => Array.isArray(value) ? value : [];
 const shortText = (value) => typeof value === 'string' ? value.trim().slice(0, 60) : '';
 const fromList = (value, choices, fallback = '') => choices.includes(value) ? value : fallback;
-const weekdayName = (day, lang) => new Intl.DateTimeFormat(lang, { weekday: 'short', timeZone: 'UTC' }).format(new Date(Date.UTC(2024, 0, 7 + day)));
+const weekdayName = (day, lang) => t(`weekday.${day}`, lang);
 
 function selectField(name, label, options, value, blank = '') {
   return `<label class="field"><span>${esc(label)}</span><select name="${name}">${blank ? `<option value="">${esc(blank)}</option>` : ''}${options.map(([id, title]) => `<option value="${esc(id)}"${id === value ? ' selected' : ''}>${esc(title)}</option>`).join('')}</select></label>`;

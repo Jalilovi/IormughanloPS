@@ -345,5 +345,12 @@
   "profile.noSaved": "Kaydettiğin üniversiteler, programlar ve testler burada görünecek.",
   "profile.saveItem": "Kaydet",
   "profile.unsave": "Kaydedilenlerden çıkar",
-  "profile.googleLinked": "Google hesabı bağlı"
+  "profile.googleLinked": "Google hesabı bağlı",
+  "weekday.0": "Pazar",
+  "weekday.1": "Pazartesi",
+  "weekday.2": "Salı",
+  "weekday.3": "Çarşamba",
+  "weekday.4": "Perşembe",
+  "weekday.5": "Cuma",
+  "weekday.6": "Cumartesi"
 }
