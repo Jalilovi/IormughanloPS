@@ -312,9 +312,6 @@ a.card:hover, .tile:hover { transform: translateY(-3px); border-color: var(--col
 .footer-langs button[aria-pressed="true"] { color: var(--color-primary); background: #fff; border-color: #fff; }
 .footer-note { flex: 1 0 100%; opacity: .85; }
 
-/* ---------- Light motion (opacity/transform only) ---------- */
-@keyframes grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-.bar > i { animation: grow .7s ease-out both; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }

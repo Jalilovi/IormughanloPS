@@ -22,6 +22,7 @@ const footerLangs = document.querySelectorAll('.footer-langs button');
 
 let renderId = 0;
 let lastRoute = null;
+let lastLang = null;
 let unmountView;
 let viewAnimation;
 
@@ -71,6 +72,12 @@ async function render() {
   const [page, ...segments] = route.split('/');
   await loadLocale(lang);
   if (id !== renderId) return;
+  // The home content is static for a language. Auth only changes its header.
+  if (page === 'home' && lastRoute === route && lastLang === lang) {
+    main.inert = false;
+    applyChrome({ lang, route: page });
+    return;
+  }
   const view = await views[page](lang, segments);
   if (id !== renderId) return;
 
@@ -81,18 +88,17 @@ async function render() {
   unmountView = typeof cleanup === 'function' ? cleanup : undefined;
   applyChrome({ lang, route: page });
 
-  if (lastRoute !== route) {
+  if (lastRoute !== null && lastRoute !== route) {
     viewAnimation?.cancel();
     if (!reducedMotion.matches) {
       viewAnimation = main.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 280, easing: 'ease-out' });
     }
-  }
-  if (lastRoute !== null && lastRoute !== route) {
     window.scrollTo(0, 0);
     main.focus({ preventScroll: true });
     setNavOpen(false);
   }
   lastRoute = route;
+  lastLang = lang;
 }
 
 function init() {
