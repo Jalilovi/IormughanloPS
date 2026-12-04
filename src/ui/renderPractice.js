@@ -7,6 +7,7 @@ import { mountPaper, paperDocuments, paperPanel } from './paperReader.js';
 import { actions, externalLink, filteredList, labelFor, languageName, optionField, pathFor, subjectName, tx } from './practiceDom.js';
 import { curriculaView, originalQuestion, referencedQuestion, resourcesView } from './practiceLibrary.js';
 import { azerbaijaniResources, teacherCatalog, teacherQuiz, teacherStatistics } from './teacherLibrary.js';
+import { savedButton } from './savedItems.js';
 
 const sections = ['quizzes', 'exams', 'questions', 'curricula', 'resources', 'teachers'];
 const datasets = {
@@ -183,7 +184,7 @@ export async function renderPractice(lang, segments) {
         const record = data.teacherExams.find((exam) => exam.id === id);
         if (!record?.answers?.length) return missing();
         const item = teacherQuiz(record, track, data, lang);
-        return page(item.title, lang, item.view, track, 'teachers');
+        return page(item.title, lang, { ...item.view, html: savedButton(pathFor(track.id, selected, id), item.title, lang) + item.view.html }, track, 'teachers');
       }
       case 'quiz': {
         const quiz = data.quizzes.get(id) ?? data.pdfQuizzes.get(id);
@@ -191,7 +192,7 @@ export async function renderPractice(lang, segments) {
         const exam = quiz.exam_id ? data.exams.get(quiz.exam_id) : null;
         const view = quizView(quiz, track, data, lang);
         return page(exam ? examTitle(exam, data, lang) : labelFor(quiz, lang), lang, {
-          ...view, html: examMeta(exam, lang) + view.html,
+          ...view, html: examMeta(exam, lang) + savedButton(pathFor(track.id, selected, id), exam ? examTitle(exam, data, lang) : labelFor(quiz, lang), lang) + view.html,
         }, track, 'quizzes');
       }
       case 'exam': {

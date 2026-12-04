@@ -1,6 +1,11 @@
 import { read } from '../services/storageService.js';
 
 export const subjectTopicKey = (id) => `topic:legacy:${id}`;
+const curriculumIds = {
+  georgian: 'georgian-language-literature', general_skills: 'general-skills', foreign_language: 'foreign-languages',
+  math: 'mathematics', art: 'visual-applied-arts', civics: 'civic-education',
+};
+export const curriculumIdFor = (id) => curriculumIds[id] ?? id;
 
 export function isSubjectTopicStudied(topic) {
   const current = read(subjectTopicKey(topic.id));

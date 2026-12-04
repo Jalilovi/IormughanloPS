@@ -73,6 +73,7 @@ async function restore(session, retry = false) {
   state = next ? 'syncing' : 'guest';
   announce();
   if (!next) return;
+  refreshProfile(next);
   try {
     const rows = [];
     for (let start = 0; ; start += 250) {
@@ -94,6 +95,17 @@ async function restore(session, retry = false) {
     state = 'offline';
   }
   announce();
+}
+
+async function refreshProfile(previousUser) {
+  try {
+    const { data } = await client.auth.getUser();
+    if (user === previousUser && data?.user?.id === previousUser.id &&
+      JSON.stringify(data.user.user_metadata) !== JSON.stringify(previousUser.user_metadata)) {
+      user = data.user;
+      announce();
+    }
+  } catch { /* Keep the current session data if the profile request fails. */ }
 }
 
 export async function initAccounts() {
@@ -121,6 +133,17 @@ export async function initAccounts() {
 function service() {
   if (!client) throw new Error('Authentication service unavailable');
   return client.auth;
+}
+
+export async function saveProfile(profile) {
+  if (!user) throw new Error('Sign-in required');
+  const id = user.id;
+  const { data, error } = await service().updateUser({ data: { ips_profile: profile } });
+  if (error) throw error;
+  if (user?.id === id) {
+    user = data.user;
+    announce();
+  }
 }
 
 export async function signInGoogle() {

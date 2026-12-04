@@ -3,6 +3,7 @@ import { getPrograms, getUniversities, getSubjects, getCategories, getProgramNam
 import { buildIndex, searchPrograms } from '../logic/searchFilter.js';
 import { esc } from './dom.js';
 import { actions, externalLink, languageName } from './practiceDom.js';
+import { savedButton } from './savedItems.js';
 
 const PAGE_SIZE = 24;
 // Georgian and foreign language are required almost everywhere.
@@ -35,7 +36,7 @@ function universityCatalog(universities, programs, lang) {
     const levels = [...new Set(entries.map((p) => p.degree).filter(Boolean))].map((level) => t(`degree.${level}`, lang));
     const website = u.website ? externalLink(/^https?:\/\//i.test(u.website) ? u.website : `https://${u.website}`, t('catalog.website', lang)) : '';
     return [`<li class="card university">
-      <h2 lang="ka">${esc(u.name.ka)}</h2>
+      <div class="catalog-card-heading"><h2 lang="ka">${esc(u.name.ka)}</h2>${savedButton(`#/programs/${encodeURIComponent(u.id)}`, pick(u.name, lang), lang, true)}</div>
       <p class="university-counts meta">${esc(t('catalog.programCount', lang, { n: entries.length }))}</p>
       <div class="badges">${[...cities, ...langs, ...levels].map(badge).join('')}</div>
       ${actions([`<a href="#/programs/${encodeURIComponent(u.id)}">${esc(t('catalog.openPrograms', lang))}</a>`,
@@ -46,7 +47,7 @@ function universityCatalog(universities, programs, lang) {
     <ul class="card-grid card-grid--2">${cards.join('')}</ul></div>`;
 }
 
-export async function renderPrograms(lang, [universityId] = []) {
+export async function renderPrograms(lang, [universityId, programId] = []) {
   const [programs, universities, subjects, categories, names] = await Promise.all([
     getPrograms(), getUniversities(), getSubjects(), getCategories(), getProgramNames(),
   ]);
@@ -55,7 +56,7 @@ export async function renderPrograms(lang, [universityId] = []) {
   }
   if (universityId === 'universities') return universityCatalog(universities, programs, lang);
   const chosen = universities.find((u) => u.id === universityId);
-  const visiblePrograms = chosen ? programs.filter((p) => p.universityId === chosen.id) : programs;
+  const visiblePrograms = programs.filter((p) => (!chosen || p.universityId === chosen.id) && (!programId || p.id === programId));
   ctx = {
     uniById: new Map(universities.map((u) => [u.id, u])),
     subjById: new Map(subjects.map((s) => [s.id, s])),
@@ -151,7 +152,7 @@ function programCard(p, lang) {
   </dl>` : `<p class="card-label">${esc(t('program.check', lang))}</p>`;
 
   return `<li class="card program">
-    <h2${officialAsTitle ? ' lang="ka"' : ''}>${esc(title)}</h2>
+    <div class="catalog-card-heading"><h2${officialAsTitle ? ' lang="ka"' : ''}>${esc(title)}</h2>${savedButton(`#/programs/${encodeURIComponent(p.universityId)}/${encodeURIComponent(p.id)}`, title, lang, true)}</div>
     ${uni ? `<p class="card-label" lang="ka">${esc(uni)}</p>` : ''}
     ${badges ? `<div class="badges">${badges}</div>` : ''}
     ${location}

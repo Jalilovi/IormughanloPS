@@ -3,15 +3,11 @@ import { getSubjects, getTopics } from '../services/dataService.js';
 import { getPracticeData, practiceCatalog } from '../services/practiceData.js';
 import { read, write } from '../services/storageService.js';
 import { summarize } from '../logic/progressEngine.js';
-import { isSubjectTopicStudied, subjectTopicKey } from '../logic/topicProgress.js';
+import { curriculumIdFor, isSubjectTopicStudied, subjectTopicKey } from '../logic/topicProgress.js';
 import { subjectBadge } from './icons.js';
 import { esc } from './dom.js';
 import { labelFor, languageName, pathFor, tx } from './practiceDom.js';
 
-const CURRICULUM_IDS = {
-  georgian: 'georgian-language-literature', general_skills: 'general-skills', foreign_language: 'foreign-languages',
-  math: 'mathematics', art: 'visual-applied-arts', civics: 'civic-education',
-};
 
 function duration(mins, lang) {
   const h = Math.floor(mins / 60), m = mins % 60;
@@ -48,7 +44,7 @@ export async function renderSubjects(lang) {
   const tiles = shown.map((s) => {
     const list = (bySubject.get(s.id) ?? []).sort((a, b) => a.order - b.order);
     const foreign = s.id === 'foreign_language';
-    const currentId = CURRICULUM_IDS[s.id] ?? s.id;
+    const currentId = curriculumIdFor(s.id);
     const subjectTopics = foreign ? commonB1.map((topic) => ({ id: topic.id, title: labelFor(topic, lang), link: pathFor('naec', 'curricula', topic.subject_id, topic.id) }))
       : list.map((topic) => ({ ...topic, title: pick(topic.title, lang), link: pathFor('naec', 'curricula', currentId, ...(topic.curriculumTopic ? [topic.curriculumTopic] : [])) }));
     const ids = subjectTopics.map((x) => x.id);

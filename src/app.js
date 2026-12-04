@@ -8,6 +8,7 @@ import { renderSubjects } from './ui/renderSubjects.js';
 import { renderPractice } from './ui/renderPractice.js';
 import { mountAccount, renderAccount } from './ui/renderAccount.js';
 import { accountEnabled, accountState, initAccounts, onAccountChange } from './services/accountService.js';
+import { mountSavedButtons } from './ui/savedItems.js';
 
 const views = { home: renderHome, programs: renderPrograms, subjects: renderSubjects, practice: renderPractice, account: renderAccount };
 const mounts = { programs: mountPrograms, account: mountAccount };
@@ -32,7 +33,7 @@ function detectLang() {
 
 function changeLang(lang) {
   if (!MENU_LANGS.includes(lang)) return;
-  write('lang', lang);
+  if (!accountState().user) write('lang', lang);
   setState({ lang });
 }
 
@@ -97,17 +98,25 @@ function init() {
   }
   setState({ lang: detectLang(), route: currentRoute() });
   subscribe(render);
+  mountSavedButtons(main, () => getState().lang);
   let previousAccount = accountState();
+  let previousPreference;
   onAccountChange(() => {
     const next = accountState();
     const changedUser = previousAccount.user?.id !== next.user?.id;
+    const restored = previousAccount.state === 'syncing';
+    const preference = next.user?.user_metadata?.ips_profile?.language;
+    const preferenceChanged = preference !== previousPreference;
     if (changedUser) {
       unmountView?.();
       unmountView = undefined;
       main.inert = true;
     }
-    if (currentRoute() === 'account' || changedUser || previousAccount.state === 'syncing') render();
     previousAccount = next;
+    previousPreference = preference;
+    if ((changedUser || preferenceChanged) && MENU_LANGS.includes(preference) && preference !== getState().lang) changeLang(preference);
+    else if (changedUser && !next.user && detectLang() !== getState().lang) changeLang(detectLang());
+    else if (currentRoute() === 'account' || changedUser || restored) render();
   });
   initAccounts();
   initRouter((route) => setState({ route }));

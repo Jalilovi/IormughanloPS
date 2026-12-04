@@ -2,6 +2,7 @@ import { accountEnabled, accountState, emailUsesCode, googleEnabled, sendEmailCo
 import { read, studyKeys } from '../services/storageService.js';
 import { t } from '../i18n/i18n.js';
 import { esc } from './dom.js';
+import { mountProfile, renderProfile } from './renderProfile.js';
 
 const codeLength = 6;
 const resendDelay = 60000;
@@ -38,7 +39,7 @@ function signInPanel(label, notice) {
   </div>`;
 }
 
-export function renderAccount(lang) {
+export async function renderAccount(lang) {
   const label = (key, vars) => esc(t(`account.${key}`, lang, vars));
   const { user, state } = accountState();
   const current = `<p role="status">${label(state)}</p>`;
@@ -49,20 +50,20 @@ export function renderAccount(lang) {
     .filter((row) => row && ['track', 'quiz', 'title', 'at'].every((key) => typeof row[key] === 'string')
       && Number.isFinite(Date.parse(row.at)) && Number.isFinite(row.score) && Number.isFinite(row.total))
     .sort((a, b) => b.at.localeCompare(a.at)) : [];
-  const panel = user ? `<div class="card">
-    <p>${esc(user.email)}</p>${current}
-    <button type="button" class="btn btn-quiet" data-sign-out>${label('signOut')}</button>${notice}
-  </div><section class="practice-block"><h2>${label('history')}</h2>
+  const panel = user ? `${await renderProfile(user, lang, history)}<section class="practice-block" id="profile-history"><h2>${label('history')}</h2>
     ${history.length ? `<ul class="practice-list">${history.map((row) => `<li class="card">
       <a href="#/practice/${encodeURIComponent(row.track)}/${row.quiz.startsWith('teacher-') ? 'teacher-quiz' : 'quiz'}/${encodeURIComponent(row.quiz)}">${esc(row.title)}</a>
       <p class="meta">${esc(new Intl.DateTimeFormat(lang, {dateStyle: 'medium'}).format(new Date(row.at)))} ·
         ${label('result', {score: row.score, total: row.total})}</p></li>`).join('')}</ul>` : `<p>${label('empty')}</p>`}
-  </section>` : !accountEnabled || state === 'unavailable' || state === 'loading' ? `<div class="card"><p>${label(accountEnabled ? state : 'setup')}</p></div>`
+  </section><section class="card profile-session"><h2>${label('title')}</h2>
+    ${user.identities?.some(({ provider }) => provider === 'google') || user.app_metadata?.provider === 'google' ? `<p class="meta">${esc(t('profile.googleLinked', lang))}</p>` : ''}
+    ${current}<button type="button" class="btn btn-quiet" data-sign-out>${label('signOut')}</button>${notice}</section>` : !accountEnabled || state === 'unavailable' || state === 'loading' ? `<div class="card"><p>${label(accountEnabled ? state : 'setup')}</p></div>`
     : signInPanel(label, notice);
-  return `<div class="container page account-page"><h1>${label('title')}</h1>${user ? '' : `<p>${label('intro')}</p>`}${panel}</div>`;
+  return `<div class="container page account-page${user ? ' profile-page' : ''}"><h1>${user ? esc(t('profile.title', lang)) : label('title')}</h1>${user ? '' : `<p>${label('intro')}</p>`}${panel}</div>`;
 }
 
 export function mountAccount(root, lang) {
+  mountProfile(root, lang);
   const notice = root.querySelector('[data-account-notice]');
   const emailForm = root.querySelector('[data-email-form]');
   const codeForm = root.querySelector('[data-code-form]');
