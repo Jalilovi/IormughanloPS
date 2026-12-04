@@ -7,7 +7,7 @@ import { renderPrograms, mountPrograms } from './ui/renderPrograms.js';
 import { renderSubjects, mountSubjects } from './ui/renderSubjects.js';
 import { renderPractice } from './ui/renderPractice.js';
 import { mountAccount, renderAccount } from './ui/renderAccount.js';
-import { accountState, initAccounts, onAccountChange } from './services/accountService.js';
+import { accountEnabled, accountState, initAccounts, onAccountChange } from './services/accountService.js';
 
 const views = { home: renderHome, programs: renderPrograms, subjects: renderSubjects, practice: renderPractice, account: renderAccount };
 const mounts = { programs: mountPrograms, subjects: mountSubjects, account: mountAccount };
@@ -45,6 +45,8 @@ function setNavOpen(open) {
 function applyChrome({ lang, route }) {
   document.documentElement.lang = lang;
   langSelect.value = lang;
+  document.querySelector('[data-active-language]').textContent = lang.toUpperCase();
+  document.querySelector('[data-account-label]').textContent = t(accountState().user ? 'nav.account' : 'account.signIn', lang);
   navToggle.setAttribute('aria-label', t('nav.menu', lang));
   siteNav.setAttribute('aria-label', t('nav.menu', lang));
   document.querySelector('.footer-langs').setAttribute('aria-label', t('lang.label', lang));
@@ -89,6 +91,10 @@ async function render() {
 }
 
 function init() {
+  const authorization = new URLSearchParams(location.search);
+  if (accountEnabled && (authorization.has('code') || authorization.has('error_code'))) {
+    history.replaceState(null, '', '#/account');
+  }
   setState({ lang: detectLang(), route: currentRoute() });
   subscribe(render);
   let previousAccount = accountState();
@@ -112,7 +118,11 @@ function init() {
     event.preventDefault();
     main.focus();
   });
-  navToggle.addEventListener('click', () => setNavOpen(navToggle.getAttribute('aria-expanded') === 'false'));
+  navToggle.addEventListener('click', (event) => {
+    const open = navToggle.getAttribute('aria-expanded') === 'false';
+    setNavOpen(open);
+    if (open && event.detail === 0) siteNav.querySelector('a').focus();
+  });
   siteNav.addEventListener('click', (event) => {
     const link = event.target.closest('a[data-route]');
     if (!link || navToggle.getAttribute('aria-expanded') === 'false') return;

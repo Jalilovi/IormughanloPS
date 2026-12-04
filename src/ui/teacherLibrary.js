@@ -33,7 +33,7 @@ export function teacherCatalog(track, data, lang) {
     },
   });
   return { ...listing, html: `<p>${esc(label('intro', lang))}</p>
-    <p><a href="${pathFor(track.id, 'resources')}">${esc(label('stats', lang))}</a></p>${listing.html}
+    <p><a href="${pathFor(track.id, 'resources', 'teachers')}">${esc(label('stats', lang))}</a></p>${listing.html}
     <details class="practice-block practice-detail"><summary>${esc(label('indexes', lang))}</summary>
       ${actions(data.teacherIndexes.map((entry) => externalLink(entry.url, [entry.year, sessionName(entry.session, lang)].filter(Boolean).join(' · '))))}
     </details>` };
@@ -60,32 +60,33 @@ export function teacherStatistics(data, lang) {
   const decimal = new Intl.NumberFormat(lang, { maximumFractionDigits: 2 });
   function sourced(caption, value, url) {
     return `<div><dt>${esc(caption)}</dt><dd>${value == null ? esc(missing) : esc(value)}
-      ${value == null ? '' : externalLink(url, t('practice.source', lang))}</dd></div>`;
+      ${value == null || !url ? '' : externalLink(url, t('practice.source', lang))}</dd></div>`;
   }
-  return `<section class="practice-block" id="teacher-statistics"><h2>${esc(label('stats', lang))}</h2>
-    <p>${esc(label('scope', lang))}</p>
-    <ul class="practice-list">${data.teacherStats.map((row) => {
+  const years = [...new Set(data.teacherStats.map((row) => row.year))];
+  return `<section class="practice-block stats-section" id="teacher-statistics"><h2>${esc(label('stats', lang))}</h2>
+    <p>${esc(label('scope', lang))}</p>${data.teacherStats.some((row) => row.scope === 'historical') ? `<p class="meta">${esc(label('historical', lang))}</p>` : ''}
+    ${years.map((year) => `<section class="stat-year"><h3>${esc(year)}</h3><ul class="practice-list resource-cards">${data.teacherStats.filter((row) => row.year === year).map((row) => {
       const threshold = row.threshold;
       const points = threshold?.points == null ? (threshold?.percent == null ? null : `≥ ${threshold.percent}%`) : `≥ ${threshold.points} / ${threshold.max}`;
       const derived = row.rate == null && row.passed != null && row.participants > 0;
       const rate = derived ? row.passed / row.participants * 100 : row.rate;
-      return `<li class="card"><h3>${esc(branchName(row.branch, data, lang))} · ${row.year}</h3>
-        <dl class="practice-facts">
-          ${sourced(t('practice.candidates', lang), row.participants, row.participantsSource ?? row.source)}
-          ${sourced(label('threshold', lang), points, threshold?.source)}
-          ${sourced(t('practice.passed', lang), rate == null ? null : `${decimal.format(rate)}%`, row.rateSource ?? row.source)}
+      const different = (url) => url !== row.source ? url : null;
+      return `<li class="card stat-card"><h4>${esc(branchName(row.branch, data, lang))}</h4>
+        <dl class="practice-facts stat-facts">
+          ${sourced(t('practice.candidates', lang), row.participants, different(row.participantsSource))}
+          ${sourced(label('threshold', lang), points, different(threshold?.source))}
+          ${sourced(t('practice.passed', lang), rate == null ? null : `${decimal.format(rate)}%`, different(row.rateSource))}
         </dl>
         ${derived ? `<p class="meta">${esc(label('calculated', lang))} ${row.passed} ÷ ${row.participants} × 100</p>` : ''}
-        ${row.scope === 'historical' ? `<p class="meta">${esc(label('historical', lang))}</p>` : ''}
-        ${actions([externalLink(row.source, t('practice.source', lang))])}
+        <div class="meta stat-source">${externalLink(row.source, t('practice.source', lang))}</div>
       </li>`;
-    }).join('')}</ul></section>`;
+    }).join('')}</ul></section>`).join('')}</section>`;
 }
 
 export function azerbaijaniResources(data, lang) {
   return `<section class="practice-block" id="az-resources"><h2>${esc(label('azResources', lang))}</h2>
     <p>${esc(label('azScope', lang))}</p>
-    <ul class="practice-list">${data.azResources.map((row) => `<li class="card"><p class="meta">${esc(row.publisher)}</p>
+    <ul class="practice-list resource-cards">${data.azResources.map((row) => `<li class="card"><p class="meta">${esc(row.publisher)}</p>
       <h3>${externalLink(row.url, label(row.key, lang))}</h3>
       <p>${esc(label(row.key + 'Use', lang))}</p></li>`).join('')}</ul></section>`;
 }

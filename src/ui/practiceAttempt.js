@@ -1,7 +1,8 @@
 import { read, write } from '../services/storageService.js';
 import { t } from '../i18n/i18n.js';
 import { esc } from './dom.js';
-import { actions, assetLink, labelFor, questionContent, safeExternalUrl, subjectName, tx } from './practiceDom.js';
+import { actions, assetLink, labelFor, questionContent, subjectName, tx } from './practiceDom.js';
+import { mountPaper, paperDocuments, paperPanel } from './paperReader.js';
 
 function attemptStorage(track, kind, id) {
   const key = `practice:${track}:${kind}:${id}`;
@@ -87,35 +88,6 @@ export function examAssetLinks(exam, data, lang) {
   ]);
 }
 
-export function paperPanel(asset, lang) {
-  const url = safeExternalUrl(asset?.url);
-  return `<aside class="practice-paper card">
-    <h2>${tx('paperPreview', lang)}</h2>
-    ${!url ? `<p>${tx('missingPaper', lang)}</p>` : ''}
-    <iframe title="${tx('examPaper', lang)}" data-paper-frame${url ? ` src="${esc(url.href)}"` : ' hidden'}
-      loading="lazy" referrerpolicy="no-referrer"></iframe>
-    <p class="meta">${tx('paperFallback', lang)}</p>
-    ${assetLink(asset, 'examPaper', lang)}
-    <label class="field practice-file"><span>${tx('localPaper', lang)}</span>
-      <input type="file" data-paper-file accept="application/pdf,.pdf"></label>
-  </aside>`;
-}
-
-export function mountPaper(root) {
-  const input = root.querySelector('[data-paper-file]');
-  const frame = root.querySelector('[data-paper-frame]');
-  if (!input || !frame) return;
-  let fileUrl;
-  input.addEventListener('change', () => {
-    if (!input.files[0]) return;
-    if (fileUrl) URL.revokeObjectURL(fileUrl);
-    fileUrl = URL.createObjectURL(input.files[0]);
-    frame.src = fileUrl;
-    frame.hidden = false;
-  });
-  return () => { if (fileUrl) URL.revokeObjectURL(fileUrl); };
-}
-
 export function quizView(quiz, track, data, lang) {
   const pdf = Boolean(quiz.usable_question_ids);
   const questions = quizQuestions(quiz, data);
@@ -132,7 +104,8 @@ export function quizView(quiz, track, data, lang) {
     <option value="ka"${lang === 'ka' ? ' selected' : ''}>${tx('translation', lang)}</option></select></label>` : ''}
   <p class="notice notice--error" data-save-error role="status" hidden>${tx('storageUnavailable', lang)}</p>
   <div data-quiz-content></div>`;
-  const html = pdf ? `<div class="practice-workspace">${paperPanel(data.assets.get(quiz.paper_asset_id), lang)}
+  const documents = [{ key: 'examPaper', asset: data.assets.get(quiz.paper_asset_id) }];
+  const html = pdf ? `<div class="practice-workspace">${paperPanel(documents, lang)}
     <section>${body}</section></div>` : body;
 
   return {
@@ -140,7 +113,7 @@ export function quizView(quiz, track, data, lang) {
     mount(root) {
       const content = root.querySelector('[data-quiz-content]');
       const language = root.querySelector('[data-quiz-language]');
-      const unmountPaper = mountPaper(root);
+      const unmountPaper = mountPaper(root, lang);
       const saveError = root.querySelector('[data-save-error]');
       const byId = new Map(questions.map((q) => [q.id, q]));
       let attempt = storage.load();
@@ -251,35 +224,90 @@ export function quizView(quiz, track, data, lang) {
 export function sheetView(exam, track, data, lang) {
   const storage = attemptStorage(track.id, 'sheet', exam.id);
   const recorded = storage.load();
-  const numbered = [...data.references.values()].filter((q) => q.source.exam_id === exam.id).map((q) => q.question_number);
-  const draft = Array.isArray(recorded) ? recorded : Array.from({ length: Math.max(1, ...numbered) }, () => '');
-  const row = (answer, i) => `<li><label class="field"><span>${tx('question', lang, { n: i + 1 })}</span>
-    <textarea rows="2" data-row="${i}">${esc(answer)}</textarea></label></li>`;
+  const alphabet = exam.exam_language === 'ka' ? [...'აბგდევზთ'] : exam.exam_language === 'az' ? [...'abcçdefğ'] : [...'abcdefgh'];
+  const generalSkillsFour = (n) => (n >= 6 && n <= 15) || (n >= 26 && n <= 35) || (n >= 41 && n <= 46) || (n >= 61 && n <= 65);
+  const questions = new Map([...data.references.values()].filter((q) => q.source.exam_id === exam.id)
+    .map((q) => [q.question_number, q.question_type === 'open_response' ? 'written'
+      : q.question_type === 'single_choice' ? q.choice_labels ?? alphabet.slice(0, exam.subject_id === 'general-skills' ? 5 : 4) : undefined]));
+  if (exam.exam_language === 'az' && exam.subject_id === 'general-skills') {
+    for (const n of questions.keys()) if (generalSkillsFour(n)) questions.set(n, alphabet.slice(0, 4));
+  }
+  // NAEC's scoring schemes use the same structure for these Georgian forms.
+  const georgianSchemes = ['naec-2024-asset-57', 'naec-2025-asset-55', 'naec-2026-asset-55', 'naec-2026-asset-56', 'naec-2026-asset-57', 'naec-2026-asset-58'];
+  if (exam.subject_id === 'georgian-language-literature' && exam.scoring_asset_ids.some((id) => georgianSchemes.includes(id))) {
+    questions.set(1, 'written');
+    for (let number = 2; number <= 11; ++number) questions.set(number, alphabet.slice(0, 4));
+    questions.set(12, 'written');
+  }
+  const known = questions.size > 0;
+  const answers = Array.isArray(recorded) ? [...recorded] : [...(recorded?.answers ?? [])];
+  const formats = { ...recorded?.formats };
+  const notes = { ...recorded?.notes };
+  const count = Math.max(known ? Math.max(...questions.keys()) : 5, answers.length);
+  for (let i = 0; i < count; ++i) {
+    const type = questions.get(i + 1);
+    const previous = String(answers[i] ?? '');
+    if (type === 'written' || (!type && formats[i] === 'written')) { answers[i] = previous; continue; }
+    const choices = type ?? alphabet;
+    const normalized = previous.trim().toLowerCase();
+    const letter = /^[1-8]$/.test(normalized) ? choices[Number(normalized) - 1] : normalized;
+    if (choices.includes(letter) || !previous.trim()) answers[i] = letter ?? '';
+    else if (!type) { formats[i] = 'written'; answers[i] = previous; }
+    else { notes[i] = previous; answers[i] = ''; }
+  }
+  const row = (i) => {
+    const type = questions.get(i + 1);
+    const written = type === 'written' || (!type && formats[i] === 'written');
+    return `<li><label class="field"><span>${tx('question', lang, { n: i + 1 })}</span>
+      ${written ? `<textarea rows="2" data-row="${i}">${esc(answers[i])}</textarea>`
+        : `<select class="sheet-choice" data-row="${i}"><option value="">${tx('noAnswer', lang)}</option>${(type ?? alphabet).map((letter) =>
+          `<option value="${esc(letter)}"${answers[i] === letter ? ' selected' : ''}>${esc(letter)}</option>`).join('')}</select>`}</label>
+      ${type ? '' : `<button class="sheet-mode" type="button" data-sheet-mode="${i}">${tx(written ? 'useChoice' : 'useWritten', lang)}</button>`}
+      ${notes[i] ? `<details class="practice-detail"><summary>${tx('savedWritten', lang)}</summary><p>${esc(notes[i])}</p></details>` : ''}</li>`;
+  };
   return {
-    html: `<div class="practice-workspace">${paperPanel(data.assets.get(exam.paper_asset_id), lang)}
-      <section><h2>${tx('sheetTitle', lang)}</h2><p>${tx('sheetInstructions', lang)}</p>
-      <details class="practice-detail"><summary>${tx('officialDocuments', lang)}</summary>${examAssetLinks(exam, data, lang)}</details>
+    html: `<div class="practice-workspace">${paperPanel(paperDocuments(exam, data), lang)}
+      <section class="card sheet-card"><h2>${tx('sheetTitle', lang)}</h2><p>${tx('sheetInstructions', lang)}</p>
+      ${exam.listening_audio_asset_ids.length ? actions(exam.listening_audio_asset_ids.map((id) => assetLink(data.assets.get(id), 'audio', lang))) : ''}
       <p class="notice" data-save-error role="status" hidden>${tx('storageUnavailable', lang)}</p>
-      <ol class="practice-list practice-sheet" data-sheet>${draft.map(row).join('')}</ol>
-      <button class="btn btn-quiet" type="button" data-add-rows>${tx('addAnswers', lang)}</button></section></div>`,
+      <ol class="practice-list practice-sheet" data-sheet>${Array.from({ length: count }, (_, i) => row(i)).join('')}</ol>
+      ${known ? '' : `<button class="btn btn-quiet" type="button" data-add-rows>${tx('addAnswers', lang)}</button>`}</section></div>`,
     mount(root) {
       const sheet = root.querySelector('[data-sheet]');
       const error = root.querySelector('[data-save-error]');
-      const save = () => { error.hidden = storage.save(draft); };
+      const save = () => { error.hidden = storage.save({ answers, formats, notes }); };
       sheet.addEventListener('input', (e) => {
         if (e.target.dataset.row == null) return;
-        draft[Number(e.target.dataset.row)] = e.target.value;
+        answers[Number(e.target.dataset.row)] = e.target.value;
         save();
       });
-      root.querySelector('[data-add-rows]').addEventListener('click', () => {
-        const start = draft.length;
-        const rows = Array(5).fill('');
-        draft.push(...rows);
-        sheet.insertAdjacentHTML('beforeend', rows.map((answer, i) => row(answer, start + i)).join(''));
+      sheet.addEventListener('click', (event) => {
+        const control = event.target.closest('[data-sheet-mode]');
+        if (!control) return;
+        const i = Number(control.dataset.sheetMode);
+        if (formats[i] === 'written') {
+          if (answers[i]) notes[i] = answers[i];
+          answers[i] = '';
+          delete formats[i];
+        } else {
+          formats[i] = 'written';
+          answers[i] = notes[i] ?? answers[i];
+          delete notes[i];
+        }
+        control.closest('li').outerHTML = row(i);
+        sheet.querySelector(`[data-row="${i}"]`).focus();
+        save();
+      });
+      root.querySelector('[data-add-rows]')?.addEventListener('click', () => {
+        const start = answers.length;
+        for (let i = start; i < start + 5; ++i) {
+          answers.push('');
+          sheet.insertAdjacentHTML('beforeend', row(i));
+        }
         save();
         sheet.querySelector(`[data-row="${start}"]`)?.focus();
       });
-      return mountPaper(root);
+      return mountPaper(root, lang);
     },
   };
 }

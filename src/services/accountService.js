@@ -2,6 +2,8 @@ import { authConfig } from '../auth-config.js';
 import { onStudyWrite, read, setStorageAccount, write } from './storageService.js';
 
 export const accountEnabled = Boolean(authConfig.url && authConfig.publishableKey);
+export const emailUsesCode = authConfig.emailMode !== 'link';
+export const googleEnabled = authConfig.googleEnabled !== false;
 const listeners = new Set();
 const queueKey = (id) => `sync-outbox:${id}`;
 let client;
@@ -110,7 +112,8 @@ export async function signInGoogle() {
 }
 
 export async function sendEmailCode(email) {
-  const { error } = await service().signInWithOtp({ email });
+  const emailRedirectTo = location.origin + location.pathname;
+  const { error } = await service().signInWithOtp({ email, options: { emailRedirectTo } });
   if (error) throw error;
 }
 

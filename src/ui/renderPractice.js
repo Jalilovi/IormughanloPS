@@ -1,7 +1,8 @@
 import { esc } from './dom.js';
 import { t } from '../i18n/i18n.js';
 import { getPracticeData, practiceCatalog } from '../services/practiceData.js';
-import { examAssetLinks, mountPaper, paperPanel, quizView, sheetView } from './practiceAttempt.js';
+import { examAssetLinks, quizView, sheetView } from './practiceAttempt.js';
+import { mountPaper, paperDocuments, paperPanel } from './paperReader.js';
 import { actions, externalLink, filteredList, labelFor, languageName, optionField, pathFor, subjectName, tx } from './practiceDom.js';
 import { curriculaView, originalQuestion, referencedQuestion, resourcesView } from './practiceLibrary.js';
 import { azerbaijaniResources, teacherCatalog, teacherQuiz, teacherStatistics } from './teacherLibrary.js';
@@ -166,12 +167,16 @@ export async function renderPractice(lang, segments) {
       case 'questions': return id && !data.topics.has(id) ? missing() : page(title('questions'), lang, bankView(track, data, lang, id), track, selected);
       case 'curricula': return (id && !data.subjects.has(id)) || (topic && data.topics.get(topic)?.subject_id !== id)
         ? missing() : page(id ? subjectName(data, id, lang) : title('curricula'), lang, curriculaView(data, track, lang, id, topic), track, selected);
-      case 'resources': return page(title('resources'), lang,
-        actions([
-          `<a href="#/practice/${track.id}/resources/az">${tx('azResources', lang)}</a>`,
-          `<a href="#/practice/${track.id}/resources/teachers">${tx('teacherStats', lang)}</a>`,
-        ]) + (id === 'az' ? azerbaijaniResources(data, lang) : id === 'teachers' ? teacherStatistics(data, lang)
-          : azerbaijaniResources(data, lang) + teacherStatistics(data, lang) + resourcesView(data, lang, languageName)), track, selected);
+      case 'resources': {
+        const tabs = [['', 'officialResources'], ['az', 'azResources'], ['students', 'statistics'], ['teachers', 'teacherStats']];
+        const active = id || '';
+        if (!tabs.some(([key]) => key === active)) return missing();
+        const nav = `<nav class="resource-nav" aria-label="${tx('resources', lang)}">${tabs.map(([key, label]) =>
+          `<a href="${pathFor(track.id, 'resources')}${key ? `/${key}` : ''}"${key === active ? ' aria-current="page"' : ''}>${tx(label, lang)}</a>`).join('')}</nav>`;
+        const content = active === 'az' ? azerbaijaniResources(data, lang) : active === 'teachers' ? teacherStatistics(data, lang)
+          : resourcesView(data, lang, languageName, active === 'students');
+        return page(title('resources'), lang, nav + content, track, selected);
+      }
       case 'teachers': return page(title('teachers'), lang, teacherCatalog(track, data, lang), track, selected);
       case 'teacher-quiz': {
         const record = data.teacherExams.find((exam) => exam.id === id);
@@ -196,11 +201,11 @@ export async function renderPractice(lang, segments) {
         const sheetLink = `<a class="btn${quiz ? ' btn-quiet' : ''}" href="${pathFor(track.id, 'sheet', exam.id)}">${tx('openSheet', lang)}</a>`;
         return page(examTitle(exam, data, lang), lang, {
           html: `${examMeta(exam, lang)}<div class="practice-exam-intro">${scoreLink}${sheetLink}</div>
-            <div class="practice-workspace">${paperPanel(data.assets.get(exam.paper_asset_id), lang)}
+            <div class="practice-workspace">${paperPanel(paperDocuments(exam, data), lang)}
               <section class="card"><h2>${tx('officialDocuments', lang)}</h2>
                 <p>${tx(quiz ? 'pdfInstructions' : 'manualMarking', lang)}</p>
                 ${examAssetLinks(exam, data, lang)}</section></div>`,
-          mount: mountPaper,
+          mount: (root) => mountPaper(root, lang),
         }, track, 'exams');
       }
       case 'sheet': {

@@ -32,10 +32,10 @@
         <a href="#/programs" data-route="programs" data-i18n="nav.programs">Programs</a>
         <a href="#/subjects" data-route="subjects" data-i18n="nav.subjects">Subjects</a>
         <a href="#/practice" data-route="practice" data-i18n="nav.practice">Practice</a>
-        <a href="#/account" data-route="account" data-i18n="nav.account">Account</a>
       </nav>
       <label class="lang-select">
         <span class="visually-hidden" data-i18n="lang.label">Language</span>
+        <span class="lang-compact" aria-hidden="true"><span data-active-language>AZ</span><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m2.5 4.5 3.5 3 3.5-3"/></svg></span>
         <select id="lang-select">
           <option value="en">English</option>
           <option value="az">Azərbaycanca</option>
@@ -43,6 +43,10 @@
           <option value="tr">Türkçe</option>
         </select>
       </label>
+      <a class="btn btn-quiet account-link" href="#/account" data-route="account">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.5"/><path d="M4.5 20v-1.5a5 5 0 0 1 5-5h5a5 5 0 0 1 5 5V20"/></svg>
+        <span class="account-link-text" data-account-label>Daxil ol</span>
+      </a>
     </div>
   </header>
 

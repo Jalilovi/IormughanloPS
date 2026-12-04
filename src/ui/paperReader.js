@@ -1,0 +1,167 @@
+import { authConfig } from '../auth-config.js';
+import { esc } from './dom.js';
+import { safeExternalUrl, tx } from './practiceDom.js';
+
+const pdfBuild = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@5.4.624/legacy/build/';
+let library;
+
+export function paperDocuments(exam, data) {
+  return [
+    { key: 'examPaper', asset: data.assets.get(exam.paper_asset_id) },
+    ...exam.scoring_asset_ids.map((id) => ({ key: 'scoringKey', asset: data.assets.get(id) })),
+    ...exam.writing_rubric_asset_ids.map((id) => ({ key: 'rubric', asset: data.assets.get(id) })),
+  ];
+}
+
+export function paperPanel(documents, lang) {
+  const sources = documents.map(({ key, asset }) => ({ key, url: safeExternalUrl(asset?.url)?.href }))
+    .filter(({ url }) => url && new URL(url).pathname.toLowerCase().endsWith('.pdf'));
+  const distinct = [...new Map(sources.map((source) => [source.url, source])).values()];
+  const counts = new Map();
+  return `<aside class="practice-paper card">
+    <h2>${tx('paperDocuments', lang)}</h2>
+    ${distinct.length ? `<label class="field paper-document"><span>${tx('paperDocument', lang)}</span>
+      <select data-paper-document>${distinct.map(({ key, url }) => {
+        const index = (counts.get(key) ?? 0) + 1;
+        counts.set(key, index);
+        return `<option value="${esc(url)}">${tx(key, lang)}${index > 1 ? ` · ${index}` : ''}</option>`;
+      }).join('')}</select></label>
+      <a class="btn btn-quiet paper-open" data-paper-open href="${esc(distinct[0].url)}" target="_blank" rel="noopener noreferrer">${tx('paperOpenFull', lang)}</a>
+      <p class="meta paper-mobile-hint">${tx('paperMobileHint', lang)}</p>` : `<p>${tx('missingPaper', lang)}</p>`}
+    <p class="meta paper-status" data-paper-status role="status" hidden></p>
+    <div class="paper-canvas-view" data-paper-view hidden>
+      <div class="paper-toolbar" role="group" aria-label="${tx('paperPage', lang)}">
+        <button type="button" class="btn btn-quiet" data-paper-back>${tx('paperPrev', lang)}</button>
+        <span data-paper-count aria-live="polite"></span>
+        <button type="button" class="btn btn-quiet" data-paper-next>${tx('paperNext', lang)}</button>
+      </div>
+      <canvas data-paper-canvas aria-label="${tx('paperPage', lang)}"></canvas>
+    </div>
+    <iframe title="${tx('paperPreview', lang)}" data-paper-frame loading="lazy" referrerpolicy="no-referrer" hidden></iframe>
+    <label class="field practice-file"><span>${tx('localPaper', lang)}</span>
+      <input type="file" data-paper-file accept="application/pdf,.pdf"></label>
+  </aside>`;
+}
+
+export function mountPaper(root, lang) {
+  const panel = root.querySelector('.practice-paper');
+  if (!panel) return;
+  const field = (name) => panel.querySelector(`[data-paper-${name}]`);
+  const input = field('file');
+  const doc = field('document');
+  const frame = field('frame');
+  const view = field('view');
+  const canvas = field('canvas');
+  const [back, next, count, status, open] = ['back', 'next', 'count', 'status', 'open'].map(field);
+  const mobile = matchMedia('(max-width: 63.99em), (pointer: coarse)');
+  let loadingTask;
+  let renderTask;
+  let pdf;
+  let page = 1;
+  let revision = 0;
+  let renderRevision = 0;
+  let width = 0;
+
+  function showStatus(key) {
+    status.textContent = key ? tx(key, lang) : '';
+    status.hidden = !key;
+  }
+
+  function reset() {
+    ++revision;
+    ++renderRevision;
+    renderTask?.cancel();
+    if (loadingTask) loadingTask.destroy().catch(() => {});
+    loadingTask = renderTask = pdf = undefined;
+    view.hidden = frame.hidden = true;
+    frame.removeAttribute('src');
+    showStatus();
+  }
+
+  async function draw() {
+    if (!pdf) return;
+    const run = ++renderRevision;
+    renderTask?.cancel();
+    back.disabled = page <= 1;
+    next.disabled = page >= pdf.numPages;
+    count.textContent = `${page} / ${pdf.numPages}`;
+    try {
+      const pdfPage = await pdf.getPage(page);
+      if (run !== renderRevision) return;
+      const initial = pdfPage.getViewport({ scale: 1 });
+      const scale = Math.min(window.devicePixelRatio || 1, 2) * Math.max(view.clientWidth, 250) / initial.width;
+      const viewport = pdfPage.getViewport({ scale });
+      canvas.width = Math.ceil(viewport.width);
+      canvas.height = Math.ceil(viewport.height);
+      canvas.setAttribute('aria-label', `${tx('paperPage', lang)} ${page}`);
+      renderTask = pdfPage.render({ canvas, viewport });
+      await renderTask.promise;
+      if (run === renderRevision) showStatus();
+    } catch {
+      if (run === renderRevision) showStatus('paperError');
+    }
+  }
+
+  function nativePreview(url) {
+    if (!mobile.matches) {
+      frame.src = url;
+      frame.hidden = false;
+    }
+  }
+
+  async function load(parameters, fallbackUrl) {
+    const run = revision;
+    showStatus('paperLoading');
+    try {
+      library ??= import(`${pdfBuild}pdf.min.mjs`).catch((error) => { library = undefined; throw error; });
+      const [api, options] = await Promise.all([library, parameters]);
+      if (run !== revision) return;
+      api.GlobalWorkerOptions.workerSrc = `${pdfBuild}pdf.worker.min.mjs`;
+      loadingTask = api.getDocument(options);
+      const loaded = await loadingTask.promise;
+      if (run !== revision) return;
+      pdf = loaded;
+      page = 1;
+      view.hidden = false;
+      await draw();
+    } catch {
+      if (run !== revision) return;
+      showStatus('paperError');
+      if (fallbackUrl) nativePreview(fallbackUrl);
+    }
+  }
+
+  function showDocument() {
+    reset();
+    input.value = '';
+    if (!doc?.value) return;
+    open.href = doc.value;
+    if (authConfig.pdfReaderUrl) {
+      const relay = new URL(authConfig.pdfReaderUrl);
+      relay.searchParams.set('url', doc.value);
+      load({ url: relay.href, httpHeaders: { apikey: authConfig.publishableKey }, disableRange: true }, doc.value);
+    } else {
+      nativePreview(doc.value);
+    }
+  }
+
+  doc?.addEventListener('change', showDocument);
+  input.addEventListener('change', () => {
+    const file = input.files[0];
+    if (!file) return;
+    reset();
+    load(file.arrayBuffer().then((buffer) => ({ data: new Uint8Array(buffer) })));
+  });
+  back.addEventListener('click', () => { if (pdf && page > 1) { --page; draw(); } });
+  next.addEventListener('click', () => { if (pdf && page < pdf.numPages) { ++page; draw(); } });
+  const resize = new ResizeObserver(([entry]) => {
+    if (entry.contentRect.width === width) return;
+    width = entry.contentRect.width;
+    if (pdf && !view.hidden) draw();
+  });
+  resize.observe(panel, { box: 'border-box' });
+  const updateViewport = () => { if (!input.files.length && !authConfig.pdfReaderUrl) showDocument(); };
+  mobile.addEventListener('change', updateViewport);
+  showDocument();
+  return () => { mobile.removeEventListener('change', updateViewport); resize.disconnect(); reset(); };
+}

@@ -5,20 +5,29 @@
 }
 @media (min-width: 48em) {
   .card-grid--3 { grid-template-columns: repeat(3, 1fr); }
-  .header-inner { grid-template-columns: minmax(0, 1fr) auto auto; grid-template-areas: "brand nav language"; column-gap: var(--space-3); }
-  .header-inner .nav-toggle { display: none; }
-  .site-nav { display: flex; flex-direction: row; flex-wrap: wrap; justify-content: flex-end; margin-top: 0; max-width: 40vw; }
-  .lang-select { margin-top: 0; }
-  .site-nav a[aria-current="page"] { background: transparent; }
-  .site-nav a[aria-current="page"]::after { content: ""; position: absolute; left: var(--space-3); right: var(--space-3); bottom: 2px; height: 2px; background: var(--color-secondary); }
   .hero { padding-block: calc(var(--space-6) + 1rem) calc(var(--space-6) + 3rem); }
   .program-toolbar { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   .program-toolbar .filter-toggle { display: none; }
   .program-toolbar .filter-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+@media (min-width: 54em) {
+  .header-inner { grid-template-columns: minmax(0, 1fr) auto auto auto; grid-template-areas: "brand nav language account"; padding-block: var(--space-3); }
+  .header-inner .nav-toggle, .lang-compact { display: none; }
+  .site-nav { display: flex; flex-direction: row; margin-top: 0; }
+  .site-nav a { padding-inline: .7rem; }
+  .site-nav a[aria-current="page"] { background: transparent; box-shadow: inset 0 -2px var(--color-secondary); }
+  .lang-select select { position: static; height: 44px; opacity: 1; }
+  .lang-select:focus-within { outline: none; }
+  .header-inner .account-link { gap: .4rem; padding-inline: .65rem; white-space: nowrap; }
+  .account-link-text { position: static; width: auto; height: auto; overflow: visible; clip-path: none; }
+}
 @media (min-width: 64em) {
+  .brand-tag { display: block; max-width: 17ch; }
   .card-grid--programs { grid-template-columns: repeat(3, 1fr); }
   #program-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .practice-workspace { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
-  .practice-workspace .practice-paper { position: sticky; top: var(--space-2); }
+}
+@media (min-width: 64em) and (pointer: fine) {
+  .paper-mobile-hint { display: none; }
+  .practice-workspace .practice-paper { position: sticky; top: var(--space-2); max-height: calc(100vh - var(--space-3)); overflow: auto; }
 }

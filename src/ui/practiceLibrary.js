@@ -101,14 +101,14 @@ export function curriculaView(data, track, lang, subjectId, selectedTopic) {
 
 function statDetail(row, lang) {
   const threshold = row.equalised_competency_threshold;
-  return `<dl class="practice-facts">
+  return `<dl class="practice-facts stat-facts">
     ${detail(t('practice.points', lang), row.stated_exam_max_score)}
     ${detail(t('practice.passed', lang), row.passed_pct == null ? null : `${row.passed_pct}%`)}
     ${detail(t('practice.equalisedThreshold', lang), threshold && `${threshold.operator} ${threshold.value}`)}
   </dl>
   <div class="practice-stat-grid">${row.variants.map((v) => `<div class="practice-variant">
     ${v.variant ? `<strong>${tx('variant', lang)} ${esc(v.variant)}</strong>` : ''}
-    <dl class="practice-facts">
+    <dl class="practice-facts stat-facts">
       ${detail(t('practice.candidates', lang), v.candidate_count)}
       ${detail(t('practice.passedCount', lang), v.passed_count)}
       ${detail(t('practice.passed', lang), v.passed_pct == null ? null : `${v.passed_pct}%`)}
@@ -120,15 +120,24 @@ function statDetail(row, lang) {
     </dl></div>`).join('')}</div>`;
 }
 
-export function resourcesView(data, lang, languageName) {
+export function resourcesView(data, lang, languageName, statisticsOnly) {
+  if (statisticsOnly) return `<section class="practice-block stats-section" id="student-statistics"><h2>${tx('statistics', lang)}</h2>
+    <div class="practice-list">${data.statistics.map((report) => `<details class="card practice-detail">
+      <summary>${esc(report.year)}</summary>
+      ${actions([externalLink(report.url, t('practice.source', lang))])}
+      ${report.subjects.map((row) => `<details class="practice-detail practice-stat-subject">
+        <summary>${esc(subjectName(data, row.subject_id, lang))} · ${esc(languageName(row.exam_language, lang))}</summary>
+        ${statDetail(row, lang)}</details>`).join('')}
+    </details>`).join('')}</div>
+  </section>`;
   const resources = [...data.resources.values()];
-  return `<div class="practice-list">${resources.map((resource) => {
+  return `<section class="practice-block"><h2>${tx('officialResources', lang)}</h2><div class="practice-list resource-cards">${resources.map((resource) => {
     const kind = t(`practice.${resource.kind}`, lang);
     const name = resource.subject_id ? `${kind} · ${subjectName(data, resource.subject_id, lang)}` : kind;
     const metadata = [resource.year ?? resource.edition_year_in_path, resource.publisher, resource.edition_date].filter(Boolean);
     return `<article class="card"><h2>${externalLink(resource.url, name) || esc(name)}</h2>
       <p class="meta">${esc(metadata.join(' · '))}</p></article>`;
-  }).join('')}</div>
+  }).join('')}</div></section>
   <section class="practice-block"><h2>${tx('schedule', lang)}</h2>
     ${actions([...new Set(data.schedule.map((row) => row.source_id))].map((id) => externalLink(data.resources.get(id)?.url, t('practice.source', lang))))}
     <ul class="practice-list">${data.schedule.map((row) => `<li class="card">
@@ -138,15 +147,6 @@ export function resourcesView(data, lang, languageName) {
         ${detail(t('practice.date', lang), row.date)}
         ${detail(t('practice.sessions', lang), row.sessions?.join(', '))}
       </dl></li>`).join('')}</ul>
-  </section>
-  <section class="practice-block"><h2>${tx('statistics', lang)}</h2>
-    <div class="practice-list">${data.statistics.map((report) => `<details class="card practice-detail">
-      <summary>${esc(report.year)}</summary>
-      ${actions([externalLink(report.url, t('practice.source', lang))])}
-      ${report.subjects.map((row) => `<details class="practice-detail practice-stat-subject">
-        <summary>${esc(subjectName(data, row.subject_id, lang))} · ${esc(languageName(row.exam_language, lang))}</summary>
-        ${statDetail(row, lang)}</details>`).join('')}
-    </details>`).join('')}</div>
   </section>`;
 }
 

@@ -17,7 +17,7 @@ Proje klasöründe: `npx serve .` ve çıkan adresi aç. Dosyaya çift tıklayar
 - Her sınav kaydının tarayıcıda kaydedilen bir cevap kâğıdı vardır. Otomatik PDF puanlaması için soru referansları ve quiz tanımı da eklenir. PDF alıştırmaları yalnızca puanlaması kodlanmış soruları kapsar.
 - Yeni bir hazırlık programı eklemek için `src/services/practiceData.js` içindeki katalog kayıtlarına programın kimliğini ve veri dosyalarını ekleyin.
 - Ayrıntılı sınav programlarının konu kimlikleri NAEC veri paketine aittir. Mevcut Dersler sayfası kendi ilerleme kimliklerini kullanır. Quiz cevapları ve cevap kâğıtları bu tarayıcıda saklanır.
-- `verified-exam-keys.json` dosyası, sonradan resmî belgeye göre kontrol edilen cevapları sınav kayıtlarına bağlar. `question-translations.json` özgün IPS sorularının çevirilerini soru kimliğiyle tutar. Kitapçık görüntüleyicisi resmî PDF’yi kullanır ve cihazdan yerel bir PDF seçilmesine izin verir.
+- `verified-exam-keys.json` dosyası, sonradan resmî belgeye göre kontrol edilen cevapları sınav kayıtlarına bağlar. `question-translations.json` özgün IPS sorularının çevirilerini soru kimliğiyle tutar. PDF okuyucu belge seçimini ve sayfalar arasında gezinmeyi destekler. Cihazdan seçilen PDF tarayıcıda işlenir. Resmî NAEC PDF’leri `supabase/functions/naec-paper/index.ts` işlevinden geçirilir. Bir başka dağıtımda sitenin kökenini işlevde, işlev adresini `src/auth-config.js` dosyasında güncelleyin.
 
 ## Üniversite araması
 - universities.json içinde her üniversitenin `website` ve `aliases` alanı var. Kısaltmalar (gtu, tsu, tsmu...) rehberdeki resmî internet adreslerinden türetildi (durum: source-checked). İngilizce adlar taslaktır (draft), sadece TSU adı tsu.ge belgeleriyle doğrulandı.
@@ -28,8 +28,8 @@ Proje klasöründe: `npx serve .` ve çıkan adresi aç. Dosyaya çift tıklayar
 1. Supabase projesi açıp SQL Editor'da `supabase/study-state.sql` dosyasını bir kez çalıştırın. Tabloya erişim, oturum açan kullanıcının kendi kayıtlarıyla sınırlıdır.
 2. Authentication ayarlarında Site URL ve izinli yönlendirme adresi olarak `https://jalilovi.github.io/IormughanloPS/` adresini kullanın. Geliştirme adresini gerekiyorsa ayrıca ekleyin.
 3. Google Cloud OAuth web istemcisinin yönlendirme adresine Supabase'in gösterdiği proje callback adresini ekleyin. İstemci kimliği ve gizli anahtarını Supabase'deki Google sağlayıcısına girin. Google Cloud'daki yayın durumunu hedef kullanıcılarınıza göre ayarlayın.
-4. Supabase'de Email sağlayıcısını açın. Magic Link e-posta şablonunda OTP için `{{ .Token }}` değerini kullanın. Gerçek kullanıcılara e-posta göndermek için proje için SMTP yapılandırın.
-5. Proje URL ve **publishable** key değerlerini `src/auth-config.js` dosyasına yazın. Service role anahtarını, Google istemci sırrını veya SMTP bilgilerini depoya koymayın.
+4. Supabase'de Email sağlayıcısını açın. `emailMode: 'link'` varsayılan giriş bağlantısı şablonuyla çalışır. Öğrenci ve öğretmen adreslerine e-posta göndermek için özel SMTP yapılandırın. Tek kullanımlık kod kullanacaksanız, “Confirm sign up” ve “Magic link or OTP” şablonlarına `{{ .Token }}` ekleyin ve `emailMode` değerini `code` yapın.
+5. Proje URL ve **publishable** key değerlerini `src/auth-config.js` dosyasına yazın. Google sağlayıcısı yapılandırıldığında `googleEnabled` değerini `true` yapın. Service role anahtarını, Google istemci sırrını veya SMTP bilgilerini depoya koymayın.
 6. Yayından sonra Google girişini ve e-posta kodunu ayrı ayrı deneyin. Bir test tamamlayıp konu işaretleyin ve aynı hesabı ikinci bir tarayıcıda açarak iki kaydın da geldiğini kontrol edin.
 
 Misafir kayıtları bu tarayıcıda kalır. Giriş yaptıktan sonraki denemeler, test sonuçları ve konu işaretleri hesaba kaydedilir.
@@ -37,6 +37,6 @@ Misafir kayıtları bu tarayıcıda kalır. Giriş yaptıktan sonraki denemeler,
 Kurulum kaynakları [Google giriş](https://supabase.com/docs/guides/auth/social-login/auth-google), [e-posta kodu](https://supabase.com/docs/guides/auth/auth-email-passwordless) ve [satır düzeyinde erişim](https://supabase.com/docs/guides/database/postgres/row-level-security).
 
 ## Notlar
-- İlerleme (konu işaretleri) sadece o tarayıcının localStorage'ında durur; veri silinirse sıfırlanır, cihazlar arası eşitleme yok.
+- Misafir ilerlemesi yalnızca kullanılan tarayıcıda tutulur.
 - Rusça kodda hazır, menüde gizli (src/i18n/i18n.js içinde MENU_LANGS).
 - Kontenjan, ücret ve eşikler her yıl değişir; her yıl yeni rehberle veriyi yenile.
