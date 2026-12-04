@@ -8,18 +8,20 @@ import { actions, externalLink, filteredList, labelFor, languageName, optionFiel
 import { curriculaView, originalQuestion, referencedQuestion, resourcesView } from './practiceLibrary.js';
 import { azerbaijaniResources, teacherCatalog, teacherQuiz, teacherSheet, teacherStatistics } from './teacherLibrary.js';
 import { savedButton } from './savedItems.js';
+import { sourceCatalogue, sourceItem, sourceItemView, sourcePackLink, sourcePackView } from './sourcePractice.js';
 
-const sections = ['quizzes', 'exams', 'questions', 'curricula', 'resources', 'teachers'];
+const sections = ['quizzes', 'exams', 'questions', 'source-questions', 'curricula', 'resources', 'teachers'];
 const datasets = {
-  quizzes: ['curriculum', 'quizzes', 'archive', 'bank', 'translations'],
+  quizzes: ['curriculum', 'quizzes', 'archive', 'bank', 'translations', 'sourcePractice'],
   exams: ['curriculum', 'archive'],
   questions: ['curriculum', 'archive', 'bank', 'translations'],
+  'source-questions': ['quizzes', 'archive', 'sourcePractice'],
   curricula: ['curriculum', 'lessons', 'bank', 'archive'],
   resources: ['curriculum', 'resources', 'teacherStats', 'azResources'],
   teachers: ['curriculum', 'teacherCatalog'],
   'teacher-quiz': ['curriculum', 'teacherCatalog'],
   'teacher-sheet': ['curriculum', 'teacherCatalog'],
-  quiz: ['curriculum', 'quizzes', 'bank', 'archive', 'translations'],
+  quiz: ['curriculum', 'quizzes', 'bank', 'archive', 'translations', 'sourcePractice'],
   exam: ['curriculum', 'archive', 'quizzes'],
   sheet: ['curriculum', 'archive', 'bank'],
 };
@@ -115,6 +117,7 @@ function quizCatalogView(track, data, lang) {
         <p class="meta">${tx(pdf ? 'pdfPractice' : 'quizPractice', lang)} · ${tx('questionsCount', lang, { n: count })}
           ${quiz.time_limit_seconds ? ` · ${Math.ceil(quiz.time_limit_seconds / 60)} ${tx('minutes', lang)}` : ''}</p>
         ${pdf ? examMeta(exam, lang) : `<p class="meta">${esc(quiz.languages.map((code) => languageName(code, lang)).join(', '))}</p>`}
+        ${data.sourcePacks.has(quiz.id) ? `<p>${sourcePackLink(track, data, quiz, lang)}</p>` : ''}
       </li>`;
     },
   });
@@ -146,7 +149,7 @@ export async function renderPractice(lang, segments) {
   const [trackId, section, encodedId, encodedTopic] = segments;
   const title = (key) => t(`practice.${key}`, lang);
   if (!segments.length) {
-    const descriptions = ['catalogQuizzes', 'catalogExams', 'catalogQuestions', 'catalogCurricula', 'catalogResources', 'catalogTeachers'];
+    const descriptions = ['catalogQuizzes', 'catalogExams', 'catalogQuestions', 'catalogSourceQuestions', 'catalogCurricula', 'catalogResources', 'catalogTeachers'];
     return page(title('catalog'), lang, `<div class="practice-list">
       ${practiceCatalog.map((track) => `<section class="card">
         <h2>${esc(track.name)}</h2><p>${tx(track.description, lang)}</p>
@@ -157,7 +160,8 @@ export async function renderPractice(lang, segments) {
   }
   const track = practiceCatalog.find((row) => row.id === trackId);
   const missing = () => page(title('catalog'), lang, `<p class="notice">${tx('notFound', lang)}</p>`, track);
-  if (!track || segments.length > 4 || (encodedTopic && section !== 'curricula') || (section && !Object.hasOwn(datasets, section))) return missing();
+  if (!track || segments.length > 4 || (encodedTopic && !['curricula', 'source-questions'].includes(section)) ||
+    (section && !Object.hasOwn(datasets, section))) return missing();
   const selected = section || 'quizzes';
   let id;
   let topic;
@@ -167,7 +171,21 @@ export async function renderPractice(lang, segments) {
     switch (selected) {
       case 'quizzes': return page(title('quizzes'), lang, quizCatalogView(track, data, lang), track, selected);
       case 'exams': return id && !data.subjects.has(id) ? missing() : page(title('exams'), lang, archiveView(track, data, lang, id), track, selected);
-      case 'questions': return id && !data.topics.has(id) ? missing() : page(title('questions'), lang, bankView(track, data, lang, id), track, selected);
+      case 'questions': {
+        if (id && !data.topics.has(id)) return missing();
+        const view = bankView(track, data, lang, id);
+        const link = `<p><a href="${pathFor(track.id, 'source-questions')}">${tx('source-questions', lang)}</a></p>`;
+        return page(title('questions'), lang, { ...view, html: link + view.html }, track, selected);
+      }
+      case 'source-questions': {
+        if (!id) return page(title(selected), lang, sourceCatalogue(track, data, lang), track, selected);
+        const pack = data.sourcePacks.get(id);
+        const quiz = data.quizzes.get(id);
+        if (!pack || !quiz) return missing();
+        if (!topic) return page(labelFor(quiz, lang), lang, sourcePackView(track, data, pack, lang), track, selected);
+        const item = sourceItem(pack, topic);
+        return item ? page(t('practice.sourceItem', lang, { n: item.item }), lang, sourceItemView(track, data, pack, item, lang), track, selected) : missing();
+      }
       case 'curricula': return (id && !data.subjects.has(id)) || (topic && data.topics.get(topic)?.subject_id !== id)
         ? missing() : page(id ? subjectName(data, id, lang) : title('curricula'), lang, curriculaView(data, track, lang, id, topic, subjectTopics), track, selected);
       case 'resources': {
@@ -199,8 +217,10 @@ export async function renderPractice(lang, segments) {
         if (!quiz) return missing();
         const exam = quiz.exam_id ? data.exams.get(quiz.exam_id) : null;
         const view = quizView(quiz, track, data, lang);
+        const sources = sourcePackLink(track, data, quiz, lang);
         return page(exam ? examTitle(exam, data, lang) : labelFor(quiz, lang), lang, {
-          ...view, html: examMeta(exam, lang) + savedButton(pathFor(track.id, selected, id), exam ? examTitle(exam, data, lang) : labelFor(quiz, lang), lang) + view.html,
+          ...view, html: examMeta(exam, lang) + savedButton(pathFor(track.id, selected, id), exam ? examTitle(exam, data, lang) : labelFor(quiz, lang), lang)
+            + (sources ? `<p>${sources}</p>` : '') + view.html,
         }, track, 'quizzes');
       }
       case 'exam': {

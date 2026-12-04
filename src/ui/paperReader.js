@@ -112,7 +112,7 @@ export function mountPaper(root, lang) {
     }
   }
 
-  async function load(parameters, fallbackUrl) {
+  async function load(parameters, fallbackUrl, firstPage = 1) {
     const run = revision;
     showStatus('paperLoading');
     try {
@@ -124,7 +124,7 @@ export function mountPaper(root, lang) {
       const loaded = await loadingTask.promise;
       if (run !== revision) return;
       pdf = loaded;
-      page = 1;
+      page = Math.max(1, Math.min(firstPage, pdf.numPages));
       view.hidden = false;
       await draw();
     } catch {
@@ -141,14 +141,17 @@ export function mountPaper(root, lang) {
     open.href = doc.value;
     if (authConfig.pdfReaderUrl) {
       const relay = new URL(authConfig.pdfReaderUrl);
-      relay.searchParams.set('url', doc.value);
+      const source = new URL(doc.value);
+      const firstPage = Number(new URLSearchParams(source.hash.slice(1)).get('page')) || 1;
+      source.hash = '';
+      relay.searchParams.set('url', source.href);
       paperRequest = new AbortController();
       const parameters = fetch(relay.href, { headers: { apikey: authConfig.publishableKey }, signal: paperRequest.signal })
         .then((response) => {
           if (!response.ok) throw new Error(`PDF request failed: ${response.status}`);
           return response.arrayBuffer();
         }).then((bytes) => ({ data: new Uint8Array(bytes) }));
-      load(parameters, doc.value);
+      load(parameters, doc.value, Number.isInteger(firstPage) ? firstPage : 1);
     } else {
       nativePreview(doc.value);
     }

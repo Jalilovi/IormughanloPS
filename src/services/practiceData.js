@@ -13,6 +13,7 @@ const catalog = [
       resources: '05_naec_kaynaklar_ve_istatistikler.json',
       translations: 'question-translations.json',
       lessons: 'general-skills-lessons.json',
+      sourcePractice: 'source-practice.json',
       verifiedKeys: 'verified-exam-keys.json',
       teacherCatalog: '../teacher-catalog.json',
       teacherStats: '../teacher-statistics.json',
@@ -41,7 +42,8 @@ const index = (rows = []) => new Map(rows.map((row) => [row.id, row]));
 export async function getPracticeData(track, keys) {
   const files = [...keys];
   if (track.datasets.verifiedKeys && (keys.includes('bank') || keys.includes('quizzes'))) files.push('verifiedKeys');
-  const data = Object.fromEntries(await Promise.all(files.map(async (key) => [key, await readDataset(track, key)])));
+  const data = Object.fromEntries(await Promise.all(files.filter((key) => track.datasets[key])
+    .map(async (key) => [key, await readDataset(track, key)])));
   const verified = new Map((data.verifiedKeys ?? []).map((row) => [row.exam_id, row]));
   const references = (data.bank?.official_exam_references ?? []).flatMap((record) => {
     const key = verified.get(record.exam_id);
@@ -81,6 +83,8 @@ export async function getPracticeData(track, keys) {
     questionTopics: new Set([...(data.bank?.original_practice ?? []), ...references].flatMap((row) => row.topic_ids)),
     quizzes: index(data.quizzes?.quizzes),
     pdfQuizzes: index([...scoredPdfs, ...additional]),
+    sourcePacks: index(data.sourcePractice?.packs),
+    sourceDocuments: data.sourcePractice?.documents ?? [],
     resources: index(data.resources?.resources),
     translations: data.translations ?? {},
     lessons: data.lessons ?? {},
