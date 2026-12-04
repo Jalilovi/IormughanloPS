@@ -242,6 +242,10 @@ a.card:hover, .tile:hover { transform: translateY(-3px); border-color: var(--col
 .profile-metrics dt { color: var(--color-text-2); font-size: var(--text-sm); line-height: 1.3; }
 .profile-metrics dd { margin: 0; color: var(--color-primary); font-weight: 700; font-size: 1.15rem; }
 .profile-panel, .profile-settings, .profile-saved, .profile-session { height: auto; }
+.profile-target > summary { cursor: pointer; font-size: var(--text-lg); font-weight: 700; line-height: 1.25; color: var(--color-primary); }
+.profile-target[open] > summary { margin-bottom: var(--space-2); }
+.profile-target-caption { display: block; margin-top: var(--space-1); font-weight: 400; }
+.profile-target[open] .profile-target-caption { display: none; }
 .profile-panel p { margin-bottom: var(--space-2); }
 .profile-panel progress { width: 100%; height: .7rem; accent-color: var(--color-secondary); }
 .profile-subject-group { margin-block: var(--space-3); }

@@ -98,13 +98,14 @@ export async function renderProfile(user, lang, history) {
     <div><dt>${text('latest')}</dt><dd>${latest ? `${latest.score} / ${latest.total}` : '–'}</dd></div>
   </dl>
   <div class="profile-grid">
-    <section class="card profile-panel"><h2>${text('target')}</h2>
+    <details class="card profile-panel profile-target" open>
+      <summary><span>${text('target')}</span>${program ? `<span class="profile-target-caption meta">${esc(nameOfProgram(program))}</span>` : ''}</summary>
       ${profile.examYear && years.includes(profile.examYear) ? `<p class="meta">${text('examYear')} · ${esc(profile.examYear)}</p>` : ''}
       ${university ? `<p>${esc(pick(university.name, lang))}</p>` : ''}
       ${program ? `<p><a href="${hrefForProgram(program)}">${esc(nameOfProgram(program))}</a></p>` : `<p class="meta">${text('noTarget')}</p>`}
       ${subjectRows(fixed, t('program.required', lang))}${subjectRows(electives, t('program.oneOf', lang))}${subjectRows(studying, label('subjects'))}
       ${next ? `<a class="btn btn-quiet" href="${pathFor(track.id, 'curricula', curriculumIdFor(next))}">${text('next', { subject: pick(subjectMap.get(next).title, lang) })}</a>` : ''}
-    </section>
+    </details>
     <section class="card profile-panel"><h2>${text('weekly')}</h2>
       ${goal ? `<p>${text('weeklyStatus', { done: thisWeek, goal })}</p><progress max="${goal}" value="${Math.min(thisWeek, goal)}" aria-label="${text('weekly')}"></progress>` : `<p class="meta">${text('noGoal')}</p>`}
       ${days.length ? `<p class="meta">${esc(days.map((day) => weekdayName(day, lang)).join(' · '))}</p>` : ''}
