@@ -204,6 +204,8 @@ a.card:hover, .tile:hover { transform: translateY(-3px); border-color: var(--col
 .practice-study { margin-block: var(--space-3); }
 .practice-study .practice-actions { margin-bottom: 0; }
 .practice-study-example { background: var(--color-surface-2); border-radius: var(--radius); padding: var(--space-2) var(--space-3); }
+.practice-study-example + .practice-study-example { margin-top: var(--space-2); }
+.practice-study-example > p { margin: 0; }
 .practice-current-language { margin-bottom: var(--space-2); }
 .account-page { max-width: 34rem; }
 .account-page > p { color: var(--color-text-2); }

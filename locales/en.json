@@ -32,7 +32,7 @@
   "taught.ru": "Russian",
   "subjects.title": "Exam subjects",
   "subjects.lead": "Topics from the official 2026 national exam syllabi.",
-  "subjects.notice": "Topic titles are shown in Georgian, as in the official syllabus. Translations are not reviewed yet.",
+  "subjects.notice": "Open a topic to see a study task and the official exam syllabus.",
   "subjects.none": "Syllabus not added yet.",
   "subjects.items": "{n} items",
   "brand.tagline": "University Preparation & Exam Guidance Platform",
@@ -51,7 +51,7 @@
   "fee.paid": "{n} GEL per year",
   "subjects.points": "points",
   "subjects.progress": "{done} of {total} studied",
-  "subjects.hint": "Progress is saved only in this browser.",
+  "subjects.hint": "Guest progress is saved in this browser.",
   "unit.h": "h",
   "unit.min": "min",
   "program.notranslation": "No translation yet",
@@ -301,10 +301,13 @@
   "practice.useChoice": "Select an option",
   "practice.savedWritten": "Previously saved written answer",
   "account.googlePending": "Google sign-in is unavailable for now.",
-  "account.linkTeamOnly": "For now, sign-in links can only be sent to the project team.",
+  "account.linkTeamOnly": "Test sign-in links go only to the project team. The project can send 2 emails per hour.",
   "account.sentTo": "We sent a code to {email}.",
   "account.editEmail": "Change email",
   "account.resendCode": "Resend code",
   "account.resendWait": "Resend in {seconds}s",
-  "account.invalidCode": "This code is incorrect or has expired. Try again or request a new one."
+  "account.invalidCode": "This code is incorrect or has expired. Try again or request a new one.",
+  "practice.studyHow": "How to study",
+  "account.projectEmailLimit": "The project has reached its shared limit of 2 emails per hour. Public sign-in needs an email delivery service.",
+  "account.teamEmailOnly": "Sign-in links currently go only to email addresses on the project team."
 }

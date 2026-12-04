@@ -1,6 +1,7 @@
 import { esc } from './dom.js';
 import { t } from '../i18n/i18n.js';
 import { getPracticeData, practiceCatalog } from '../services/practiceData.js';
+import { getTopics } from '../services/dataService.js';
 import { examAssetLinks, quizView, sheetView } from './practiceAttempt.js';
 import { mountPaper, paperDocuments, paperPanel } from './paperReader.js';
 import { actions, externalLink, filteredList, labelFor, languageName, optionField, pathFor, subjectName, tx } from './practiceDom.js';
@@ -160,13 +161,13 @@ export async function renderPractice(lang, segments) {
   let topic;
   try { id = encodedId && decodeURIComponent(encodedId); topic = encodedTopic && decodeURIComponent(encodedTopic); } catch { return missing(); }
   try {
-    const data = await getPracticeData(track, datasets[selected]);
+    const [data, subjectTopics] = await Promise.all([getPracticeData(track, datasets[selected]), selected === 'curricula' ? getTopics() : []]);
     switch (selected) {
       case 'quizzes': return page(title('quizzes'), lang, quizCatalogView(track, data, lang), track, selected);
       case 'exams': return id && !data.subjects.has(id) ? missing() : page(title('exams'), lang, archiveView(track, data, lang, id), track, selected);
       case 'questions': return id && !data.topics.has(id) ? missing() : page(title('questions'), lang, bankView(track, data, lang, id), track, selected);
       case 'curricula': return (id && !data.subjects.has(id)) || (topic && data.topics.get(topic)?.subject_id !== id)
-        ? missing() : page(id ? subjectName(data, id, lang) : title('curricula'), lang, curriculaView(data, track, lang, id, topic), track, selected);
+        ? missing() : page(id ? subjectName(data, id, lang) : title('curricula'), lang, curriculaView(data, track, lang, id, topic, subjectTopics), track, selected);
       case 'resources': {
         const tabs = [['', 'officialResources'], ['az', 'azResources'], ['students', 'statistics'], ['teachers', 'teacherStats']];
         const active = id || '';

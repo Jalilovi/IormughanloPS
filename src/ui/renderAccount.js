@@ -121,8 +121,12 @@ export function mountAccount(root, lang) {
     try {
       await action();
     } catch (error) {
-      const keys = { over_email_send_rate_limit: 'emailRateLimit', over_request_rate_limit: 'emailRateLimit',
-        email_address_not_authorized: 'emailNotReady', otp_expired: 'invalidCode' };
+      const keys = {
+        over_email_send_rate_limit: emailUsesCode ? 'emailRateLimit' : 'projectEmailLimit',
+        over_request_rate_limit: 'emailRateLimit',
+        email_address_not_authorized: emailUsesCode ? 'emailNotReady' : 'teamEmailOnly',
+        otp_expired: 'invalidCode',
+      };
       if (!disposed) feedback(keys[error?.code] ?? errorKey, true);
     } finally {
       busy = false;

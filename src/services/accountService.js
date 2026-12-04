@@ -3,7 +3,7 @@ import { onStudyWrite, read, setStorageAccount, write } from './storageService.j
 
 export const accountEnabled = Boolean(authConfig.url && authConfig.publishableKey);
 export const emailUsesCode = authConfig.emailMode !== 'link';
-export const googleEnabled = authConfig.googleEnabled !== false;
+export let googleEnabled = authConfig.googleEnabled !== 'auto' && authConfig.googleEnabled !== false;
 const listeners = new Set();
 const queueKey = (id) => `sync-outbox:${id}`;
 let client;
@@ -16,6 +16,21 @@ let flushing = false;
 export function accountState() { return { user, state }; }
 export function onAccountChange(listener) { listeners.add(listener); }
 function announce() { listeners.forEach((listener) => listener()); }
+
+async function loadGoogleAvailability() {
+  if (authConfig.googleEnabled !== 'auto') return;
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 4000);
+  try {
+    const settingsUrl = new URL('/auth/v1/settings', authConfig.url);
+    const response = await fetch(settingsUrl, { headers: { apikey: authConfig.publishableKey }, signal: controller.signal });
+    if (response.ok) googleEnabled = (await response.json()).external?.google === true;
+  } catch {
+    // An unavailable settings request leaves Google sign-in inactive for this page load.
+  } finally {
+    clearTimeout(timeout);
+  }
+}
 
 async function flush() {
   if (flushing || !client || !user || state === 'syncing') return;
@@ -84,7 +99,10 @@ async function restore(session, retry = false) {
 export async function initAccounts() {
   if (!accountEnabled) return;
   try {
-    const { createClient } = await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.101.1/+esm');
+    const [{ createClient }] = await Promise.all([
+      import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.101.1/+esm'),
+      loadGoogleAvailability(),
+    ]);
     client = createClient(authConfig.url, authConfig.publishableKey, {
       auth: { flowType: 'pkce', detectSessionInUrl: true },
     });

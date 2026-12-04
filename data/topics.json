@@ -1,884 +1,1854 @@
 {
- "meta": {
-  "note": "Official Georgian titles only; translations pending review. Detailed sub-topics come later."
- },
- "items": [
-  {
-   "id": "hist_01",
-   "subjectId": "history",
-   "order": 1,
-   "title": {
-    "ka": "ძველი აღმოსავლეთი და საქართველო"
-   },
-   "source": "2026 წლის ერთიანი ეროვნული საგამოცდო პროგრამა - ისტორია",
-   "verified": true
-  },
-  {
-   "id": "hist_02",
-   "subjectId": "history",
-   "order": 2,
-   "title": {
-    "ka": "ძველი საბერძნეთი, ძველი რომი და საქართველო"
-   },
-   "source": "2026 წლის ერთიანი ეროვნული საგამოცდო პროგრამა - ისტორია",
-   "verified": true
-  },
-  {
-   "id": "hist_03",
-   "subjectId": "history",
-   "order": 3,
-   "title": {
-    "ka": "მსოფლიო და საქართველო IV-X საუკუნეებში"
-   },
-   "source": "2026 წლის ერთიანი ეროვნული საგამოცდო პროგრამა - ისტორია",
-   "verified": true
-  },
-  {
-   "id": "hist_04",
-   "subjectId": "history",
-   "order": 4,
-   "title": {
-    "ka": "მსოფლიო და საქართველო XI-XV საუკუნეებში"
-   },
-   "source": "2026 წლის ერთიანი ეროვნული საგამოცდო პროგრამა - ისტორია",
-   "verified": true
-  },
-  {
-   "id": "hist_05",
-   "subjectId": "history",
-   "order": 5,
-   "title": {
-    "ka": "მსოფლიო და საქართველო XVI-XVIII საუკუნეებში"
-   },
-   "source": "2026 წლის ერთიანი ეროვნული საგამოცდო პროგრამა - ისტორია",
-   "verified": true
-  },
-  {
-   "id": "hist_06",
-   "subjectId": "history",
-   "order": 6,
-   "title": {
-    "ka": "რევოლუციები, სამოქალაქო ომები და ეროვნულ-განმათავისუფლებელი მოძრაობები XIX საუკუნის მსოფლიოში"
-   },
-   "source": "2026 წლის ერთიანი ეროვნული საგამოცდო პროგრამა - ისტორია",
-   "verified": true
-  },
-  {
-   "id": "hist_07",
-   "subjectId": "history",
-   "order": 7,
-   "title": {
-    "ka": "საქართველო რუსეთის იმპერიის შემადგენლობაში"
-   },
-   "source": "2026 წლის ერთიანი ეროვნული საგამოცდო პროგრამა - ისტორია",
-   "verified": true
-  },
-  {
-   "id": "hist_08",
-   "subjectId": "history",
-   "order": 8,
-   "title": {
-    "ka": "პირველი მსოფლიო ომი; საქართველო და მსოფლიო პირველ და მეორე მსოფლიო ომებს შორის პერიოდში"
-   },
-   "source": "2026 წლის ერთიანი ეროვნული საგამოცდო პროგრამა - ისტორია",
-   "verified": true
-  },
-  {
-   "id": "hist_09",
-   "subjectId": "history",
-   "order": 9,
-   "title": {
-    "ka": "მეორე მსოფლიო ომი"
-   },
-   "source": "2026 წლის ერთიანი ეროვნული საგამოცდო პროგრამა - ისტორია",
-   "verified": true
-  },
-  {
-   "id": "hist_10",
-   "subjectId": "history",
-   "order": 10,
-   "title": {
-    "ka": "საქართველო და მსოფლიო „ცივი ომის“ ეპოქაში"
-   },
-   "source": "2026 წლის ერთიანი ეროვნული საგამოცდო პროგრამა - ისტორია",
-   "verified": true
-  },
-  {
-   "id": "hist_11",
-   "subjectId": "history",
-   "order": 11,
-   "title": {
-    "ka": "აღმოსავლეთ ევროპის სოციალისტური ბანაკისა და სსრკ-ის დაშლა; საქართველო XX საუკუნის მიწურულს"
-   },
-   "source": "2026 წლის ერთიანი ეროვნული საგამოცდო პროგრამა - ისტორია",
-   "verified": true
-  },
-  {
-   "id": "civ_01",
-   "subjectId": "civics",
-   "order": 1,
-   "title": {
-    "ka": "პიროვნული განვითარება"
-   },
-   "source": "2026 წლის ერთიანი ეროვნული საგამოცდო პროგრამა - სამოქალაქო განათლება",
-   "verified": true
-  },
-  {
-   "id": "civ_02",
-   "subjectId": "civics",
-   "order": 2,
-   "title": {
-    "ka": "პიროვნება და საზოგადოება"
-   },
-   "source": "2026 წლის ერთიანი ეროვნული საგამოცდო პროგრამა - სამოქალაქო განათლება",
-   "verified": true
-  },
-  {
-   "id": "civ_03",
-   "subjectId": "civics",
-   "order": 3,
-   "title": {
-    "ka": "სასკოლო გარემო"
-   },
-   "source": "2026 წლის ერთიანი ეროვნული საგამოცდო პროგრამა - სამოქალაქო განათლება",
-   "verified": true
-  },
-  {
-   "id": "civ_04",
-   "subjectId": "civics",
-   "order": 4,
-   "title": {
-    "ka": "ჯანსაღი ცხოვრება"
-   },
-   "source": "2026 წლის ერთიანი ეროვნული საგამოცდო პროგრამა - სამოქალაქო განათლება",
-   "verified": true
-  },
-  {
-   "id": "civ_05",
-   "subjectId": "civics",
-   "order": 5,
-   "title": {
-    "ka": "გარემოს დაცვა"
-   },
-   "source": "2026 წლის ერთიანი ეროვნული საგამოცდო პროგრამა - სამოქალაქო განათლება",
-   "verified": true
-  },
-  {
-   "id": "civ_06",
-   "subjectId": "civics",
-   "order": 6,
-   "title": {
-    "ka": "სამოქალაქო მონაწილეობა"
-   },
-   "source": "2026 წლის ერთიანი ეროვნული საგამოცდო პროგრამა - სამოქალაქო განათლება",
-   "verified": true
-  },
-  {
-   "id": "civ_07",
-   "subjectId": "civics",
-   "order": 7,
-   "title": {
-    "ka": "ადგილობრივი თვითმმართველობა"
-   },
-   "source": "2026 წლის ერთიანი ეროვნული საგამოცდო პროგრამა - სამოქალაქო განათლება",
-   "verified": true
-  },
-  {
-   "id": "civ_08",
-   "subjectId": "civics",
-   "order": 8,
-   "title": {
-    "ka": "სახელმწიფო მმართველობა"
-   },
-   "source": "2026 წლის ერთიანი ეროვნული საგამოცდო პროგრამა - სამოქალაქო განათლება",
-   "verified": true
-  },
-  {
-   "id": "civ_09",
-   "subjectId": "civics",
-   "order": 9,
-   "title": {
-    "ka": "სამართლებრივი კულტურა"
-   },
-   "source": "2026 წლის ერთიანი ეროვნული საგამოცდო პროგრამა - სამოქალაქო განათლება",
-   "verified": true
-  },
-  {
-   "id": "civ_10",
-   "subjectId": "civics",
-   "order": 10,
-   "title": {
-    "ka": "პოლიტიკა და პოლიტიკური კულტურა"
-   },
-   "source": "2026 წლის ერთიანი ეროვნული საგამოცდო პროგრამა - სამოქალაქო განათლება",
-   "verified": true
-  },
-  {
-   "id": "civ_11",
-   "subjectId": "civics",
-   "order": 11,
-   "title": {
-    "ka": "მოქალაქეობა"
-   },
-   "source": "2026 წლის ერთიანი ეროვნული საგამოცდო პროგრამა - სამოქალაქო განათლება",
-   "verified": true
-  },
-  {
-   "id": "civ_12",
-   "subjectId": "civics",
-   "order": 12,
-   "title": {
-    "ka": "სამშვიდობო პროცესები"
-   },
-   "source": "2026 წლის ერთიანი ეროვნული საგამოცდო პროგრამა - სამოქალაქო განათლება",
-   "verified": true
-  },
-  {
-   "id": "civ_13",
-   "subjectId": "civics",
-   "order": 13,
-   "title": {
-    "ka": "გლობალიზაცია"
-   },
-   "source": "2026 წლის ერთიანი ეროვნული საგამოცდო პროგრამა - სამოქალაქო განათლება",
-   "verified": true
-  },
-  {
-   "id": "civ_14",
-   "subjectId": "civics",
-   "order": 14,
-   "title": {
-    "ka": "ეკონომიკური საქმიანობა, მეწარმეობა და ბიზნესი"
-   },
-   "source": "2026 წლის ერთიანი ეროვნული საგამოცდო პროგრამა - სამოქალაქო განათლება",
-   "verified": true
-  },
-  {
-   "id": "civ_15",
-   "subjectId": "civics",
-   "order": 15,
-   "title": {
-    "ka": "ეკონომიკა და სახელმწიფო"
-   },
-   "source": "2026 წლის ერთიანი ეროვნული საგამოცდო პროგრამა - სამოქალაქო განათლება",
-   "verified": true
-  },
-  {
-   "id": "civ_16",
-   "subjectId": "civics",
-   "order": 16,
-   "title": {
-    "ka": "გლობალური ეკონომიკა და საქართველო"
-   },
-   "source": "2026 წლის ერთიანი ეროვნული საგამოცდო პროგრამა - სამოქალაქო განათლება",
-   "verified": true
-  },
-  {
-   "id": "math_01",
-   "subjectId": "math",
-   "order": 1,
-   "title": {
-    "ka": "ალგებრა"
-   },
-   "source": "2026 წლის ერთიანი ეროვნული საგამოცდო პროგრამა - მათემატიკა",
-   "verified": true,
-   "itemCount": 43
-  },
-  {
-   "id": "math_02",
-   "subjectId": "math",
-   "order": 2,
-   "title": {
-    "ka": "პლანიმეტრია"
-   },
-   "source": "2026 წლის ერთიანი ეროვნული საგამოცდო პროგრამა - მათემატიკა",
-   "verified": true,
-   "itemCount": 43
-  },
-  {
-   "id": "math_03",
-   "subjectId": "math",
-   "order": 3,
-   "title": {
-    "ka": "სტერეომეტრია"
-   },
-   "source": "2026 წლის ერთიანი ეროვნული საგამოცდო პროგრამა - მათემატიკა",
-   "verified": true,
-   "itemCount": 23
-  },
-  {
-   "id": "math_04",
-   "subjectId": "math",
-   "order": 4,
-   "title": {
-    "ka": "მონაცემთა ანალიზი, ალბათობა და სტატისტიკა"
-   },
-   "source": "2026 წლის ერთიანი ეროვნული საგამოცდო პროგრამა - მათემატიკა",
-   "verified": true,
-   "itemCount": 3
-  },
-  {
-   "id": "math_05",
-   "subjectId": "math",
-   "order": 5,
-   "title": {
-    "ka": "ზომის ერთეულები"
-   },
-   "source": "2026 წლის ერთიანი ეროვნული საგამოცდო პროგრამა - მათემატიკა",
-   "verified": true,
-   "itemCount": 6
-  },
-  {
-   "id": "geo_01",
-   "subjectId": "georgian",
-   "order": 1,
-   "title": {
-    "ka": "ლექსიკოლოგია"
-   },
-   "source": "2026 წლის ერთიანი ეროვნული საგამოცდო პროგრამა - ქართული ენა და ლიტერატურა",
-   "verified": true
-  },
-  {
-   "id": "geo_02",
-   "subjectId": "georgian",
-   "order": 2,
-   "title": {
-    "ka": "სტილისტიკა"
-   },
-   "source": "2026 წლის ერთიანი ეროვნული საგამოცდო პროგრამა - ქართული ენა და ლიტერატურა",
-   "verified": true
-  },
-  {
-   "id": "geo_03",
-   "subjectId": "georgian",
-   "order": 3,
-   "title": {
-    "ka": "მორფოლოგია"
-   },
-   "source": "2026 წლის ერთიანი ეროვნული საგამოცდო პროგრამა - ქართული ენა და ლიტერატურა",
-   "verified": true
-  },
-  {
-   "id": "geo_04",
-   "subjectId": "georgian",
-   "order": 4,
-   "title": {
-    "ka": "სინტაქსი"
-   },
-   "source": "2026 წლის ერთიანი ეროვნული საგამოცდო პროგრამა - ქართული ენა და ლიტერატურა",
-   "verified": true
-  },
-  {
-   "id": "geo_05",
-   "subjectId": "georgian",
-   "order": 5,
-   "title": {
-    "ka": "პუნქტუაცია"
-   },
-   "source": "2026 წლის ერთიანი ეროვნული საგამოცდო პროგრამა - ქართული ენა და ლიტერატურა",
-   "verified": true
-  },
-  {
-   "id": "geo_06",
-   "subjectId": "georgian",
-   "order": 6,
-   "title": {
-    "ka": "ლიტერატურათმცოდნეობითი ტერმინები"
-   },
-   "source": "2026 წლის ერთიანი ეროვნული საგამოცდო პროგრამა - ქართული ენა და ლიტერატურა",
-   "verified": true
-  },
-  {
-   "id": "geo_07",
-   "subjectId": "georgian",
-   "order": 7,
-   "title": {
-    "ka": "ლიტერატურული პროცესის ძირითადი ეტაპები"
-   },
-   "source": "2026 წლის ერთიანი ეროვნული საგამოცდო პროგრამა - ქართული ენა და ლიტერატურა",
-   "verified": true
-  },
-  {
-   "id": "geo_08",
-   "subjectId": "georgian",
-   "order": 8,
-   "title": {
-    "ka": "სავალდებულო ნაწარმოებები (29 ავტორი)"
-   },
-   "source": "2026 წლის ერთიანი ეროვნული საგამოცდო პროგრამა - ქართული ენა და ლიტერატურა",
-   "verified": true,
-   "itemCount": 29
-  },
-  {
-   "id": "phys_01",
-   "subjectId": "physics",
-   "order": 1,
-   "title": {
-    "ka": "კინემატიკა"
-   },
-   "source": "2026 წლის ერთიანი ეროვნული საგამოცდო პროგრამა - ფიზიკა",
-   "verified": true
-  },
-  {
-   "id": "phys_02",
-   "subjectId": "physics",
-   "order": 2,
-   "title": {
-    "ka": "ნიუტონის კანონები და ბუნების ძალები"
-   },
-   "source": "2026 წლის ერთიანი ეროვნული საგამოცდო პროგრამა - ფიზიკა",
-   "verified": true
-  },
-  {
-   "id": "phys_03",
-   "subjectId": "physics",
-   "order": 3,
-   "title": {
-    "ka": "მუდმივობის კანონები მექანიკაში"
-   },
-   "source": "2026 წლის ერთიანი ეროვნული საგამოცდო პროგრამა - ფიზიკა",
-   "verified": true
-  },
-  {
-   "id": "phys_04",
-   "subjectId": "physics",
-   "order": 4,
-   "title": {
-    "ka": "სტატიკა"
-   },
-   "source": "2026 წლის ერთიანი ეროვნული საგამოცდო პროგრამა - ფიზიკა",
-   "verified": true
-  },
-  {
-   "id": "phys_05",
-   "subjectId": "physics",
-   "order": 5,
-   "title": {
-    "ka": "ჰიდრო და აეროსტატიკა"
-   },
-   "source": "2026 წლის ერთიანი ეროვნული საგამოცდო პროგრამა - ფიზიკა",
-   "verified": true
-  },
-  {
-   "id": "phys_06",
-   "subjectId": "physics",
-   "order": 6,
-   "title": {
-    "ka": "მექანიკური რხევები და ტალღები"
-   },
-   "source": "2026 წლის ერთიანი ეროვნული საგამოცდო პროგრამა - ფიზიკა",
-   "verified": true
-  },
-  {
-   "id": "phys_07",
-   "subjectId": "physics",
-   "order": 7,
-   "title": {
-    "ka": "გეომეტრიული ოპტიკა"
-   },
-   "source": "2026 წლის ერთიანი ეროვნული საგამოცდო პროგრამა - ფიზიკა",
-   "verified": true
-  },
-  {
-   "id": "phys_08",
-   "subjectId": "physics",
-   "order": 8,
-   "title": {
-    "ka": "სითბური მოვლენები"
-   },
-   "source": "2026 წლის ერთიანი ეროვნული საგამოცდო პროგრამა - ფიზიკა",
-   "verified": true
-  },
-  {
-   "id": "phys_09",
-   "subjectId": "physics",
-   "order": 9,
-   "title": {
-    "ka": "ელექტრული მოვლენები"
-   },
-   "source": "2026 წლის ერთიანი ეროვნული საგამოცდო პროგრამა - ფიზიკა",
-   "verified": true
-  },
-  {
-   "id": "phys_10",
-   "subjectId": "physics",
-   "order": 10,
-   "title": {
-    "ka": "მაგნიტური მოვლენები"
-   },
-   "source": "2026 წლის ერთიანი ეროვნული საგამოცდო პროგრამა - ფიზიკა",
-   "verified": true
-  },
-  {
-   "id": "lit_01",
-   "subjectId": "literature",
-   "order": 1,
-   "title": {
-    "ka": "ლიტერატურათმცოდნეობითი ტერმინები"
-   },
-   "source": "2026 წლის ერთიანი ეროვნული საგამოცდო პროგრამა - ლიტერატურა",
-   "verified": true
-  },
-  {
-   "id": "lit_02",
-   "subjectId": "literature",
-   "order": 2,
-   "title": {
-    "ka": "ლიტერატურული პროცესის ძირითადი ეტაპები"
-   },
-   "source": "2026 წლის ერთიანი ეროვნული საგამოცდო პროგრამა - ლიტერატურა",
-   "verified": true
-  },
-  {
-   "id": "lit_03",
-   "subjectId": "literature",
-   "order": 3,
-   "title": {
-    "ka": "სავალდებულო ნაწარმოებები (29 ავტორი)"
-   },
-   "source": "2026 წლის ერთიანი ეროვნული საგამოცდო პროგრამა - ლიტერატურა",
-   "verified": true,
-   "itemCount": 29
-  },
-  {
-   "id": "chem_01",
-   "subjectId": "chemistry",
-   "order": 1,
-   "title": {
-    "ka": "ქიმიის ძირითადი ცნებები და კანონები. ატომის აღნაგობა"
-   },
-   "source": "2026 წლის ერთიანი ეროვნული საგამოცდო პროგრამა - ქიმია",
-   "verified": true
-  },
-  {
-   "id": "chem_02",
-   "subjectId": "chemistry",
-   "order": 2,
-   "title": {
-    "ka": "ქიმიური რეაქციები"
-   },
-   "source": "2026 წლის ერთიანი ეროვნული საგამოცდო პროგრამა - ქიმია",
-   "verified": true
-  },
-  {
-   "id": "chem_03",
-   "subjectId": "chemistry",
-   "order": 3,
-   "title": {
-    "ka": "არაორგანულ ნაერთთა კლასები"
-   },
-   "source": "2026 წლის ერთიანი ეროვნული საგამოცდო პროგრამა - ქიმია",
-   "verified": true
-  },
-  {
-   "id": "chem_04",
-   "subjectId": "chemistry",
-   "order": 4,
-   "title": {
-    "ka": "ხსნარები. ელექტროლიტური დისოციაციის თეორია"
-   },
-   "source": "2026 წლის ერთიანი ეროვნული საგამოცდო პროგრამა - ქიმია",
-   "verified": true
-  },
-  {
-   "id": "chem_05",
-   "subjectId": "chemistry",
-   "order": 5,
-   "title": {
-    "ka": "მნიშვნელოვანი არაორგანული ნაერთები"
-   },
-   "source": "2026 წლის ერთიანი ეროვნული საგამოცდო პროგრამა - ქიმია",
-   "verified": true
-  },
-  {
-   "id": "chem_06",
-   "subjectId": "chemistry",
-   "order": 6,
-   "title": {
-    "ka": "ორგანული ნაერთები"
-   },
-   "source": "2026 წლის ერთიანი ეროვნული საგამოცდო პროგრამა - ქიმია",
-   "verified": true
-  },
-  {
-   "id": "bio_01",
-   "subjectId": "biology",
-   "order": 1,
-   "title": {
-    "ka": "უჯრედი"
-   },
-   "source": "2026 წლის ერთიანი ეროვნული საგამოცდო პროგრამა - ბიოლოგია",
-   "verified": true
-  },
-  {
-   "id": "bio_02",
-   "subjectId": "biology",
-   "order": 2,
-   "title": {
-    "ka": "ორგანიზმთა გამრავლება და ინდივიდუალური განვითარება"
-   },
-   "source": "2026 წლის ერთიანი ეროვნული საგამოცდო პროგრამა - ბიოლოგია",
-   "verified": true
-  },
-  {
-   "id": "bio_03",
-   "subjectId": "biology",
-   "order": 3,
-   "title": {
-    "ka": "ადამიანი"
-   },
-   "source": "2026 წლის ერთიანი ეროვნული საგამოცდო პროგრამა - ბიოლოგია",
-   "verified": true
-  },
-  {
-   "id": "bio_04",
-   "subjectId": "biology",
-   "order": 4,
-   "title": {
-    "ka": "გენეტიკა"
-   },
-   "source": "2026 წლის ერთიანი ეროვნული საგამოცდო პროგრამა - ბიოლოგია",
-   "verified": true
-  },
-  {
-   "id": "bio_05",
-   "subjectId": "biology",
-   "order": 5,
-   "title": {
-    "ka": "ეკოლოგია"
-   },
-   "source": "2026 წლის ერთიანი ეროვნული საგამოცდო პროგრამა - ბიოლოგია",
-   "verified": true
-  },
-  {
-   "id": "bio_06",
-   "subjectId": "biology",
-   "order": 6,
-   "title": {
-    "ka": "ევოლუციური მოძღვრება"
-   },
-   "source": "2026 წლის ერთიანი ეროვნული საგამოცდო პროგრამა - ბიოლოგია",
-   "verified": true
-  },
-  {
-   "id": "geog_01",
-   "subjectId": "geography",
-   "order": 1,
-   "title": {
-    "ka": "გეოგრაფიის შესავალი"
-   },
-   "source": "2026 წლის ერთიანი ეროვნული საგამოცდო პროგრამა - გეოგრაფია",
-   "verified": true
-  },
-  {
-   "id": "geog_02",
-   "subjectId": "geography",
-   "order": 2,
-   "title": {
-    "ka": "საბუნებისმეტყველო გეოგრაფია"
-   },
-   "source": "2026 წლის ერთიანი ეროვნული საგამოცდო პროგრამა - გეოგრაფია",
-   "verified": true
-  },
-  {
-   "id": "geog_03",
-   "subjectId": "geography",
-   "order": 3,
-   "title": {
-    "ka": "საზოგადოებრივი გეოგრაფია"
-   },
-   "source": "2026 წლის ერთიანი ეროვნული საგამოცდო პროგრამა - გეოგრაფია",
-   "verified": true
-  },
-  {
-   "id": "geog_04",
-   "subjectId": "geography",
-   "order": 4,
-   "title": {
-    "ka": "საქართველოს გეოგრაფია"
-   },
-   "source": "2026 წლის ერთიანი ეროვნული საგამოცდო პროგრამა - გეოგრაფია",
-   "verified": true
-  },
-  {
-   "id": "gskill_01",
-   "subjectId": "general_skills",
-   "order": 1,
-   "title": {
-    "ka": "არითმეტიკა და ალგებრა"
-   },
-   "source": "2026 წლის ერთიანი ეროვნული საგამოცდო პროგრამა - ზოგადი უნარები (მათემატიკური ნაწილი)",
-   "verified": true
-  },
-  {
-   "id": "gskill_02",
-   "subjectId": "general_skills",
-   "order": 2,
-   "title": {
-    "ka": "გეომეტრია"
-   },
-   "source": "2026 წლის ერთიანი ეროვნული საგამოცდო პროგრამა - ზოგადი უნარები (მათემატიკური ნაწილი)",
-   "verified": true
-  },
-  {
-   "id": "gskill_03",
-   "subjectId": "general_skills",
-   "order": 3,
-   "title": {
-    "ka": "მონაცემთა ანალიზი"
-   },
-   "source": "2026 წლის ერთიანი ეროვნული საგამოცდო პროგრამა - ზოგადი უნარები (მათემატიკური ნაწილი)",
-   "verified": true
-  },
-  {
-   "id": "gskill_04",
-   "subjectId": "general_skills",
-   "order": 4,
-   "title": {
-    "ka": "ალბათობის თეორია"
-   },
-   "source": "2026 წლის ერთიანი ეროვნული საგამოცდო პროგრამა - ზოგადი უნარები (მათემატიკური ნაწილი)",
-   "verified": true
-  },
-  {
-   "id": "gskill_05",
-   "subjectId": "general_skills",
-   "order": 5,
-   "title": {
-    "ka": "ზომა, ზომის ერთეულები"
-   },
-   "source": "2026 წლის ერთიანი ეროვნული საგამოცდო პროგრამა - ზოგადი უნარები (მათემატიკური ნაწილი)",
-   "verified": true
-  },
-  {
-   "id": "art_01",
-   "subjectId": "art",
-   "order": 1,
-   "title": {
-    "ka": "სახვითი ენა, ტექნიკა, დარგები და ჟანრები"
-   },
-   "source": "2026 წლის ერთიანი ეროვნული საგამოცდო პროგრამა - სახვითი და გამოყენებითი ხელოვნება",
-   "verified": true
-  },
-  {
-   "id": "art_02",
-   "subjectId": "art",
-   "order": 2,
-   "title": {
-    "ka": "პრეისტორიული ეპოქის ხელოვნება"
-   },
-   "source": "2026 წლის ერთიანი ეროვნული საგამოცდო პროგრამა - სახვითი და გამოყენებითი ხელოვნება",
-   "verified": true
-  },
-  {
-   "id": "art_03",
-   "subjectId": "art",
-   "order": 3,
-   "title": {
-    "ka": "ძველი აღმოსავლეთის ხელოვნება"
-   },
-   "source": "2026 წლის ერთიანი ეროვნული საგამოცდო პროგრამა - სახვითი და გამოყენებითი ხელოვნება",
-   "verified": true
-  },
-  {
-   "id": "art_04",
-   "subjectId": "art",
-   "order": 4,
-   "title": {
-    "ka": "ძველი საბერძნეთი, ელინიზმი და რომი"
-   },
-   "source": "2026 წლის ერთიანი ეროვნული საგამოცდო პროგრამა - სახვითი და გამოყენებითი ხელოვნება",
-   "verified": true
-  },
-  {
-   "id": "art_05",
-   "subjectId": "art",
-   "order": 5,
-   "title": {
-    "ka": "ბიზანტიის ხელოვნება"
-   },
-   "source": "2026 წლის ერთიანი ეროვნული საგამოცდო პროგრამა - სახვითი და გამოყენებითი ხელოვნება",
-   "verified": true
-  },
-  {
-   "id": "art_06",
-   "subjectId": "art",
-   "order": 6,
-   "title": {
-    "ka": "ქართული ხელოვნება"
-   },
-   "source": "2026 წლის ერთიანი ეროვნული საგამოცდო პროგრამა - სახვითი და გამოყენებითი ხელოვნება",
-   "verified": true
-  },
-  {
-   "id": "art_07",
-   "subjectId": "art",
-   "order": 7,
-   "title": {
-    "ka": "დასავლეთ ევროპის შუა საუკუნეების ხელოვნება"
-   },
-   "source": "2026 წლის ერთიანი ეროვნული საგამოცდო პროგრამა - სახვითი და გამოყენებითი ხელოვნება",
-   "verified": true
-  },
-  {
-   "id": "art_08",
-   "subjectId": "art",
-   "order": 8,
-   "title": {
-    "ka": "რენესანსის ხელოვნება"
-   },
-   "source": "2026 წლის ერთიანი ეროვნული საგამოცდო პროგრამა - სახვითი და გამოყენებითი ხელოვნება",
-   "verified": true
-  },
-  {
-   "id": "art_09",
-   "subjectId": "art",
-   "order": 9,
-   "title": {
-    "ka": "XVII-XIX სს-ის ევროპული ხელოვნება"
-   },
-   "source": "2026 წლის ერთიანი ეროვნული საგამოცდო პროგრამა - სახვითი და გამოყენებითი ხელოვნება",
-   "verified": true
-  },
-  {
-   "id": "art_10",
-   "subjectId": "art",
-   "order": 10,
-   "title": {
-    "ka": "ახალი და თანამედროვე დასავლური ხელოვნება"
-   },
-   "source": "2026 წლის ერთიანი ეროვნული საგამოცდო პროგრამა - სახვითი და გამოყენებითი ხელოვნება",
-   "verified": true
-  },
-  {
-   "id": "art_11",
-   "subjectId": "art",
-   "order": 11,
-   "title": {
-    "ka": "შორეული აღმოსავლეთის ხელოვნება"
-   },
-   "source": "2026 წლის ერთიანი ეროვნული საგამოცდო პროგრამა - სახვითი და გამოყენებითი ხელოვნება",
-   "verified": true
-  },
-  {
-   "id": "art_12",
-   "subjectId": "art",
-   "order": 12,
-   "title": {
-    "ka": "ისლამური ხელოვნება"
-   },
-   "source": "2026 წლის ერთიანი ეროვნული საგამოცდო პროგრამა - სახვითი და გამოყენებითი ხელოვნება",
-   "verified": true
-  },
-  {
-   "id": "art_13",
-   "subjectId": "art",
-   "order": 13,
-   "title": {
-    "ka": "ცენტრალური ამერიკის ძველი ცივილიზაციების და ჩილეს ხელოვნება"
-   },
-   "source": "2026 წლის ერთიანი ეროვნული საგამოცდო პროგრამა - სახვითი და გამოყენებითი ხელოვნება",
-   "verified": true
-  }
- ]
+  "meta": {
+    "note": "Georgian titles follow the original subject list. Azerbaijani, English and Turkish titles are IPS translations. Each listed topic links to the matching NAEC syllabus section and includes an original study task in all four menu languages."
+  },
+  "items": [
+    {
+      "id": "hist_01",
+      "subjectId": "history",
+      "order": 1,
+      "title": {
+        "ka": "ძველი აღმოსავლეთი და საქართველო",
+        "az": "Qədim Şərq və Gürcüstan",
+        "en": "The Ancient East and Georgia",
+        "tr": "Eski Doğu ve Gürcistan",
+        "ru": "Древний Восток и Грузия"
+      },
+      "source": "2026 წლის ერთიანი ეროვნული საგამოცდო პროგრამა - ისტორია",
+      "verified": true,
+      "curriculumTopic": "history.ancient-east",
+      "study": {
+        "az": "Xəritədə Mesopotamiya, Misir və Cənubi Qafqazı tap. Çayların məskunlaşmaya təsirini iki nümunə ilə izah et.",
+        "en": "Locate Mesopotamia, Egypt and the South Caucasus on a map. Explain how rivers affected settlement using two examples.",
+        "tr": "Haritada Mezopotamya, Mısır ve Güney Kafkasya’yı bul. Nehirlerin yerleşime etkisini iki örnekle açıkla.",
+        "ka": "რუკაზე იპოვე მესოპოტამია, ეგვიპტე და სამხრეთ კავკასია. ორი მაგალითით ახსენი, რა გავლენა ჰქონდათ მდინარეებს დასახლებებზე."
+      }
+    },
+    {
+      "id": "hist_02",
+      "subjectId": "history",
+      "order": 2,
+      "title": {
+        "ka": "ძველი საბერძნეთი, ძველი რომი და საქართველო",
+        "az": "Qədim Yunanıstan, Qədim Roma və Gürcüstan",
+        "en": "Ancient Greece, Ancient Rome and Georgia",
+        "tr": "Antik Yunanistan, Antik Roma ve Gürcistan",
+        "ru": "Древняя Греция, Рим и Грузия"
+      },
+      "source": "2026 წლის ერთიანი ეროვნული საგამოცდო პროგრამა - ისტორია",
+      "verified": true,
+      "curriculumTopic": "history.classical",
+      "study": {
+        "az": "Qara dəniz sahilindəki yunan koloniyalarını xəritədə işarələ və Roma ilə Cənubi Qafqazın əlaqələrini zaman xəttinə sal.",
+        "en": "Mark Greek colonies on the Black Sea coast and build a timeline of Rome’s contacts with the South Caucasus.",
+        "tr": "Karadeniz kıyısındaki Yunan kolonilerini işaretle ve Roma’nın Güney Kafkasya ile ilişkilerini bir zaman çizelgesine yerleştir.",
+        "ka": "რუკაზე მონიშნე შავი ზღვის სანაპიროზე მდებარე ბერძნული კოლონიები და რომისა და სამხრეთ კავკასიის ურთიერთობები დროის ხაზზე გადაიტანე."
+      }
+    },
+    {
+      "id": "hist_03",
+      "subjectId": "history",
+      "order": 3,
+      "title": {
+        "ka": "მსოფლიო და საქართველო IV-X საუკუნეებში",
+        "az": "IV–X əsrlərdə dünya və Gürcüstan",
+        "en": "The World and Georgia in the 4th–10th Centuries",
+        "tr": "4–10. Yüzyıllarda Dünya ve Gürcistan",
+        "ru": "Мир и Грузия в IV–X веках"
+      },
+      "source": "2026 წლის ერთიანი ეროვნული საგამოცდო პროგრამა - ისტორია",
+      "verified": true,
+      "curriculumTopic": "history.early-medieval",
+      "study": {
+        "az": "Xristianlığın yayılması və Bizansla Xilafətin təsiri üçün iki ayrı zaman xətti qur. Hadisələrin Gürcüstandakı nəticələrini qeyd et.",
+        "en": "Make two timelines covering Christianisation and Byzantine and Caliphate influence. Note the effects in Georgia.",
+        "tr": "Hristiyanlaşma ile Bizans ve Hilafet etkisini iki zaman çizelgesinde göster. Gürcistan’daki sonuçları not et.",
+        "ka": "შეადგინე ორი დროის ხაზი გაქრისტიანებისა და ბიზანტიისა და სახალიფოს გავლენისთვის. აღნიშნე შედეგები საქართველოში."
+      }
+    },
+    {
+      "id": "hist_04",
+      "subjectId": "history",
+      "order": 4,
+      "title": {
+        "ka": "მსოფლიო და საქართველო XI-XV საუკუნეებში",
+        "az": "XI–XV əsrlərdə dünya və Gürcüstan",
+        "en": "The World and Georgia in the 11th–15th Centuries",
+        "tr": "11–15. Yüzyıllarda Dünya ve Gürcistan",
+        "ru": "Мир и Грузия в XI–XV веках"
+      },
+      "source": "2026 წლის ერთიანი ეროვნული საგამოცდო პროგრამა - ისტორია",
+      "verified": true,
+      "curriculumTopic": "history.high-medieval",
+      "study": {
+        "az": "Gürcüstanın birləşməsi, yüksəlişi və parçalanmasını ardıcıllıqla yaz. Salnamədən bir məlumatın dövrü anlamağa necə kömək etdiyini göstər.",
+        "en": "Sequence Georgia’s unification, rise and fragmentation. Explain how one piece of evidence from a chronicle helps you understand the period.",
+        "tr": "Gürcistan’ın birleşmesini, yükselişini ve parçalanmasını sırala. Bir kronikteki bilginin dönemi anlamaya nasıl yardımcı olduğunu açıkla.",
+        "ka": "ქრონოლოგიურად დაალაგე საქართველოს გაერთიანება, აღმავლობა და დაშლა. ახსენი, როგორ გეხმარება მატიანის ერთი ცნობა ეპოქის გაგებაში."
+      }
+    },
+    {
+      "id": "hist_05",
+      "subjectId": "history",
+      "order": 5,
+      "title": {
+        "ka": "მსოფლიო და საქართველო XVI-XVIII საუკუნეებში",
+        "az": "XVI–XVIII əsrlərdə dünya və Gürcüstan",
+        "en": "The World and Georgia in the 16th–18th Centuries",
+        "tr": "16–18. Yüzyıllarda Dünya ve Gürcistan",
+        "ru": "Мир и Грузия в XVI–XVIII веках"
+      },
+      "source": "2026 წლის ერთიანი ეროვნული საგამოცდო პროგრამა - ისტორია",
+      "verified": true,
+      "curriculumTopic": "history.early-modern",
+      "study": {
+        "az": "Səfəvi–Osmanlı qarşıdurması dövründə Gürcüstanın mövqeyini xəritə ilə izah et. Eyni dövrdən Avropada bir dəyişiklik seç və səbəbini yaz.",
+        "en": "Use a map to explain Georgia’s position during the Safavid–Ottoman rivalry. Pick a change in Europe in the same period and give its cause.",
+        "tr": "Safevi–Osmanlı rekabeti sırasında Gürcistan’ın konumunu haritayla açıkla. Aynı dönemde Avrupa’da yaşanan bir değişikliğin nedenini yaz.",
+        "ka": "რუკით ახსენი საქართველოს მდებარეობა სეფიანთა და ოსმალთა დაპირისპირების დროს. იმავე პერიოდის ევროპული ცვლილებიდან ერთი აირჩიე და მისი მიზეზი დაწერე."
+      }
+    },
+    {
+      "id": "hist_06",
+      "subjectId": "history",
+      "order": 6,
+      "title": {
+        "ka": "რევოლუციები, სამოქალაქო ომები და ეროვნულ-განმათავისუფლებელი მოძრაობები XIX საუკუნის მსოფლიოში",
+        "az": "XIX əsrdə inqilablar, vətəndaş müharibələri və milli azadlıq hərəkatları",
+        "en": "Revolutions, Civil Wars and National Liberation Movements in the 19th Century",
+        "tr": "19. Yüzyılda Devrimler, İç Savaşlar ve Ulusal Kurtuluş Hareketleri",
+        "ru": "Мир в XIX веке"
+      },
+      "source": "2026 წლის ერთიანი ეროვნული საგამოცდო პროგრამა - ისტორია",
+      "verified": true,
+      "curriculumTopic": "history.nineteenth-century",
+      "study": {
+        "az": "İki hərəkatı məqsəd, iştirakçılar və nəticə üzrə müqayisə et. Fərqlərdən birini tarixi mənbə ilə əsaslandır.",
+        "en": "Compare two movements by their goals, participants and outcomes. Use a historical source to support one difference.",
+        "tr": "İki hareketi hedefleri, katılımcıları ve sonuçları bakımından karşılaştır. Bir farkı tarihî kaynakla destekle.",
+        "ka": "შეადარე ორი მოძრაობა მიზნების, მონაწილეებისა და შედეგების მიხედვით. ერთი განსხვავება ისტორიული წყაროთი დაასაბუთე."
+      }
+    },
+    {
+      "id": "hist_07",
+      "subjectId": "history",
+      "order": 7,
+      "title": {
+        "ka": "საქართველო რუსეთის იმპერიის შემადგენლობაში",
+        "az": "Gürcüstan Rusiya imperiyasının tərkibində",
+        "en": "Georgia in the Russian Empire",
+        "tr": "Rusya İmparatorluğu Yönetiminde Gürcistan",
+        "ru": "Грузия в составе Российской империи"
+      },
+      "source": "2026 წლის ერთიანი ეროვნული საგამოცდო პროგრამა - ისტორია",
+      "verified": true,
+      "curriculumTopic": "history.georgia-russian-empire",
+      "study": {
+        "az": "Birləşdirmə ilə idarəetmə dəyişikliklərini zaman xəttinə yerləşdir. Yerli əhalinin reaksiyalarından iki nümunə seç.",
+        "en": "Place annexation and administrative changes on a timeline. Pick two examples of how local people responded.",
+        "tr": "İlhakı ve yönetim değişikliklerini zaman çizelgesine yerleştir. Yerel halkın tepkilerinden iki örnek seç.",
+        "ka": "ანექსია და მმართველობის ცვლილებები დროის ხაზზე მოათავსე. ადგილობრივი მოსახლეობის რეაქციებიდან ორი მაგალითი შეარჩიე."
+      }
+    },
+    {
+      "id": "hist_08",
+      "subjectId": "history",
+      "order": 8,
+      "title": {
+        "ka": "პირველი მსოფლიო ომი; საქართველო და მსოფლიო პირველ და მეორე მსოფლიო ომებს შორის პერიოდში",
+        "az": "Birinci Dünya müharibəsi və müharibələrarası dövrdə dünya və Gürcüstan",
+        "en": "The First World War and the Interwar World and Georgia",
+        "tr": "Birinci Dünya Savaşı ve İki Savaş Arasında Dünya ve Gürcistan",
+        "ru": "Первая мировая война и межвоенный период"
+      },
+      "source": "2026 წლის ერთიანი ეროვნული საგამოცდო პროგრამა - ისტორია",
+      "verified": true,
+      "curriculumTopic": "history.ww1-interwar",
+      "study": {
+        "az": "1914–1939 dövrü üçün dünya və Gürcüstan hadisələrini paralel xətlərdə göstər. Gürcüstanın müstəqilliyi və sovetləşməsi arasında baş verənləri araşdır.",
+        "en": "Draw parallel timelines for world and Georgian events from 1914 to 1939. Trace the events between Georgian independence and Sovietisation.",
+        "tr": "1914–1939 için dünya ve Gürcistan olaylarını paralel çizgilerde göster. Gürcistan’ın bağımsızlığı ile Sovyetleşmesi arasındaki olayları incele.",
+        "ka": "1914–1939 წლების მსოფლიო და საქართველოს მოვლენები პარალელურ დროის ხაზებზე აღნიშნე. შეისწავლე დამოუკიდებლობასა და გასაბჭოებას შორის განვითარებული მოვლენები."
+      }
+    },
+    {
+      "id": "hist_09",
+      "subjectId": "history",
+      "order": 9,
+      "title": {
+        "ka": "მეორე მსოფლიო ომი",
+        "az": "İkinci Dünya müharibəsi",
+        "en": "The Second World War",
+        "tr": "İkinci Dünya Savaşı",
+        "ru": "Вторая мировая война"
+      },
+      "source": "2026 წლის ერთიანი ეროვნული საგამოცდო პროგრამა - ისტორია",
+      "verified": true,
+      "curriculumTopic": "history.ww2",
+      "study": {
+        "az": "Əsas cəbhələri xəritədə tap. İki dönüş nöqtəsini seç və müharibənin gedişini necə dəyişdirdiklərini izah et.",
+        "en": "Locate the main fronts on a map. Pick two turning points and explain how they changed the course of the war.",
+        "tr": "Başlıca cepheleri haritada bul. İki dönüm noktası seç ve savaşın seyrini nasıl değiştirdiklerini açıkla.",
+        "ka": "რუკაზე იპოვე მთავარი ფრონტები. შეარჩიე ორი გარდამტეხი მოვლენა და ახსენი, როგორ შეცვალა მათ ომის მსვლელობა."
+      }
+    },
+    {
+      "id": "hist_10",
+      "subjectId": "history",
+      "order": 10,
+      "title": {
+        "ka": "საქართველო და მსოფლიო „ცივი ომის“ ეპოქაში",
+        "az": "Soyuq müharibə dövründə dünya və Gürcüstan",
+        "en": "The World and Georgia during the Cold War",
+        "tr": "Soğuk Savaş Döneminde Dünya ve Gürcistan",
+        "ru": "Холодная война, деколонизация и Грузия"
+      },
+      "source": "2026 წლის ერთიანი ეროვნული საგამოცდო პროგრამა - ისტორია",
+      "verified": true,
+      "curriculumTopic": "history.cold-war",
+      "study": {
+        "az": "İki blokun məqsədlərini müqayisə et. Soyuq müharibə dövrünün bir hadisəsini SSRİ-də və Gürcüstandakı şəraitlə əlaqələndir.",
+        "en": "Compare the aims of the two blocs. Relate one Cold War event to conditions in the USSR and Georgia.",
+        "tr": "İki blokun amaçlarını karşılaştır. Bir Soğuk Savaş olayını SSCB ve Gürcistan’daki koşullarla ilişkilendir.",
+        "ka": "შეადარე ორი ბლოკის მიზნები. ცივი ომის ერთი მოვლენა სსრკ-სა და საქართველოში არსებულ ვითარებას დაუკავშირე."
+      }
+    },
+    {
+      "id": "hist_11",
+      "subjectId": "history",
+      "order": 11,
+      "title": {
+        "ka": "აღმოსავლეთ ევროპის სოციალისტური ბანაკისა და სსრკ-ის დაშლა; საქართველო XX საუკუნის მიწურულს",
+        "az": "Şərqi Avropada sosialist blokunun və SSRİ-nin dağılması, XX əsrin sonunda Gürcüstan",
+        "en": "Collapse of the Eastern Bloc and USSR, and Georgia at the End of the 20th Century",
+        "tr": "Doğu Bloku ve SSCB’nin Dağılması, 20. Yüzyıl Sonunda Gürcistan",
+        "ru": "Распад СССР и независимость Грузии"
+      },
+      "source": "2026 წლის ერთიანი ეროვნული საგამოცდო პროგრამა - ისტორია",
+      "verified": true,
+      "curriculumTopic": "history.post-soviet",
+      "study": {
+        "az": "Şərqi Avropa, SSRİ və Gürcüstanda 1989–1991 hadisələrini yanaşı düz. Müstəqillik yolunda bir səbəb və bir nəticə göstər.",
+        "en": "Line up the events of 1989–1991 in Eastern Europe, the USSR and Georgia. Give one cause and one outcome on Georgia’s path to independence.",
+        "tr": "1989–1991 olaylarını Doğu Avrupa, SSCB ve Gürcistan için yan yana sırala. Gürcistan’ın bağımsızlık sürecinden bir neden ve sonuç göster.",
+        "ka": "გვერდიგვერდ დაალაგე 1989–1991 წლების მოვლენები აღმოსავლეთ ევროპაში, სსრკ-სა და საქართველოში. საქართველოს დამოუკიდებლობის გზაზე ერთი მიზეზი და ერთი შედეგი დაასახელე."
+      }
+    },
+    {
+      "id": "civ_01",
+      "subjectId": "civics",
+      "order": 1,
+      "title": {
+        "ka": "პიროვნული განვითარება",
+        "az": "Şəxsi inkişaf",
+        "en": "Personal Development",
+        "tr": "Kişisel Gelişim",
+        "ru": "Личностное развитие"
+      },
+      "source": "2026 წლის ერთიანი ეროვნული საგამოცდო პროგრამა - სამოქალაქო განათლება",
+      "verified": true,
+      "curriculumTopic": "civic-education.personal-development",
+      "study": {
+        "az": "Bir təhsil məqsədi seç, onu ölçülə bilən mərhələlərə böl və həftə sonunda nəticəni necə yoxlayacağını yaz.",
+        "en": "Choose a learning goal, split it into measurable steps and decide how you will check your progress at the end of the week.",
+        "tr": "Bir öğrenme hedefi seç, ölçülebilir adımlara böl ve hafta sonunda ilerlemeni nasıl kontrol edeceğini yaz.",
+        "ka": "შეარჩიე სასწავლო მიზანი, დაყავი გაზომვად ნაბიჯებად და დაწერე, როგორ შეამოწმებ პროგრესს კვირის ბოლოს."
+      }
+    },
+    {
+      "id": "civ_02",
+      "subjectId": "civics",
+      "order": 2,
+      "title": {
+        "ka": "პიროვნება და საზოგადოება",
+        "az": "Şəxsiyyət və cəmiyyət",
+        "en": "The Individual and Society",
+        "tr": "Birey ve Toplum",
+        "ru": "Общество, равенство и разнообразие"
+      },
+      "source": "2026 წლის ერთიანი ეროვნული საგამოცდო პროგრამა - სამოქალაქო განათლება",
+      "verified": true,
+      "curriculumTopic": "civic-education.society",
+      "study": {
+        "az": "Məktəbdən bir vəziyyət seç. Orada hansı sosial norma, hüquq və ya məsuliyyətin önə çıxdığını izah et.",
+        "en": "Choose a school scenario. Explain which social norm, right or responsibility matters in it.",
+        "tr": "Okuldan bir örnek seç. Hangi sosyal kuralın, hakkın veya sorumluluğun önemli olduğunu açıkla.",
+        "ka": "აირჩიე სკოლაში მომხდარი სიტუაცია. ახსენი, რა სოციალური ნორმა, უფლება ან პასუხისმგებლობაა იქ მნიშვნელოვანი."
+      }
+    },
+    {
+      "id": "civ_03",
+      "subjectId": "civics",
+      "order": 3,
+      "title": {
+        "ka": "სასკოლო გარემო",
+        "az": "Məktəb mühiti",
+        "en": "The School Environment",
+        "tr": "Okul Ortamı",
+        "ru": "Школьная среда и защита детей"
+      },
+      "source": "2026 წლის ერთიანი ეროვნული საგამოცდო პროგრამა - სამოქალაქო განათლება",
+      "verified": true,
+      "curriculumTopic": "civic-education.school",
+      "study": {
+        "az": "Məktəbdə baş verə biləcək münaqişə üçün şagirdin, müəllimin və rəhbərliyin hansı addımı ata biləcəyini yaz.",
+        "en": "For a possible school conflict, write one step each for a student, a teacher and the school leadership.",
+        "tr": "Okulda yaşanabilecek bir anlaşmazlıkta öğrenci, öğretmen ve yönetimin atabileceği birer adımı yaz.",
+        "ka": "სასკოლო კონფლიქტის მაგალითზე დაწერე, რა ნაბიჯის გადადგმა შეუძლიათ მოსწავლეს, მასწავლებელსა და ადმინისტრაციას."
+      }
+    },
+    {
+      "id": "civ_04",
+      "subjectId": "civics",
+      "order": 4,
+      "title": {
+        "ka": "ჯანსაღი ცხოვრება",
+        "az": "Sağlam həyat tərzi",
+        "en": "Healthy Living",
+        "tr": "Sağlıklı Yaşam",
+        "ru": "Здоровый образ жизни"
+      },
+      "source": "2026 წლის ერთიანი ეროვნული საგამოცდო პროგრამა - სამოქალაქო განათლება",
+      "verified": true,
+      "curriculumTopic": "civic-education.healthy-living",
+      "study": {
+        "az": "Yuxu, hərəkət və qidalanma üzrə üç vərdişi müqayisə et. Sağlamlıq barədə bir məlumatın mənbəyini yoxla.",
+        "en": "Compare three habits related to sleep, activity and nutrition. Check the source of one health claim.",
+        "tr": "Uyku, hareket ve beslenmeyle ilgili üç alışkanlığı karşılaştır. Bir sağlık iddiasının kaynağını kontrol et.",
+        "ka": "შეადარე ძილთან, ფიზიკურ აქტივობასთან და კვებასთან დაკავშირებული სამი ჩვევა. გადაამოწმე ჯანმრთელობის შესახებ ერთი ინფორმაციის წყარო."
+      }
+    },
+    {
+      "id": "civ_05",
+      "subjectId": "civics",
+      "order": 5,
+      "title": {
+        "ka": "გარემოს დაცვა",
+        "az": "Ətraf mühitin qorunması",
+        "en": "Environmental Protection",
+        "tr": "Çevrenin Korunması",
+        "ru": "Охрана окружающей среды и изменение климата"
+      },
+      "source": "2026 წლის ერთიანი ეროვნული საგამოცდო პროგრამა - სამოქალაქო განათლება",
+      "verified": true,
+      "curriculumTopic": "civic-education.environment",
+      "study": {
+        "az": "Yerli ekoloji problem seç. Səbəbləri, nəticələri və məktəbin ata biləcəyi bir addımı ayrı yaz.",
+        "en": "Pick a local environmental problem. List its causes, effects and one step the school could take.",
+        "tr": "Yerel bir çevre sorunu seç. Nedenlerini, sonuçlarını ve okulun atabileceği bir adımı ayrı ayrı yaz.",
+        "ka": "აირჩიე ადგილობრივი გარემოსდაცვითი პრობლემა. ცალ-ცალკე ჩამოწერე მიზეზები, შედეგები და ერთი ნაბიჯი, რომელიც სკოლას შეუძლია გადადგას."
+      }
+    },
+    {
+      "id": "civ_06",
+      "subjectId": "civics",
+      "order": 6,
+      "title": {
+        "ka": "სამოქალაქო მონაწილეობა",
+        "az": "Vətəndaş iştirakı",
+        "en": "Civic Participation",
+        "tr": "Yurttaş Katılımı",
+        "ru": "Гражданское участие и медиаграмотность"
+      },
+      "source": "2026 წლის ერთიანი ეროვნული საგამოცდო პროგრამა - სამოქალაქო განათლება",
+      "verified": true,
+      "curriculumTopic": "civic-education.participation",
+      "study": {
+        "az": "İcma problemi üçün ərizə, ictimai müzakirə və könüllülüyü müqayisə et. Hansını seçəcəyini əsaslandır.",
+        "en": "Compare a petition, public discussion and volunteering as responses to a community problem. Justify your choice.",
+        "tr": "Bir toplum sorununda dilekçe, açık toplantı ve gönüllülüğü karşılaştır. Seçimini gerekçelendir.",
+        "ka": "თემის პრობლემის მოსაგვარებლად შეადარე პეტიცია, საჯარო განხილვა და მოხალისეობა. დაასაბუთე არჩევანი."
+      }
+    },
+    {
+      "id": "civ_07",
+      "subjectId": "civics",
+      "order": 7,
+      "title": {
+        "ka": "ადგილობრივი თვითმმართველობა",
+        "az": "Yerli özünüidarəetmə",
+        "en": "Local Self-Government",
+        "tr": "Yerel Yönetim",
+        "ru": "Местное самоуправление"
+      },
+      "source": "2026 წლის ერთიანი ეროვნული საგამოცდო პროგრამა - სამოქალაქო განათლება",
+      "verified": true,
+      "curriculumTopic": "civic-education.local-government",
+      "study": {
+        "az": "Məişət tullantısı və küçə işıqlandırması kimi məsələləri hansı qurumun həll etdiyini araşdır. Bir müraciət nümunəsi yaz.",
+        "en": "Find out which body handles household waste and street lighting. Draft one request to that body.",
+        "tr": "Evsel atık ve sokak aydınlatmasıyla hangi kurumun ilgilendiğini araştır. Bir başvuru örneği yaz.",
+        "ka": "გაარკვიე, რომელ უწყებას ეხება საყოფაცხოვრებო ნარჩენები და ქუჩის განათება. დაწერე მიმართვის ერთი მაგალითი."
+      }
+    },
+    {
+      "id": "civ_08",
+      "subjectId": "civics",
+      "order": 8,
+      "title": {
+        "ka": "სახელმწიფო მმართველობა",
+        "az": "Dövlət idarəçiliyi",
+        "en": "Government and Public Administration",
+        "tr": "Devlet Yönetimi",
+        "ru": "Государственное устройство и конституция"
+      },
+      "source": "2026 წლის ერთიანი ეროვნული საგამოცდო პროგრამა - სამოქალაქო განათლება",
+      "verified": true,
+      "curriculumTopic": "civic-education.state",
+      "study": {
+        "az": "Qanunverici, icra və məhkəmə hakimiyyətinin funksiyalarını cədvəldə ayır. Qanunun qəbulundan tətbiqinədək prosesi izləyərək nümunə ver.",
+        "en": "Make a table of the legislative, executive and judicial branches. Trace one example from making a law to enforcing it.",
+        "tr": "Yasama, yürütme ve yargının görevlerini tabloya yaz. Bir örnekte yasanın kabulünden uygulanmasına kadar süreci izle.",
+        "ka": "ცხრილში გამოყავი საკანონმდებლო, აღმასრულებელი და სასამართლო ხელისუფლების ფუნქციები. ერთი მაგალითით აღწერე გზა კანონის მიღებიდან მის აღსრულებამდე."
+      }
+    },
+    {
+      "id": "civ_09",
+      "subjectId": "civics",
+      "order": 9,
+      "title": {
+        "ka": "სამართლებრივი კულტურა",
+        "az": "Hüquq mədəniyyəti",
+        "en": "Legal Culture",
+        "tr": "Hukuk Kültürü",
+        "ru": "Верховенство права и права человека"
+      },
+      "source": "2026 წლის ერთიანი ეროვნული საგამოცდო პროგრამა - სამოქალაქო განათლება",
+      "verified": true,
+      "curriculumTopic": "civic-education.law",
+      "study": {
+        "az": "Bir hüquq mübahisəsi üçün tərəflərin hüquqlarını və məsuliyyətlərini ayır. Hansı qanuni müraciət yolunun mümkün olduğunu göstər.",
+        "en": "In a legal dispute, distinguish each party’s rights and responsibilities. Identify one legitimate way to seek a resolution.",
+        "tr": "Bir hukuk uyuşmazlığında tarafların haklarını ve sorumluluklarını belirle. Yasal çözüm yollarından birini göster.",
+        "ka": "სამართლებრივ დავაში გამოყავი მხარეთა უფლებები და პასუხისმგებლობები. დაასახელე დავის გადაწყვეტის ერთი კანონიერი გზა."
+      }
+    },
+    {
+      "id": "civ_10",
+      "subjectId": "civics",
+      "order": 10,
+      "title": {
+        "ka": "პოლიტიკა და პოლიტიკური კულტურა",
+        "az": "Siyasət və siyasi mədəniyyət",
+        "en": "Politics and Political Culture",
+        "tr": "Siyaset ve Siyasal Kültür",
+        "ru": "Политические режимы, демократия и выборы"
+      },
+      "source": "2026 წლის ერთიანი ეროვნული საგამოცდო პროგრამა - სამოქალაქო განათლება",
+      "verified": true,
+      "curriculumTopic": "civic-education.politics",
+      "study": {
+        "az": "Bir seçki nümunəsində namizəd, seçici və seçki orqanının rolunu yaz. Mövqe ilə yoxlanıla bilən faktı ayır.",
+        "en": "In an election example, describe the roles of candidates, voters and election officials. Distinguish an opinion from a checkable fact.",
+        "tr": "Bir seçim örneğinde adayın, seçmenin ve seçim kurulunun rolünü yaz. Görüşü doğrulanabilir olgudan ayır.",
+        "ka": "არჩევნების მაგალითზე აღწერე კანდიდატის, ამომრჩევლისა და საარჩევნო ორგანოს როლები. განასხვავე მოსაზრება და შემოწმებადი ფაქტი."
+      }
+    },
+    {
+      "id": "civ_11",
+      "subjectId": "civics",
+      "order": 11,
+      "title": {
+        "ka": "მოქალაქეობა",
+        "az": "Vətəndaşlıq",
+        "en": "Citizenship",
+        "tr": "Vatandaşlık",
+        "ru": "Гражданство Грузии и глобальная гражданственность"
+      },
+      "source": "2026 წლის ერთიანი ეროვნული საგამოცდო პროგრამა - სამოქალაქო განათლება",
+      "verified": true,
+      "curriculumTopic": "civic-education.citizenship",
+      "study": {
+        "az": "Vətəndaşın hüquq və vəzifələrinə üç nümunə ver. Hüquq pozulduqda hara müraciət edilə biləcəyini araşdır.",
+        "en": "Give three examples of citizens’ rights and duties. Find out where a person could turn if a right is violated.",
+        "tr": "Vatandaşın hak ve ödevlerine üç örnek ver. Bir hak ihlal edildiğinde nereye başvurulabileceğini araştır.",
+        "ka": "მოიყვანე მოქალაქის უფლებებისა და მოვალეობების სამი მაგალითი. გაარკვიე, ვის შეიძლება მიმართოს ადამიანმა უფლების დარღვევისას."
+      }
+    },
+    {
+      "id": "civ_12",
+      "subjectId": "civics",
+      "order": 12,
+      "title": {
+        "ka": "სამშვიდობო პროცესები",
+        "az": "Sülh prosesləri",
+        "en": "Peace Processes",
+        "tr": "Barış Süreçleri",
+        "ru": "Мирные процессы, миграция и гуманитарное право"
+      },
+      "source": "2026 წლის ერთიანი ეროვნული საგამოცდო პროგრამა - სამოქალაქო განათლება",
+      "verified": true,
+      "curriculumTopic": "civic-education.peace",
+      "study": {
+        "az": "Bir münaqişə nümunəsində tərəfləri və maraqlarını müəyyən et. Vasitəçinin təklif edə biləcəyi bir sülh addımı yaz.",
+        "en": "Identify the parties and their interests in a conflict. Suggest one step a mediator might propose.",
+        "tr": "Bir çatışmada tarafları ve çıkarlarını belirle. Bir arabulucunun önerebileceği tek bir barış adımını yaz.",
+        "ka": "კონფლიქტის მაგალითზე დაასახელე მხარეები და მათი ინტერესები. დაწერე ერთი ნაბიჯი, რომელსაც შუამავალი შესთავაზებდა."
+      }
+    },
+    {
+      "id": "civ_13",
+      "subjectId": "civics",
+      "order": 13,
+      "title": {
+        "ka": "გლობალიზაცია",
+        "az": "Qloballaşma",
+        "en": "Globalisation",
+        "tr": "Küreselleşme",
+        "ru": "Глобализация и Грузия"
+      },
+      "source": "2026 წლის ერთიანი ეროვნული საგამოცდო პროგრამა - სამოქალაქო განათლება",
+      "verified": true,
+      "curriculumTopic": "civic-education.globalisation",
+      "study": {
+        "az": "Gündəlik istifadə etdiyin bir məhsulun istehsal və satış yolunu izləyərək qloballaşmanın bir faydasını və bir çətinliyini yaz.",
+        "en": "Trace how an everyday product is made and sold to identify one benefit and one challenge of globalisation.",
+        "tr": "Günlük bir ürünün üretim ve satış yolunu izleyerek küreselleşmenin bir yararını ve bir güçlüğünü yaz.",
+        "ka": "ყოველდღიური პროდუქტის წარმოებისა და გაყიდვის გზას გაჰყევი და გლობალიზაციის ერთი სარგებელი და ერთი სირთულე დაწერე."
+      }
+    },
+    {
+      "id": "civ_14",
+      "subjectId": "civics",
+      "order": 14,
+      "title": {
+        "ka": "ეკონომიკური საქმიანობა, მეწარმეობა და ბიზნესი",
+        "az": "İqtisadi fəaliyyət, sahibkarlıq və biznes",
+        "en": "Economic Activity, Entrepreneurship and Business",
+        "tr": "Ekonomik Faaliyet, Girişimcilik ve İşletme",
+        "ru": "Деньги, рынок и предпринимательство"
+      },
+      "source": "2026 წლის ერთიანი ეროვნული საგამოცდო პროგრამა - სამოქალაქო განათლება",
+      "verified": true,
+      "curriculumTopic": "civic-education.enterprise",
+      "study": {
+        "az": "Kiçik biznes ideyası üçün müştərini, xərcləri və gəlir mənbəyini yaz. Bir risk və onun qarşısını almaq üçün bir addım seç.",
+        "en": "For a small business idea, list the customer, costs and revenue source. Pick one risk and one way to reduce it.",
+        "tr": "Küçük bir iş fikri için müşteriyi, giderleri ve gelir kaynağını yaz. Bir risk ve onu azaltmanın bir yolunu seç.",
+        "ka": "მცირე ბიზნესის იდეისთვის ჩამოწერე მომხმარებელი, ხარჯები და შემოსავლის წყარო. დაასახელე ერთი რისკი და მისი შემცირების გზა."
+      }
+    },
+    {
+      "id": "civ_15",
+      "subjectId": "civics",
+      "order": 15,
+      "title": {
+        "ka": "ეკონომიკა და სახელმწიფო",
+        "az": "İqtisadiyyat və dövlət",
+        "en": "The Economy and the State",
+        "tr": "Ekonomi ve Devlet",
+        "ru": "Государственный бюджет и права потребителей"
+      },
+      "source": "2026 წლის ერთიანი ეროვნული საგამოცდო პროგრამა - სამოქალაქო განათლება",
+      "verified": true,
+      "curriculumTopic": "civic-education.public-economics",
+      "study": {
+        "az": "Sadə dövlət büdcəsi nümunəsində gəlir və xərcləri ayır. Məhdud büdcə ilə iki xidmət arasında seçimini izah et.",
+        "en": "In a simple public budget, separate income and spending. Explain how you would choose between two services with limited funds.",
+        "tr": "Basit bir kamu bütçesinde gelir ve giderleri ayır. Sınırlı bütçeyle iki hizmet arasında nasıl seçim yapacağını açıkla.",
+        "ka": "სახელმწიფო ბიუჯეტის მარტივ მაგალითში გამოყავი შემოსავლები და ხარჯები. ახსენი, როგორ აირჩევ ორ მომსახურებას შორის შეზღუდული თანხის პირობებში."
+      }
+    },
+    {
+      "id": "civ_16",
+      "subjectId": "civics",
+      "order": 16,
+      "title": {
+        "ka": "გლობალური ეკონომიკა და საქართველო",
+        "az": "Qlobal iqtisadiyyat və Gürcüstan",
+        "en": "The Global Economy and Georgia",
+        "tr": "Küresel Ekonomi ve Gürcistan",
+        "ru": "Мировая экономика и финансовая безопасность"
+      },
+      "source": "2026 წლის ერთიანი ეროვნული საგამოცდო პროგრამა - სამოქალაქო განათლება",
+      "verified": true,
+      "curriculumTopic": "civic-education.global-economy",
+      "study": {
+        "az": "Gürcüstanın bir idxal və bir ixrac məhsulunu tap. Mübadilə məzənnəsi dəyişəndə qiymətə nəyin təsir edə biləcəyini izah et.",
+        "en": "Find one Georgian import and one export. Explain what might happen to prices when the exchange rate changes.",
+        "tr": "Gürcistan’ın bir ithalat ve bir ihracat kalemini bul. Döviz kuru değiştiğinde fiyatları neyin etkileyebileceğini açıkla.",
+        "ka": "მოძებნე საქართველოს ერთი იმპორტირებული და ერთი ექსპორტირებული პროდუქტი. ახსენი, რა შეიძლება დაემართოს ფასებს გაცვლითი კურსის ცვლილებისას."
+      }
+    },
+    {
+      "id": "math_01",
+      "subjectId": "math",
+      "order": 1,
+      "title": {
+        "ka": "ალგებრა",
+        "az": "Cəbr",
+        "en": "Algebra",
+        "tr": "Cebir",
+        "ru": "Алгебра и функции"
+      },
+      "source": "2026 წლის ერთიანი ეროვნული საგამოცდო პროგრამა - მათემატიკა",
+      "verified": true,
+      "itemCount": 43,
+      "curriculumTopic": "mathematics.algebra",
+      "study": {
+        "az": "Bir mətn məsələsində dəyişəni seç, tənlik qur və tapdığın qiyməti ilkin şərtlə yoxla. Sonra həmin əlaqənin qrafikini çək.",
+        "en": "Define a variable in a word problem, solve the equation and check the answer against the original conditions. Then graph the relationship.",
+        "tr": "Bir problemde değişkeni belirle, denklem kur ve sonucunu başlangıç koşullarıyla kontrol et. Sonra ilişkinin grafiğini çiz.",
+        "ka": "ტექსტურ ამოცანაში აირჩიე ცვლადი, შეადგინე განტოლება და პასუხი საწყისი პირობებით შეამოწმე. შემდეგ კავშირის გრაფიკი დახაზე."
+      },
+      "relatedTopics": [
+        "mathematics.numbers"
+      ]
+    },
+    {
+      "id": "math_02",
+      "subjectId": "math",
+      "order": 2,
+      "title": {
+        "ka": "პლანიმეტრია",
+        "az": "Müstəvi həndəsəsi",
+        "en": "Plane Geometry",
+        "tr": "Düzlem Geometrisi",
+        "ru": "Планиметрия"
+      },
+      "source": "2026 წლის ერთიანი ეროვნული საგამოცდო პროგრამა - მათემატიკა",
+      "verified": true,
+      "itemCount": 43,
+      "curriculumTopic": "mathematics.plane",
+      "study": {
+        "az": "Fiquru çək, verilmiş bucaqları və tərəfləri qeyd et. Oxşarlığı və ya Pifaqor teoremini niyə tətbiq etdiyini bir cümlə ilə yaz.",
+        "en": "Draw the figure and mark the given angles and sides. Write one sentence justifying the use of similarity or the Pythagorean theorem.",
+        "tr": "Şekli çiz, verilen açıları ve kenarları işaretle. Benzerliği ya da Pisagor teoremini neden kullandığını bir cümleyle açıkla.",
+        "ka": "დახაზე ფიგურა და მონიშნე მოცემული კუთხეები და გვერდები. ერთი წინადადებით ახსენი, რატომ იყენებ მსგავსებას ან პითაგორას თეორემას."
+      }
+    },
+    {
+      "id": "math_03",
+      "subjectId": "math",
+      "order": 3,
+      "title": {
+        "ka": "სტერეომეტრია",
+        "az": "Fəza həndəsəsi",
+        "en": "Solid Geometry",
+        "tr": "Uzay Geometrisi",
+        "ru": "Стереометрия и векторы"
+      },
+      "source": "2026 წლის ერთიანი ეროვნული საგამოცდო პროგრამა - მათემატიკა",
+      "verified": true,
+      "itemCount": 23,
+      "curriculumTopic": "mathematics.space",
+      "study": {
+        "az": "Prizmanın açılımını və kəsiyini çək. Verilən ölçülərlə səthin sahəsini və həcmi ayrı hesabla.",
+        "en": "Draw a net and a cross-section of a prism. Use the given dimensions to calculate surface area and volume separately.",
+        "tr": "Bir prizmanın açınımını ve kesitini çiz. Verilen ölçülerle yüzey alanını ve hacmini ayrı hesapla.",
+        "ka": "დახაზე პრიზმის შლილი და კვეთა. მოცემული ზომებით ცალ-ცალკე გამოთვალე ზედაპირის ფართობი და მოცულობა."
+      }
+    },
+    {
+      "id": "math_04",
+      "subjectId": "math",
+      "order": 4,
+      "title": {
+        "ka": "მონაცემთა ანალიზი, ალბათობა და სტატისტიკა",
+        "az": "Verilənlərin təhlili, ehtimal və statistika",
+        "en": "Data Analysis, Probability and Statistics",
+        "tr": "Veri Analizi, Olasılık ve İstatistik",
+        "ru": "Данные и вероятность"
+      },
+      "source": "2026 წლის ერთიანი ეროვნული საგამოცდო პროგრამა - მათემატიკა",
+      "verified": true,
+      "itemCount": 3,
+      "curriculumTopic": "mathematics.data",
+      "study": {
+        "az": "Bir cədvəldən qrafik qur, ədədi orta və medianı hesabla, sonra bir nəticəni ehtimal dili ilə ifadə et.",
+        "en": "Turn a table into a graph, calculate its mean and median, then express one result in terms of probability.",
+        "tr": "Tablodan bir grafik çiz, ortalamayı ve medyanı hesapla, ardından bir sonucu olasılık olarak ifade et.",
+        "ka": "ცხრილის მიხედვით ააგე გრაფიკი, გამოთვალე საშუალო და მედიანა, შემდეგ ერთი შედეგი ალბათობის სახით გამოხატე."
+      }
+    },
+    {
+      "id": "math_05",
+      "subjectId": "math",
+      "order": 5,
+      "title": {
+        "ka": "ზომის ერთეულები",
+        "az": "Ölçü vahidləri",
+        "en": "Units of Measurement",
+        "tr": "Ölçü Birimleri",
+        "ru": "Единицы и преобразования"
+      },
+      "source": "2026 წლის ერთიანი ეროვნული საგამოცდო პროგრამა - მათემატიკა",
+      "verified": true,
+      "itemCount": 6,
+      "curriculumTopic": "mathematics.units",
+      "study": {
+        "az": "Uzunluq, sahə və həcmi müxtəlif vahidlərə çevir. Hər çevirmədə 10-un qüvvətinin niyə fərqli olduğunu yoxla.",
+        "en": "Convert length, area and volume between units. Explain why the power of ten changes between conversions.",
+        "tr": "Uzunluk, alan ve hacim birimleri arasında dönüşüm yap. Her işlemde 10’un kuvvetinin neden değiştiğini açıkla.",
+        "ka": "გადააქციე სიგრძის, ფართობისა და მოცულობის ერთეულები. ახსენი, რატომ იცვლება ათის ხარისხი თითოეულ გარდაქმნაში."
+      }
+    },
+    {
+      "id": "geo_01",
+      "subjectId": "georgian",
+      "order": 1,
+      "title": {
+        "ka": "ლექსიკოლოგია",
+        "az": "Leksikologiya",
+        "en": "Lexicology",
+        "tr": "Söz Varlığı Bilimi",
+        "ru": "Значение и образование слов"
+      },
+      "source": "2026 წლის ერთიანი ეროვნული საგამოცდო პროგრამა - ქართული ენა და ლიტერატურა",
+      "verified": true,
+      "curriculumTopic": "georgian-language-literature.language.lexicology",
+      "study": {
+        "az": "Gürcücə qısa mətndə üç sözün əsas və məcazi mənasını ayır. Hər birini yeni cümlədə işlət.",
+        "en": "Find three words in a short Georgian text and distinguish their literal and figurative meanings. Use each in a new sentence.",
+        "tr": "Kısa bir Gürcüce metinde üç sözcüğün gerçek ve mecaz anlamını ayır. Her birini yeni bir cümlede kullan.",
+        "ka": "მოკლე ქართულ ტექსტში სამი სიტყვის პირდაპირი და გადატანითი მნიშვნელობა განასხვავე. თითოეული ახალ წინადადებაში გამოიყენე."
+      }
+    },
+    {
+      "id": "geo_02",
+      "subjectId": "georgian",
+      "order": 2,
+      "title": {
+        "ka": "სტილისტიკა",
+        "az": "Üslubiyyat",
+        "en": "Stylistics",
+        "tr": "Üslup Bilgisi",
+        "ru": "Стиль и выбор слов"
+      },
+      "source": "2026 წლის ერთიანი ეროვნული საგამოცდო პროგრამა - ქართული ენა და ლიტერატურა",
+      "verified": true,
+      "curriculumTopic": "georgian-language-literature.language.stylistics",
+      "study": {
+        "az": "Gürcücə bir cümləni gündəlik və rəsmi üslubda yenidən yaz. Söz seçiminin niyə dəyişdiyini izah et.",
+        "en": "Rewrite a Georgian sentence in informal and formal styles. Explain why your choice of words changed.",
+        "tr": "Bir Gürcüce cümleyi günlük ve resmî üslupla yeniden yaz. Sözcük seçiminin neden değiştiğini açıkla.",
+        "ka": "ერთი ქართული წინადადება ყოველდღიური და ოფიციალური სტილით გადაწერე. ახსენი, რატომ შეიცვალა სიტყვების არჩევანი."
+      }
+    },
+    {
+      "id": "geo_03",
+      "subjectId": "georgian",
+      "order": 3,
+      "title": {
+        "ka": "მორფოლოგია",
+        "az": "Morfologiya",
+        "en": "Morphology",
+        "tr": "Biçim Bilgisi",
+        "ru": "Части речи и словоизменение"
+      },
+      "source": "2026 წლის ერთიანი ეროვნული საგამოცდო პროგრამა - ქართული ენა და ლიტერატურა",
+      "verified": true,
+      "curriculumTopic": "georgian-language-literature.language.morphology",
+      "study": {
+        "az": "Gürcücə bir abzasda isim və feilləri işarələ. İsimlərin halını və feillərin formasını qeyd et.",
+        "en": "Mark nouns and verbs in a Georgian paragraph. Identify the case of each noun and the form of each verb.",
+        "tr": "Gürcüce bir paragrafta ad ve fiilleri işaretle. Adların hâlini, fiillerin biçimini belirle.",
+        "ka": "ქართულ აბზაცში მონიშნე არსებითი სახელები და ზმნები. მიუთითე სახელების ბრუნვები და ზმნების ფორმები."
+      }
+    },
+    {
+      "id": "geo_04",
+      "subjectId": "georgian",
+      "order": 4,
+      "title": {
+        "ka": "სინტაქსი",
+        "az": "Sintaksis",
+        "en": "Syntax",
+        "tr": "Söz Dizimi",
+        "ru": "Структура предложения и передача речи"
+      },
+      "source": "2026 წლის ერთიანი ეროვნული საგამოცდო პროგრამა - ქართული ენა და ლიტერატურა",
+      "verified": true,
+      "curriculumTopic": "georgian-language-literature.language.syntax",
+      "study": {
+        "az": "Sadə və mürəkkəb gürcü cümlələrində mübtəda ilə xəbəri ayır. Vasitəli nitqi vasitəsiz nitqə çevir.",
+        "en": "Identify the subject and predicate in simple and complex Georgian sentences. Turn reported speech into direct speech.",
+        "tr": "Basit ve birleşik Gürcüce cümlelerde özne ile yüklemi ayır. Dolaylı anlatımı doğrudan anlatıma çevir.",
+        "ka": "მარტივ და რთულ ქართულ წინადადებებში გამოყავი ქვემდებარე და შემასმენელი. ირიბი ნათქვამი პირდაპირად გადააკეთე."
+      }
+    },
+    {
+      "id": "geo_05",
+      "subjectId": "georgian",
+      "order": 5,
+      "title": {
+        "ka": "პუნქტუაცია",
+        "az": "Durğu işarələri",
+        "en": "Punctuation",
+        "tr": "Noktalama",
+        "ru": "Пунктуация и редактирование"
+      },
+      "source": "2026 წლის ერთიანი ეროვნული საგამოცდო პროგრამა - ქართული ენა და ლიტერატურა",
+      "verified": true,
+      "curriculumTopic": "georgian-language-literature.language.punctuation",
+      "study": {
+        "az": "Durğu işarələri çıxarılmış bir gürcü mətnini redaktə et. Hər vergül və dırnaq işarəsinin səbəbini izah et.",
+        "en": "Edit a Georgian text with its punctuation removed. Explain each comma and set of quotation marks you use.",
+        "tr": "Noktalaması çıkarılmış bir Gürcüce metni düzenle. Kullandığın virgül ve tırnak işaretlerinin gerekçesini açıkla.",
+        "ka": "გაასწორე სასვენი ნიშნების გარეშე მოცემული ქართული ტექსტი. ახსენი თითოეული დასმული მძიმე და ბრჭყალი."
+      }
+    },
+    {
+      "id": "geo_06",
+      "subjectId": "georgian",
+      "order": 6,
+      "title": {
+        "ka": "ლიტერატურათმცოდნეობითი ტერმინები",
+        "az": "Ədəbiyyatşünaslıq terminləri",
+        "en": "Literary Terms",
+        "tr": "Edebiyat Terimleri",
+        "ru": "Литературные жанры и композиция"
+      },
+      "source": "2026 წლის ერთიანი ეროვნული საგამოცდო პროგრამა - ქართული ენა და ლიტერატურა",
+      "verified": true,
+      "curriculumTopic": "georgian-language-literature.literary.genres",
+      "study": {
+        "az": "Qısa bir əsərin janrını və kompozisiyasını müəyyən et. Bir təşbeh və ya metaforanın mətnə təsirini göstər.",
+        "en": "Identify the genre and structure of a short work. Show the effect of one simile or metaphor.",
+        "tr": "Kısa bir eserin türünü ve yapısını belirle. Bir benzetme ya da metaforun metne etkisini göster.",
+        "ka": "მოკლე ნაწარმოების ჟანრი და კომპოზიცია განსაზღვრე. აჩვენე, რა ეფექტს ქმნის ერთი შედარება ან მეტაფორა."
+      },
+      "relatedTopics": [
+        "georgian-language-literature.literary.devices"
+      ]
+    },
+    {
+      "id": "geo_07",
+      "subjectId": "georgian",
+      "order": 7,
+      "title": {
+        "ka": "ლიტერატურული პროცესის ძირითადი ეტაპები",
+        "az": "Ədəbi prosesin əsas mərhələləri",
+        "en": "Major Stages of Georgian Literature",
+        "tr": "Gürcü Edebiyatının Başlıca Dönemleri",
+        "ru": "Периоды грузинской литературы"
+      },
+      "source": "2026 წლის ერთიანი ეროვნული საგამოცდო პროგრამა - ქართული ენა და ლიტერატურა",
+      "verified": true,
+      "curriculumTopic": "georgian-language-literature.literary.periods",
+      "study": {
+        "az": "Gürcü ədəbiyyatının dövrlərini zaman xəttinə düz. Hər dövrə bir müəllif və səciyyəvi mövzu əlavə et.",
+        "en": "Build a timeline of Georgian literature. Add one author and one typical theme to each period.",
+        "tr": "Gürcü edebiyatının dönemlerini zaman çizelgesine yerleştir. Her döneme bir yazar ve belirgin bir tema ekle.",
+        "ka": "ქართული ლიტერატურის პერიოდები დროის ხაზზე დაალაგე. თითოეულს დაურთე ერთი ავტორი და მისთვის დამახასიათებელი თემა."
+      }
+    },
+    {
+      "id": "geo_08",
+      "subjectId": "georgian",
+      "order": 8,
+      "title": {
+        "ka": "სავალდებულო ნაწარმოებები (29 ავტორი)",
+        "az": "Məcburi oxu siyahısı (29 müəllif)",
+        "en": "Required Reading (29 Authors)",
+        "tr": "Zorunlu Okumalar (29 Yazar)",
+        "ru": "Авторы и произведения программы"
+      },
+      "source": "2026 წლის ერთიანი ეროვნული საგამოცდო პროგრამა - ქართული ენა და ლიტერატურა",
+      "verified": true,
+      "itemCount": 29,
+      "curriculumTopic": "georgian-language-literature.literary.reading-list",
+      "study": {
+        "az": "Rəsmi siyahıdan bir əsər seç. Oxuduqdan sonra süjet, bir obraz və əsas fikir haqqında üç qısa qeyd yaz.",
+        "en": "Choose a work from the official list. After reading it, make short notes on the plot, one character and the main idea.",
+        "tr": "Resmî listeden bir eser seç. Okuduktan sonra olay örgüsü, bir karakter ve ana fikirle ilgili üç kısa not yaz.",
+        "ka": "ოფიციალური სიიდან ერთი ნაწარმოები შეარჩიე. წაკითხვის შემდეგ მოკლედ ჩაინიშნე სიუჟეტი, ერთი პერსონაჟი და მთავარი იდეა."
+      }
+    },
+    {
+      "id": "phys_01",
+      "subjectId": "physics",
+      "order": 1,
+      "title": {
+        "ka": "კინემატიკა",
+        "az": "Kinematika",
+        "en": "Kinematics",
+        "tr": "Kinematik",
+        "ru": "Кинематика и графики движения"
+      },
+      "source": "2026 წლის ერთიანი ეროვნული საგამოცდო პროგრამა - ფიზიკა",
+      "verified": true,
+      "curriculumTopic": "physics.mechanics.kinematics",
+      "study": {
+        "az": "Hərəkətin yol–zaman və sürət–zaman qrafiklərini çək. Meylin və qrafik altındakı sahənin mənasını müqayisə et.",
+        "en": "Plot distance–time and velocity–time graphs. Compare what their slopes and the areas under the graphs represent.",
+        "tr": "Yol–zaman ve hız–zaman grafikleri çiz. Eğimin ve grafik altındaki alanın ne anlama geldiğini karşılaştır.",
+        "ka": "ააგე გავლილი გზის დროის და სიჩქარის დროის გრაფიკები. შეადარე, რას ნიშნავს გრაფიკების დახრილობა და მათ ქვეშ ფართობი."
+      }
+    },
+    {
+      "id": "phys_02",
+      "subjectId": "physics",
+      "order": 2,
+      "title": {
+        "ka": "ნიუტონის კანონები და ბუნების ძალები",
+        "az": "Nyuton qanunları və təbiətdəki qüvvələr",
+        "en": "Newton’s Laws and Forces in Nature",
+        "tr": "Newton Yasaları ve Doğadaki Kuvvetler",
+        "ru": "Законы Ньютона и силы"
+      },
+      "source": "2026 წლის ერთიანი ეროვნული საგამოცდო პროგრამა - ფიზიკა",
+      "verified": true,
+      "curriculumTopic": "physics.mechanics.newton",
+      "study": {
+        "az": "Maili səthdə duran cismin qüvvə sxemini çək. Cismə təsir edən qüvvələri və onların nəticə qüvvəsini göstər.",
+        "en": "Draw a force diagram for a body on a slope. Identify the individual forces and their resultant.",
+        "tr": "Eğik düzlemdeki bir cismin kuvvet diyagramını çiz. Cisme etki eden kuvvetleri ve bileşkeyi göster.",
+        "ka": "დახაზე დახრილ სიბრტყეზე მყოფ სხეულზე მოქმედი ძალების სქემა. მიუთითე თითოეული ძალა და მათი ტოლქმედი."
+      }
+    },
+    {
+      "id": "phys_03",
+      "subjectId": "physics",
+      "order": 3,
+      "title": {
+        "ka": "მუდმივობის კანონები მექანიკაში",
+        "az": "Mexanikada saxlanma qanunları",
+        "en": "Conservation Laws in Mechanics",
+        "tr": "Mekanikte Korunum Yasaları",
+        "ru": "Импульс, работа и энергия"
+      },
+      "source": "2026 წლის ერთიანი ეროვნული საგამოცდო პროგრამა - ფიზიკა",
+      "verified": true,
+      "curriculumTopic": "physics.mechanics.conservation",
+      "study": {
+        "az": "Toqquşma və sərbəst düşmə nümunələrini müqayisə et. Hər birində impulsun və ya enerjinin hansı şərtlərdə saxlandığını yaz.",
+        "en": "Compare a collision with free fall. State the conditions under which momentum or energy is conserved in each.",
+        "tr": "Çarpışma ile serbest düşmeyi karşılaştır. Her birinde momentumun veya enerjinin hangi koşulda korunduğunu yaz.",
+        "ka": "შეადარე დაჯახება და თავისუფალი ვარდნა. მიუთითე, რა პირობებში ინახება თითოეულ შემთხვევაში იმპულსი ან ენერგია."
+      }
+    },
+    {
+      "id": "phys_04",
+      "subjectId": "physics",
+      "order": 4,
+      "title": {
+        "ka": "სტატიკა",
+        "az": "Statika",
+        "en": "Statics",
+        "tr": "Statik",
+        "ru": "Статика и простые механизмы"
+      },
+      "source": "2026 წლის ერთიანი ეროვნული საგამოცდო პროგრამა - ფიზიკა",
+      "verified": true,
+      "curriculumTopic": "physics.mechanics.statics",
+      "study": {
+        "az": "Ling üçün qüvvələri və dayaq nöqtəsini çək. Tarazlığı yoxlamaq üçün momentləri müqayisə et.",
+        "en": "Draw the forces and pivot of a lever. Compare the turning moments to check equilibrium.",
+        "tr": "Bir kaldıracın kuvvetlerini ve dayanak noktasını çiz. Dengeyi kontrol etmek için momentleri karşılaştır.",
+        "ka": "ბერკეტზე დახაზე ძალები და საყრდენი წერტილი. წონასწორობის შესამოწმებლად შეადარე ძალთა მომენტები."
+      }
+    },
+    {
+      "id": "phys_05",
+      "subjectId": "physics",
+      "order": 5,
+      "title": {
+        "ka": "ჰიდრო და აეროსტატიკა",
+        "az": "Hidrostatika və aerostatika",
+        "en": "Hydrostatics and Aerostatics",
+        "tr": "Hidrostatik ve Aerostatik",
+        "ru": "Давление, закон Паскаля и сила Архимеда"
+      },
+      "source": "2026 წლის ერთიანი ეროვნული საგამოცდო პროგრამა - ფიზიკა",
+      "verified": true,
+      "curriculumTopic": "physics.mechanics.fluids",
+      "study": {
+        "az": "Su sütununda təzyiqi iki dərinlikdə müqayisə et. Sonra mayedə və qazda qaldırıcı qüvvənin necə yarandığını izah et.",
+        "en": "Compare pressure at two depths in a column of water. Explain how buoyancy arises in a liquid and in a gas.",
+        "tr": "Su sütununda basıncı iki derinlikte karşılaştır. Sıvı ve gazda kaldırma kuvvetinin nasıl oluştuğunu açıkla.",
+        "ka": "წყლის სვეტში შეადარე წნევა ორ სიღრმეზე. ახსენი, როგორ წარმოიქმნება ამომგდები ძალა სითხესა და აირში."
+      }
+    },
+    {
+      "id": "phys_06",
+      "subjectId": "physics",
+      "order": 6,
+      "title": {
+        "ka": "მექანიკური რხევები და ტალღები",
+        "az": "Mexaniki rəqslər və dalğalar",
+        "en": "Mechanical Oscillations and Waves",
+        "tr": "Mekanik Salınımlar ve Dalgalar",
+        "ru": "Колебания, волны и звук"
+      },
+      "source": "2026 წლის ერთიანი ეროვნული საგამოცდო პროგრამა - ფიზიკა",
+      "verified": true,
+      "curriculumTopic": "physics.waves",
+      "study": {
+        "az": "Dalğa şəklində amplitudu və dalğa uzunluğunu işarələ. Tezlik veriləndə yayılma sürətini hesabla.",
+        "en": "Mark the amplitude and wavelength on a wave diagram. Calculate its speed when the frequency is known.",
+        "tr": "Dalga çiziminde genliği ve dalga boyunu işaretle. Frekans verilince yayılma hızını hesapla.",
+        "ka": "ტალღის სურათზე მონიშნე ამპლიტუდა და ტალღის სიგრძე. მოცემული სიხშირის მიხედვით გამოთვალე გავრცელების სიჩქარე."
+      }
+    },
+    {
+      "id": "phys_07",
+      "subjectId": "physics",
+      "order": 7,
+      "title": {
+        "ka": "გეომეტრიული ოპტიკა",
+        "az": "Həndəsi optika",
+        "en": "Geometrical Optics",
+        "tr": "Geometrik Optik",
+        "ru": "Геометрическая оптика, зеркала и линзы"
+      },
+      "source": "2026 წლის ერთიანი ეროვნული საგამოცდო პროგრამა - ფიზიკა",
+      "verified": true,
+      "curriculumTopic": "physics.optics",
+      "study": {
+        "az": "Yığıcı linzada iki şüa çəkərək təsvirin yerini tap. Cismin yeri dəyişəndə təsvirin necə dəyişdiyini müqayisə et.",
+        "en": "Trace two rays through a converging lens to locate the image. Compare what happens when the object moves.",
+        "tr": "İnce kenarlı mercekte iki ışın çizerek görüntüyü bul. Cismin konumu değişince görüntüyü karşılaştır.",
+        "ka": "შემკრებ ლინზაში ორი სხივი გაატარე და გამოსახულების მდებარეობა იპოვე. შეადარე გამოსახულება საგნის გადაადგილებამდე და შემდეგ."
+      }
+    },
+    {
+      "id": "phys_08",
+      "subjectId": "physics",
+      "order": 8,
+      "title": {
+        "ka": "სითბური მოვლენები",
+        "az": "İstilik hadisələri",
+        "en": "Thermal Phenomena",
+        "tr": "Isı Olayları",
+        "ru": "Тепловые явления"
+      },
+      "source": "2026 წლის ერთიანი ეროვნული საგამოცდო პროგრამა - ფიზიკა",
+      "verified": true,
+      "curriculumTopic": "physics.thermal",
+      "study": {
+        "az": "Maddənin qızma qrafikini çək. Qrafikdə temperaturun artdığı və fazanın dəyişdiyi sahələri ayır.",
+        "en": "Draw a heating curve. Distinguish the parts where temperature changes from those where the substance changes phase.",
+        "tr": "Isınma eğrisi çiz. Sıcaklığın arttığı bölümlerle hâl değişimi bölümlerini ayır.",
+        "ka": "დახაზე ნივთიერების გათბობის მრუდი. გამოყავი უბნები, სადაც ტემპერატურა იცვლება და სადაც ფაზა იცვლება."
+      }
+    },
+    {
+      "id": "phys_09",
+      "subjectId": "physics",
+      "order": 9,
+      "title": {
+        "ka": "ელექტრული მოვლენები",
+        "az": "Elektrik hadisələri",
+        "en": "Electrical Phenomena",
+        "tr": "Elektrik Olayları",
+        "ru": "Электричество"
+      },
+      "source": "2026 წლის ერთიანი ეროვნული საგამოცდო პროგრამა - ფიზიკა",
+      "verified": true,
+      "curriculumTopic": "physics.electricity",
+      "study": {
+        "az": "İki müqaviməti əvvəl ardıcıl, sonra paralel birləşdir. Gərginlik və cərəyan üçün sxem çəkib qiymətləri müqayisə et.",
+        "en": "Connect two resistors in series and then in parallel. Draw the circuits and compare voltage and current.",
+        "tr": "İki direnci önce seri, sonra paralel bağla. Devreleri çizip gerilim ve akımı karşılaştır.",
+        "ka": "ორი წინაღობა ჯერ მიმდევრობით, შემდეგ პარალელურად შეაერთე. დახაზე სქემები და შეადარე ძაბვა და დენი."
+      }
+    },
+    {
+      "id": "phys_10",
+      "subjectId": "physics",
+      "order": 10,
+      "title": {
+        "ka": "მაგნიტური მოვლენები",
+        "az": "Maqnit hadisələri",
+        "en": "Magnetic Phenomena",
+        "tr": "Manyetik Olaylar",
+        "ru": "Магнитное поле и электромагнитная индукция"
+      },
+      "source": "2026 წლის ერთიანი ეროვნული საგამოცდო პროგრამა - ფიზიკა",
+      "verified": true,
+      "curriculumTopic": "physics.magnetism",
+      "study": {
+        "az": "Maqnit sahəsinin xətlərini çək. Maqnit sarğaca yaxınlaşanda və uzaqlaşanda induksiya halını müqayisə et.",
+        "en": "Draw magnetic field lines. Compare induction as a magnet approaches and moves away from a coil.",
+        "tr": "Manyetik alan çizgilerini çiz. Mıknatıs bobine yaklaşırken ve uzaklaşırken indüksiyonu karşılaştır.",
+        "ka": "დახაზე მაგნიტური ველის წირები. შეადარე ინდუქცია მაგნიტის კოჭასთან მიახლოებისა და დაშორებისას."
+      }
+    },
+    {
+      "id": "lit_01",
+      "subjectId": "literature",
+      "order": 1,
+      "title": {
+        "ka": "ლიტერატურათმცოდნეობითი ტერმინები",
+        "az": "Ədəbiyyatşünaslıq terminləri",
+        "en": "Literary Terms",
+        "tr": "Edebiyat Terimleri",
+        "ru": "Литературный анализ"
+      },
+      "source": "2026 წლის ერთიანი ეროვნული საგამოცდო პროგრამა - ლიტერატურა",
+      "verified": true,
+      "curriculumTopic": "literature.analysis",
+      "study": {
+        "az": "Eyni mətn üzərində janr, obraz, ritm və bədii ifadə vasitələrini müəyyən et. Seçimlərini mətndən nümunələrlə dəstəklə.",
+        "en": "Identify genre, character, rhythm and literary devices in one text. Support your choices with examples from it.",
+        "tr": "Aynı metinde türü, karakteri, ritmi ve edebî sanatları belirle. Seçimlerini metinden örneklerle destekle.",
+        "ka": "ერთ ტექსტში განსაზღვრე ჟანრი, პერსონაჟი, რიტმი და მხატვრული ხერხები. შენი პასუხები ტექსტის მაგალითებით გაამყარე."
+      }
+    },
+    {
+      "id": "lit_02",
+      "subjectId": "literature",
+      "order": 2,
+      "title": {
+        "ka": "ლიტერატურული პროცესის ძირითადი ეტაპები",
+        "az": "Ədəbi prosesin əsas mərhələləri",
+        "en": "Major Stages of the Literary Process",
+        "tr": "Edebiyat Tarihinin Başlıca Dönemleri",
+        "ru": "Литературные периоды и направления"
+      },
+      "source": "2026 წლის ერთიანი ეროვნული საგამოცდო პროგრამა - ლიტერატურა",
+      "verified": true,
+      "curriculumTopic": "literature.periods",
+      "study": {
+        "az": "İki dövrü bir mövzu üzərindən müqayisə et. Mövzunun müəlliflər tərəfindən necə fərqli təqdim olunduğunu yaz.",
+        "en": "Compare two literary periods through one theme. Explain how authors from the two periods treat it differently.",
+        "tr": "İki edebiyat dönemini bir tema üzerinden karşılaştır. Yazarların temayı nasıl farklı ele aldığını yaz.",
+        "ka": "ორი ლიტერატურული პერიოდი ერთი თემის მიხედვით შეადარე. დაწერე, როგორ განსხვავებულად წარმოაჩენენ მას ავტორები."
+      }
+    },
+    {
+      "id": "lit_03",
+      "subjectId": "literature",
+      "order": 3,
+      "title": {
+        "ka": "სავალდებულო ნაწარმოებები (29 ავტორი)",
+        "az": "Məcburi oxu siyahısı (29 müəllif)",
+        "en": "Required Reading (29 Authors)",
+        "tr": "Zorunlu Okumalar (29 Yazar)",
+        "ru": "Авторы и произведения программы"
+      },
+      "source": "2026 წლის ერთიანი ეროვნული საგამოცდო პროგრამა - ლიტერატურა",
+      "verified": true,
+      "itemCount": 29,
+      "curriculumTopic": "literature.reading-list",
+      "study": {
+        "az": "Siyahıdakı bir əsər üçün obrazların əlaqə sxemini çək. Əsas fikir haqqında fikrini bir mətn nümunəsi ilə əsaslandır.",
+        "en": "Draw a character map for a work on the list. Support your reading of its main idea with evidence from the text.",
+        "tr": "Listedeki bir eser için karakter ilişkileri şeması çiz. Ana fikre ilişkin yorumunu metinden bir örnekle destekle.",
+        "ka": "სიის ერთი ნაწარმოებისთვის დახაზე პერსონაჟთა ურთიერთობების სქემა. მთავარი აზრის შესახებ შენი მსჯელობა ტექსტის მაგალითით დაასაბუთე."
+      }
+    },
+    {
+      "id": "chem_01",
+      "subjectId": "chemistry",
+      "order": 1,
+      "title": {
+        "ka": "ქიმიის ძირითადი ცნებები და კანონები. ატომის აღნაგობა",
+        "az": "Kimyanın əsas anlayış və qanunları, atomun quruluşu",
+        "en": "Basic Chemical Concepts and Laws, and Atomic Structure",
+        "tr": "Kimyanın Temel Kavramları ve Yasaları, Atomun Yapısı",
+        "ru": "Основы химии"
+      },
+      "source": "2026 წლის ერთიანი ეროვნული საგამოცდო პროგრამა - ქიმია",
+      "verified": true,
+      "curriculumTopic": "chemistry.fundamentals",
+      "study": {
+        "az": "Dövri cədvəldən iki element seç. Proton, neytron və elektron saylarını tap, iki izotopu necə fərqləndirəcəyini göstər.",
+        "en": "Choose two elements from the periodic table. Find their proton, neutron and electron counts and show how to distinguish two isotopes.",
+        "tr": "Periyodik tablodan iki element seç. Proton, nötron ve elektron sayılarını bul ve iki izotopu nasıl ayıracağını göster.",
+        "ka": "პერიოდული ცხრილიდან აირჩიე ორი ელემენტი. იპოვე პროტონების, ნეიტრონებისა და ელექტრონების რაოდენობა და ახსენი, როგორ განასხვავებ ორ იზოტოპს."
+      }
+    },
+    {
+      "id": "chem_02",
+      "subjectId": "chemistry",
+      "order": 2,
+      "title": {
+        "ka": "ქიმიური რეაქციები",
+        "az": "Kimyəvi reaksiyalar",
+        "en": "Chemical Reactions",
+        "tr": "Kimyasal Tepkimeler",
+        "ru": "Химические реакции"
+      },
+      "source": "2026 წლის ერთიანი ეროვნული საგამოცდო პროგრამა - ქიმია",
+      "verified": true,
+      "curriculumTopic": "chemistry.reactions",
+      "study": {
+        "az": "İki reaksiya tənliyini tarazlaşdır, növlərini müəyyən et və atomların sayının həm əvvəl, həm də sonra bərabər olduğunu yoxla.",
+        "en": "Balance two reaction equations, classify them and check that the number of atoms is the same on both sides.",
+        "tr": "İki tepkime denklemini denkleştir, türlerini belirle ve atom sayısının iki tarafta aynı olduğunu kontrol et.",
+        "ka": "გაათანაბრე ორი რეაქციის განტოლება, დაადგინე მათი ტიპები და შეამოწმე, რომ ატომების რაოდენობა ორივე მხარეს ერთნაირია."
+      }
+    },
+    {
+      "id": "chem_03",
+      "subjectId": "chemistry",
+      "order": 3,
+      "title": {
+        "ka": "არაორგანულ ნაერთთა კლასები",
+        "az": "Qeyri-üzvi birləşmələrin sinifləri",
+        "en": "Classes of Inorganic Compounds",
+        "tr": "İnorganik Bileşik Sınıfları",
+        "ru": "Оксиды, гидроксиды, кислоты и соли"
+      },
+      "source": "2026 წლის ერთიანი ეროვნული საგამოცდო პროგრამა - ქიმია",
+      "verified": true,
+      "curriculumTopic": "chemistry.inorganic.classes",
+      "study": {
+        "az": "Formulları oksid, hidroksid, turşu və duz qruplarına ayır. Hər qrupu tanımaq üçün bir əlamət yaz.",
+        "en": "Sort formulas into oxides, hydroxides, acids and salts. Write one feature that helps identify each class.",
+        "tr": "Formülleri oksit, hidroksit, asit ve tuz olarak sınıflandır. Her sınıfı tanımaya yarayan bir özelliği yaz.",
+        "ka": "ფორმულები დაყავი ოქსიდებად, ჰიდროქსიდებად, მჟავებად და მარილებად. თითოეული კლასისთვის დაწერე ერთი განმასხვავებელი ნიშანი."
+      }
+    },
+    {
+      "id": "chem_04",
+      "subjectId": "chemistry",
+      "order": 4,
+      "title": {
+        "ka": "ხსნარები. ელექტროლიტური დისოციაციის თეორია",
+        "az": "Məhlullar və elektrolitik dissosiasiya nəzəriyyəsi",
+        "en": "Solutions and the Theory of Electrolytic Dissociation",
+        "tr": "Çözeltiler ve Elektrolitik Ayrışma Kuramı",
+        "ru": "Растворы и электролиты"
+      },
+      "source": "2026 წლის ერთიანი ეროვნული საგამოცდო პროგრამა - ქიმია",
+      "verified": true,
+      "curriculumTopic": "chemistry.solutions",
+      "study": {
+        "az": "Məhlulun qatılığını hesabla. Suda elektrolitin hansı ionlara ayrıldığını düsturla göstər.",
+        "en": "Calculate the concentration of a solution. Use an equation to show which ions an electrolyte forms in water.",
+        "tr": "Bir çözeltinin derişimini hesapla. Elektrolitin suda hangi iyonlara ayrıldığını denklemle göster.",
+        "ka": "გამოთვალე ხსნარის კონცენტრაცია. განტოლებით აჩვენე, რომელ იონებად იშლება ელექტროლიტი წყალში."
+      }
+    },
+    {
+      "id": "chem_05",
+      "subjectId": "chemistry",
+      "order": 5,
+      "title": {
+        "ka": "მნიშვნელოვანი არაორგანული ნაერთები",
+        "az": "Mühüm qeyri-üzvi birləşmələr",
+        "en": "Important Inorganic Compounds",
+        "tr": "Önemli İnorganik Bileşikler",
+        "ru": "Металлы, неметаллы и их соединения"
+      },
+      "source": "2026 წლის ერთიანი ეროვნული საგამოცდო პროგრამა - ქიმია",
+      "verified": true,
+      "curriculumTopic": "chemistry.inorganic.elements",
+      "study": {
+        "az": "Üç qeyri-üzvi birləşmə üçün formul, sinif və tətbiq sahəsini cədvəldə yaz. Sinfə görə bir xassəni proqnozlaşdır.",
+        "en": "For three inorganic compounds, list formula, class and use. Predict one property from a compound’s class.",
+        "tr": "Üç inorganik bileşik için formülü, sınıfı ve kullanım alanını yaz. Bileşik sınıfından yola çıkarak bir özelliği tahmin et.",
+        "ka": "სამი არაორგანული ნაერთისთვის ცხრილში ჩაწერე ფორმულა, კლასი და გამოყენება. კლასის მიხედვით ივარაუდე ერთი თვისება."
+      }
+    },
+    {
+      "id": "chem_06",
+      "subjectId": "chemistry",
+      "order": 6,
+      "title": {
+        "ka": "ორგანული ნაერთები",
+        "az": "Üzvi birləşmələr",
+        "en": "Organic Compounds",
+        "tr": "Organik Bileşikler",
+        "ru": "Органическая химия"
+      },
+      "source": "2026 წლის ერთიანი ეროვნული საგამოცდო პროგრამა - ქიმია",
+      "verified": true,
+      "curriculumTopic": "chemistry.organic",
+      "study": {
+        "az": "İki üzvi birləşmənin quruluşunu çək, funksional qrupu işarələ və adını yaz. Eyni molekul formuluna malik izomerləri müqayisə et.",
+        "en": "Draw two organic compounds, mark each functional group and name the compounds. Compare isomers with the same molecular formula.",
+        "tr": "İki organik bileşiğin yapısını çiz, işlevsel grubunu işaretle ve adlandır. Aynı molekül formülüne sahip izomerleri karşılaştır.",
+        "ka": "დახაზე ორი ორგანული ნაერთის სტრუქტურა, მონიშნე ფუნქციური ჯგუფები და დაასახელე ნაერთები. შეადარე ერთი მოლეკულური ფორმულის იზომერები."
+      }
+    },
+    {
+      "id": "bio_01",
+      "subjectId": "biology",
+      "order": 1,
+      "title": {
+        "ka": "უჯრედი",
+        "az": "Hüceyrə",
+        "en": "The Cell",
+        "tr": "Hücre",
+        "ru": "Клетка"
+      },
+      "source": "2026 წლის ერთიანი ეროვნული საგამოცდო პროგრამა - ბიოლოგია",
+      "verified": true,
+      "curriculumTopic": "biology.cells",
+      "study": {
+        "az": "Bitki və heyvan hüceyrəsini çək. Müştərək orqanoidləri və yalnız birində göstərilən strukturları funksiyalarına görə ayır.",
+        "en": "Draw a plant and an animal cell. Compare shared and distinct structures by their functions.",
+        "tr": "Bitki ve hayvan hücresini çiz. Ortak ve farklı yapıları işlevlerine göre karşılaştır.",
+        "ka": "დახაზე მცენარეული და ცხოველური უჯრედი. საერთო და განსხვავებული სტრუქტურები ფუნქციების მიხედვით შეადარე."
+      }
+    },
+    {
+      "id": "bio_02",
+      "subjectId": "biology",
+      "order": 2,
+      "title": {
+        "ka": "ორგანიზმთა გამრავლება და ინდივიდუალური განვითარება",
+        "az": "Orqanizmlərin çoxalması və fərdi inkişafı",
+        "en": "Reproduction and Individual Development",
+        "tr": "Canlılarda Üreme ve Bireysel Gelişim",
+        "ru": "Размножение и развитие"
+      },
+      "source": "2026 წლის ერთიანი ეროვნული საგამოცდო პროგრამა - ბიოლოგია",
+      "verified": true,
+      "curriculumTopic": "biology.reproduction",
+      "study": {
+        "az": "Cinsi və cinsiyyətsiz çoxalma yollarını cədvəldə müqayisə et. Bir orqanizmin fərdi inkişaf mərhələlərini ardıcıllıqla göstər.",
+        "en": "Compare sexual and asexual reproduction in a table. Put the stages of one organism’s development in order.",
+        "tr": "Eşeyli ve eşeysiz üremeyi tabloyla karşılaştır. Bir canlının bireysel gelişim evrelerini sırala.",
+        "ka": "ცხრილში შეადარე სქესობრივი და უსქესო გამრავლება. ერთი ორგანიზმის განვითარების ეტაპები თანმიმდევრობით დაალაგე."
+      }
+    },
+    {
+      "id": "bio_03",
+      "subjectId": "biology",
+      "order": 3,
+      "title": {
+        "ka": "ადამიანი",
+        "az": "İnsan orqanizmi",
+        "en": "The Human Body",
+        "tr": "İnsan Vücudu",
+        "ru": "Биология человека"
+      },
+      "source": "2026 წლის ერთიანი ეროვნული საგამოცდო პროგრამა - ბიოლოგია",
+      "verified": true,
+      "curriculumTopic": "biology.human",
+      "study": {
+        "az": "Tənəffüs, qan dövranı və həzm sistemləri üçün sxem hazırla. Oksigen və qidanın hüceyrəyə necə çatdığını izah et.",
+        "en": "Diagram the respiratory, circulatory and digestive systems. Explain how oxygen and nutrients reach a cell.",
+        "tr": "Solunum, dolaşım ve sindirim sistemlerini şemalaştır. Oksijen ve besinlerin hücreye nasıl ulaştığını açıkla.",
+        "ka": "შეადგინე სუნთქვის, სისხლის მიმოქცევისა და საჭმლის მომნელებელი სისტემების სქემა. ახსენი, როგორ აღწევს ჟანგბადი და საკვები ნივთიერებები უჯრედამდე."
+      }
+    },
+    {
+      "id": "bio_04",
+      "subjectId": "biology",
+      "order": 4,
+      "title": {
+        "ka": "გენეტიკა",
+        "az": "Genetika",
+        "en": "Genetics",
+        "tr": "Genetik",
+        "ru": "Генетика"
+      },
+      "source": "2026 წლის ერთიანი ეროვნული საგამოცდო პროგრამა - ბიოლოგია",
+      "verified": true,
+      "curriculumTopic": "biology.genetics",
+      "study": {
+        "az": "Sadə bir irsiyyət məsələsində valideynlərin genotiplərini yaz. Çarpazlaşdırma cədvəli ilə nəsildə genotip və fenotip nisbətlərini tap.",
+        "en": "In a simple inheritance problem, write the parents’ genotypes. Use a Punnett square to find offspring genotype and phenotype ratios.",
+        "tr": "Basit bir kalıtım sorusunda ebeveynlerin genotiplerini yaz. Çaprazlama tablosuyla yavruların genotip ve fenotip oranlarını bul.",
+        "ka": "მემკვიდრეობის მარტივ ამოცანაში ჩაწერე მშობლების გენოტიპები. პანეტის კვადრატით იპოვე შთამომავლობის გენოტიპებისა და ფენოტიპების შეფარდებები."
+      }
+    },
+    {
+      "id": "bio_05",
+      "subjectId": "biology",
+      "order": 5,
+      "title": {
+        "ka": "ეკოლოგია",
+        "az": "Ekologiya",
+        "en": "Ecology",
+        "tr": "Ekoloji",
+        "ru": "Экология"
+      },
+      "source": "2026 წლის ერთიანი ეროვნული საგამოცდო პროგრამა - ბიოლოგია",
+      "verified": true,
+      "curriculumTopic": "biology.ecology",
+      "study": {
+        "az": "Yerli ekosistemdə qida şəbəkəsi qur. Bir növün sayı azaldıqda hansı iki əlaqənin dəyişə biləcəyini izah et.",
+        "en": "Build a food web for a local ecosystem. Explain two relationships that could change if one species declines.",
+        "tr": "Yerel bir ekosistem için besin ağı çiz. Bir tür azalırsa değişebilecek iki ilişkiyi açıkla.",
+        "ka": "ადგილობრივი ეკოსისტემისთვის შექმენი კვებითი ქსელი. ახსენი, რომელი ორი კავშირი შეიძლება შეიცვალოს ერთი სახეობის შემცირებისას."
+      }
+    },
+    {
+      "id": "bio_06",
+      "subjectId": "biology",
+      "order": 6,
+      "title": {
+        "ka": "ევოლუციური მოძღვრება",
+        "az": "Təkamül təlimi",
+        "en": "Evolutionary Theory",
+        "tr": "Evrim Kuramı",
+        "ru": "Эволюция, отбор и видообразование"
+      },
+      "source": "2026 წლის ერთიანი ეროვნული საგამოცდო პროგრამა - ბიოლოგია",
+      "verified": true,
+      "curriculumTopic": "biology.evolution",
+      "study": {
+        "az": "Bir təbii seçmə nümunəsində fərdlərin dəyişkənliyini və nəsillər boyu populyasiyada baş verən dəyişikliyi ayır.",
+        "en": "In an example of natural selection, distinguish variation among individuals from population change over generations.",
+        "tr": "Bir doğal seçilim örneğinde bireyler arasındaki çeşitliliği, kuşaklar boyunca popülasyondaki değişimden ayır.",
+        "ka": "ბუნებრივი გადარჩევის მაგალითზე განასხვავე ინდივიდებს შორის ცვალებადობა და პოპულაციის ცვლილება თაობების განმავლობაში."
+      }
+    },
+    {
+      "id": "geog_01",
+      "subjectId": "geography",
+      "order": 1,
+      "title": {
+        "ka": "გეოგრაფიის შესავალი",
+        "az": "Coğrafiyaya giriş",
+        "en": "Introduction to Geography",
+        "tr": "Coğrafyaya Giriş",
+        "ru": "Географические исследования и карты"
+      },
+      "source": "2026 წლის ერთიანი ეროვნული საგამოცდო პროგრამა - გეოგრაფია",
+      "verified": true,
+      "curriculumTopic": "geography.methods",
+      "study": {
+        "az": "Xəritədə iki məntəqənin koordinatlarını tap. Miqyasa əsasən onların arasındakı məsafəni hesabla.",
+        "en": "Find two locations’ coordinates on a map and use the scale to calculate the distance between them.",
+        "tr": "Haritada iki yerin koordinatını bul ve ölçekle aralarındaki mesafeyi hesapla.",
+        "ka": "რუკაზე იპოვე ორი ადგილის კოორდინატები და მასშტაბით გამოთვალე მათ შორის მანძილი."
+      }
+    },
+    {
+      "id": "geog_02",
+      "subjectId": "geography",
+      "order": 2,
+      "title": {
+        "ka": "საბუნებისმეტყველო გეოგრაფია",
+        "az": "Fiziki coğrafiya",
+        "en": "Physical Geography",
+        "tr": "Fiziki Coğrafya",
+        "ru": "Физическая география"
+      },
+      "source": "2026 წლის ერთიანი ეროვნული საგამოცდო პროგრამა - გეოგრაფია",
+      "verified": true,
+      "curriculumTopic": "geography.physical",
+      "study": {
+        "az": "İki yerin relyef xəritəsini və iqlim diaqramını müqayisə et. Yüksəkliyin temperatur və yağıntıya təsirini izah et.",
+        "en": "Compare relief maps and climate graphs for two places. Explain how altitude affects temperature and precipitation.",
+        "tr": "İki yerin yer şekilleri haritasını ve iklim grafiğini karşılaştır. Yükseltinin sıcaklıkla yağışı nasıl etkilediğini açıkla.",
+        "ka": "შეადარე ორი ადგილის რელიეფის რუკა და კლიმატის დიაგრამა. ახსენი სიმაღლის გავლენა ტემპერატურასა და ნალექზე."
+      }
+    },
+    {
+      "id": "geog_03",
+      "subjectId": "geography",
+      "order": 3,
+      "title": {
+        "ka": "საზოგადოებრივი გეოგრაფია",
+        "az": "İctimai coğrafiya",
+        "en": "Human Geography",
+        "tr": "Beşerî Coğrafya",
+        "ru": "Общественная география"
+      },
+      "source": "2026 წლის ერთიანი ეროვნული საგამოცდო პროგრამა - გეოგრაფია",
+      "verified": true,
+      "curriculumTopic": "geography.human",
+      "study": {
+        "az": "İki regionun əhali sıxlığını müqayisə et. Məskunlaşma fərqini izah edən bir fiziki və bir iqtisadi amil göstər.",
+        "en": "Compare two regions’ population densities. Give one physical and one economic factor that explain different settlement patterns.",
+        "tr": "İki bölgenin nüfus yoğunluğunu karşılaştır. Yerleşim farklılığını açıklayan bir fiziki ve bir ekonomik etken göster.",
+        "ka": "შეადარე ორი რეგიონის მოსახლეობის სიმჭიდროვე. დაასახელე ერთი ბუნებრივი და ერთი ეკონომიკური ფაქტორი, რომელიც დასახლების განსხვავებას ხსნის."
+      }
+    },
+    {
+      "id": "geog_04",
+      "subjectId": "geography",
+      "order": 4,
+      "title": {
+        "ka": "საქართველოს გეოგრაფია",
+        "az": "Gürcüstan coğrafiyası",
+        "en": "Geography of Georgia",
+        "tr": "Gürcistan Coğrafyası",
+        "ru": "География Грузии"
+      },
+      "source": "2026 წლის ერთიანი ეროვნული საგამოცდო პროგრამა - გეოგრაფია",
+      "verified": true,
+      "curriculumTopic": "geography.georgia",
+      "study": {
+        "az": "Xəritədə Gürcüstanın əsas dağlarını, çaylarını və şəhərlərini işarələ. İki regionun iqlimi və təsərrüfatını müqayisə et.",
+        "en": "Mark Georgia’s main mountains, rivers and cities. Compare the climate and economy of two regions.",
+        "tr": "Gürcistan’ın başlıca dağlarını, nehirlerini ve kentlerini işaretle. İki bölgenin iklimini ve ekonomisini karşılaştır.",
+        "ka": "რუკაზე მონიშნე საქართველოს მთავარი მთები, მდინარეები და ქალაქები. შეადარე ორი რეგიონის კლიმატი და მეურნეობა."
+      }
+    },
+    {
+      "id": "gskill_01",
+      "subjectId": "general_skills",
+      "order": 1,
+      "title": {
+        "ka": "არითმეტიკა და ალგებრა",
+        "az": "Hesab və cəbr",
+        "en": "Arithmetic and Algebra",
+        "tr": "Aritmetik ve Cebir",
+        "ru": "Числа и арифметика"
+      },
+      "source": "2026 წლის ერთიანი ეროვნული საგამოცდო პროგრამა - ზოგადი უნარები (მათემატიკური ნაწილი)",
+      "verified": true,
+      "curriculumTopic": "general-skills.quantitative.arithmetic",
+      "study": {
+        "az": "Eyni mətn məsələsini əvvəl hesabla, sonra bir dəyişənli tənliklə həll et. Hansı üsulun nə üçün qısa olduğunu müqayisə et.",
+        "en": "Solve one word problem first with arithmetic and then with a one-variable equation. Compare when each method is quicker.",
+        "tr": "Aynı problemi önce aritmetikle, sonra tek bilinmeyenli denklemle çöz. Hangi yöntemin ne zaman kısa olduğunu karşılaştır.",
+        "ka": "ერთი ტექსტური ამოცანა ჯერ არითმეტიკულად, შემდეგ ერთცვლადიანი განტოლებით ამოხსენი. შეადარე, როდის არის თითოეული გზა უფრო მოკლე."
+      },
+      "relatedTopics": [
+        "general-skills.quantitative.percent",
+        "general-skills.quantitative.algebra"
+      ]
+    },
+    {
+      "id": "gskill_02",
+      "subjectId": "general_skills",
+      "order": 2,
+      "title": {
+        "ka": "გეომეტრია",
+        "az": "Həndəsə",
+        "en": "Geometry",
+        "tr": "Geometri",
+        "ru": "Фигуры, симметрия и пространственные тела"
+      },
+      "source": "2026 წლის ერთიანი ეროვნული საგამოცდო პროგრამა - ზოგადი უნარები (მათემატიკური ნაწილი)",
+      "verified": true,
+      "curriculumTopic": "general-skills.quantitative.geometry",
+      "study": {
+        "az": "Fiquru çək və onu tanış hissələrə böl. Sahəni və perimetri ayrı tapıb vahidlərin fərqini yoxla.",
+        "en": "Draw a shape and divide it into familiar parts. Find area and perimeter separately and check their units.",
+        "tr": "Şekli çizip tanıdığın parçalara ayır. Alanı ve çevreyi ayrı bul ve birimlerini kontrol et.",
+        "ka": "დახაზე ფიგურა და დაყავი ნაცნობ ნაწილებად. ცალ-ცალკე იპოვე ფართობი და პერიმეტრი და მათი ერთეულები შეამოწმე."
+      }
+    },
+    {
+      "id": "gskill_03",
+      "subjectId": "general_skills",
+      "order": 3,
+      "title": {
+        "ka": "მონაცემთა ანალიზი",
+        "az": "Verilənlərin təhlili",
+        "en": "Data Analysis",
+        "tr": "Veri Analizi",
+        "ru": "Чтение и анализ данных"
+      },
+      "source": "2026 წლის ერთიანი ეროვნული საგამოცდო პროგრამა - ზოგადი უნარები (მათემატიკური ნაწილი)",
+      "verified": true,
+      "curriculumTopic": "general-skills.quantitative.data",
+      "study": {
+        "az": "Bir diaqramdan ən böyük, ən kiçik və orta göstəricini tap. Nəticəni həmin diaqramın miqyasını nəzərə alaraq izah et.",
+        "en": "Find the highest, lowest and average values in a graph. Explain your results with the graph’s scale in mind.",
+        "tr": "Grafikten en büyük, en küçük ve ortalama değeri bul. Sonucu grafiğin ölçeğini dikkate alarak açıkla.",
+        "ka": "დიაგრამაზე იპოვე უდიდესი, უმცირესი და საშუალო მნიშვნელობები. შედეგები დიაგრამის მასშტაბის გათვალისწინებით ახსენი."
+      }
+    },
+    {
+      "id": "gskill_04",
+      "subjectId": "general_skills",
+      "order": 4,
+      "title": {
+        "ka": "ალბათობის თეორია",
+        "az": "Ehtimal nəzəriyyəsi",
+        "en": "Probability Theory",
+        "tr": "Olasılık Kuramı",
+        "ru": "Вероятность"
+      },
+      "source": "2026 წლის ერთიანი ეროვნული საგამოცდო პროგრამა - ზოგადი უნარები (მათემატიკური ნაწილი)",
+      "verified": true,
+      "curriculumTopic": "general-skills.quantitative.probability",
+      "study": {
+        "az": "Zər atıldıqda mümkün nəticələri yaz. Seçilmiş hadisəyə uyğun nəticələri say və ehtimalı kəsrlə göstər.",
+        "en": "List the outcomes of a die roll. Count those that match an event and express its probability as a fraction.",
+        "tr": "Bir zar atışının sonuçlarını yaz. Seçilen olaya uyanları say ve olasılığı kesir olarak göster.",
+        "ka": "ჩამოწერე კამათლის გაგორების შესაძლო შედეგები. დათვალე შერჩეული ხდომილების შედეგები და ალბათობა წილადად გამოხატე."
+      }
+    },
+    {
+      "id": "gskill_05",
+      "subjectId": "general_skills",
+      "order": 5,
+      "title": {
+        "ka": "ზომა, ზომის ერთეულები",
+        "az": "Ölçmə və ölçü vahidləri",
+        "en": "Measurement and Units",
+        "tr": "Ölçme ve Ölçü Birimleri",
+        "ru": "Единицы измерения"
+      },
+      "source": "2026 წლის ერთიანი ეროვნული საგამოცდო პროგრამა - ზოგადი უნარები (მათემატიკური ნაწილი)",
+      "verified": true,
+      "curriculumTopic": "general-skills.quantitative.units",
+      "study": {
+        "az": "Eyni kəmiyyəti müxtəlif vahidlərlə yaz, sonra yalnız vahidlər eyni olduqda toplama və müqayisə apar.",
+        "en": "Express one quantity in different units. Then add or compare amounts only after converting to the same unit.",
+        "tr": "Aynı niceliği farklı birimlerle yaz. Birimleri eşitledikten sonra toplama ve karşılaştırma yap.",
+        "ka": "ერთი და იგივე სიდიდე სხვადასხვა ერთეულით ჩაწერე. შეკრება და შედარება მხოლოდ ერთსა და იმავე ერთეულში გადაყვანის შემდეგ გააკეთე."
+      }
+    },
+    {
+      "id": "art_01",
+      "subjectId": "art",
+      "order": 1,
+      "title": {
+        "ka": "სახვითი ენა, ტექნიკა, დარგები და ჟანრები",
+        "az": "Təsviri dil, texnikalar, sahələr və janrlar",
+        "en": "Visual Language, Techniques, Art Forms and Genres",
+        "tr": "Görsel Dil, Teknikler, Sanat Dalları ve Türler",
+        "ru": "Изобразительный язык"
+      },
+      "source": "2026 წლის ერთიანი ეროვნული საგამოცდო პროგრამა - სახვითი და გამოყენებითი ხელოვნება",
+      "verified": true,
+      "curriculumTopic": "visual-applied-arts.visual-language",
+      "study": {
+        "az": "Bir əsəri rəng, xətt və kompozisiya baxımından təsvir et. Sonra texnikasını və janrını əsərdə gördüyün iki əlamətlə əsaslandır.",
+        "en": "Describe a work by its colour, line and composition. Identify its technique and genre using two details you can see.",
+        "tr": "Bir eseri renk, çizgi ve kompozisyon bakımından betimle. Tekniğini ve türünü eserde gördüğün iki ayrıntıyla gerekçelendir.",
+        "ka": "ნამუშევარი აღწერე ფერის, ხაზისა და კომპოზიციის მიხედვით. ტექნიკა და ჟანრი ორი ხილული ნიშნით დაასაბუთე."
+      },
+      "relatedTopics": [
+        "visual-applied-arts.techniques"
+      ]
+    },
+    {
+      "id": "art_02",
+      "subjectId": "art",
+      "order": 2,
+      "title": {
+        "ka": "პრეისტორიული ეპოქის ხელოვნება",
+        "az": "Tarixəqədərki dövrün incəsənəti",
+        "en": "Prehistoric Art",
+        "tr": "Tarih Öncesi Sanat",
+        "ru": "Доисторическое искусство"
+      },
+      "source": "2026 წლის ერთიანი ეროვნული საგამოცდო პროგრამა - სახვითი და გამოყენებითი ხელოვნება",
+      "verified": true,
+      "curriculumTopic": "visual-applied-arts.art-history.prehistory",
+      "study": {
+        "az": "Bir mağara rəsmi və bir heykəlcik seç. Material, təsvir və mümkün istifadə məqsədi üzrə müqayisə et.",
+        "en": "Choose a cave painting and a figurine. Compare their materials, imagery and possible uses.",
+        "tr": "Bir mağara resmi ve bir heykelcik seç. Malzeme, betimleme ve olası kullanım açısından karşılaştır.",
+        "ka": "აირჩიე ერთი გამოქვაბულის ნახატი და ერთი მცირე ქანდაკება. შეადარე მასალა, გამოსახულება და სავარაუდო დანიშნულება."
+      }
+    },
+    {
+      "id": "art_03",
+      "subjectId": "art",
+      "order": 3,
+      "title": {
+        "ka": "ძველი აღმოსავლეთის ხელოვნება",
+        "az": "Qədim Şərq incəsənəti",
+        "en": "Art of the Ancient East",
+        "tr": "Eski Doğu Sanatı",
+        "ru": "Искусство Египта, Месопотамии и Персии"
+      },
+      "source": "2026 წლის ერთიანი ეროვნული საგამოცდო პროგრამა - სახვითი და გამოყენებითი ხელოვნება",
+      "verified": true,
+      "curriculumTopic": "visual-applied-arts.art-history.ancient-east",
+      "study": {
+        "az": "Qədim Misir və Mesopotamiyadan bir əsər seç. Hakimiyyət və ya inancın əsərdə necə göstərildiyini müqayisə et.",
+        "en": "Select a work each from ancient Egypt and Mesopotamia. Compare how they express power or belief.",
+        "tr": "Eski Mısır ve Mezopotamya’dan birer eser seç. İktidarın ya da inancın nasıl gösterildiğini karşılaştır.",
+        "ka": "ძველი ეგვიპტიდან და მესოპოტამიიდან თითო ნამუშევარი შეარჩიე. შეადარე, როგორ არის გამოხატული ძალაუფლება ან რწმენა."
+      }
+    },
+    {
+      "id": "art_04",
+      "subjectId": "art",
+      "order": 4,
+      "title": {
+        "ka": "ძველი საბერძნეთი, ელინიზმი და რომი",
+        "az": "Qədim Yunanıstan, ellinizm və Roma incəsənəti",
+        "en": "Ancient Greek, Hellenistic and Roman Art",
+        "tr": "Antik Yunan, Helenistik ve Roma Sanatı",
+        "ru": "Эгейское, греческое, этрусское и римское искусство"
+      },
+      "source": "2026 წლის ერთიანი ეროვნული საგამოცდო პროგრამა - სახვითი და გამოყენებითი ხელოვნება",
+      "verified": true,
+      "curriculumTopic": "visual-applied-arts.art-history.classical",
+      "study": {
+        "az": "Klassik yunan, ellinistik və Roma heykəllərindən birər nümunə seç. Pozanı, ifadəni və bədən nisbətlərini müqayisə et.",
+        "en": "Choose a Classical Greek, a Hellenistic and a Roman sculpture. Compare pose, expression and bodily proportions.",
+        "tr": "Klasik Yunan, Helenistik ve Roma döneminden birer heykel seç. Duruşu, ifadeyi ve vücut oranlarını karşılaştır.",
+        "ka": "აირჩიე თითო კლასიკური ბერძნული, ელინისტური და რომაული ქანდაკება. შეადარე პოზა, გამომეტყველება და სხეულის პროპორციები."
+      }
+    },
+    {
+      "id": "art_05",
+      "subjectId": "art",
+      "order": 5,
+      "title": {
+        "ka": "ბიზანტიის ხელოვნება",
+        "az": "Bizans incəsənəti",
+        "en": "Byzantine Art",
+        "tr": "Bizans Sanatı",
+        "ru": "Византийское искусство"
+      },
+      "source": "2026 წლის ერთიანი ეროვნული საგამოცდო პროგრამა - სახვითი და გამოყენებითი ხელოვნება",
+      "verified": true,
+      "curriculumTopic": "visual-applied-arts.art-history.byzantium",
+      "study": {
+        "az": "Bir Bizans mozaikasının obrazlarını, rəngini və yerləşdiyi məkanı təsvir et. Kompozisiyanın məqsədini izah et.",
+        "en": "Describe the figures, colour and setting of a Byzantine mosaic. Explain the purpose of its composition.",
+        "tr": "Bir Bizans mozaiğinin figürlerini, renklerini ve yer aldığı mekânı betimle. Kompozisyonun amacını açıkla.",
+        "ka": "აღწერე ბიზანტიური მოზაიკის ფიგურები, ფერი და განთავსების ადგილი. ახსენი მისი კომპოზიციის დანიშნულება."
+      }
+    },
+    {
+      "id": "art_06",
+      "subjectId": "art",
+      "order": 6,
+      "title": {
+        "ka": "ქართული ხელოვნება",
+        "az": "Gürcü incəsənəti",
+        "en": "Georgian Art",
+        "tr": "Gürcü Sanatı",
+        "ru": "Дохристианское и христианское искусство Грузии"
+      },
+      "source": "2026 წლის ერთიანი ეროვნული საგამოცდო პროგრამა - სახვითი და გამოყენებითი ხელოვნება",
+      "verified": true,
+      "curriculumTopic": "visual-applied-arts.art-history.georgia",
+      "study": {
+        "az": "Bir gürcü kilsəsinin planını və fasadını araşdır. Tikilinin quruluşu ilə bəzəyinin bir-birini necə tamamladığını göstər.",
+        "en": "Study the plan and facade of a Georgian church. Show how the building’s structure and decoration complement each other.",
+        "tr": "Bir Gürcü kilisesinin planını ve cephesini incele. Yapının düzeniyle süslemesinin birbirini nasıl tamamladığını göster.",
+        "ka": "შეისწავლე ქართული ტაძრის გეგმა და ფასადი. აჩვენე, როგორ ავსებს ერთმანეთს შენობის აგებულება და დეკორი."
+      }
+    },
+    {
+      "id": "art_07",
+      "subjectId": "art",
+      "order": 7,
+      "title": {
+        "ka": "დასავლეთ ევროპის შუა საუკუნეების ხელოვნება",
+        "az": "Orta əsrlərdə Qərbi Avropa incəsənəti",
+        "en": "Medieval Western European Art",
+        "tr": "Orta Çağ Batı Avrupa Sanatı",
+        "ru": "Романское и готическое искусство"
+      },
+      "source": "2026 წლის ერთიანი ეროვნული საგამოცდო პროგრამა - სახვითი და გამოყენებითი ხელოვნება",
+      "verified": true,
+      "curriculumTopic": "visual-applied-arts.art-history.medieval-west",
+      "study": {
+        "az": "Roman və qotika tikililərində tağları, pəncərələri və işığı müqayisə et. Hər üslub üçün iki tanıdıcı əlamət yaz.",
+        "en": "Compare arches, windows and light in Romanesque and Gothic buildings. List two identifying features of each style.",
+        "tr": "Romanesk ve Gotik yapılarda kemerleri, pencereleri ve ışığı karşılaştır. Her üslup için iki ayırt edici özellik yaz.",
+        "ka": "რომანულ და გოთიკურ ნაგებობებში შეადარე თაღები, ფანჯრები და განათება. თითოეული სტილის ორი ამოსაცნობი ნიშანი დაწერე."
+      }
+    },
+    {
+      "id": "art_08",
+      "subjectId": "art",
+      "order": 8,
+      "title": {
+        "ka": "რენესანსის ხელოვნება",
+        "az": "İntibah incəsənəti",
+        "en": "Renaissance Art",
+        "tr": "Rönesans Sanatı",
+        "ru": "Итальянское и Северное Возрождение"
+      },
+      "source": "2026 წლის ერთიანი ეროვნული საგამოცდო პროგრამა - სახვითი და გამოყენებითი ხელოვნება",
+      "verified": true,
+      "curriculumTopic": "visual-applied-arts.art-history.renaissance",
+      "study": {
+        "az": "Bir İntibah tablosunda perspektivin itmə nöqtəsini tap. Məkanın necə qurulduğunu kompozisiyadakı xətlərlə izah et.",
+        "en": "Find the vanishing point in a Renaissance painting. Use lines in the composition to explain how it creates space.",
+        "tr": "Bir Rönesans tablosunda kaçış noktasını bul. Kompozisyondaki çizgilerle mekânın nasıl kurulduğunu açıkla.",
+        "ka": "რენესანსის ნახატში იპოვე გაქრობის წერტილი. კომპოზიციის ხაზებით ახსენი, როგორ იქმნება სივრცე."
+      }
+    },
+    {
+      "id": "art_09",
+      "subjectId": "art",
+      "order": 9,
+      "title": {
+        "ka": "XVII-XIX სს-ის ევროპული ხელოვნება",
+        "az": "XVII–XIX əsrlərdə Avropa incəsənəti",
+        "en": "European Art in the 17th–19th Centuries",
+        "tr": "17–19. Yüzyıllarda Avrupa Sanatı",
+        "ru": "Европейское искусство XVII–XIX веков"
+      },
+      "source": "2026 წლის ერთიანი ეროვნული საგამოცდო პროგრამა - სახვითი და გამოყენებითი ხელოვნება",
+      "verified": true,
+      "curriculumTopic": "visual-applied-arts.art-history.early-modern",
+      "study": {
+        "az": "İki fərqli cərəyanın əsərini seç. İşıq, hərəkət və mövzunun işlənməsində iki fərqi göstər.",
+        "en": "Choose works from two movements. Point out two differences in light, movement or treatment of the subject.",
+        "tr": "İki farklı akımdan eser seç. Işık, hareket veya konunun işlenişinden iki fark göster.",
+        "ka": "აირჩიე ორი განსხვავებული მიმდინარეობის ნამუშევრები. მიუთითე ორი განსხვავება განათებაში, მოძრაობაში ან თემის გადმოცემაში."
+      }
+    },
+    {
+      "id": "art_10",
+      "subjectId": "art",
+      "order": 10,
+      "title": {
+        "ka": "ახალი და თანამედროვე დასავლური ხელოვნება",
+        "az": "Yeni və müasir Qərb incəsənəti",
+        "en": "Modern and Contemporary Western Art",
+        "tr": "Modern ve Çağdaş Batı Sanatı",
+        "ru": "От импрессионизма до современного искусства"
+      },
+      "source": "2026 წლის ერთიანი ეროვნული საგამოცდო პროგრამა - სახვითი და გამოყენებითი ხელოვნება",
+      "verified": true,
+      "curriculumTopic": "visual-applied-arts.art-history.modern",
+      "study": {
+        "az": "İki dövrün əsərini seç və təsvirin nə dərəcədə gerçəkçi olduğunu müqayisə et. Materialın və ya texnikanın yaratdığı bir effekti izah et.",
+        "en": "Choose works from two periods and compare their realism. Explain one effect created by material or technique.",
+        "tr": "İki dönemden eser seç ve ne ölçüde gerçekçi olduklarını karşılaştır. Malzemenin veya tekniğin yarattığı bir etkiyi açıkla.",
+        "ka": "აირჩიე ორი პერიოდის ნამუშევრები და შეადარე, რამდენად რეალისტურია თითოეული. ახსენი მასალის ან ტექნიკის მიერ შექმნილი ერთი ეფექტი."
+      }
+    },
+    {
+      "id": "art_11",
+      "subjectId": "art",
+      "order": 11,
+      "title": {
+        "ka": "შორეული აღმოსავლეთის ხელოვნება",
+        "az": "Uzaq Şərq incəsənəti",
+        "en": "East Asian Art",
+        "tr": "Uzak Doğu Sanatı",
+        "ru": "Искусство Восточной и Южной Азии"
+      },
+      "source": "2026 წლის ერთიანი ეროვნული საგამოცდო პროგრამა - სახვითი და გამოყენებითი ხელოვნება",
+      "verified": true,
+      "curriculumTopic": "visual-applied-arts.art-history.asian",
+      "study": {
+        "az": "Çin və Yaponiyadan bir nümunə seç. Xəttin, boş sahənin və məkanın istifadəsini müqayisə et.",
+        "en": "Choose an example each from China and Japan. Compare their use of line, empty areas and space.",
+        "tr": "Çin ve Japonya’dan birer örnek seç. Çizgi, boşluk ve mekân kullanımını karşılaştır.",
+        "ka": "ჩინეთიდან და იაპონიიდან თითო ნიმუში აირჩიე. შეადარე ხაზის, ცარიელი უბნებისა და სივრცის გამოყენება."
+      }
+    },
+    {
+      "id": "art_12",
+      "subjectId": "art",
+      "order": 12,
+      "title": {
+        "ka": "ისლამური ხელოვნება",
+        "az": "İslam incəsənəti",
+        "en": "Islamic Art",
+        "tr": "İslam Sanatı",
+        "ru": "Исламское искусство"
+      },
+      "source": "2026 წლის ერთიანი ეროვნული საგამოცდო პროგრამა - სახვითი და გამოყენებითი ხელოვნება",
+      "verified": true,
+      "curriculumTopic": "visual-applied-arts.art-history.islamic",
+      "study": {
+        "az": "Bir tikilidə kalliqrafiya və həndəsi ornament tap. Naxışın təkrar quruluşunu sadə eskizlə göstər.",
+        "en": "Find calligraphy and geometric ornament in one building. Sketch how the pattern repeats.",
+        "tr": "Bir yapıda hat sanatı ve geometrik bezeme bul. Desenin tekrarını basit bir eskizle göster.",
+        "ka": "ერთ შენობაში იპოვე კალიგრაფია და გეომეტრიული ორნამენტი. მარტივი ესკიზით აჩვენე, როგორ მეორდება ნახატი."
+      }
+    },
+    {
+      "id": "art_13",
+      "subjectId": "art",
+      "order": 13,
+      "title": {
+        "ka": "ცენტრალური ამერიკის ძველი ცივილიზაციების და ჩილეს ხელოვნება",
+        "az": "Mərkəzi Amerikanın qədim sivilizasiyalarının və Çilinin incəsənəti",
+        "en": "Art of Ancient Central American Civilisations and Chile",
+        "tr": "Antik Orta Amerika Uygarlıklarının ve Şili’nin Sanatı",
+        "ru": "Древние цивилизации Америки и Рапа-Нуи"
+      },
+      "source": "2026 წლის ერთიანი ეროვნული საგამოცდო პროგრამა - სახვითი და გამოყენებითი ხელოვნება",
+      "verified": true,
+      "curriculumTopic": "visual-applied-arts.art-history.americas-pacific",
+      "study": {
+        "az": "Proqramdan iki nümunə seç. Quruluş, material və mümkün məqsədlərini müqayisə edib onları xəritədə göstər.",
+        "en": "Choose two examples from the syllabus. Compare their construction, materials and likely purposes, and locate them on a map.",
+        "tr": "Programdan iki örnek seç. Yapımını, malzemesini ve olası amacını karşılaştırıp haritada göster.",
+        "ka": "პროგრამიდან ორი ნიმუში აირჩიე. შეადარე აგებულება, მასალა და სავარაუდო დანიშნულება და რუკაზე მონიშნე."
+      }
+    }
+  ]
 }

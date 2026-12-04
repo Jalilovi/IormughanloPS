@@ -32,7 +32,7 @@
   "taught.ru": "Rusca",
   "subjects.title": "İmtahan fənləri",
   "subjects.lead": "Rəsmi 2026 milli imtahan proqramlarından mövzular.",
-  "subjects.notice": "Mövzu adları rəsmi proqramdakı kimi gürcü dilində göstərilir. Tərcümələr hələ yoxlanmayıb.",
+  "subjects.notice": "Çalışma tövsiyəsini və rəsmi imtahan proqramını açmaq üçün mövzuya toxun.",
   "subjects.none": "Proqram hələ əlavə edilməyib.",
   "subjects.items": "{n} bənd",
   "brand.tagline": "Universitetə Hazırlıq və İmtahan Bələdçi Platforması",
@@ -51,7 +51,7 @@
   "fee.paid": "İldə {n} GEL",
   "subjects.points": "bal",
   "subjects.progress": "{total} mövzudan {done} öyrənildi",
-  "subjects.hint": "İrəliləyiş yalnız bu brauzerdə saxlanılır.",
+  "subjects.hint": "Qonaq kimi irəliləyişin bu brauzerdə saxlanılır.",
   "unit.h": "saat",
   "unit.min": "dəq",
   "program.notranslation": "Tərcümə hələ yoxdur",
@@ -301,10 +301,13 @@
   "practice.useChoice": "Variant seç",
   "practice.savedWritten": "Əvvəl saxlanmış yazılı cavab",
   "account.googlePending": "Google ilə giriş hələ aktiv deyil.",
-  "account.linkTeamOnly": "Giriş keçidi hazırda yalnız layihə komandasına göndərilir.",
+  "account.linkTeamOnly": "Sınaq üçün giriş keçidi yalnız layihə komandasına göndərilir. Layihənin saatlıq limiti 2 e-poçtdur.",
   "account.sentTo": "Kodu {email} ünvanına göndərdik.",
   "account.editEmail": "E-poçtu dəyiş",
   "account.resendCode": "Kodu yenidən göndər",
   "account.resendWait": "Yenidən göndər ({seconds} san.)",
-  "account.invalidCode": "Kod yanlışdır və ya vaxtı bitib. Yenidən cəhd et və ya yeni kod istə."
+  "account.invalidCode": "Kod yanlışdır və ya vaxtı bitib. Yenidən cəhd et və ya yeni kod istə.",
+  "practice.studyHow": "Necə öyrənməli?",
+  "account.projectEmailLimit": "Layihə üzrə saatlıq 2 e-poçt limiti dolub. Ümumi giriş üçün e-poçt göndərmə xidməti qoşulmalıdır.",
+  "account.teamEmailOnly": "Hazırda giriş keçidi yalnız layihə komandasının ünvanlarına göndərilir."
 }

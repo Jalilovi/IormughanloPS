@@ -1,5 +1,6 @@
 import { pick, t } from '../i18n/i18n.js';
 import { esc } from './dom.js';
+import { isSubjectTopicStudied, subjectTopicKey } from '../logic/topicProgress.js';
 import { read, write } from '../services/storageService.js';
 import { actions, assetLink, detail, externalLink, labelFor, languageName, pathFor, questionContent, subjectName, tx } from './practiceDom.js';
 
@@ -18,22 +19,27 @@ function evidenceLink(evidence, data, lang) {
   return externalLink(source?.url, label, pages[0]);
 }
 
-function renderTopics(topicRows, data, track, lang, parent = null, selected) {
+function renderTopics(topicRows, data, track, lang, subjectTopics, selected, parent = null) {
   const children = topicRows.filter((topic) => topic.parent_topic_id === parent);
   if (!children.length) return '';
   return `<ul class="practice-topics">${children.map((topic) => {
     const title = esc(labelFor(topic, lang));
     const source = evidenceLink(topic.source, data, lang);
     const lesson = pick(data.lessons[topic.id], lang);
-    const key = `topic:${track.id}:${topic.id}`;
-    const childTopics = renderTopics(topicRows, data, track, lang, topic.id, selected);
+    const subjectTopic = subjectTopics.get(topic.id);
+    const exercise = pick(subjectTopic?.study, lang);
+    const key = subjectTopic ? subjectTopicKey(subjectTopic.id) : `topic:${track.id}:${topic.id}`;
+    const studied = subjectTopic ? isSubjectTopicStudied(subjectTopic) : read(key) === true;
+    const childTopics = renderTopics(topicRows, data, track, lang, subjectTopics, selected, topic.id);
     return `<li>
-      <details id="curriculum-${esc(topic.id)}" class="practice-detail${lesson ? ' practice-study' : ' practice-topic'}"${selected === topic.id || (selected && selected.startsWith(topic.id + '.')) ? ' open' : ''}>
+      <details id="curriculum-${esc(topic.id)}" class="practice-detail${lesson || exercise ? ' practice-study' : ' practice-topic'}"${selected === topic.id || (selected && selected.startsWith(topic.id + '.')) ? ' open' : ''}>
         <summary>${title}</summary>${lesson ? `<p>${esc(lesson.explanation)}</p>
         <div class="practice-study-example"><strong>${tx('studyExample', lang)}</strong><p>${esc(lesson.example)}</p></div>` : ''}
+        ${exercise ? `<div class="practice-study-example" data-study-exercise><strong>${tx('studyHow', lang)}</strong><p>${esc(exercise)}</p></div>` : ''}
         ${actions([data.questionTopics.has(topic.id) ? `<a href="${pathFor(track.id, 'questions', topic.id)}">${tx('practiceTopic', lang)}</a>` : '',
+          ...(subjectTopic?.relatedTopics ?? []).map((id) => `<a href="${pathFor(track.id, 'curricula', topic.subject_id, id)}">${esc(labelFor(data.topics.get(id), lang))}</a>`),
           source])}
-        <label class="practice-option"><input type="checkbox" data-study-topic="${esc(key)}"${read(key) ? ' checked' : ''}>
+        <label class="practice-option"><input type="checkbox" data-study-topic="${esc(key)}"${studied ? ' checked' : ''}>
           <span>${tx('studied', lang)}</span></label>
         ${childTopics}
       </details>
@@ -41,8 +47,9 @@ function renderTopics(topicRows, data, track, lang, parent = null, selected) {
   }).join('')}</ul>`;
 }
 
-export function curriculaView(data, track, lang, subjectId, selectedTopic) {
+export function curriculaView(data, track, lang, subjectId, selectedTopic, cardTopics = []) {
   const authors = data.reading?.authors ?? [];
+  const subjectTopics = new Map(cardTopics.filter((topic) => topic.curriculumTopic).map((topic) => [topic.curriculumTopic, topic]));
   const subjects = subjectId ? [data.subjects.get(subjectId)] : [...data.subjects.values()];
   const html = `<div class="practice-list">${subjects.map((subject) => {
     const format = subject.format ?? {};
@@ -60,7 +67,7 @@ export function curriculaView(data, track, lang, subjectId, selectedTopic) {
         ${detail(t('practice.optionCounts', lang), format.single_choice_options ?? format.mcq_option_counts?.join(' / '))}
       </dl>
       ${subject.id === 'foreign-languages' ? `<p>${tx('languagesAvailable', lang)} · ${esc(subject.document_languages_in_catalog.map((code) => languageName(code, lang)).join(', '))}</p>` : ''}
-      ${renderTopics(topicRows, data, track, lang, null, selectedTopic)}
+      ${renderTopics(topicRows, data, track, lang, subjectTopics, selectedTopic)}
       <details class="practice-detail"><summary>${tx('sources', lang)}</summary>
         ${syllabusSources([subject.curriculum_source_id, ...(subject.historical_curriculum_source_ids ?? [])], data, lang)}
         ${actions((format.sources ?? []).map((evidence) => evidenceLink(evidence, data, lang)))}

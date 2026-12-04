@@ -4,13 +4,13 @@ import { read, write } from './services/storageService.js';
 import { currentRoute, initRouter } from './router.js';
 import { renderHome } from './ui/renderHome.js';
 import { renderPrograms, mountPrograms } from './ui/renderPrograms.js';
-import { renderSubjects, mountSubjects } from './ui/renderSubjects.js';
+import { renderSubjects } from './ui/renderSubjects.js';
 import { renderPractice } from './ui/renderPractice.js';
 import { mountAccount, renderAccount } from './ui/renderAccount.js';
 import { accountEnabled, accountState, initAccounts, onAccountChange } from './services/accountService.js';
 
 const views = { home: renderHome, programs: renderPrograms, subjects: renderSubjects, practice: renderPractice, account: renderAccount };
-const mounts = { programs: mountPrograms, subjects: mountSubjects, account: mountAccount };
+const mounts = { programs: mountPrograms, account: mountAccount };
 
 const main = document.getElementById('main');
 const langSelect = document.getElementById('lang-select');
