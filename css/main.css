@@ -236,6 +236,7 @@ a.card:hover, .tile:hover { transform: translateY(-3px); border-color: var(--col
 .avatar-plum { background: #7b3274; }
 .avatar-orange { background: #9a481b; }
 .profile-metrics, .profile-grid { display: grid; gap: var(--space-2); margin: 0 0 var(--space-3); }
+.profile-grid { align-items: start; }
 .profile-metrics { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .profile-metrics div { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius); padding: var(--space-2); }
 .profile-metrics dt { color: var(--color-text-2); font-size: var(--text-sm); line-height: 1.3; }
