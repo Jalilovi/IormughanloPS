@@ -3,70 +3,179 @@ import { read, studyKeys } from '../services/storageService.js';
 import { t } from '../i18n/i18n.js';
 import { esc } from './dom.js';
 
+const codeLength = 6;
+const resendDelay = 60000;
+let pendingCode;
+let lastDelivery;
+
+function signInPanel(label, notice) {
+  return `<div class="card account-panel">
+    <form class="account-form" data-email-form>
+      <label class="field"><span>${label('email')}</span>
+        <input name="email" type="email" autocomplete="email" autocapitalize="none" spellcheck="false" required>
+      </label>
+      ${emailUsesCode ? '' : `<p class="meta account-hint">${label('linkTeamOnly')}</p>`}
+      <button class="btn" type="submit">${label(emailUsesCode ? 'send' : 'sendLink')}</button>
+    </form>
+    ${emailUsesCode ? `<form class="account-form" data-code-form hidden>
+      <p class="meta account-hint" data-account-recipient></p>
+      <label class="field"><span>${label('code')}</span>
+        <input class="account-code" name="code" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{${codeLength}}" required>
+      </label>
+      <button class="btn" type="submit">${label('verify')}</button>
+      <div class="account-form-actions">
+        <button class="account-text-button" type="button" data-account-edit>${label('editEmail')}</button>
+        <button class="account-text-button" type="button" data-account-resend>${label('resendCode')}</button>
+      </div>
+    </form>` : ''}
+    ${notice}
+    <div class="account-providers">
+      <button type="button" class="account-google" data-google${googleEnabled ? '' : ' disabled aria-describedby="account-google-note"'}>
+        <img src="assets/google-g.png" width="20" height="20" alt="">${label('google')}
+      </button>
+      ${googleEnabled ? '' : `<p id="account-google-note" class="meta account-hint">${label('googlePending')}</p>`}
+    </div>
+  </div>`;
+}
+
 export function renderAccount(lang) {
   const label = (key, vars) => esc(t(`account.${key}`, lang, vars));
   const { user, state } = accountState();
   const current = `<p role="status">${label(state)}</p>`;
+  const callbackError = !user && new URLSearchParams(location.search).has('error_code');
+  const notice = `<p class="account-notice" role="status" data-account-notice>${callbackError ? label('invalidLink') : ''}</p>`;
+  if (user) pendingCode = undefined;
   const history = user ? studyKeys('quiz-history:').map((key) => read(key))
     .filter((row) => row && ['track', 'quiz', 'title', 'at'].every((key) => typeof row[key] === 'string')
       && Number.isFinite(Date.parse(row.at)) && Number.isFinite(row.score) && Number.isFinite(row.total))
     .sort((a, b) => b.at.localeCompare(a.at)) : [];
   const panel = user ? `<div class="card">
     <p>${esc(user.email)}</p>${current}
-    <button type="button" class="btn btn-quiet" data-sign-out>${label('signOut')}</button>
+    <button type="button" class="btn btn-quiet" data-sign-out>${label('signOut')}</button>${notice}
   </div><section class="practice-block"><h2>${label('history')}</h2>
     ${history.length ? `<ul class="practice-list">${history.map((row) => `<li class="card">
       <a href="#/practice/${encodeURIComponent(row.track)}/${row.quiz.startsWith('teacher-') ? 'teacher-quiz' : 'quiz'}/${encodeURIComponent(row.quiz)}">${esc(row.title)}</a>
       <p class="meta">${esc(new Intl.DateTimeFormat(lang, {dateStyle: 'medium'}).format(new Date(row.at)))} ·
         ${label('result', {score: row.score, total: row.total})}</p></li>`).join('')}</ul>` : `<p>${label('empty')}</p>`}
   </section>` : !accountEnabled || state === 'unavailable' || state === 'loading' ? `<div class="card"><p>${label(accountEnabled ? state : 'setup')}</p></div>`
-    : `<div class="card account-panel">
-    ${googleEnabled ? `<button type="button" class="btn" data-google>${label('google')}</button>` : ''}
-    <form class="account-form" data-email-form>
-      <label class="field"><span>${label('email')}</span><input name="email" type="email" autocomplete="email" required></label>
-      <button class="btn${googleEnabled ? ' btn-quiet' : ''}" type="submit">${label(emailUsesCode ? 'send' : 'sendLink')}</button>
-    </form>
-    ${emailUsesCode ? `<form class="account-form" data-code-form hidden>
-      <label class="field"><span>${label('code')}</span><input name="code" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6,10}" required></label>
-      <button class="btn" type="submit">${label('verify')}</button>
-    </form>` : ''}
-  </div>`;
-  const callbackError = !user && new URLSearchParams(location.search).has('error_code');
-  return `<div class="container page account-page"><h1>${label('title')}</h1><p>${label('intro')}</p>
-    ${panel}<p role="status" data-account-notice>${callbackError ? label('invalidLink') : ''}</p><p class="account-guest"><a href="#/practice">${label('continue')}</a></p></div>`;
+    : signInPanel(label, notice);
+  return `<div class="container page account-page"><h1>${label('title')}</h1>${user ? '' : `<p>${label('intro')}</p>`}${panel}</div>`;
 }
 
 export function mountAccount(root, lang) {
   const notice = root.querySelector('[data-account-notice]');
   const emailForm = root.querySelector('[data-email-form]');
   const codeForm = root.querySelector('[data-code-form]');
-  let sentEmail;
-  function run(action) {
-    return async (event) => {
-      event.preventDefault();
-      const button = event.submitter ?? event.currentTarget;
-      button.disabled = true;
-      notice.textContent = '';
-      try { await action(); } catch (error) {
-        const code = error?.code;
-        const key = code === 'over_email_send_rate_limit' ? 'emailRateLimit' : code === 'email_address_not_authorized'
-          ? 'emailNotReady' : code === 'otp_expired' ? 'invalidLink' : 'error';
-        notice.textContent = t(`account.${key}`, lang);
-      }
-      finally { button.disabled = false; }
-    };
+  const emailInput = emailForm?.elements.email;
+  const codeInput = codeForm?.elements.code;
+  const send = emailForm?.querySelector('[type="submit"]');
+  const verify = codeForm?.querySelector('[type="submit"]');
+  const edit = root.querySelector('[data-account-edit]');
+  const resend = root.querySelector('[data-account-resend]');
+  const google = root.querySelector('[data-google]');
+  const signOutButton = root.querySelector('[data-sign-out]');
+  const label = (key, vars) => t(`account.${key}`, lang, vars);
+  let timer;
+  let busy = false;
+  let disposed = false;
+  let lastAutoCode = '';
+
+  function feedback(key, error = false) {
+    notice.textContent = key ? label(key) : '';
+    notice.classList.toggle('is-error', error);
   }
-  root.querySelector('[data-google]')?.addEventListener('click', run(signInGoogle));
-  root.querySelector('[data-sign-out]')?.addEventListener('click', run(signOut));
-  emailForm?.addEventListener('submit', run(async () => {
-    const email = emailForm.elements.email.value.trim();
-    await sendEmailCode(email);
-    sentEmail = email;
-    notice.textContent = t(emailUsesCode ? 'account.sent' : 'account.linkSent', lang);
-    if (codeForm) {
-      codeForm.hidden = false;
-      codeForm.elements.code.focus();
+
+  function refresh() {
+    if (disposed) return;
+    clearTimeout(timer);
+    const email = pendingCode?.email ?? emailInput?.value.trim();
+    const seconds = lastDelivery?.email === email && email ? Math.max(0, Math.ceil((lastDelivery.retryAt - Date.now()) / 1000)) : 0;
+    if (send) send.disabled = busy || seconds > 0;
+    if (verify) verify.disabled = busy;
+    if (edit) edit.disabled = busy;
+    if (resend) {
+      resend.disabled = busy || seconds > 0;
+      resend.textContent = seconds ? label('resendWait', { seconds }) : label('resendCode');
     }
-  }));
-  codeForm?.addEventListener('submit', run(() => verifyEmailCode(sentEmail, codeForm.elements.code.value.trim())));
+    if (google) google.disabled = busy || !googleEnabled;
+    if (signOutButton) signOutButton.disabled = busy;
+    if (seconds > 0) timer = setTimeout(refresh, 1000);
+  }
+
+  function showCode(focus) {
+    if (!codeForm || !pendingCode) return;
+    emailInput.value = pendingCode.email;
+    emailForm.hidden = true;
+    codeForm.hidden = false;
+    codeForm.querySelector('[data-account-recipient]').textContent = label('sentTo', { email: pendingCode.email });
+    codeInput.value = '';
+    lastAutoCode = '';
+    if (focus) codeInput.focus();
+  }
+
+  async function run(action, errorKey = 'error') {
+    if (busy) return;
+    busy = true;
+    refresh();
+    feedback('');
+    try {
+      await action();
+    } catch (error) {
+      const keys = { over_email_send_rate_limit: 'emailRateLimit', over_request_rate_limit: 'emailRateLimit',
+        email_address_not_authorized: 'emailNotReady', otp_expired: 'invalidCode' };
+      if (!disposed) feedback(keys[error?.code] ?? errorKey, true);
+    } finally {
+      busy = false;
+      refresh();
+    }
+  }
+
+  function deliver(email) {
+    if (!email || (lastDelivery?.email === email && lastDelivery.retryAt > Date.now())) return;
+    run(async () => {
+      await sendEmailCode(email);
+      lastDelivery = { email, retryAt: Date.now() + resendDelay };
+      if (emailUsesCode) {
+        pendingCode = { email, expiresAt: Date.now() + 3600000 };
+        if (!disposed) showCode(true);
+      } else if (!disposed) feedback('linkSent');
+    });
+  }
+
+  function verifyCode() {
+    if (!pendingCode || codeInput.value.length !== codeLength) return;
+    run(async () => {
+      await verifyEmailCode(pendingCode.email, codeInput.value);
+      if (!disposed) feedback('loading');
+    }, 'invalidCode');
+  }
+
+  google?.addEventListener('click', () => run(signInGoogle));
+  signOutButton?.addEventListener('click', () => run(signOut));
+  emailInput?.addEventListener('input', refresh);
+  emailForm?.addEventListener('submit', (event) => {
+    event.preventDefault();
+    deliver(emailInput.value.trim());
+  });
+  codeForm?.addEventListener('submit', (event) => { event.preventDefault(); verifyCode(); });
+  codeInput?.addEventListener('input', () => {
+    codeInput.value = codeInput.value.replace(/[^0-9]/g, '').slice(0, codeLength);
+    if (!busy && codeInput.value.length === codeLength && codeInput.value !== lastAutoCode) {
+      lastAutoCode = codeInput.value;
+      verifyCode();
+    }
+  });
+  edit?.addEventListener('click', () => {
+    pendingCode = undefined;
+    codeForm.hidden = true;
+    emailForm.hidden = false;
+    feedback('');
+    refresh();
+    emailInput.focus();
+  });
+  resend?.addEventListener('click', () => deliver(pendingCode?.email));
+  if (pendingCode?.expiresAt <= Date.now()) pendingCode = undefined;
+  showCode(false);
+  refresh();
+  return () => { disposed = true; clearTimeout(timer); };
 }

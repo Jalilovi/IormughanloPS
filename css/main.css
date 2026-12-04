@@ -205,13 +205,25 @@ a.card:hover, .tile:hover { transform: translateY(-3px); border-color: var(--col
 .practice-study .practice-actions { margin-bottom: 0; }
 .practice-study-example { background: var(--color-surface-2); border-radius: var(--radius); padding: var(--space-2) var(--space-3); }
 .practice-current-language { margin-bottom: var(--space-2); }
-.account-panel { display: grid; gap: var(--space-3); max-width: 29rem; height: auto; }
-.account-page { max-width: 40rem; }
-.account-page .account-panel { max-width: none; }
-.account-page [data-account-notice]:empty { display: none; }
-.account-page [data-account-notice], .account-page .account-guest { margin-top: var(--space-3); }
-.account-form { display: grid; gap: var(--space-2); }
-.account-form input { width: 100%; min-height: 44px; padding: var(--space-2); font: inherit; border: 1px solid var(--color-border); border-radius: var(--radius); }
+.account-page { max-width: 34rem; }
+.account-page > p { color: var(--color-text-2); }
+.account-panel { display: grid; gap: var(--space-3); height: auto; padding: clamp(1rem, 4vw, 1.5rem); }
+.account-form, .account-providers { display: grid; gap: var(--space-2); }
+.account-form input { width: 100%; min-height: 44px; padding: var(--space-2) .75rem; font: inherit; font-size: 1rem; color: var(--color-text); border: 1px solid var(--color-border); border-radius: var(--radius); }
+.account-form input.account-code { font-size: 1.125rem; font-variant-numeric: tabular-nums; letter-spacing: .24em; }
+.account-form-actions { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .125rem var(--space-2); }
+.account-text-button { min-height: 44px; padding: 0; border: 0; background: transparent; font: inherit; font-size: var(--text-sm); color: var(--color-primary); cursor: pointer; text-align: start; text-decoration: underline; }
+.account-text-button:disabled { color: var(--color-text-2); cursor: default; text-decoration: none; }
+.account-form .btn:disabled { opacity: .66; cursor: default; transform: none; }
+.account-hint, .account-notice { margin: 0; }
+.account-notice { padding: .7rem .8rem; background: var(--color-surface-2); border-radius: var(--radius); font-size: var(--text-sm); }
+.account-notice:empty { display: none; }
+.account-notice.is-error { background: #fef2f2; color: var(--color-error); }
+.account-providers { padding-top: var(--space-3); border-top: 1px solid var(--color-border); }
+.account-google { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 44px; padding: .4rem .75rem; border: 1px solid #747775; border-radius: var(--radius); background: #fff; color: #1f1f1f; font: 500 .875rem/1.25rem "Google Sans", var(--font-sans); cursor: pointer; }
+.account-google img { flex: none; object-fit: contain; }
+.account-google:hover:enabled { background: #f8f9fa; }
+.account-google:disabled { border-color: var(--color-border); color: var(--color-text-2); cursor: default; }
 .program .catalog-badge, .university .catalog-badge { line-height: 1.35; padding: .22rem .48rem; background: var(--color-surface-2); border-color: var(--color-border); color: var(--color-primary); }
 .university-counts, .teacher-meta { margin-bottom: var(--space-2); }
 
