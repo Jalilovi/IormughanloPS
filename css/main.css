@@ -319,8 +319,10 @@ a.card:hover, .tile:hover { transform: translateY(-3px); border-color: var(--col
 .admin-page > .card + .card { margin-top: var(--space-3); }
 .admin-page textarea { width: 100%; font: .9rem/1.45 monospace; resize: vertical; }
 .sheet-jump { display: flex; gap: var(--space-2); flex-wrap: wrap; margin-bottom: var(--space-3); }
-.teacher-stats-table { width: 100%; border-collapse: collapse; font-size: var(--text-sm); }
+.teacher-stats-wrap { overflow-x: auto; }
+.teacher-stats-table { width: 100%; border-collapse: collapse; font-size: var(--text-sm); overflow-wrap: normal; }
 .teacher-stats-table th, .teacher-stats-table td { text-align: start; vertical-align: top; padding: .65rem .5rem; }
+.teacher-stats-table :is(th, td):is(:first-child, :last-child) { white-space: nowrap; }
 .teacher-stats-table tr { border-bottom: var(--practice-border); }
 .teacher-stats-table th { color: var(--color-primary); background: var(--color-surface-2); }
 .teacher-stats-table small { display: block; }
@@ -333,7 +335,7 @@ a.card:hover, .tile:hover { transform: translateY(-3px); border-color: var(--col
 @media (min-width: 64em) and (pointer: fine) {
   .sheet-jump { display: none; }
 }
-@media (max-width: 53.99em) {
+@media (max-width: 63.99em) {
   .teacher-stats-table, .teacher-stats-table tbody { display: block; }
   .teacher-stats-table thead { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; }
   .teacher-stats-table tr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .25rem;

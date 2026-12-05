@@ -114,8 +114,8 @@ export function teacherStatistics(data, lang) {
     html: `<section class="practice-block stats-section" id="teacher-statistics"><h2>${esc(label('stats', lang))}</h2>
       <p>${esc(label('scope', lang))}</p><p class="meta">${esc(label('historical', lang))}</p>
       <div class="practice-filters">${optionField('year', years.map((year) => [year, year]), lang)}${optionField('subject', branches, lang)}</div>
-      <table class="teacher-stats-table" role="table"><thead><tr>${columns.map((title) => `<th scope="col">${title}</th>`).join('')}</tr></thead>
-      <tbody data-teacher-stat-rows>${renderRows(items)}</tbody></table><p data-empty-stats role="status" hidden>${tx('noResults', lang)}</p></section>`,
+      <div class="teacher-stats-wrap"><table class="teacher-stats-table" role="table"><thead><tr>${columns.map((title) => `<th scope="col">${title}</th>`).join('')}</tr></thead>
+      <tbody data-teacher-stat-rows>${renderRows(items)}</tbody></table></div><p data-empty-stats role="status" hidden>${tx('noResults', lang)}</p></section>`,
     mount(root) {
       const year = root.querySelector('#teacher-statistics [data-filter="year"]');
       const subject = root.querySelector('#teacher-statistics [data-filter="subject"]');
