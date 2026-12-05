@@ -2,8 +2,8 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import {
-  advanceSimulation, graceMs, optionsFor, questionPages, recordAnswer, recordTime, sectionBounds, startSimulation,
-  visitQuestion,
+  advanceSimulation, graceMs, optionsFor, questionPages, recordAnswer, recordTime, resumeSimulation, sectionBounds, startSimulation,
+  submitSimulationSection, visitQuestion,
 } from '../src/logic/simulation.js';
 import { analyzeSimulation } from '../src/logic/simulationAnalysis.js';
 
@@ -28,15 +28,35 @@ test('official deadlines open maths after 95 minutes and finish after another 95
   assert.equal(run.phase, 'done');
 });
 
-test('early submission keeps maths locked until the chosen first window ends', () => {
+test('early verbal submission opens maths immediately with its full time in both modes', () => {
+  for (const [mode, mathMinutes] of [['official', 95], ['personal', 115]]) {
+    const run = startSimulation(mode, [105, 115], now);
+    recordAnswer(run, key[0]);
+    const submittedAt = now + 5 * minute;
+    submitSimulationSection(run, submittedAt);
+    assert.equal(run.phase, 'math');
+    assert.equal(run.current, 41);
+    assert.equal(run.firstEnds, submittedAt);
+    assert.equal(run.finalEnds, submittedAt + mathMinutes * minute);
+    assert.equal(run.answers[1], key[0]);
+    submitSimulationSection(run, submittedAt + minute);
+    assert.equal(run.phase, 'done');
+  }
+});
+
+test('saved waiting attempts start maths on return unless their grace has expired', () => {
   const run = startSimulation('personal', [105, 115], now);
   run.phase = 'waiting';
-  assert.equal(run.firstEnds, now + 105 * minute);
-  assert.equal(run.finalEnds, now + 220 * minute);
-  advanceSimulation(run, run.firstEnds - 1);
-  assert.equal(run.phase, 'waiting');
-  advanceSimulation(run, run.firstEnds);
+  recordAnswer(run, key[0]);
+  const resumedAt = now + 10 * minute;
+  run.awayUntil = resumedAt + graceMs;
+  const expired = JSON.parse(JSON.stringify(run));
+  advanceSimulation(run, resumedAt);
   assert.equal(run.phase, 'math');
+  assert.equal(run.finalEnds, resumedAt + 115 * minute);
+  assert.equal(run.answers[1], key[0]);
+  advanceSimulation(expired, expired.awayUntil);
+  assert.equal(expired.phase, 'done');
 });
 
 test('a restored attempt grades the last saved answers when its grace expires', () => {
@@ -49,6 +69,17 @@ test('a restored attempt grades the last saved answers when its grace expires', 
   advanceSimulation(restored, restored.awayUntil);
   assert.equal(restored.phase, 'done');
   assert.equal(analyzeSimulation(restored, key).score, 1);
+});
+
+test('a page which disappeared without a lifecycle event uses its last foreground save', () => {
+  const run = startSimulation('official', [], now);
+  recordAnswer(run, key[0]);
+  const restored = JSON.parse(JSON.stringify(run));
+  resumeSimulation(restored, now + graceMs - 1);
+  assert.equal(restored.phase, 'verbal');
+  resumeSimulation(restored, now + graceMs);
+  assert.equal(restored.phase, 'done');
+  assert.equal(restored.answers[1], key[0]);
 });
 
 test('the official answers and PDF pages cover all 80 questions and all result topics', () => {

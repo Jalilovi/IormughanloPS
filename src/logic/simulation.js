@@ -14,17 +14,36 @@ export const optionsFor = (n) => [...'abcçd'].slice(0,
 export function startSimulation(mode, minutes, now) {
   const durations = (mode === 'personal' ? minutes : [officialMinutes, officialMinutes]).map((m) => m * 60_000);
   return { mode, durations, phase: 'verbal', firstEnds: now + durations[0], finalEnds: now + durations[0] + durations[1],
-    current: 1, answers: {}, metrics: { 1: { active: 0, visits: 1, changes: 0 } }, awayUntil: null };
+    current: 1, answers: {}, metrics: { 1: { active: 0, visits: 1, changes: 0 } }, awayUntil: null, lastSeenAt: now };
 }
 
 export function advanceSimulation(run, now) {
   if (run.phase === 'done') return;
   if ((run.awayUntil && now >= run.awayUntil) || now >= run.finalEnds) {
     run.phase = 'done';
-  } else if (now >= run.firstEnds && run.phase !== 'math') {
-    run.phase = 'math';
-    visitQuestion(run, 41);
+  } else if (run.phase === 'waiting' || (run.phase === 'verbal' && now >= run.firstEnds)) {
+    startMath(run, Math.min(now, run.firstEnds));
   }
+}
+
+function startMath(run, now) {
+  run.phase = 'math';
+  run.firstEnds = now;
+  run.finalEnds = now + run.durations[1];
+  visitQuestion(run, questionsPerSection + 1);
+}
+
+export function submitSimulationSection(run, now) {
+  if (run.phase === 'verbal') startMath(run, now);
+  else if (run.phase === 'math') run.phase = 'done';
+}
+
+export function resumeSimulation(run, now) {
+  // A tab can be discarded without firing pagehide. Its last foreground save still gives it a deadline.
+  if (!run.awayUntil && Number.isFinite(run.lastSeenAt) && now >= run.lastSeenAt + graceMs) {
+    run.awayUntil = run.lastSeenAt + graceMs;
+  }
+  advanceSimulation(run, now);
 }
 
 function metric(run, n) {

@@ -1,7 +1,7 @@
 import { pick, t } from '../i18n/i18n.js';
 import { getProgramNames, getPrograms, getSubjects, getUniversities } from '../services/dataService.js';
 import { getPracticeData } from '../services/practiceData.js';
-import { advanceSimulation, graceMs, officialMinutes, optionsFor, questionPages, recordAnswer, recordTime, sectionBounds, startSimulation, visitQuestion } from '../logic/simulation.js';
+import { advanceSimulation, graceMs, officialMinutes, optionsFor, questionPages, recordAnswer, recordTime, resumeSimulation, sectionBounds, startSimulation, submitSimulationSection, visitQuestion } from '../logic/simulation.js';
 import { analyzeSimulation } from '../logic/simulationAnalysis.js';
 import { esc } from './dom.js';
 import { mountPaper, paperPanel } from './paperReader.js';
@@ -59,13 +59,12 @@ export async function renderSimulation(lang, track) {
     const { signal } = controller;
     let run;
     let owns = false;
-    let wantsFullscreen = document.fullscreenElement === root;
     let releaseLock;
     let tickId;
     let previousTick = Date.now();
     let stopPaper;
     const active = () => run && ['verbal', 'math', 'waiting'].includes(run.phase);
-    const present = () => !document.hidden && (!wantsFullscreen || Boolean(document.fullscreenElement));
+    const present = () => !document.hidden && document.hasFocus();
     const persist = () => {
       try { localStorage.setItem(attemptKey, JSON.stringify(run)); return true; }
       catch {
@@ -76,30 +75,11 @@ export async function renderSimulation(lang, track) {
     };
 
     function accountTime(now) {
-      if (active() && !run.awayUntil && !document.hidden) {
+      if (active() && !run.awayUntil && present()) {
         const until = run.phase === 'math' ? run.finalEnds : run.firstEnds;
         recordTime(run, Math.min(now, until) - previousTick);
       }
       previousTick = now;
-    }
-
-    function updatePresence() {
-      if (!active() || !owns) return;
-      const now = Date.now();
-      const before = run.phase;
-      // The last checkpoint was foreground time. Never credit time after a hidden tick.
-      if (!present() && !run.awayUntil) {
-        run.awayUntil = now + graceMs;
-        previousTick = now;
-      }
-      advanceSimulation(run, now);
-      if (active() && present() && run.awayUntil) {
-        run.awayUntil = null;
-        previousTick = now;
-      }
-      persist();
-      if (before !== run.phase) draw();
-      else updateClock();
     }
 
     function updateClock() {
@@ -119,9 +99,14 @@ export async function renderSimulation(lang, track) {
       if (!active()) return;
       const now = Date.now();
       const before = run.phase;
-      if (!present() && !run.awayUntil) run.awayUntil = now + graceMs;
+      const foreground = present();
+      if (!foreground) run.awayUntil ??= now + graceMs;
       accountTime(now);
       advanceSimulation(run, now);
+      if (active() && foreground) {
+        run.awayUntil = null;
+        run.lastSeenAt = now;
+      }
       persist();
       if (before !== run.phase) draw();
       else updateClock();
@@ -129,8 +114,9 @@ export async function renderSimulation(lang, track) {
 
     function park() {
       if (!active() || !owns) return;
-      accountTime(Date.now());
-      run.awayUntil ??= Date.now() + graceMs;
+      const now = Date.now();
+      accountTime(now);
+      run.awayUntil ??= now + graceMs;
       persist();
     }
 
@@ -185,7 +171,6 @@ export async function renderSimulation(lang, track) {
         if (mode === 'personal' && minutes.some((m) => !Number.isInteger(m) || m < officialMinutes || m > 240)) return;
         run = startSimulation(mode, minutes, Date.now());
         previousTick = Date.now();
-        if (root.requestFullscreen) root.requestFullscreen().then(() => { if (active()) wantsFullscreen = true; }).catch(() => {});
         draw();
         persist();
       });
@@ -238,44 +223,37 @@ export async function renderSimulation(lang, track) {
       stopPaper = undefined;
       document.body.classList.toggle('simulation-active', Boolean(active()));
       if (!run) { setup(); return; }
-      if (!active()) {
-        if (wantsFullscreen && document.fullscreenElement) document.exitFullscreen?.().catch(() => {});
-        results();
-        return;
-      }
-      const working = run.phase !== 'waiting';
+      if (!active()) { results(); return; }
       const section = run.phase === 'math' ? 1 : 0;
-      content.innerHTML = `<div class="tile-actions"><h2>${tx(working ? run.phase : 'waiting')}</h2>
+      content.innerHTML = `<div class="tile-actions"><h2>${tx(run.phase)}</h2>
         <strong data-sim-clock role="timer"></strong></div>
         <p data-sim-storage role="alert" hidden>${esc(t('practice.storageUnavailable', lang))}</p>
         <p data-sim-away class="notice" role="status" hidden></p>
-        <div class="tile-actions">${working ? `<button class="btn" data-sim-edit data-sim-submit>${tx('submit')}</button>` : ''}
-        <button class="btn btn-quiet" data-sim-exit>${tx('exit')}</button>
-        <button class="btn btn-quiet" data-sim-fullscreen${root.requestFullscreen ? '' : ' hidden'}>${tx('fullscreen')}</button></div>
-        ${working ? `<div class="practice-workspace">${paperPanel([{ key: 'examPaper', asset: paper }], lang, true)}
-        <section class="card" data-sim-current></section></div>` : ''}`;
-      if (working) {
-        stopPaper = mountPaper(content, lang, { first: sectionBounds[section][0], last: sectionBounds[section][1], page: questionPages[run.current - 1] });
-        drawQuestions();
-      }
-      updateClock();
+        <div class="tile-actions"><button class="btn" data-sim-edit data-sim-submit>${tx('submit')}</button>
+        <button class="btn btn-quiet" data-sim-exit>${tx('exit')}</button></div>
+        <div class="practice-workspace">${paperPanel([{ key: 'examPaper', asset: paper }], lang, true)}
+        <section class="card" data-sim-current></section></div>`;
+      stopPaper = mountPaper(content, lang, { first: sectionBounds[section][0], last: sectionBounds[section][1], page: questionPages[run.current - 1] });
+      drawQuestions();
     }
 
     content.addEventListener('click', (event) => {
       if (!active() || !owns) return;
       const button = event.target.closest('button');
       if (!button) return;
-      if (button.hasAttribute('data-sim-fullscreen')) {
-        root.requestFullscreen?.().then(() => { wantsFullscreen = true; updatePresence(); }).catch(() => {});
-        return;
-      }
       tick();
       if (!button.isConnected || !active()) return;
       if (button.hasAttribute('data-sim-exit') && confirm(label('confirmExit'))) {
         run.phase = 'done';
       } else if (run.awayUntil) return;
-      else if (button.hasAttribute('data-sim-submit') && confirm(label('confirmSection'))) {
-        run.phase = run.phase === 'verbal' ? 'waiting' : 'done';
+      else if (button.hasAttribute('data-sim-submit')) {
+        const phase = run.phase;
+        if (!confirm(label(phase === 'verbal' ? 'confirmVerbal' : 'confirmSection'))) return;
+        tick();
+        if (run.phase !== phase || run.awayUntil) return;
+        const now = Date.now();
+        submitSimulationSection(run, now);
+        previousTick = now;
       } else if (button.dataset.simNumber) {
         const number = Number(button.dataset.simNumber);
         if (Math.floor((number - 1) / 40) !== Number(run.phase === 'math')) return;
@@ -299,18 +277,25 @@ export async function renderSimulation(lang, track) {
       const button = content.querySelector(`[data-sim-number="${run.current}"]`);
       if (button) button.textContent = `${run.current}${answer ? ' ✓' : ''}`;
     }, { signal });
-    document.addEventListener('visibilitychange', updatePresence, { signal });
-    document.addEventListener('fullscreenchange', updatePresence, { signal });
+    document.addEventListener('visibilitychange', tick, { signal });
+    addEventListener('blur', tick, { signal });
+    addEventListener('focus', tick, { signal });
     addEventListener('pagehide', park, { signal });
-    addEventListener('pageshow', updatePresence, { signal });
+    addEventListener('pageshow', tick, { signal });
 
     function begin() {
       if (signal.aborted) return;
       owns = true;
       run = loadRun();
       if (active()) {
-        advanceSimulation(run, Date.now());
-        if (active() && !document.hidden) run.awayUntil = null;
+        const now = Date.now();
+        const foreground = present();
+        resumeSimulation(run, now);
+        if (!foreground) run.awayUntil ??= now + graceMs;
+        if (active() && foreground) {
+          run.awayUntil = null;
+          run.lastSeenAt = now;
+        }
         persist();
       }
       previousTick = Date.now();
