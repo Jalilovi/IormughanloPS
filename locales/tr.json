@@ -424,5 +424,18 @@
   "practice.sourcePosition": "Soru {current} / {total}",
   "practice.sourcePrevious": "Önceki soru",
   "practice.sourceBackToPack": "Soru listesi",
-  "practice.sourceNext": "Sonraki soru"
+  "practice.sourceNext": "Sonraki soru",
+  "nav.privacy": "Gizlilik bildirimi",
+  "privacy.signInNotice": "Hesapla giriş yaptığında e-posta adresin, profil bilgilerin ve çalışma ilerlemen hesabında saklanır. Materyalleri misafir olarak da kullanabilirsin.",
+  "privacy.responsible": "IPS’de hesap verilerinin işlenmesinden {controller} sorumludur.",
+  "privacy.accountTitle": "Hesap verileri",
+  "privacy.accountBody": "Hesaba giriş için e-posta adresini kullanırız. Google ile giriş yaptığında Google hesabındaki adın profilinde görünebilir. Eklediğin profil bilgileri, kaydettiğin materyaller, test cevapların, sonuçların ve konu ilerlemen başka bir cihazda devam edebilmen için hesabında saklanır.",
+  "privacy.guestTitle": "Misafir kullanımı",
+  "privacy.guestBody": "Dersleri, kaynakları ve testleri hesap açmadan kullanabilirsin. Misafir olarak kaydettiğin çalışma ilerlemesi kullandığın tarayıcıda saklanır.",
+  "privacy.servicesTitle": "Kullandığımız hizmetler",
+  "privacy.servicesBody": "Supabase giriş işlemini ve hesap verilerinin saklanmasını sağlar. Google ile giriş seçildiğinde kimliği Google doğrular. Siteyi barındıran GitHub Pages güvenlik amacıyla ziyaretçilerin IP adreslerini kaydeder.",
+  "privacy.retentionTitle": "Verilerin saklanması",
+  "privacy.retentionBody": "Hesabın açık olduğu sürece hesap verilerin ve ilerlemen saklanır. Çıkış yapıp aynı hesapla yeniden giriş yaptığında kaldığın yerden devam edebilirsin.",
+  "privacy.requestsTitle": "Verilerinle ilgili talepler",
+  "privacy.requestsBody": "Hesap verilerine erişmek, düzeltme istemek, hesabının ve verilerinin silinmesini talep etmek ya da gizlilik hakkında soru sormak için okula yazabilirsin."
 }

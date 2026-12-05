@@ -9,8 +9,9 @@ const resendDelay = 60000;
 let pendingCode;
 let lastDelivery;
 
-function signInPanel(label, notice) {
+function signInPanel(label, notice, privacyNotice) {
   return `<div class="card account-panel">
+    ${privacyNotice}
     <form class="account-form" data-email-form>
       <label class="field"><span>${label('email')}</span>
         <input name="email" type="email" autocomplete="email" autocapitalize="none" spellcheck="false" required>
@@ -41,6 +42,7 @@ function signInPanel(label, notice) {
 
 export async function renderAccount(lang) {
   const label = (key, vars) => esc(t(`account.${key}`, lang, vars));
+  const privacyNotice = `<p class="meta"><span>${esc(t('privacy.signInNotice', lang))}</span> <a href="#/privacy" data-account-privacy>${esc(t('nav.privacy', lang))}</a></p>`;
   const { user, state } = accountState();
   const current = `<p role="status">${label(state)}</p>`;
   const callbackError = !user && new URLSearchParams(location.search).has('error_code');
@@ -67,7 +69,7 @@ export async function renderAccount(lang) {
     ${user.identities?.some(({ provider }) => provider === 'google') || user.app_metadata?.provider === 'google' ? `<p class="meta">${esc(t('profile.googleLinked', lang))}</p>` : ''}
     ${current}<div class="tile-actions"><button type="button" class="btn btn-quiet" data-sign-out>${label('signOut')}</button>
     ${canManage ? `<a class="btn" href="#/admin">${esc(t('admin.title', lang))}</a>` : ''}</div>${notice}</section>` : !accountEnabled || state === 'unavailable' || state === 'loading' ? `<div class="card"><p>${label(accountEnabled ? state : 'setup')}</p></div>`
-    : signInPanel(label, notice);
+    : signInPanel(label, notice, privacyNotice);
   return `<div class="container page account-page${user ? ' profile-page' : ''}"><h1>${user ? esc(t('profile.title', lang)) : label('title')}</h1>${user ? '' : `<p>${label('intro')}</p>`}${panel}</div>`;
 }
 

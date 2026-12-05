@@ -424,5 +424,18 @@
   "practice.sourcePosition": "Question {current} of {total}",
   "practice.sourcePrevious": "Previous question",
   "practice.sourceBackToPack": "Question list",
-  "practice.sourceNext": "Next question"
+  "practice.sourceNext": "Next question",
+  "nav.privacy": "Privacy notice",
+  "privacy.signInNotice": "Signing in saves your email address, profile details and study progress to your account. You can also use the materials as a guest.",
+  "privacy.responsible": "{controller} is responsible for processing IPS account data.",
+  "privacy.accountTitle": "Account data",
+  "privacy.accountBody": "We use your email address to sign you in. When you sign in with Google, the name on your Google account may appear on your profile. Profile details you add, saved materials, test answers, results and topic progress are stored in your account so you can continue on another device.",
+  "privacy.guestTitle": "Guest use",
+  "privacy.guestBody": "You can use lessons, resources and tests without an account. Guest study progress is stored in the browser you use.",
+  "privacy.servicesTitle": "Services we use",
+  "privacy.servicesBody": "Supabase provides sign-in and account data storage. If you choose Google sign-in, Google verifies your identity. GitHub Pages hosts the site, and GitHub logs visitor IP addresses for security.",
+  "privacy.retentionTitle": "Data retention",
+  "privacy.retentionBody": "Your account data and progress are kept while your account exists. If you sign out and later sign in to the same account, you can continue where you left off.",
+  "privacy.requestsTitle": "Requests about your data",
+  "privacy.requestsBody": "Contact the school to request access or corrections, to ask for your account and data to be deleted, or to ask a privacy question."
 }

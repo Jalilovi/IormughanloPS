@@ -10,8 +10,9 @@ import { mountAccount, renderAccount } from './ui/renderAccount.js';
 import { accountEnabled, accountState, initAccounts, onAccountChange } from './services/accountService.js';
 import { mountSavedButtons } from './ui/savedItems.js';
 import { renderAdmin } from './ui/renderAdmin.js';
+import { renderPrivacy } from './ui/renderPrivacy.js';
 
-const views = { home: renderHome, programs: renderPrograms, subjects: renderSubjects, practice: renderPractice, account: renderAccount, admin: renderAdmin };
+const views = { home: renderHome, programs: renderPrograms, subjects: renderSubjects, practice: renderPractice, account: renderAccount, admin: renderAdmin, privacy: renderPrivacy };
 const mounts = { programs: mountPrograms, account: mountAccount };
 
 const main = document.getElementById('main');

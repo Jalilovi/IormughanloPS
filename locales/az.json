@@ -424,5 +424,18 @@
   "practice.sourcePosition": "{current} / {total} sual",
   "practice.sourcePrevious": "Əvvəlki sual",
   "practice.sourceBackToPack": "Sualların siyahısı",
-  "practice.sourceNext": "Növbəti sual"
+  "practice.sourceNext": "Növbəti sual",
+  "nav.privacy": "Məxfilik bildirişi",
+  "privacy.signInNotice": "Hesabla daxil olduqda e-poçt ünvanın, profil məlumatların və hazırlıq irəliləyişin hesabında saxlanılır. Materiallardan qonaq kimi də istifadə edə bilərsən.",
+  "privacy.responsible": "IPS-də hesab məlumatlarının işlənməsinə {controller} cavabdehdir.",
+  "privacy.accountTitle": "Hesab məlumatları",
+  "privacy.accountBody": "Hesaba giriş üçün e-poçt ünvanından istifadə edirik. Google ilə daxil olduqda Google hesabındakı ad da profilində göstərilə bilər. Əlavə etdiyin profil məlumatları, saxladığın materiallar, test cavabların, nəticələrin və mövzu irəliləyişin hesabında saxlanılır ki, başqa cihazda davam edə biləsən.",
+  "privacy.guestTitle": "Qonaq kimi istifadə",
+  "privacy.guestBody": "Dərsləri, mənbələri və testləri hesab açmadan istifadə edə bilərsən. Qonaq kimi etdiyin hazırlığın irəliləyişi istifadə etdiyin brauzerdə saxlanılır.",
+  "privacy.servicesTitle": "İstifadə etdiyimiz xidmətlər",
+  "privacy.servicesBody": "Supabase hesab girişini və hesab məlumatlarının saxlanmasını təmin edir. Google ilə girişi seçsən, təsdiqləmə Google vasitəsilə aparılır. Sayt GitHub Pages-də yerləşir və GitHub təhlükəsizlik məqsədilə ziyarətçilərin IP ünvanlarını qeydə alır.",
+  "privacy.retentionTitle": "Məlumatların saxlanması",
+  "privacy.retentionBody": "Hesabın açıq qaldığı müddətdə hesab məlumatların və irəliləyişin saxlanılır. Hesabdan çıxıb sonra eyni hesabla daxil olduqda hazırlığına qaldığın yerdən davam edə bilərsən.",
+  "privacy.requestsTitle": "Məlumatlarınla bağlı müraciətlər",
+  "privacy.requestsBody": "Hesab məlumatlarına baxmaq, onlara düzəliş etmək, hesabının və məlumatlarının silinməsini istəmək və ya məxfiliklə bağlı sual vermək üçün məktəbə yaz."
 }
