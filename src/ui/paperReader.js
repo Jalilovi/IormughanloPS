@@ -29,6 +29,7 @@ export function paperPanel(documents, lang, focus = false) {
       ${focus ? '' : `<a class="btn btn-quiet paper-open" data-paper-open href="${esc(distinct[0].url)}" target="_blank" rel="noopener noreferrer">${tx('paperOpenFull', lang)}</a>
       <p class="meta paper-mobile-hint">${tx('paperMobileHint', lang)}</p>`}` : `<p>${tx('missingPaper', lang)}</p>`}
     <p class="meta paper-status" data-paper-status role="status" hidden></p>
+    ${focus ? `<button type="button" class="btn btn-quiet" data-paper-retry hidden>${tx('focusPaperRetry', lang)}</button>` : ''}
     <div class="paper-canvas-view" data-paper-view hidden>
       <div class="paper-toolbar" role="group" aria-label="${tx('paperPage', lang)}">
         <button type="button" class="btn btn-quiet" data-paper-back>${tx('paperPrev', lang)}</button>
@@ -52,7 +53,7 @@ export function mountPaper(root, lang, focus) {
   const frame = field('frame');
   const view = field('view');
   const canvas = field('canvas');
-  const [back, next, count, status, open] = ['back', 'next', 'count', 'status', 'open'].map(field);
+  const [back, next, count, status, open, retry] = ['back', 'next', 'count', 'status', 'open', 'retry'].map(field);
   const mobile = matchMedia('(max-width: 63.99em), (pointer: coarse)');
   let loadingTask;
   let renderTask;
@@ -66,8 +67,10 @@ export function mountPaper(root, lang, focus) {
   const last = () => Math.min(pdf.numPages, focus?.last ?? pdf.numPages);
 
   function showStatus(key) {
-    status.textContent = key ? tx(key, lang) : '';
+    const focusFailure = focus && key === 'paperError';
+    status.textContent = key ? tx(focusFailure ? 'focusPaperError' : key, lang) : '';
     status.hidden = !key;
+    if (retry) retry.hidden = !focusFailure;
   }
 
   function reset() {
@@ -161,6 +164,7 @@ export function mountPaper(root, lang, focus) {
   }
 
   doc?.addEventListener('change', showDocument);
+  retry?.addEventListener('click', showDocument);
   input.addEventListener('change', () => {
     const file = input.files[0];
     if (!file) return;

@@ -438,6 +438,8 @@
   "privacy.retentionBody": "Hesabın açık olduğu sürece hesap verilerin ve ilerlemen saklanır. Çıkış yapıp aynı hesapla yeniden giriş yaptığında kaldığın yerden devam edebilirsin.",
   "privacy.requestsTitle": "Verilerinle ilgili talepler",
   "privacy.requestsBody": "Hesap verilerine erişmek, düzeltme istemek, hesabının ve verilerinin silinmesini talep etmek ya da gizlilik hakkında soru sormak için okula yazabilirsin.",
+  "practice.focusPaperError": "Kitapçık bu ekranda açılamadı. Yeniden yükleyebilirsin. Sayaç çalışmaya devam ediyor.",
+  "practice.focusPaperRetry": "Kitapçığı yeniden yükle",
   "sim.title": "Giriş Sınavı Simülasyonu",
   "sim.local": "2026 Genel Beceriler · Azerbaycanca · odaklı deneme. Oturum bu tarayıcıda saklanır. Tarayıcı başka cihaz kullanımını veya sekmenin kapatılmasını engelleyemez.",
   "sim.rulesLocal": "Sekmeden veya tam ekrandan ayrılırsan dönmek için 20 saniyen var. Dönmezsen deneme kayıtlı cevaplarla biter. Sayaç durmaz. Kapalı sayfanın durumu yeniden açtığında kontrol edilir.",

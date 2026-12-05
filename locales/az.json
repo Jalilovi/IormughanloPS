@@ -438,6 +438,8 @@
   "privacy.retentionBody": "Hesabın açıq qaldığı müddətdə hesab məlumatların və irəliləyişin saxlanılır. Hesabdan çıxıb sonra eyni hesabla daxil olduqda hazırlığına qaldığın yerdən davam edə bilərsən.",
   "privacy.requestsTitle": "Məlumatlarınla bağlı müraciətlər",
   "privacy.requestsBody": "Hesab məlumatlarına baxmaq, onlara düzəliş etmək, hesabının və məlumatlarının silinməsini istəmək və ya məxfiliklə bağlı sual vermək üçün məktəbə yaz.",
+  "practice.focusPaperError": "Kitabça bu ekranda açılmadı. Yenidən yükləyə bilərsən. Taymer işləməyə davam edir.",
+  "practice.focusPaperRetry": "Kitabçanı yenidən yüklə",
   "sim.title": "Giriş İmtahanı Simulyasiyası",
   "sim.local": "2026 Ümumi bacarıqlar · Azərbaycanca · diqqət rejimində sınaq. Sessiya bu brauzerdə saxlanılır. Brauzer başqa cihazdan istifadəni və ya vərəqin bağlanmasını əngəlləyə bilmir.",
   "sim.rulesLocal": "Vərəqdən və ya tam ekrandan çıxsan, qayıtmaq üçün 20 saniyən var. Qayıtmasan, saxlanmış cavablar əsasında sınaq bitir. Taymer dayanmayacaq. Bağlı səhifənin vəziyyəti yenidən açanda yoxlanılır.",

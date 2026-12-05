@@ -438,6 +438,8 @@
   "privacy.retentionBody": "Your account data and progress are kept while your account exists. If you sign out and later sign in to the same account, you can continue where you left off.",
   "privacy.requestsTitle": "Requests about your data",
   "privacy.requestsBody": "Contact the school to request access or corrections, to ask for your account and data to be deleted, or to ask a privacy question.",
+  "practice.focusPaperError": "The booklet could not open here. You can try again. The timer keeps running.",
+  "practice.focusPaperRetry": "Reload booklet",
   "sim.title": "Entrance Exam Simulation",
   "sim.local": "2026 General Skills · Azerbaijani · focused practice. This browser saves the attempt. It cannot prevent use of another device or closing the tab.",
   "sim.rulesLocal": "You have 20 seconds to return after leaving the tab or fullscreen. Otherwise, the attempt ends with the saved answers. The clock keeps running. A closed page checks the attempt when reopened.",

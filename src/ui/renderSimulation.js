@@ -13,6 +13,7 @@ const timing = naec + '/uploads/postData/2026/შეფასების კრ
 const rules = naec + '/uploads/postData/20-25/აბიტურიენტები-კრებულები/ზოგადი უნარები.pdf#page=102';
 const handbook = 'https://edu.aris.ge/news/wp-content/uploads/2026/04/ცნობარი_2026_8.pdf';
 const frame = (title, body) => `<div class="container page simulation-page"><h1>${title}</h1>${body}</div>`;
+let previousMount = Promise.resolve();
 const loadRun = () => {
   try { return JSON.parse(localStorage.getItem(attemptKey)); } catch { return null; }
 };
@@ -58,7 +59,7 @@ export async function renderSimulation(lang, track) {
     const { signal } = controller;
     let run;
     let owns = false;
-    let wantsFullscreen = false;
+    let wantsFullscreen = document.fullscreenElement === root;
     let releaseLock;
     let tickId;
     let previousTick = Date.now();
@@ -316,13 +317,17 @@ export async function renderSimulation(lang, track) {
       draw();
       tickId = setInterval(tick, 500);
     }
-    if (navigator.locks) navigator.locks.request(attemptKey, { ifAvailable: true }, async (lock) => {
-      if (signal.aborted) return;
-      if (!lock) { content.innerHTML = `<p class="notice" role="status">${tx('anotherTab')}</p>`; return; }
-      begin();
-      await new Promise((resolve) => { releaseLock = resolve; });
-    }).catch(() => { if (!signal.aborted) content.innerHTML = `<p role="alert">${tx('notReady')}</p>`; });
-    else begin();
+    if (navigator.locks) {
+      previousMount = previousMount.then(() => {
+        if (signal.aborted) return;
+        return navigator.locks.request(attemptKey, { ifAvailable: true }, async (lock) => {
+          if (signal.aborted) return;
+          if (!lock) { content.innerHTML = `<p class="notice" role="status">${tx('anotherTab')}</p>`; return; }
+          begin();
+          await new Promise((resolve) => { releaseLock = resolve; });
+        });
+      }).catch(() => { if (!signal.aborted) content.innerHTML = `<p role="alert">${tx('notReady')}</p>`; });
+    } else begin();
 
     return () => {
       park();
