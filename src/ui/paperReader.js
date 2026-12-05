@@ -5,6 +5,21 @@ import { safeExternalUrl, tx } from './practiceDom.js';
 const pdfBuild = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@5.4.624/legacy/build/';
 let library;
 
+export async function pdfApi() {
+  library ??= import(`${pdfBuild}pdf.min.mjs`).catch((error) => { library = undefined; throw error; });
+  const api = await library;
+  api.GlobalWorkerOptions.workerSrc = `${pdfBuild}pdf.worker.min.mjs`;
+  return api;
+}
+
+export async function paperBytes(source, signal) {
+  const relay = new URL(authConfig.pdfReaderUrl);
+  relay.searchParams.set('url', source.href);
+  const response = await fetch(relay, { headers: { apikey: authConfig.publishableKey }, signal });
+  if (!response.ok) throw new Error(`PDF request failed: ${response.status}`);
+  return { data: new Uint8Array(await response.arrayBuffer()) };
+}
+
 export function paperDocuments(exam, data) {
   return [
     { key: 'examPaper', asset: data.assets.get(exam.paper_asset_id) },
@@ -121,10 +136,8 @@ export function mountPaper(root, lang, focus) {
     const run = revision;
     showStatus('paperLoading');
     try {
-      library ??= import(`${pdfBuild}pdf.min.mjs`).catch((error) => { library = undefined; throw error; });
-      const [api, options] = await Promise.all([library, parameters]);
+      const [api, options] = await Promise.all([pdfApi(), parameters]);
       if (run !== revision) return;
-      api.GlobalWorkerOptions.workerSrc = `${pdfBuild}pdf.worker.min.mjs`;
       loadingTask = api.getDocument(options);
       const loaded = await loadingTask.promise;
       if (run !== revision) return;
@@ -145,18 +158,11 @@ export function mountPaper(root, lang, focus) {
     if (!doc?.value) return;
     if (open) open.href = doc.value;
     if (authConfig.pdfReaderUrl) {
-      const relay = new URL(authConfig.pdfReaderUrl);
       const source = new URL(doc.value);
       const firstPage = Number(new URLSearchParams(source.hash.slice(1)).get('page')) || 1;
       source.hash = '';
-      relay.searchParams.set('url', source.href);
       paperRequest = new AbortController();
-      const parameters = fetch(relay.href, { headers: { apikey: authConfig.publishableKey }, signal: paperRequest.signal })
-        .then((response) => {
-          if (!response.ok) throw new Error(`PDF request failed: ${response.status}`);
-          return response.arrayBuffer();
-        }).then((bytes) => ({ data: new Uint8Array(bytes) }));
-      load(parameters, doc.value, Number.isInteger(firstPage) ? firstPage : 1);
+      load(paperBytes(source, paperRequest.signal), doc.value, Number.isInteger(firstPage) ? firstPage : 1);
     } else {
       if (focus) showStatus('paperError');
       nativePreview(doc.value);

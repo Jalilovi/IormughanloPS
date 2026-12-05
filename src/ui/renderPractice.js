@@ -1,7 +1,7 @@
 import { esc } from './dom.js';
 import { t } from '../i18n/i18n.js';
 import { getPracticeData, practiceCatalog } from '../services/practiceData.js';
-import { getTopics } from '../services/dataService.js';
+import { getSubjects, getTopics } from '../services/dataService.js';
 import { examAssetLinks, quizQuestions, quizView, sheetView } from './practiceAttempt.js';
 import { mountPaper, paperDocuments, paperPanel } from './paperReader.js';
 import { actions, externalLink, filteredList, labelFor, languageName, optionField, pathFor, subjectName, tx } from './practiceDom.js';
@@ -10,6 +10,7 @@ import { azerbaijaniResources, teacherCatalog, teacherQuiz, teacherSheet, teache
 import { savedButton } from './savedItems.js';
 import { sourceCatalogue, sourceItem, sourceItemView, sourcePackLink, sourcePackView } from './sourcePractice.js';
 import { renderSimulation } from './renderSimulation.js';
+import { timedExamFor } from '../logic/programExams.js';
 
 const sections = ['quizzes', 'exams', 'questions', 'source-questions', 'curricula', 'resources', 'teachers'];
 const datasets = {
@@ -25,6 +26,7 @@ const datasets = {
   quiz: ['curriculum', 'quizzes', 'bank', 'archive', 'translations', 'sourcePractice'],
   exam: ['curriculum', 'archive', 'quizzes'],
   sheet: ['curriculum', 'archive', 'bank'],
+  'simulation-exam': ['curriculum', 'archive'],
 };
 
 function page(title, lang, content, track, section) {
@@ -161,7 +163,9 @@ export async function renderPractice(lang, segments) {
       </section>`).join('')}</div>`);
   }
   const track = practiceCatalog.find((row) => row.id === trackId);
-  if (track && section === 'simulation' && segments.length === 2) return renderSimulation(lang, track);
+  if (track && section === 'simulation' && (segments.length === 2 || (segments.length === 3 && encodedId === 'general-skills'))) {
+    return renderSimulation(lang, track, encodedId === 'general-skills');
+  }
   const missing = () => page(title('catalog'), lang, `<p class="notice">${tx('notFound', lang)}</p>`, track);
   if (!track || segments.length > 4 || (encodedTopic && !['curricula', 'source-questions'].includes(section)) ||
     (section && !Object.hasOwn(datasets, section))) return missing();
@@ -232,8 +236,10 @@ export async function renderPractice(lang, segments) {
         const quiz = [...data.pdfQuizzes.values()].find((row) => row.exam_id === exam.id);
         const scoreLink = quiz ? `<a class="btn" href="${pathFor(track.id, 'quiz', quiz.id)}">${tx('startExam', lang)}</a>` : '';
         const sheetLink = `<a class="btn${quiz ? ' btn-quiet' : ''}" href="${pathFor(track.id, 'sheet', exam.id)}">${tx('openSheet', lang)}</a>`;
+        const sameBooklet = exam.paper_asset_id === 'naec-2026-asset-102';
+        const timedLink = sameBooklet ? `<p><a href="${pathFor(track.id, 'simulation', 'general-skills')}">${esc(t('sim.generalTrack', lang))}</a></p>` : '';
         return page(examTitle(exam, data, lang), lang, {
-          html: `${examMeta(exam, lang)}<div class="practice-exam-intro">${scoreLink}${sheetLink}</div>
+          html: `${examMeta(exam, lang)}<div class="practice-exam-intro">${scoreLink}${sheetLink}</div>${timedLink}
             <div class="practice-workspace">${paperPanel(paperDocuments(exam, data), lang)}
               <section class="card"><h2>${tx('officialDocuments', lang)}</h2>
                 <p>${tx(quiz ? 'pdfInstructions' : 'manualMarking', lang)}</p>
@@ -244,6 +250,17 @@ export async function renderPractice(lang, segments) {
       case 'sheet': {
         const exam = data.exams.get(id);
         return exam ? page(examTitle(exam, data, lang), lang, sheetView(exam, track, data, lang), track, 'exams') : missing();
+      }
+      case 'simulation-exam': {
+        const exam = data.exams.get(id);
+        if (!exam) return missing();
+        const subjects = await getSubjects();
+        const timed = subjects.map((subject) => timedExamFor(data, subject, exam.exam_language))
+          .find((entry) => entry?.exam.id === exam.id);
+        if (!timed) return missing();
+        const view = sheetView(exam, track, data, lang, timed);
+        const back = `<p data-timed-back><a href="${pathFor(track.id, 'simulation')}">${esc(t('sim.admission', lang))}</a></p>`;
+        return page(examTitle(exam, data, lang), lang, { ...view, html: back + view.html });
       }
       default: return missing();
     }

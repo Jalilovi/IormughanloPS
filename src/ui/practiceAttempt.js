@@ -4,6 +4,8 @@ import { esc } from './dom.js';
 import { actions, assetLink, externalLink, labelFor, questionContent, subjectName, tx } from './practiceDom.js';
 import { mountPaper, paperDocuments, paperPanel } from './paperReader.js';
 import { sourceUrl } from './sourcePractice.js';
+import { audioPlayer, mountQuizMaterial, quizMaterial } from './quizMaterial.js';
+import { mountTimedSheet } from './timedSheet.js';
 
 function attemptStorage(track, kind, id) {
   const key = `practice:${track}:${kind}:${id}`;
@@ -50,17 +52,13 @@ export function quizQuestions(quiz, data) {
 }
 
 function quizQuestion(q, index, attempt, lang) {
-  const options = q.options ? attempt.options[q.id].map((id) => q.options.find((opt) => opt.id === id)) : [];
+  const options = q.documents ? q.options : q.options ? attempt.options[q.id].map((id) => q.options.find((opt) => opt.id === id)) : [];
   const answer = attempt.answers[q.id];
   return `<fieldset class="practice-question" lang="${esc(q.language)}">
     <legend><span lang="${lang}">${tx('question', lang, { n: q.question_number ?? index + 1 })}</span>
       ${q.prompt ? `<span class="practice-prompt">${esc(q.prompt)}</span>` : ''}
     </legend>
-    ${q.documents ? actions([
-      externalLink(q.documents.paper, t('practice.sourceItem', lang, { n: q.sourceNumber })),
-      externalLink(q.documents.context, t('practice.sourceContext', lang)),
-      externalLink(q.documents.audio, t('practice.audio', lang)),
-    ]) : ''}
+    ${q.documents ? quizMaterial(q, lang) : ''}
     ${q.supportHint ? `<p class="meta" lang="${lang}">${tx('readTarget', lang)}</p>` : ''}
     ${options.length ? options.map((opt) => `<label class="practice-option">
       <input type="radio" name="${esc(q.id)}" value="${esc(opt.id)}" data-answer="${esc(q.id)}"${answer === opt.id ? ' checked' : ''}>
@@ -96,6 +94,7 @@ function quizResults(ordered, attempt, maximum, lang) {
     return `<li class="card">
       <h3>${tx('question', lang, { n: q.question_number ?? index + 1 })}</h3>
       ${q.prompt ? `<p lang="${esc(q.language)}">${esc(q.prompt)}</p>` : ''}
+      ${q.documents ? quizMaterial(q, lang) : ''}
       ${isFullCredit(q) ? `<p>${tx('fullCredit', lang)}</p>` : `<dl class="practice-facts">
         <div><dt>${tx('yourAnswer', lang)}</dt><dd>${picked ? esc(picked) : tx('noAnswer', lang)}</dd></div>
         <div><dt>${tx('correctAnswer', lang)}</dt><dd>${esc(correct)}</dd></div></dl>`}
@@ -151,6 +150,7 @@ export function quizView(quiz, track, data, lang) {
       const byId = new Map(questions.map((q) => [q.id, q]));
       let attempt = storage.load();
       let interval;
+      let unmountMaterial;
       // Older attempts keep their original size when the question bank grows.
       if (!pdf && attempt && !attempt.mode && Array.isArray(attempt.order)) {
         for (const id of attempt.order) {
@@ -206,7 +206,11 @@ export function quizView(quiz, track, data, lang) {
         }
         save();
         draw();
-        content.querySelector('input, select, [data-quiz-finish]')?.focus();
+        const firstQuestion = content.querySelector('.practice-question');
+        if (firstQuestion) {
+          firstQuestion.tabIndex = -1;
+          firstQuestion.focus();
+        }
       }
       function remaining() { return Math.max(0, Math.ceil((attempt.deadline - Date.now()) / 1000)); }
       function mountModes() {
@@ -216,6 +220,8 @@ export function quizView(quiz, track, data, lang) {
       }
       function draw() {
         shutdown();
+        unmountMaterial?.();
+        unmountMaterial = undefined;
         if (!attempt) {
           content.innerHTML = modeButtons;
           mountModes();
@@ -232,6 +238,7 @@ export function quizView(quiz, track, data, lang) {
           const retry = content.querySelector('[data-quiz-retry]');
           if (pdf) retry.addEventListener('click', () => start('full'));
           else { retry.parentElement.remove(); mountModes(); }
+          unmountMaterial = mountQuizMaterial(content, lang);
           return;
         }
 
@@ -244,6 +251,7 @@ export function quizView(quiz, track, data, lang) {
           <button class="btn" type="submit" data-quiz-finish>${tx('quizFinish', lang)}</button>
         </form>`;
         const form = content.querySelector('form');
+        unmountMaterial = mountQuizMaterial(content, lang);
         const count = content.querySelector('[data-answered]');
         const playable = ordered.filter((q) => !isFullCredit(q));
         function updateCount() {
@@ -280,13 +288,15 @@ export function quizView(quiz, track, data, lang) {
 
       language?.addEventListener('change', draw);
       draw();
-      return () => { shutdown(); unmountPaper?.(); };
+      return () => { shutdown(); unmountMaterial?.(); unmountPaper?.(); };
     },
   };
 }
 
-export function sheetView(exam, track, data, lang) {
-  const storage = attemptStorage(track.id, 'sheet', exam.id);
+export function sheetView(exam, track, data, lang, timed) {
+  const timedKey = `simulation:${track.id}:${exam.id}`;
+  const storage = timed ? { load: () => read(timedKey), save: (value) => write(timedKey, value) }
+    : attemptStorage(track.id, 'sheet', exam.id);
   const recorded = storage.load();
   const alphabet = exam.exam_language === 'ka' ? [...'აბგდევზთ'] : exam.exam_language === 'az' ? [...'abcçdefğ'] : [...'abcdefgh'];
   const generalSkillsFour = (n) => (n >= 6 && n <= 15) || (n >= 26 && n <= 35) || (n >= 41 && n <= 46) || (n >= 61 && n <= 65);
@@ -303,6 +313,10 @@ export function sheetView(exam, track, data, lang) {
     questions.set(1, 'written');
     for (let number = 2; number <= 11; ++number) questions.set(number, alphabet.slice(0, 4));
     questions.set(12, 'written');
+  }
+  if (timed) {
+    questions.clear();
+    timed.rows.forEach((question, index) => questions.set(index + 1, question.type));
   }
   const known = questions.size > 0;
   const answers = Array.isArray(recorded) ? [...recorded] : [...(recorded?.answers ?? [])];
@@ -323,31 +337,50 @@ export function sheetView(exam, track, data, lang) {
   const row = (i) => {
     const type = questions.get(i + 1);
     const written = type === 'written' || (!type && formats[i] === 'written');
-    return `<li><label class="field"><span>${tx('question', lang, { n: i + 1 })}</span>
+    return `<li><label class="field"><span>${tx('question', lang, { n: timed?.rows[i]?.label ?? i + 1 })}</span>
       ${written ? `<textarea rows="2" data-row="${i}">${esc(answers[i])}</textarea>`
         : `<select class="sheet-choice" data-row="${i}"><option value="">${tx('noAnswer', lang)}</option>${(type ?? alphabet).map((letter) =>
           `<option value="${esc(letter)}"${answers[i] === letter ? ' selected' : ''}>${esc(letter)}</option>`).join('')}</select>`}</label>
       ${type ? '' : `<button class="sheet-mode" type="button" data-sheet-mode="${i}">${tx(written ? 'useChoice' : 'useWritten', lang)}</button>`}
       ${notes[i] ? `<details class="practice-detail"><summary>${tx('savedWritten', lang)}</summary><p>${esc(notes[i])}</p></details>` : ''}</li>`;
   };
-  return {
-    html: `<nav class="sheet-jump" aria-label="${tx('officialDocuments', lang)}">
+  const sim = (key) => esc(t(`sim.${key}`, lang));
+  const documents = paperDocuments(exam, data);
+  const audio = timed ? exam.listening_audio_asset_ids.map((id) => audioPlayer(data.assets.get(id)?.url, lang, false)).join('')
+    : actions(exam.listening_audio_asset_ids.map((id) => assetLink(data.assets.get(id), 'audio', lang)));
+  const workspace = `<nav class="sheet-jump" aria-label="${tx('officialDocuments', lang)}">
       <button type="button" class="btn btn-quiet" data-sheet-jump=".practice-paper">${tx('examPaper', lang)}</button>
       <button type="button" class="btn btn-quiet" data-sheet-jump=".sheet-card">${tx('sheetTitle', lang)}</button></nav>
-      <div class="practice-workspace">${paperPanel(paperDocuments(exam, data), lang)}
+      <div class="practice-workspace">${paperPanel(timed ? documents.slice(0, 1) : documents, lang, Boolean(timed))}
       <section class="card sheet-card"><h2>${tx('sheetTitle', lang)}</h2><p>${tx('sheetInstructions', lang)}</p>
       ${exam.officialLinks ?? ''}
       ${exam.verifiedAnswers?.length ? `<div class="tile-actions"><button class="btn" type="button" data-sheet-grade>${tx('gradeChoices', lang)}</button>
         <span data-sheet-score role="status"></span></div>` : ''}
-      ${exam.listening_audio_asset_ids.length ? actions(exam.listening_audio_asset_ids.map((id) => assetLink(data.assets.get(id), 'audio', lang))) : ''}
+      ${audio}
       <p class="notice" data-save-error role="status" hidden>${tx('storageUnavailable', lang)}</p>
+      ${timed ? '<fieldset class="timed-sheet-fields" data-sheet-fields>' : ''}
       <ol class="practice-list practice-sheet" data-sheet>${Array.from({ length: count }, (_, i) => row(i)).join('')}</ol>
-      ${known && !exam.allowMore ? '' : `<button class="btn btn-quiet" type="button" data-add-rows>${tx('addAnswers', lang)}</button>`}</section></div>`,
+      ${timed ? '</fieldset>' : ''}
+      ${known && !exam.allowMore ? '' : `<button class="btn btn-quiet" type="button" data-add-rows>${tx('addAnswers', lang)}</button>`}</section></div>`;
+  return {
+    html: timed ? `<section class="card sim-panel" data-timed-start>
+        <p>${timed.durationMin} ${tx('minutes', lang)} · ${sim('official')}</p>
+        <p>${sim('writtenInstructions')}</p><p>${sim('rulesLocal')}</p>
+        <button type="button" class="btn">${sim('start')}</button></section>
+      <div class="sim-controls timed-sheet-bar"><strong data-timed-clock role="timer" hidden></strong>
+        <button type="button" class="btn" data-timed-finish hidden>${sim('submit')}</button></div>
+      <p class="notice" data-timed-away role="status" hidden></p>
+      <section class="card sim-panel" data-timed-result hidden><h2 tabindex="-1">${sim('timedSubmitted')}</h2>
+        <p>${sim('timedReview')}</p>
+        ${actions(documents.slice(1).map(({ key, asset }) => assetLink(asset, key, lang)))}
+        <button type="button" class="btn btn-quiet" data-timed-retry>${sim('new')}</button></section>
+      <div data-timed-workspace hidden>${workspace}</div>` : workspace,
     mount(root) {
       const sheet = root.querySelector('[data-sheet]');
       const error = root.querySelector('[data-save-error]');
       const score = root.querySelector('[data-sheet-score]');
-      const save = () => { error.hidden = storage.save({ answers, formats, notes }); };
+      let timedState = recorded?.timedState ?? null;
+      const save = () => { error.hidden = storage.save({ answers, formats, notes, ...(timed ? { timedState } : {}) }); };
       root.querySelectorAll('[data-sheet-jump]').forEach((button) => {
         button.addEventListener('click', () => {
           const heading = root.querySelector(`${button.dataset.sheetJump} h2`);
@@ -393,7 +426,15 @@ export function sheetView(exam, track, data, lang) {
         save();
         sheet.querySelector(`[data-row="${start}"]`)?.focus();
       });
-      return mountPaper(root, lang);
+      if (!timed) return mountPaper(root, lang);
+      return mountTimedSheet(root, lang, timed.durationMin, () => timedState, (next) => {
+        timedState = next;
+        save();
+      }, () => mountPaper(root, lang, {}), () => {
+        answers.fill('');
+        sheet.innerHTML = Array.from({ length: count }, (_, i) => row(i)).join('');
+        save();
+      });
     },
   };
 }

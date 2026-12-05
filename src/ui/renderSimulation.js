@@ -3,39 +3,42 @@ import { getProgramNames, getPrograms, getSubjects, getUniversities } from '../s
 import { getPracticeData } from '../services/practiceData.js';
 import { advanceSimulation, graceMs, officialMinutes, optionsFor, questionPages, recordAnswer, recordTime, resumeSimulation, sectionBounds, startSimulation, submitSimulationSection, visitQuestion } from '../logic/simulation.js';
 import { analyzeSimulation } from '../logic/simulationAnalysis.js';
+import { allowedExamLanguages, naecTimes, programHandbook, timedExamFor } from '../logic/programExams.js';
 import { esc } from './dom.js';
 import { mountPaper, paperPanel } from './paperReader.js';
-import { actions, externalLink, labelFor, pathFor } from './practiceDom.js';
+import { actions, externalLink, labelFor, languageName, pathFor } from './practiceDom.js';
 
 const attemptKey = 'iph:simulation:2026:general-skills:az';
-const naec = 'https://www.naec.ge';
-const timing = naec + '/uploads/postData/2026/შეფასების კრიტერიუმები და მაქსიმალური ქულები/ერთიანი ეროვნული გამოცდები -  მაქსიმალური ქულები და დრო.pdf';
-const rules = naec + '/uploads/postData/20-25/აბიტურიენტები-კრებულები/ზოგადი უნარები.pdf#page=102';
-const handbook = 'https://edu.aris.ge/news/wp-content/uploads/2026/04/ცნობარი_2026_8.pdf';
+const rules = 'https://www.naec.ge/uploads/postData/20-25/აბიტურიენტები-კრებულები/ზოგადი უნარები.pdf#page=102';
+const selectedProgramKey = 'iph:simulation:program';
 const frame = (title, body) => `<div class="container page simulation-page"><h1>${title}</h1>${body}</div>`;
 let previousMount = Promise.resolve();
 const loadRun = () => {
   try { return JSON.parse(localStorage.getItem(attemptKey)); } catch { return null; }
 };
 
-export async function renderSimulation(lang, track) {
+export async function renderSimulation(lang, track, showGeneral = false) {
   const label = (key, vars) => t(`sim.${key}`, lang, vars);
   const tx = (key, vars) => esc(label(key, vars));
-  let assets, topics, programs, universities, names, subjects;
+  let data, admissions, programs, universities, names, subjects;
   try {
-    [{ assets, topics }, programs, universities, names, subjects] = await Promise.all([
+    [data, programs, universities, names, subjects, admissions] = await Promise.all([
       getPracticeData(track, ['archive', 'curriculum']), getPrograms(), getUniversities(), getProgramNames(), getSubjects(),
+      fetch('data/naec/admission-languages-2026.json').then((response) => {
+        if (!response.ok) throw new Error('Missing admissions data');
+        return response.json();
+      }),
     ]);
   } catch {
     return frame(tx('title'), `<p class="notice" role="alert">${esc(t('error.load', lang))}</p>`);
   }
-  const paper = assets.get('naec-2026-asset-102');
-  const marking = assets.get('naec-2026-asset-103');
+  const paper = data.assets.get('naec-2026-asset-102');
+  const marking = data.assets.get('naec-2026-asset-103');
   if (!paper || !marking) return frame(tx('title'), `<p role="alert">${tx('notReady')}</p>`);
   const namesById = new Map(names.map((row) => [row.id, row.title]));
-  const subjectsById = new Map(subjects.map((row) => [row.id, row.title]));
+  const subjectsById = new Map(subjects.map((row) => [row.id, row]));
   const officialDocs = () => actions([
-    externalLink(paper.url, label('booklet')), externalLink(timing, label('timing')), externalLink(rules, label('rules')),
+    externalLink(paper.url, label('booklet')), externalLink(naecTimes, label('timing')), externalLink(rules, label('rules')),
   ]);
   const options = (rows, titleOf) => rows.map((row) => `<option value="${esc(row.id)}">${esc(titleOf(row))}</option>`).join('');
   const empty = '<option value="">—</option>';
@@ -44,15 +47,16 @@ export async function renderSimulation(lang, track) {
       <label class="field"><span>${tx('university')}</span><select data-sim-uni>${empty}${options(universities, (u) => pick(u.name, lang))}</select></label>
       <label class="field" data-sim-faculty-field hidden><span>${tx('faculty')}</span><select data-sim-faculty></select></label>
       <label class="field"><span>${tx('program')}</span><select data-sim-program disabled>${empty}</select></label>
-    </div><p data-sim-requirements role="status"></p></section>`;
-  const intro = `<p>${tx('local')}</p><p>${tx('rulesLocal')}</p>
+    </div><div data-sim-requirements aria-live="polite"></div></section>`;
+  const intro = `${picker}<details class="card sim-panel"><summary>${tx('generalTrack')}</summary>
+    <p>${tx('archiveDeliberate')}</p><p>${tx('local')}</p><p>${tx('rulesLocal')}</p>
     <p>${tx('format')}</p>${officialDocs()}
     <form data-sim-setup class="card"><label class="field"><span>${tx('timeMode')}</span>
       <select name="mode"><option value="official">${tx('official')}</option><option value="personal">${tx('personal')}</option></select></label>
       <div data-sim-personal class="practice-filters" hidden>
         ${['verbal', 'math'].map((section) => `<label class="field"><span>${tx(section)} · ${esc(t('practice.minutes', lang))}</span>
           <input name="${section}" type="number" min="95" max="240" value="95" required disabled></label>`).join('')}
-      </div><button class="btn">${tx('start')}</button></form>${picker}`;
+      </div><button class="btn">${tx('start')}</button></form></details>`;
   return { html: frame(tx('title'), '<div data-simulation></div>'), mount(root) {
     const content = root.querySelector('[data-simulation]');
     const controller = new AbortController();
@@ -134,30 +138,60 @@ export async function renderSimulation(lang, track) {
         program.disabled = !available.length;
         status.replaceChildren();
       }
-      uni.addEventListener('change', () => {
+      function listFaculties() {
         const faculties = [...new Set(selected().map(facultyName).filter(Boolean))];
         faculty.parentElement.hidden = !faculties.length;
         faculty.innerHTML = empty + options(faculties.map((name) => ({ id: name })), (row) => row.id);
         listPrograms();
-      });
+      }
+      uni.addEventListener('change', listFaculties);
       faculty.addEventListener('change', listPrograms);
-      program.addEventListener('change', () => {
+      function showProgram() {
         const choice = selected().find((p) => p.id === program.value);
         if (!choice) { status.replaceChildren(); return; }
-        const subjects = (group) => choice.exams.filter((exam) => exam.group === group)
-          .map((exam) => pick(subjectsById.get(exam.subjectId), lang)).filter(Boolean);
-        const lists = [['fixed', 'required'], ['oneOf', 'alternatives']].map(([group,key]) =>
-          subjects(group).length ? `<br>${tx(key)} · ${esc(subjects(group).join(', '))}` : '').join('');
-        status.innerHTML = `${tx('programStatus', { code: choice.code })}${lists}<br>
-          ${externalLink(handbook, label('handbook'), choice.handbookPage)} ·
-          ${externalLink(naec + '/#/ge/post/3538', label('naecAnnouncement'))}`;
-      });
+        try { sessionStorage.setItem(selectedProgramKey, choice.id); } catch { /* optional */ }
+        const institution = universities.find((u) => u.id === choice.universityId);
+        const website = institution?.website && (/^https?:\/\//i.test(institution.website) ? institution.website : `https://${institution.website}`);
+        function examCard(requirement) {
+          const subject = subjectsById.get(requirement.subjectId);
+          const foreign = requirement.subjectId === 'foreign_language';
+          const available = subject ? (foreign ? allowedExamLanguages(admissions, choice.code) : ['ka']).map((locale) => {
+            const entry = timedExamFor(data, subject, locale);
+            if (!entry) return '';
+            const title = foreign ? languageName(locale, lang) : label('openTimed');
+            return `<a class="btn btn-quiet" href="${pathFor(track.id, 'simulation-exam', entry.exam.id)}">${esc(title)}</a>`;
+          }).filter(Boolean).join('') : '';
+          return `<li class="card sim-exam-card">
+            <h4>${esc(pick(subject?.title, lang) || requirement.subjectId)}</h4>
+            <p class="meta">${[
+              Number.isFinite(requirement.minPercent) ? tx('threshold', { n: requirement.minPercent }) : '',
+              subject?.durationMin ? `${subject.durationMin} ${esc(t('practice.minutes', lang))}` : '',
+            ].filter(Boolean).join(' · ')}</p>
+            ${available ? `<div class="sim-controls">${available}</div>`
+              : `<p>${tx(requirement.subjectId === 'creative_tour' ? 'creativeExam' : 'notReady')}</p>${requirement.subjectId === 'creative_tour' ? externalLink(website, label('universitySite')) : ''}`}
+          </li>`;
+        }
+        const groups = [['fixed', 'required'], ['oneOf', 'alternatives']].map(([group, key]) => {
+          const requirements = choice.exams.filter((exam) => exam.group === group);
+          return requirements.length ? `<section class="sim-exam-group"><h3>${tx(key)}</h3>
+            ${group === 'oneOf' ? `<p class="meta">${tx('oneRequired')}</p>` : ''}
+            <ul class="sim-exam-grid">${requirements.map(examCard).join('')}</ul></section>` : '';
+        }).join('');
+        status.innerHTML = `<p class="meta">${tx('programStatus', { code: choice.code })}</p>${groups}
+          ${actions([externalLink(programHandbook, label('handbook'), choice.handbookPage), externalLink(naecTimes, label('timing'))])}`;
+      }
+      program.addEventListener('change', showProgram);
+      let saved;
+      try { saved = sessionStorage.getItem(selectedProgramKey); } catch { /* optional */ }
+      const last = programs.find((p) => p.id === saved && p.verified);
+      if (last) { uni.value = last.universityId; listFaculties(); program.value = last.id; showProgram(); }
     }
 
-    function setup() {
+    function setup(openGeneral = false) {
       content.innerHTML = intro;
       mountPicker();
       const form = content.querySelector('[data-sim-setup]');
+      form.closest('details').open = openGeneral;
       const personal = content.querySelector('[data-sim-personal]');
       form.elements.mode.addEventListener('change', () => {
         personal.hidden = form.elements.mode.value !== 'personal';
@@ -199,20 +233,47 @@ export async function renderSimulation(lang, track) {
         if (signal.aborted || run !== completed) return;
         if (key.length !== 80 || key.some((answer, i) => !optionsFor(i + 1).includes(answer))) throw new Error('Invalid key');
         const review = analyzeSimulation(completed, key);
-        const questionRows = (rows, showAnswers = false) => rows.map((row) => `<li>${tx('question', { n: row.n })} · ${tx(row.outcome)} ·
-          ${tx('activity', { seconds: Math.round(row.active / 1000), returns: Math.max(0, row.visits - 1), changes: row.changes })}
-          ${showAnswers ? `<br>${esc(t('practice.yourAnswer', lang))} · ${esc(row.answer || '–')} ·
-            ${esc(t('practice.correctAnswer', lang))} · ${esc(row.correct)}` : ''}</li>`).join('');
-        content.innerHTML = `<h2>${tx('score', { n: review.score })}</h2><p>${tx(completed.mode)}</p>
-          <h3>${tx('topics')}</h3><ul>${review.topics.map((row) => {
-            const id = 'general-skills.' + row.topic;
-            return `<li><a href="${pathFor(track.id, 'curricula', 'general-skills', id)}">${esc(labelFor(topics.get(id), lang) || id)}</a> ·
-              ${tx('topicStats', row)} · ${tx('activity', { ...row, seconds: Math.round(row.active / 1000) })}</li>`;
-          }).join('')}</ul>
-          ${review.longest.length ? `<h3>${tx('longest')}</h3><ol>${questionRows(review.longest)}</ol>` : ''}
-          <details><summary>${tx('review')}</summary><ol>${questionRows(review.questions, true)}</ol></details>
-          ${actions([externalLink(marking.url, label('key'))])}<button class="btn btn-quiet" data-sim-new>${tx('new')}</button>`;
-        content.querySelector('[data-sim-new]').addEventListener('click', setup);
+        const totals = { correct: review.score, wrong: 0, blank: 0 };
+        for (const item of review.questions) if (item.outcome !== 'correct') totals[item.outcome]++;
+        const activity = (row, returns) => tx('activity', {
+          seconds: Math.round(row.active / 1000), returns, changes: row.changes,
+        });
+        const topicRows = (rows) => rows.map((row) => {
+          const id = 'general-skills.' + row.topic;
+          return `<li><a href="${pathFor(track.id, 'curricula', 'general-skills', id)}">${esc(labelFor(data.topics.get(id), lang) || id)}</a>
+            <p class="meta">${tx('topicStats', row)}</p><p class="meta">${activity(row, row.returns)}</p></li>`;
+        }).join('');
+        const reviewRows = (rows) => rows.map((row) => `<li>
+          <div class="sim-result-row"><strong>${tx('question', { n: row.n })}</strong>
+            <span class="sim-outcome sim-outcome--${row.outcome}">${tx(row.outcome)}</span></div>
+          <dl class="sim-answer-pair"><div><dt>${esc(t('practice.yourAnswer', lang))}</dt><dd>${esc(row.answer || '–')}</dd></div>
+            <div><dt>${esc(t('practice.correctAnswer', lang))}</dt><dd>${esc(row.correct)}</dd></div></dl>
+          <p class="meta">${activity(row, Math.max(0, row.visits - 1))}</p>
+          </li>`).join('');
+        content.innerHTML = `<section class="card sim-result-header" aria-labelledby="sim-result-title">
+            <div><h2 id="sim-result-title" tabindex="-1">${tx('score', { n: review.score })}</h2><p>${tx(completed.mode)}</p></div>
+            <dl class="sim-result-counts">${Object.entries(totals).map(([key, count]) =>
+              `<div class="sim-outcome sim-outcome--${key}"><dt>${tx(key)}</dt><dd>${count}</dd></div>`).join('')}</dl>
+          </section>
+          <div class="sim-result-columns">
+            <section class="card sim-panel"><h3>${tx('topics')}</h3>
+              <ul class="sim-result-list">${topicRows(review.topics.slice(0, 3))}</ul>
+              <details><summary>${tx('moreTopics')}</summary><ul class="sim-result-list">${topicRows(review.topics.slice(3))}</ul></details>
+            </section>
+            ${review.longest.length ? `<section class="card sim-panel"><h3>${tx('longest')}</h3><ul class="sim-result-list">
+              ${review.longest.map((row) => `<li class="sim-result-row"><span>${tx('question', { n: row.n })}</span>
+                <span class="meta">${tx('seconds', { n: Math.round(row.active / 1000) || '<1' })}</span></li>`).join('')}
+            </ul></section>` : ''}
+          </div>
+          <details class="card sim-panel"><summary>${tx('review')}</summary><div class="sim-result-columns">
+            <section><h3>${tx('verbal')}</h3><ol class="sim-result-list">${reviewRows(review.questions.slice(0, 40))}</ol></section>
+            <section><h3>${tx('math')}</h3><ol class="sim-result-list">${reviewRows(review.questions.slice(40))}</ol></section>
+          </div></details>
+          <div class="sim-controls"><button class="btn" data-sim-new>${tx('new')}</button>
+            <button class="btn btn-quiet" data-sim-catalog>${tx('admission')}</button>${externalLink(marking.url, label('key'))}</div>`;
+        content.querySelector('[data-sim-new]').addEventListener('click', () => setup(true));
+        content.querySelector('[data-sim-catalog]').addEventListener('click', () => setup());
+        content.querySelector('#sim-result-title').focus();
       }).catch(() => {
         if (!signal.aborted) content.innerHTML = `<p role="alert">${tx('notReady')}</p>`;
       });
@@ -222,7 +283,7 @@ export async function renderSimulation(lang, track) {
       stopPaper?.();
       stopPaper = undefined;
       document.body.classList.toggle('simulation-active', Boolean(active()));
-      if (!run) { setup(); return; }
+      if (!run) { setup(showGeneral); return; }
       if (!active()) { results(); return; }
       const section = run.phase === 'math' ? 1 : 0;
       content.innerHTML = `<div class="tile-actions"><h2>${tx(run.phase)}</h2>
