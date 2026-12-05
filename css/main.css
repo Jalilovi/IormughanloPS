@@ -308,6 +308,10 @@ a.card:hover, .tile:hover { transform: translateY(-3px); border-color: var(--col
 .footer-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2) var(--space-4); }
 .footer-name { font-weight: 700; color: #fff; }
 .footer-privacy { color: #fff; }
+.simulation-active :is(.site-header, .site-footer, .skip-link) { display: none; }
+.simulation-questions { display: grid; grid-template-columns: repeat(auto-fit, minmax(3.2rem, 1fr)); gap: .25rem; margin-top: 1rem; }
+.simulation-questions .btn { padding: .4rem; }
+.simulation-questions [aria-current="true"] { background: var(--color-primary); color: white; }
 .footer-langs { display: inline-flex; gap: var(--space-1); }
 .footer-langs button { min-width: 2.25rem; min-height: 2rem; font: inherit; color: #E2E8F0; background: transparent; border: 1px solid rgba(255,255,255,.35); border-radius: var(--radius); cursor: pointer; }
 .footer-langs button[aria-pressed="true"] { color: var(--color-primary); background: #fff; border-color: #fff; }

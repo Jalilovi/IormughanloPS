@@ -8,7 +8,7 @@ const itemId = (item) => `${item.group}~${item.item}`;
 const href = (track, ...parts) => pathFor(track.id, 'source-questions', ...parts);
 const providerNames = { naec: 'NAEC', openstax: 'OpenStax', illustrative: 'Illustrative Mathematics' };
 
-function sourceUrl(reference, data) {
+export function sourceUrl(reference, data) {
   if (!reference) return '';
   const [document, anchor] = reference;
   const url = data.sourceDocuments[document];
@@ -27,7 +27,7 @@ function storageKey(track, pack, item) {
 
 export function sourcePackLink(track, data, quiz, lang) {
   const pack = data.sourcePacks.get(quiz.id);
-  return pack?.items.length ? `<a href="${href(track, pack.id)}" data-source-pack>${tx('sourceQuestionCount', lang, { n: pack.items.length })}</a>` : '';
+  return pack?.items.length ? `<a href="${href(track, pack.id)}" data-source-pack>${tx('source-questions', lang)}</a>` : '';
 }
 
 export function sourceCatalogue(track, data, lang) {

@@ -2,13 +2,14 @@ import { esc } from './dom.js';
 import { t } from '../i18n/i18n.js';
 import { getPracticeData, practiceCatalog } from '../services/practiceData.js';
 import { getTopics } from '../services/dataService.js';
-import { examAssetLinks, quizView, sheetView } from './practiceAttempt.js';
+import { examAssetLinks, quizQuestions, quizView, sheetView } from './practiceAttempt.js';
 import { mountPaper, paperDocuments, paperPanel } from './paperReader.js';
 import { actions, externalLink, filteredList, labelFor, languageName, optionField, pathFor, subjectName, tx } from './practiceDom.js';
 import { curriculaView, originalQuestion, referencedQuestion, resourcesView } from './practiceLibrary.js';
 import { azerbaijaniResources, teacherCatalog, teacherQuiz, teacherSheet, teacherStatistics } from './teacherLibrary.js';
 import { savedButton } from './savedItems.js';
 import { sourceCatalogue, sourceItem, sourceItemView, sourcePackLink, sourcePackView } from './sourcePractice.js';
+import { renderSimulation } from './renderSimulation.js';
 
 const sections = ['quizzes', 'exams', 'questions', 'source-questions', 'curricula', 'resources', 'teachers'];
 const datasets = {
@@ -111,7 +112,7 @@ function quizCatalogView(track, data, lang) {
       const pdf = Boolean(quiz.usable_question_ids);
       const exam = pdf ? data.exams.get(quiz.exam_id) : null;
       const title = exam ? examTitle(exam, data, lang) : labelFor(quiz, lang);
-      const count = pdf ? new Set([...quiz.usable_question_ids, ...(quiz.full_credit_question_ids ?? [])]).size : quiz.question_ids.length;
+      const count = quizQuestions(quiz, data).length;
       return `<li class="card">
         <h2>${linkTo(track, 'quiz', quiz.id, esc(title))}</h2>
         <p class="meta">${tx(pdf ? 'pdfPractice' : 'quizPractice', lang)} · ${tx('questionsCount', lang, { n: count })}
@@ -153,12 +154,14 @@ export async function renderPractice(lang, segments) {
     return page(title('catalog'), lang, `<div class="practice-list">
       ${practiceCatalog.map((track) => `<section class="card">
         <h2>${esc(track.name)}</h2><p>${tx(track.description, lang)}</p>
+        <p><a class="btn" href="${pathFor(track.id, 'simulation')}">${esc(t('sim.title', lang))}</a></p>
         <div class="practice-catalog">${sections.map((section, i) => `<a class="card" href="${pathFor(track.id, section)}">
           <h3>${tx(section, lang)}</h3><p class="meta">${tx(descriptions[i], lang)}</p>
         </a>`).join('')}</div>
       </section>`).join('')}</div>`);
   }
   const track = practiceCatalog.find((row) => row.id === trackId);
+  if (track && section === 'simulation' && segments.length === 2) return renderSimulation(lang, track);
   const missing = () => page(title('catalog'), lang, `<p class="notice">${tx('notFound', lang)}</p>`, track);
   if (!track || segments.length > 4 || (encodedTopic && !['curricula', 'source-questions'].includes(section)) ||
     (section && !Object.hasOwn(datasets, section))) return missing();

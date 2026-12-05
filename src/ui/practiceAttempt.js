@@ -1,8 +1,9 @@
 import { read, studyKeys, write } from '../services/storageService.js';
 import { t } from '../i18n/i18n.js';
 import { esc } from './dom.js';
-import { actions, assetLink, labelFor, questionContent, subjectName, tx } from './practiceDom.js';
+import { actions, assetLink, externalLink, labelFor, questionContent, subjectName, tx } from './practiceDom.js';
 import { mountPaper, paperDocuments, paperPanel } from './paperReader.js';
+import { sourceUrl } from './sourcePractice.js';
 
 function attemptStorage(track, kind, id) {
   const key = `practice:${track}:${kind}:${id}`;
@@ -25,8 +26,25 @@ function shuffle(values, enabled) {
 
 const isFullCredit = (question) => question.scoring_rule === 'full_credit_for_all_candidates';
 
-function quizQuestions(quiz, data) {
-  if (!quiz.usable_question_ids) return quiz.question_ids.map((id) => data.questions.get(id)).filter(Boolean);
+export function quizQuestions(quiz, data) {
+  if (!quiz.usable_question_ids) {
+    const originals = [...new Set(quiz.question_ids)].map((id) => data.questions.get(id)).filter(Boolean);
+    const sourced = new Map();
+    for (const row of data.sourcePacks?.get(quiz.id)?.items ?? []) {
+      const paper = sourceUrl(row.question, data);
+      const audio = sourceUrl(row.audio, data);
+      const needsAudio = quiz.id.startsWith('practice-foreign-') && row.item.startsWith('1.');
+      if (!row.choices || !row.answer || !row.choices.includes(row.answer) || !paper || (needsAudio && !audio)) continue;
+      const id = `source:${row.group}~${row.item}`;
+      sourced.set(id, {
+        id, language: row.language, score_points: 1, correct_option_id: row.answer,
+        options: [...row.choices].map((choice) => ({ id: choice, text: choice })),
+        documents: { paper, audio, context: sourceUrl(row.context, data) },
+        sourceNumber: row.item,
+      });
+    }
+    return [...originals, ...sourced.values()];
+  }
   const ids = new Set([...quiz.usable_question_ids, ...(quiz.full_credit_question_ids ?? [])]);
   return [...ids].map((id) => data.references.get(id)).filter((q) => q && (q.correct_option_position != null || isFullCredit(q)));
 }
@@ -38,6 +56,11 @@ function quizQuestion(q, index, attempt, lang) {
     <legend><span lang="${lang}">${tx('question', lang, { n: q.question_number ?? index + 1 })}</span>
       ${q.prompt ? `<span class="practice-prompt">${esc(q.prompt)}</span>` : ''}
     </legend>
+    ${q.documents ? actions([
+      externalLink(q.documents.paper, t('practice.sourceItem', lang, { n: q.sourceNumber })),
+      externalLink(q.documents.context, t('practice.sourceContext', lang)),
+      externalLink(q.documents.audio, t('practice.audio', lang)),
+    ]) : ''}
     ${q.supportHint ? `<p class="meta" lang="${lang}">${tx('readTarget', lang)}</p>` : ''}
     ${options.length ? options.map((opt) => `<label class="practice-option">
       <input type="radio" name="${esc(q.id)}" value="${esc(opt.id)}" data-answer="${esc(q.id)}"${answer === opt.id ? ' checked' : ''}>
@@ -103,7 +126,7 @@ export function quizView(quiz, track, data, lang) {
   const seenPrefix = `practice:${track.id}:seen:`;
   const seenKey = seenPrefix + quiz.id;
   const languages = pdf ? [] : ['az', 'ka', 'tr', 'en'].filter((code) => questions.some((q) => data.translations[q.id]?.[code]?.prompt));
-  const modeButtons = pdf ? `<button class="btn" type="button" data-quiz-start="full">${tx('quizStart', lang)}</button>` :
+  const modeButtons = pdf || (questions.length <= 10 && !duration) ? `<button class="btn" type="button" data-quiz-start="full">${tx('quizStart', lang)}</button>` :
     `<div class="tile-actions"><button class="btn" type="button" data-quiz-start="short">${tx('shortQuiz', lang, { n: Math.min(10, questions.length) })}</button>
     <button class="btn btn-quiet" type="button" data-quiz-start="full">${tx('fullQuiz', lang, { n: questions.length })}</button></div>`;
   const body = `${pdf ? `<p>${tx('pdfInstructions', lang)}</p>` : ''}

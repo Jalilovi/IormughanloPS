@@ -13,21 +13,21 @@ export function paperDocuments(exam, data) {
   ];
 }
 
-export function paperPanel(documents, lang) {
+export function paperPanel(documents, lang, focus = false) {
   const sources = documents.map(({ key, asset }) => ({ key, url: safeExternalUrl(asset?.url)?.href }))
     .filter(({ url }) => url && new URL(url).pathname.toLowerCase().endsWith('.pdf'));
   const distinct = [...new Map(sources.map((source) => [source.url, source])).values()];
   const counts = new Map();
   return `<aside class="practice-paper card">
     <h2>${tx('paperDocuments', lang)}</h2>
-    ${distinct.length ? `<label class="field paper-document"><span>${tx('paperDocument', lang)}</span>
+    ${distinct.length ? `<label class="field paper-document"${focus ? ' hidden' : ''}><span>${tx('paperDocument', lang)}</span>
       <select data-paper-document>${distinct.map(({ key, url }) => {
         const index = (counts.get(key) ?? 0) + 1;
         counts.set(key, index);
         return `<option value="${esc(url)}">${tx(key, lang)}${index > 1 ? ` · ${index}` : ''}</option>`;
       }).join('')}</select></label>
-      <a class="btn btn-quiet paper-open" data-paper-open href="${esc(distinct[0].url)}" target="_blank" rel="noopener noreferrer">${tx('paperOpenFull', lang)}</a>
-      <p class="meta paper-mobile-hint">${tx('paperMobileHint', lang)}</p>` : `<p>${tx('missingPaper', lang)}</p>`}
+      ${focus ? '' : `<a class="btn btn-quiet paper-open" data-paper-open href="${esc(distinct[0].url)}" target="_blank" rel="noopener noreferrer">${tx('paperOpenFull', lang)}</a>
+      <p class="meta paper-mobile-hint">${tx('paperMobileHint', lang)}</p>`}` : `<p>${tx('missingPaper', lang)}</p>`}
     <p class="meta paper-status" data-paper-status role="status" hidden></p>
     <div class="paper-canvas-view" data-paper-view hidden>
       <div class="paper-toolbar" role="group" aria-label="${tx('paperPage', lang)}">
@@ -38,12 +38,12 @@ export function paperPanel(documents, lang) {
       <canvas data-paper-canvas aria-label="${tx('paperPage', lang)}"></canvas>
     </div>
     <iframe title="${tx('paperPreview', lang)}" data-paper-frame loading="lazy" referrerpolicy="no-referrer" hidden></iframe>
-    <label class="field practice-file"><span>${tx('localPaper', lang)}</span>
+    <label class="field practice-file"${focus ? ' hidden' : ''}><span>${tx('localPaper', lang)}</span>
       <input type="file" data-paper-file accept="application/pdf,.pdf"></label>
   </aside>`;
 }
 
-export function mountPaper(root, lang) {
+export function mountPaper(root, lang, focus) {
   const panel = root.querySelector('.practice-paper');
   if (!panel) return;
   const field = (name) => panel.querySelector(`[data-paper-${name}]`);
@@ -62,6 +62,8 @@ export function mountPaper(root, lang) {
   let revision = 0;
   let renderRevision = 0;
   let width = 0;
+  const first = () => focus?.first ?? 1;
+  const last = () => Math.min(pdf.numPages, focus?.last ?? pdf.numPages);
 
   function showStatus(key) {
     status.textContent = key ? tx(key, lang) : '';
@@ -85,9 +87,9 @@ export function mountPaper(root, lang) {
     if (!pdf) return;
     const run = ++renderRevision;
     renderTask?.cancel();
-    back.disabled = page <= 1;
-    next.disabled = page >= pdf.numPages;
-    count.textContent = `${page} / ${pdf.numPages}`;
+    back.disabled = page <= first();
+    next.disabled = page >= last();
+    count.textContent = `${page} / ${last()}`;
     try {
       const pdfPage = await pdf.getPage(page);
       if (run !== renderRevision) return;
@@ -106,7 +108,7 @@ export function mountPaper(root, lang) {
   }
 
   function nativePreview(url) {
-    if (!mobile.matches) {
+    if (!focus && !mobile.matches) {
       frame.src = url;
       frame.hidden = false;
     }
@@ -124,7 +126,7 @@ export function mountPaper(root, lang) {
       const loaded = await loadingTask.promise;
       if (run !== revision) return;
       pdf = loaded;
-      page = Math.max(1, Math.min(firstPage, pdf.numPages));
+      page = Math.max(first(), Math.min(focus?.page ?? firstPage, last()));
       view.hidden = false;
       await draw();
     } catch {
@@ -138,7 +140,7 @@ export function mountPaper(root, lang) {
     reset();
     input.value = '';
     if (!doc?.value) return;
-    open.href = doc.value;
+    if (open) open.href = doc.value;
     if (authConfig.pdfReaderUrl) {
       const relay = new URL(authConfig.pdfReaderUrl);
       const source = new URL(doc.value);
@@ -153,6 +155,7 @@ export function mountPaper(root, lang) {
         }).then((bytes) => ({ data: new Uint8Array(bytes) }));
       load(parameters, doc.value, Number.isInteger(firstPage) ? firstPage : 1);
     } else {
+      if (focus) showStatus('paperError');
       nativePreview(doc.value);
     }
   }
@@ -164,8 +167,13 @@ export function mountPaper(root, lang) {
     reset();
     load(file.arrayBuffer().then((buffer) => ({ data: new Uint8Array(buffer) })));
   });
-  back.addEventListener('click', () => { if (pdf && page > 1) { --page; draw(); } });
-  next.addEventListener('click', () => { if (pdf && page < pdf.numPages) { ++page; draw(); } });
+  back.addEventListener('click', () => { if (pdf && page > first()) { --page; draw(); } });
+  next.addEventListener('click', () => { if (pdf && page < last()) { ++page; draw(); } });
+  panel.addEventListener('ips-paper-jump', (event) => {
+    if (!focus || !Number.isInteger(event.detail)) return;
+    focus.page = event.detail;
+    if (pdf) { page = Math.max(first(), Math.min(focus.page, last())); draw(); }
+  });
   const resize = new ResizeObserver(([entry]) => {
     if (entry.contentRect.width === width) return;
     width = entry.contentRect.width;
