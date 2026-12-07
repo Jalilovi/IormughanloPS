@@ -340,6 +340,7 @@
   "profile.days": "Study days",
   "profile.save": "Save settings",
   "profile.saving": "Saving…",
+  "profile.success": "Profile settings saved.",
   "profile.error": "Settings could not be saved. Try again.",
   "profile.saved": "Saved items",
   "profile.noSaved": "Universities, programs and tests you save will appear here.",

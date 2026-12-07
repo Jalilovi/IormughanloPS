@@ -146,6 +146,50 @@ export async function renderProfile(user, lang, history) {
   </section>`;
 }
 
+function profileNotice(form, lang, key) {
+  const notice = form.querySelector('[data-profile-notice]');
+  notice.dataset.result = key;
+  notice.classList.toggle('is-error', key === 'error');
+  notice.textContent = t(`profile.${key}`, lang);
+}
+
+export function captureProfileSettings(root) {
+  const settings = root.querySelector('#profile-settings');
+  const form = settings?.querySelector('[data-profile-form]');
+  if (!form) return;
+  const active = document.activeElement;
+  const control = [...form.elements].indexOf(active);
+  return {
+    open: settings.open,
+    summaryFocused: active === settings.querySelector('summary'),
+    control,
+    selection: control >= 0 && Number.isInteger(active.selectionStart)
+      ? [active.selectionStart, active.selectionEnd, active.selectionDirection] : null,
+    result: form.querySelector('[data-profile-notice]').dataset.result,
+  };
+}
+
+export function restoreProfileSettings(root, lang, previous, saved) {
+  const settings = root.querySelector('#profile-settings');
+  const form = settings?.querySelector('[data-profile-form]');
+  if (!form) return;
+  if (previous) {
+    settings.open = previous.open;
+    const control = previous.summaryFocused ? settings.querySelector('summary') : form.elements[previous.control];
+    control?.focus({ preventScroll: true });
+    if (previous.selection && control?.setSelectionRange) control.setSelectionRange(...previous.selection);
+  }
+  const result = saved ? 'success' : previous?.result;
+  if (result && result !== 'saving') {
+    const notice = form.querySelector('[data-profile-notice]');
+    notice.dataset.result = result;
+    // Let the new live region mount before announcing the result.
+    requestAnimationFrame(() => {
+      if (form.isConnected && notice.dataset.result === result) profileNotice(form, lang, result);
+    });
+  }
+}
+
 export function mountProfile(root, lang) {
   const form = root.querySelector('[data-profile-form]');
   if (!form) return;
@@ -163,15 +207,16 @@ export function mountProfile(root, lang) {
     form.closest('details').open = true;
     form.elements.displayName.focus();
   });
+  let saving = false;
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
+    if (saving) return;
     const button = form.querySelector('[type="submit"]');
-    if (button.disabled) return;
-    const notice = form.querySelector('[data-profile-notice]');
     const fields = new FormData(form);
-    button.disabled = true;
-    notice.classList.remove('is-error');
-    notice.textContent = t('profile.saving', lang);
+    saving = true;
+    // Keep the submit button focused while blocking repeat submissions.
+    button.setAttribute('aria-disabled', 'true');
+    profileNotice(form, lang, 'saving');
     try {
       await saveProfile({
         displayName: shortText(fields.get('displayName')), avatar: fields.get('avatar'), grade: fields.get('grade'),
@@ -179,9 +224,10 @@ export function mountProfile(root, lang) {
         subjects: fields.getAll('subjects'), weeklyTests: Number(fields.get('weeklyTests')), days: fields.getAll('days'),
       });
     } catch {
-      notice.classList.add('is-error');
-      notice.textContent = t('profile.error', lang);
-      button.disabled = false;
+      if (form.isConnected) profileNotice(form, lang, 'error');
+    } finally {
+      saving = false;
+      button.removeAttribute('aria-disabled');
     }
   });
 }

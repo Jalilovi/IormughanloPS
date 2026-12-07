@@ -24,7 +24,13 @@ export const editableContent = {
   'locale-ru': 'locales/ru.json',
 };
 const keyByPath = new Map(Object.entries(editableContent).map(([key, path]) => [path, key]));
+const documents = new Map();
 let publicationIndex;
+
+export function invalidateContentCache() {
+  publicationIndex = undefined;
+  documents.clear();
+}
 
 async function fetchJson(path, signal) {
   const response = await fetch(path, { signal });
@@ -46,29 +52,55 @@ export async function fetchContent(path, signal) {
 async function getPublicRows(query) {
   const url = new URL('/rest/v1/ips_content_overrides', authConfig.url);
   url.search = new URLSearchParams({ state: 'eq.published', ...query });
-  const response = await fetch(url, { headers: { apikey: authConfig.publishableKey }, signal: AbortSignal.timeout(2000) });
+  const response = await fetch(url, {
+    headers: { apikey: authConfig.publishableKey }, signal: AbortSignal.timeout(2000), cache: 'no-store',
+  });
   if (!response.ok) throw new Error('Published content is unavailable');
   return response.json();
 }
 
-export async function loadContent(path) {
-  const normalized = new URL(path, 'https://ips.invalid/').pathname.slice(1);
-  const key = keyByPath.get(normalized);
-  if (!key || !authConfig.url || !authConfig.publishableKey) return fetchContent(normalized);
+function getPublicationIndex() {
+  if (!publicationIndex) {
+    const pending = getPublicRows({ select: 'dataset' }).then((rows) => new Set(rows.map((row) => row.dataset)));
+    publicationIndex = pending;
+    pending.catch(() => { if (publicationIndex === pending) publicationIndex = undefined; });
+  }
+  return publicationIndex;
+}
+
+async function resolveContent(path) {
+  const key = keyByPath.get(path);
+  if (!key || !authConfig.url || !authConfig.publishableKey) return { document: await fetchContent(path), cacheable: true };
   const controller = new AbortController();
-  const bundled = fetchContent(normalized, controller.signal).then((document) => ({ document }), (error) => ({ error }));
+  const bundled = fetchContent(path, controller.signal).then((document) => ({ document }), (error) => ({ error }));
+  let cacheable = false;
   try {
-    publicationIndex ??= getPublicRows({ select: 'dataset' }).then((rows) => new Set(rows.map((row) => row.dataset)))
-      .catch(() => new Set());
-    if ((await publicationIndex).has(key)) {
+    cacheable = !(await getPublicationIndex()).has(key);
+    if (!cacheable) {
       const [row] = await getPublicRows({ dataset: `eq.${key}`, select: 'document' });
       if (row) {
         controller.abort();
-        return row.document;
+        return { document: row.document, cacheable: true };
       }
     }
   } catch { /* A network interruption does not block bundled study material. */ }
   const result = await bundled;
-  if (result.error) throw result.error;
-  return result.document;
+  if ('error' in result) throw result.error;
+  return { document: result.document, cacheable };
+}
+
+export async function loadContent(path) {
+  const normalized = new URL(path, 'https://ips.invalid/').pathname.slice(1);
+  if (!documents.has(normalized)) {
+    const evict = () => { if (documents.get(normalized) === pending) documents.delete(normalized); };
+    const pending = resolveContent(normalized).then(({ document, cacheable }) => {
+      if (!cacheable) evict();
+      return document;
+    }, (error) => {
+      evict();
+      throw error;
+    });
+    documents.set(normalized, pending);
+  }
+  return documents.get(normalized);
 }

@@ -1,5 +1,6 @@
 import { authConfig } from '../auth-config.js';
 import { onStudyWrite, read, setStorageAccount, write } from './storageService.js';
+import { invalidateContentCache } from './contentService.js';
 
 export const accountEnabled = Boolean(authConfig.url && authConfig.publishableKey);
 export const emailUsesCode = authConfig.emailMode !== 'link';
@@ -15,7 +16,7 @@ let flushing = false;
 
 export function accountState() { return { user, state }; }
 export function onAccountChange(listener) { listeners.add(listener); }
-function announce() { listeners.forEach((listener) => listener()); }
+function announce(reason) { listeners.forEach((listener) => listener(reason)); }
 
 export async function isContentAdmin() {
   if (!user || !client) return false;
@@ -38,6 +39,7 @@ export async function getContentVersions(dataset) {
 export async function saveContentVersion(dataset, state, document) {
   const { error } = await client.from('ips_content_overrides').upsert({ dataset, state, document });
   if (error) throw error;
+  if (state === 'published') invalidateContentCache();
 }
 
 async function loadGoogleAvailability() {
@@ -165,7 +167,7 @@ export async function saveProfile(profile) {
   if (error) throw error;
   if (user?.id === id) {
     user = data.user;
-    announce();
+    announce('profile-saved');
   }
 }
 

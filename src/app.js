@@ -7,6 +7,7 @@ import { renderPrograms, mountPrograms } from './ui/renderPrograms.js';
 import { renderSubjects } from './ui/renderSubjects.js';
 import { renderPractice } from './ui/renderPractice.js';
 import { mountAccount, renderAccount } from './ui/renderAccount.js';
+import { captureProfileSettings, restoreProfileSettings } from './ui/renderProfile.js';
 import { accountEnabled, accountState, initAccounts, onAccountChange } from './services/accountService.js';
 import { mountSavedButtons } from './ui/savedItems.js';
 import { renderAdmin } from './ui/renderAdmin.js';
@@ -28,6 +29,7 @@ let lastLang = null;
 let unmountView;
 let viewAnimation;
 let introAnimations = [];
+let savedProfileUser;
 
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const fadeIn = [{ opacity: 0, transform: 'translateY(4px)' }, { opacity: 1, transform: 'translateY(0)' }];
@@ -101,11 +103,16 @@ async function render() {
     viewAnimation.cancel();
   }
 
+  const sameProfilePage = page === 'account' && lastRoute === route && !main.inert;
+  const profileSettings = sameProfilePage ? captureProfileSettings(main) : undefined;
+  const profileSaved = sameProfilePage && savedProfileUser === accountState().user?.id && Boolean(savedProfileUser);
+  savedProfileUser = undefined;
   unmountView?.();
   main.innerHTML = typeof view === 'string' ? view : view.html;
   main.inert = false;
   const cleanup = typeof view === 'string' ? mounts[page]?.(main, lang) : view.mount?.(main);
   unmountView = typeof cleanup === 'function' ? cleanup : undefined;
+  if (sameProfilePage) restoreProfileSettings(main, lang, profileSettings, profileSaved);
   applyChrome({ lang, route: page });
 
   if (!reducedMotion.matches) {
@@ -135,13 +142,15 @@ function init() {
   mountSavedButtons(main, () => getState().lang);
   let previousAccount = accountState();
   let previousPreference;
-  onAccountChange(() => {
+  onAccountChange((reason) => {
     const next = accountState();
     const changedUser = previousAccount.user?.id !== next.user?.id;
     const restored = previousAccount.state === 'syncing';
     const preference = next.user?.user_metadata?.ips_profile?.language;
     const preferenceChanged = preference !== previousPreference;
+    if (reason === 'profile-saved' && currentRoute() === 'account') savedProfileUser = next.user?.id;
     if (changedUser) {
+      savedProfileUser = undefined;
       unmountView?.();
       unmountView = undefined;
       main.inert = true;

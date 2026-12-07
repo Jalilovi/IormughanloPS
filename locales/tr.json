@@ -340,6 +340,7 @@
   "profile.days": "Çalışma günleri",
   "profile.save": "Ayarları kaydet",
   "profile.saving": "Kaydediliyor…",
+  "profile.success": "Profil ayarları kaydedildi.",
   "profile.error": "Ayarlar kaydedilemedi. Tekrar dene.",
   "profile.saved": "Kaydedilenler",
   "profile.noSaved": "Kaydettiğin üniversiteler, programlar ve testler burada görünecek.",
