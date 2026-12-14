@@ -2,11 +2,11 @@ import { authConfig } from '../auth-config.js';
 import { esc } from './dom.js';
 import { safeExternalUrl, tx } from './practiceDom.js';
 
-const pdfBuild = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@5.4.624/legacy/build/';
+const pdfBuild = '/IormughanloPS/pdf/';
 let library;
 
 export async function pdfApi() {
-  library ??= import(`${pdfBuild}pdf.min.mjs`).catch((error) => { library = undefined; throw error; });
+  library ??= import(/* webpackIgnore: true */ `${pdfBuild}pdf.min.mjs`).catch((error) => { library = undefined; throw error; });
   const api = await library;
   api.GlobalWorkerOptions.workerSrc = `${pdfBuild}pdf.worker.min.mjs`;
   return api;

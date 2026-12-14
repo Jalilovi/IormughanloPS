@@ -15,7 +15,7 @@ let flushTimer;
 let flushing = false;
 
 export function accountState() { return { user, state }; }
-export function onAccountChange(listener) { listeners.add(listener); }
+export function onAccountChange(listener) { listeners.add(listener); return () => {listeners.delete(listener);}; }
 function announce(reason) { listeners.forEach((listener) => listener(reason)); }
 
 export async function isContentAdmin() {
@@ -133,11 +133,13 @@ async function refreshProfile(previousUser) {
   } catch { /* Keep the current session data if the profile request fails. */ }
 }
 
-export async function initAccounts() {
+let initialized;
+export function initAccounts() { return initialized ??= bootstrap(); }
+async function bootstrap() {
   if (!accountEnabled) return;
   try {
     const [{ createClient }] = await Promise.all([
-      import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.101.1/+esm'),
+      import('@supabase/supabase-js'),
       loadGoogleAvailability(),
     ]);
     client = createClient(authConfig.url, authConfig.publishableKey, {
@@ -172,13 +174,13 @@ export async function saveProfile(profile) {
 }
 
 export async function signInGoogle() {
-  const redirectTo = location.origin + location.pathname;
+  const redirectTo = location.origin + '/IormughanloPS/';
   const { error } = await service().signInWithOAuth({ provider: 'google', options: { redirectTo } });
   if (error) throw error;
 }
 
 export async function sendEmailCode(email) {
-  const emailRedirectTo = location.origin + location.pathname;
+  const emailRedirectTo = location.origin + '/IormughanloPS/';
   const { error } = await service().signInWithOtp({ email, options: { emailRedirectTo } });
   if (error) throw error;
 }

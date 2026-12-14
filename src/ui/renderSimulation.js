@@ -1,3 +1,4 @@
+import { asset } from '../router.js';
 import { pick, t } from '../i18n/i18n.js';
 import { getProgramNames, getPrograms, getSubjects, getUniversities } from '../services/dataService.js';
 import { getPracticeData } from '../services/practiceData.js';
@@ -24,7 +25,7 @@ export async function renderSimulation(lang, track, showGeneral = false) {
   try {
     [data, programs, universities, names, subjects, admissions] = await Promise.all([
       getPracticeData(track, ['archive', 'curriculum']), getPrograms(), getUniversities(), getProgramNames(), getSubjects(),
-      fetch('data/naec/admission-languages-2026.json').then((response) => {
+      fetch(asset('data/naec/admission-languages-2026.json')).then((response) => {
         if (!response.ok) throw new Error('Missing admissions data');
         return response.json();
       }),
@@ -226,7 +227,7 @@ export async function renderSimulation(lang, track, showGeneral = false) {
     function results() {
       const completed = run;
       content.innerHTML = `<p role="status">${tx('loading')}</p>`;
-      fetch('data/naec/simulation-2026-key.json').then((response) => {
+      fetch(asset('data/naec/simulation-2026-key.json')).then((response) => {
         if (!response.ok) throw new Error('Missing key');
         return response.json();
       }).then((key) => {

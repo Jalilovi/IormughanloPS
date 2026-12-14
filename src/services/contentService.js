@@ -1,3 +1,4 @@
+import { asset } from '../router.js';
 import { authConfig } from '../auth-config.js';
 
 export const editableContent = {
@@ -33,7 +34,7 @@ export function invalidateContentCache() {
 }
 
 async function fetchJson(path, signal) {
-  const response = await fetch(path, { signal });
+  const response = await fetch(asset(path), { signal });
   if (!response.ok) throw new Error(`Could not load ${path}: ${response.status}`);
   return response.json();
 }

@@ -33,7 +33,7 @@ function signInPanel(label, notice, privacyNotice) {
     ${notice}
     <div class="account-providers">
       <button type="button" class="account-google" data-google${googleEnabled ? '' : ' disabled aria-describedby="account-google-note"'}>
-        <img src="assets/google-g.png" width="20" height="20" alt="">${label('google')}
+        <img src="/IormughanloPS/assets/google-g.png" width="20" height="20" alt="">${label('google')}
       </button>
       ${googleEnabled ? '' : `<p id="account-google-note" class="meta account-hint">${label('googlePending')}</p>`}
     </div>
