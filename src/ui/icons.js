@@ -23,6 +23,7 @@ export function subjectBadge(id, large = false) {
 }
 
 const CARD = {
+  teachers: '<path d="M3 15V4h18v11H12M14 8h3M14 11h2M3 21v-1a4 4 0 0 1 8 0v1M10 17l4-5"/><circle cx="7" cy="11" r="2.5"/>',
   programs: '<path d="M3 10l9-6 9 6M5 10v9M9 10v9M15 10v9M19 10v9M3 21h18"/>',
   subjects: '<path d="M12 6c-2-1.5-5-2-8-2v14c3 0 6 .5 8 2 2-1.5 5-2 8-2V4c-3 0-6 .5-8 2zM12 6v14"/>',
   practice: '<circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6M12 2v3"/>',

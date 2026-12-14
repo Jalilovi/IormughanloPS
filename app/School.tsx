@@ -15,17 +15,26 @@ function detect(){
   const saved = read('lang',null);
   return [saved,navigator.language.slice(0,2),'az'].find(x=>MENU_LANGS.includes(x)) as string;
 }
+function Arrow({className}:{className?:string}){
+ return <svg className={className} width="19" height="19" aria-hidden="true" viewBox="0 0 20 20" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" fill="none"><path d="M3 10h14m-6-6 6 6-6 6"/></svg>
+}
 function Home({lang}:{lang:string}){
   const cards = ['programs','subjects','practice','teachers'];
   return <><section className="hero"><div className="container">
     <h1>{t('home.title',lang)}</h1><p>{t('home.lead',lang)}</p>
-    <a className="btn" href="#/practice">{t('home.prepare',lang)}</a>
+    <a className="btn" href="#/practice">{t('home.prepare',lang)}<Arrow/></a>
+    <svg className="hero-drawing" aria-hidden="true" viewBox="0 0 300 200" fill="none" stroke="currentColor" strokeWidth="1.65" strokeLinejoin="round">
+      <path d="M150 167Q105 131 31 143V44q74-10 119 28 45-38 119-28v99q-74-12-119 24Zm0 0V72"/>
+      <path d="M31 58 18 60v97q75-10 132 20 57-30 132-20V60l-13-2M56 78q40 0 70 17M56 94q40 0 70 17M56 110q32 0 50 11" opacity=".65"/>
+      <path stroke="#fff" d="m177 86 41-20 32 8-40 19-33-7Zm10 4v15l24 6 28-13V81m-29 12v18m40-37v28m-3 7 3-7 3 7"/>
+      <path d="m150 17 2.8 10.2L163 30l-10.2 2.8L150 43l-2.8-10.2L137 30l10.2-2.8Z" fill="currentColor"/>
+    </svg>
   </div></section><div className="container hero-cards"><ul className="card-grid card-grid--3">
     {cards.map(key=>{
       const teacher=key==='teachers';
       return <li key={key}><a className="card" href={teacher?'#/practice/naec/teachers':'#/'+key}>
-        <span dangerouslySetInnerHTML={{__html:cardIcon(teacher?'practice':key)}}/>
-        <h2>{t(teacher?'practice.teachers':'home.card.'+key+'.title',lang)}</h2>
+        <span dangerouslySetInnerHTML={{__html:cardIcon(key)}}/>
+        <Arrow className="card-arrow"/><h2>{t(teacher?'practice.teachers':'home.card.'+key+'.title',lang)}</h2>
         <p>{t(teacher?'practice.catalogTeachers':'home.card.'+key+'.text',lang)}</p>
       </a></li>;
     })}
@@ -127,7 +136,7 @@ export default function School(){
       page==='assignment'?<Assignment key={route+session.id} id={route.split('/')[1]} owner={session.id} lang={lang}/>:
       <Screen key={route+session.id} route={route} lang={lang} revision={profile?session.revision:0} saved={profile&&session.saved}/>}</main>
     <footer className="site-footer"><div className="container footer-inner">
-      <span className="footer-name">Iormughanlo Public School</span>
+      <span className="footer-name">Iormughanlo Public School<small lang="en">Sezar Labs</small></span>
       <a className="footer-privacy" href="#/privacy">{label('nav.privacy')}</a>
       <span className="footer-langs" role="group" aria-label={label('lang.label')}>
         {MENU_LANGS.map(k=><button type="button" key={k} data-lang={k} aria-pressed={k===lang} onClick={()=>void select(k,true)}>{k.toUpperCase()}</button>)}
