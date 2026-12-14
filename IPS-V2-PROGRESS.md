@@ -7,3 +7,6 @@ V1 yedeği `backup/v1-before-v2` (c8d6a7c). V2 tabanı, P0 profil ve önbellek d
 
 ## 1 · Temel
 Next.js statik export ve strict TypeScript kabuğu, tembel yüklenen ekranlar, hash uyumluluğu, /test/?id=…, dört dil ve yalnızca yerel bağlantı varsayılanı. npm run build, 12/12 ve dört genişlikte ilk açılış PASS. Devam adımı sınav ve hesap aktarımı.
+
+## 2 · Migrate study flows and separate server graded assignments
+Statik derleme, 16 test, yerel RLS ve 390/1440 gerçek kitapçıklarla öğretmen ve öğrenci denemesi geçti. Yerel GoTrue + PostgREST ile görev ve rol sınırları doğrulandı. Tarayıcı oturumu ve çevrimdışı replay kontrolü sürüyor. Sonraki adım görsel iyileştirme.

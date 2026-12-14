@@ -497,5 +497,13 @@
   "sim.key": "NAEC answer key",
   "sim.new": "New attempt",
   "practice.quizPaperError": "The question page could not load. Retry or open the official booklet.",
-  "sim.anotherTab": "This browser has the attempt open in another tab."
+  "sim.anotherTab": "This browser has the attempt open in another tab.",
+  "exam.ready": "Booklet ready. The timer starts when you begin.",
+  "exam.offline": "Offline. Answers are stored on this device.",
+  "exam.import": "These guest records are mine. Add them to my account",
+  "exam.merged": "Records merged. Conflicting copies remain on this device.",
+  "exam.personal": "Personal practice · unverified result",
+  "exam.unsent": "Answers not synced. Only answers received before the deadline count.",
+  "exam.wait": "Result pending.",
+  "exam.expired": "Time expired."
 }

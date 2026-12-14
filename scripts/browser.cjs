@@ -21,7 +21,7 @@ async function start(){
      console.log('404',url.pathname);
      return route.fulfill({status:404,body:''});
    }
-   if(url.hostname==='127.0.0.1'&&url.port==='56321')return route.continue();
+   if(url.hostname==='127.0.0.1'&&url.port==='56321')return route.fetch({maxRedirects:0,timeout:6000}).then(response=>route.fulfill({response})).catch(()=>route.abort());
    if(url.pathname.endsWith('ips_content_overrides'))return route.fulfill({json:[],headers:{'Access-Control-Allow-Origin':'*'}});
    return route.abort();
  });

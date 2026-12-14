@@ -1,4 +1,4 @@
-import { accountEnabled, accountState, emailUsesCode, googleEnabled, isContentAdmin, sendEmailCode, signInGoogle, signOut, verifyEmailCode } from '../services/accountService.js';
+import { canImportGuest,importGuest,accountEnabled, accountState, emailUsesCode, googleEnabled, isContentAdmin, sendEmailCode, signInGoogle, signOut, verifyEmailCode } from '../services/accountService.js';
 import { read, studyKeys } from '../services/storageService.js';
 import { t } from '../i18n/i18n.js';
 import { esc } from './dom.js';
@@ -63,11 +63,11 @@ export async function renderAccount(lang) {
     ${resume ? `<p><a class="btn" href="${testHref(resume.parts[1], resume.parts[3])}">${label('resume')}${resume.row.title ? ' · ' + esc(resume.row.title) : ''}</a></p>` : ''}
     ${history.length ? `<ul class="practice-list">${history.map((row) => `<li class="card">
       <a href="${testHref(row.track, row.quiz)}">${esc(row.title)}</a>
-      <p class="meta">${esc(new Intl.DateTimeFormat(lang, {dateStyle: 'medium'}).format(new Date(row.at)))} ·
+      <p class="meta">${esc(t('exam.personal',lang))} · ${esc(new Intl.DateTimeFormat(lang, {dateStyle: 'medium'}).format(new Date(row.at)))} ·
         ${label('result', {score: row.score, total: row.total})}</p></li>`).join('')}</ul>` : `<p>${label('empty')}</p>`}
   </section><section class="card profile-session"><h2>${label('title')}</h2>
     ${user.identities?.some(({ provider }) => provider === 'google') || user.app_metadata?.provider === 'google' ? `<p class="meta">${esc(t('profile.googleLinked', lang))}</p>` : ''}
-    ${current}<div class="tile-actions"><button type="button" class="btn btn-quiet" data-sign-out>${label('signOut')}</button>
+    ${current}${canImportGuest() ? `<button class="btn btn-quiet" type="button" data-import-guest>${esc(t('exam.import',lang))}</button>` : ''}<div class="tile-actions"><button type="button" class="btn btn-quiet" data-sign-out>${label('signOut')}</button>
     ${canManage ? `<a class="btn" href="#/admin">${esc(t('admin.title', lang))}</a>` : ''}</div>${notice}</section>` : !accountEnabled || state === 'unavailable' || state === 'loading' ? `<div class="card"><p>${label(accountEnabled ? state : 'setup')}</p></div>`
     : signInPanel(label, notice, privacyNotice);
   return `<div class="container page account-page${user ? ' profile-page' : ''}"><h1>${user ? esc(t('profile.title', lang)) : label('title')}</h1>${user ? '' : `<p>${label('intro')}</p>`}${panel}</div>`;
@@ -76,6 +76,9 @@ export async function renderAccount(lang) {
 export function mountAccount(root, lang) {
   mountProfile(root, lang);
   const notice = root.querySelector('[data-account-notice]');
+  root.querySelector('[data-import-guest]')?.addEventListener('click',e=>{
+    if(importGuest()){e.currentTarget.hidden=true;notice.textContent=t('exam.merged',lang);}
+  });
   const emailForm = root.querySelector('[data-email-form]');
   const codeForm = root.querySelector('[data-code-form]');
   const emailInput = emailForm?.elements.email;

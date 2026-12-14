@@ -5,7 +5,7 @@ const listeners = new Set();
 let account = null;
 
 const isStudyKey = (key) => /^(?:done-topics(?:-v2)?$|topic:|practice:|quiz-history:)/.test(key);
-const scoped = (key) => account && isStudyKey(key) ? `account:${account}:${key}` : key;
+const scoped = (key) => account && (isStudyKey(key) || key.startsWith('simulation:')) ? `account:${account}:${key}` : key;
 
 export function setStorageAccount(id) { account = id; }
 export function onStudyWrite(listener) { listeners.add(listener); }
@@ -40,4 +40,18 @@ export function write(key, value, { notify = true } = {}) {
   } catch {
     return false;
   }
+}
+
+export function guestRecords(){
+  const records=new Map();
+  try {
+    for(let i=0;i<localStorage.length;i++){
+      const path=localStorage.key(i);
+      if(!path?.startsWith(PREFIX))continue;
+      const key=path.slice(PREFIX.length);
+      if(!isStudyKey(key))continue;
+      try {records.set(key,JSON.parse(localStorage.getItem(path)))} catch { /* Leave unreadable data untouched. */ }
+    }
+  } catch { /* Storage is optional. */ }
+  return records;
 }

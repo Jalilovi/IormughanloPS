@@ -1,6 +1,8 @@
 import {globSync,readFileSync,writeFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
-import {authConfig} from '../src/auth-config.js';
+import {existsSync} from 'node:fs';
+if(existsSync('.env.local'))process.loadEnvFile('.env.local');
+const {authConfig}=await import('../src/auth-config.js');
 const api = authConfig.url ? new URL(authConfig.url).origin : '';
 for(const file of globSync('out/**/*.html')){
   const html = readFileSync(file,'utf8');

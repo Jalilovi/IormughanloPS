@@ -497,5 +497,13 @@
   "sim.key": "NAEC cevap anahtarı",
   "sim.new": "Yeni deneme",
   "practice.quizPaperError": "Soru sayfası yüklenemedi. Yeniden dene veya resmî kitapçığı aç.",
-  "sim.anotherTab": "Deneme bu tarayıcının başka bir sekmesinde açık."
+  "sim.anotherTab": "Deneme bu tarayıcının başka bir sekmesinde açık.",
+  "exam.ready": "Kitapçık hazır. Süre başlattığında işleyecek.",
+  "exam.offline": "Bağlantı yok. Cevaplar bu cihazda saklanıyor.",
+  "exam.import": "Bu cihazdaki misafir kayıtları bana ait. Hesabıma ekle",
+  "exam.merged": "Kayıtlar birleştirildi. Farklı kayıtların yerel kopyası korundu.",
+  "exam.personal": "Kişisel alıştırma · doğrulanmamış sonuç",
+  "exam.unsent": "Cevaplar eşitlenmedi. Yalnızca süresinde ulaşanlar sayılır.",
+  "exam.wait": "Sonuç henüz hazır değil.",
+  "exam.expired": "Süre doldu."
 }

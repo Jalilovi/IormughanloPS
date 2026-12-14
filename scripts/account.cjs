@@ -1,0 +1,51 @@
+const {start,base,assert}=require('./browser.cjs');
+const {createClient}=require('@supabase/supabase-js');
+process.loadEnvFile('.env.local');
+const url='http://127.0.0.1:56321';
+assert.equal(process.env.NEXT_PUBLIC_IPS_LOCAL_URL,url);
+const {email,password,exam}=require('../../ips-v2-db/fixture.json');
+(async()=>{
+ const client=createClient(url,process.env.NEXT_PUBLIC_IPS_LOCAL_KEY,{auth:{persistSession:false,autoRefreshToken:false}});
+ const {data,error}=await client.auth.signInWithPassword({email,password});
+ assert.ifError(error);
+ const {browser,page,errors}=await start();
+ try{
+   page.on('response',r=>{if(r.url().includes('56321'))console.log(r.status(),new URL(r.url()).pathname)});
+   await page.goto(base+'subjects/');
+   await page.locator('.tile summary').first().click();
+   await page.locator('[data-topic]').first().check();
+   await page.evaluate(session=>localStorage.setItem('sb-127-auth-token',JSON.stringify(session)),data.session);
+   await page.goto(base+'account/');
+   await page.waitForSelector('[data-import-guest]',{timeout:18000});
+   await page.click('[data-import-guest]');
+   await page.click('#profile-settings summary');
+   await page.fill('[name=displayName]','IPS QA');
+   await page.click('[data-profile-form] button[type=submit]');
+   await page.waitForSelector('[data-profile-notice][data-result=success]');
+   assert.ok(await page.evaluate(()=>document.activeElement.closest('form')?.matches('[data-profile-form]')));
+   await page.reload();await page.waitForSelector('#profile-settings');
+   assert.equal(await page.inputValue('[name=displayName]'),'IPS QA');
+   console.log('PASS local Auth, guest opt-in, profile focus and persistence');
+   await page.goto(base+'test/?id='+exam);
+   await page.click('.assignment button');
+   await page.waitForSelector('.assignment input');
+   let offline=true;
+   await page.route('**/rest/v1/rpc/ips_exam',r=>offline?r.abort():r.fallback());
+   await page.context().setOffline(true);
+   await page.locator('.assignment input').last().check();
+   await page.waitForSelector('.assignment .notice');
+   await page.waitForTimeout(700);
+   offline=false;await page.context().setOffline(false);
+   await page.waitForSelector('.assignment button:enabled:not(.btn-quiet)',{timeout:12000});
+   await page.reload();
+   await page.waitForSelector('.assignment input:checked');
+   await page.click('.assignment button:not(.btn-quiet)');
+   await page.getByText('1 / 1',{exact:true}).waitFor();
+   await page.reload();
+   await page.getByText('1 / 1',{exact:true}).waitFor();
+   assert.equal(await page.locator('.assignment input').count(),0);
+   console.log('PASS real assignment start, offline IDB queue, reconnect, reload, submit, locked result');
+   assert.deepEqual(errors,[]);
+ }catch(e){console.log(await page.locator('main').innerText().then(t=>t.slice(0,100)),await page.evaluate(()=>Object.keys(localStorage).map(k=>k.slice(0,14))));console.log('diagnostics',await page.locator('main h1').allTextContents(),await page.locator('[role=alert],[data-profile-notice]').allTextContents(),errors.slice(0,2));throw e}
+ finally{await browser.close()}
+})();

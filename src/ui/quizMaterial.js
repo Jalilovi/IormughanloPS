@@ -1,6 +1,6 @@
 import { esc } from './dom.js';
 import { externalLink, safeExternalUrl, tx } from './practiceDom.js';
-import { paperBytes, pdfApi } from './paperReader.js';
+import { paperBytes, pdfApi, pdfOptions } from './paperReader.js';
 
 export function audioPlayer(url, lang, fallback = true) {
   const audio = safeExternalUrl(url);
@@ -34,7 +34,7 @@ export function mountQuizMaterial(root, lang) {
     if (!documents.has(url.href)) {
       const pending = Promise.all([pdfApi(), paperBytes(url, signal)]).then(([api, bytes]) => {
         if (signal.aborted) throw signal.reason;
-        const task = api.getDocument(bytes);
+        const task = api.getDocument(pdfOptions(bytes));
         loads.add(task);
         return task.promise;
       }).catch((error) => { documents.delete(url.href); throw error; });

@@ -1,3 +1,5 @@
+import { prepareExam } from './examReady.js';
+import { accountState } from '../services/accountService.js';
 import { asset } from '../router.js';
 import { pick, t } from '../i18n/i18n.js';
 import { getProgramNames, getPrograms, getSubjects, getUniversities } from '../services/dataService.js';
@@ -9,12 +11,12 @@ import { esc } from './dom.js';
 import { mountPaper, paperPanel } from './paperReader.js';
 import { actions, externalLink, labelFor, languageName, pathFor } from './practiceDom.js';
 
-const attemptKey = 'iph:simulation:2026:general-skills:az';
+const guestAttempt = 'iph:simulation:2026:general-skills:az';
 const rules = 'https://www.naec.ge/uploads/postData/20-25/აბიტურიენტები-კრებულები/ზოგადი უნარები.pdf#page=102';
-const selectedProgramKey = 'iph:simulation:program';
+
 const frame = (title, body) => `<div class="container page simulation-page"><h1>${title}</h1>${body}</div>`;
 let previousMount = Promise.resolve();
-const loadRun = () => {
+const loadRun = (attemptKey) => {
   try { return JSON.parse(localStorage.getItem(attemptKey)); } catch { return null; }
 };
 
@@ -60,6 +62,10 @@ export async function renderSimulation(lang, track, showGeneral = false) {
       </div><button class="btn">${tx('start')}</button></form></details>`;
   return { html: frame(tx('title'), '<div data-simulation></div>'), mount(root) {
     const content = root.querySelector('[data-simulation]');
+    const owner=accountState().user?.id;
+    const selectedProgramKey='iph:simulation:program'+(owner?':'+owner:'');
+    const attemptKey=owner ? guestAttempt+':'+owner : guestAttempt;
+    let ready;
     const controller = new AbortController();
     const { signal } = controller;
     let run;
@@ -193,6 +199,8 @@ export async function renderSimulation(lang, track, showGeneral = false) {
       mountPicker();
       const form = content.querySelector('[data-sim-setup]');
       form.closest('details').open = openGeneral;
+      ready?.close();
+      ready=prepareExam(form.querySelector('button'),paper.url,lang,questionPages[0],99);
       const personal = content.querySelector('[data-sim-personal]');
       form.elements.mode.addEventListener('change', () => {
         personal.hidden = form.elements.mode.value !== 'personal';
@@ -204,7 +212,10 @@ export async function renderSimulation(lang, track, showGeneral = false) {
         const mode = form.elements.mode.value;
         const minutes = ['verbal', 'math'].map((key) => form.elements[key].valueAsNumber);
         if (mode === 'personal' && minutes.some((m) => !Number.isInteger(m) || m < officialMinutes || m > 240)) return;
-        run = startSimulation(mode, minutes, Date.now());
+        if(ready.machine.state.phase!=='Ready')return;
+        const now=Date.now();
+        run = startSimulation(mode, minutes, now);
+        run.session=ready.machine.transition('start',now,run.finalEnds-now);
         previousTick = Date.now();
         draw();
         persist();
@@ -226,6 +237,7 @@ export async function renderSimulation(lang, track, showGeneral = false) {
 
     function results() {
       const completed = run;
+      if(run.session)run.session.phase=Date.now()>=run.finalEnds?'Expired':'Completed';
       content.innerHTML = `<p role="status">${tx('loading')}</p>`;
       fetch(asset('data/naec/simulation-2026-key.json')).then((response) => {
         if (!response.ok) throw new Error('Missing key');
@@ -295,7 +307,7 @@ export async function renderSimulation(lang, track, showGeneral = false) {
         <button class="btn btn-quiet" data-sim-exit>${tx('exit')}</button></div>
         <div class="practice-workspace">${paperPanel([{ key: 'examPaper', asset: paper }], lang, true)}
         <section class="card" data-sim-current></section></div>`;
-      stopPaper = mountPaper(content, lang, { first: sectionBounds[section][0], last: sectionBounds[section][1], page: questionPages[run.current - 1] });
+      stopPaper = mountPaper(content, lang, { prepared:ready?.pdf, first: sectionBounds[section][0], last: sectionBounds[section][1], page: questionPages[run.current - 1] });
       drawQuestions();
     }
 
@@ -348,7 +360,7 @@ export async function renderSimulation(lang, track, showGeneral = false) {
     function begin() {
       if (signal.aborted) return;
       owns = true;
-      run = loadRun();
+      run = loadRun(attemptKey);
       if (active()) {
         const now = Date.now();
         const foreground = present();
@@ -378,6 +390,7 @@ export async function renderSimulation(lang, track, showGeneral = false) {
 
     return () => {
       park();
+      ready?.close();
       controller.abort();
       clearInterval(tickId);
       stopPaper?.();

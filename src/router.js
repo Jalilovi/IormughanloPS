@@ -5,6 +5,7 @@ export function routeFrom(url) {
   const section = url.pathname.slice(base.length).split('/')[0];
   const id = url.searchParams.get('id') || '';
   const safeId = /^[\w-]{1,140}$/.test(id);
+  if(!url.hash.startsWith('#/') && section==='test' && /^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i.test(id))return 'assignment/'+id;
   const direct = section === 'test'
     ? 'practice/naec/' + (safeId ? (id.startsWith('teacher-') ? 'teacher-quiz/' : 'quiz/')+id : 'quizzes')
     : section;

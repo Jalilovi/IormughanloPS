@@ -1,4 +1,5 @@
 'use client';
+import dynamic from 'next/dynamic';
 import {useState,useEffect,useRef} from 'react';
 import {createHost} from '../src/views.js';
 import {asset,currentRoute} from '../src/router.js';
@@ -7,6 +8,7 @@ import {accountState,initAccounts,onAccountChange} from '../src/services/account
 import {read,write} from '../src/services/storageService.js';
 import {cardIcon} from '../src/ui/icons.js';
 
+const Assignment=dynamic(()=>import('./Assignment'));
 const languages:Record<string,string>={en:'English',az:'Azərbaycanca',ka:'ქართული',tr:'Türkçe'};
 const links=['home','programs','subjects','practice'];
 function detect(){
@@ -44,6 +46,7 @@ function Screen({route,lang,revision,saved}:{route:string;lang:string;revision:n
 export default function School(){
   const [lang,setLang]=useState('');
   const [route,setRoute]=useState('');
+  const [offline,setOffline]=useState(false);
   const [open,setOpen]=useState(false);
   const [session,setSession]=useState({id:'',revision:0,saved:false});
   const menu=useRef<HTMLButtonElement>(null);
@@ -62,6 +65,10 @@ export default function School(){
   useEffect(()=>{
     function navigate(){setRoute(currentRoute());setOpen(false)}
     navigate();
+    const network=()=>setOffline(!navigator.onLine);
+    network();
+    window.addEventListener('online',network);
+    window.addEventListener('offline',network);
     void select(detect());
     let preference:string|undefined;
     let lastId='';
@@ -77,12 +84,12 @@ export default function School(){
     });
     void initAccounts();
     window.addEventListener('hashchange',navigate);
-    return ()=>{off(); window.removeEventListener('hashchange',navigate)};
+    return ()=>{off(); window.removeEventListener('offline',network);window.removeEventListener('online',network); window.removeEventListener('hashchange',navigate)};
   },[]);
   useEffect(()=>{
     if(!lang||!route)return;
     document.documentElement.lang=lang;
-    document.title=t('nav.'+page,lang)+' | Iormughanlo Public School';
+    document.title=t(page==='assignment'?'practice.teachers':'nav.'+page,lang)+' | Iormughanlo Public School';
     if(previous.current && previous.current!==route){
       window.scrollTo(0,0);
       main.current?.focus({preventScroll:true});
@@ -115,7 +122,9 @@ export default function School(){
           <span className="account-link-text">{label(session.id?'nav.account':'account.signIn')}</span></a>
       </div>
     </header>
+    {offline&&<p className="notice" role="status">{label('exam.offline')}</p>}
     <main id="main" tabIndex={-1} ref={main}>{page==='home'?<Home lang={lang}/>:
+      page==='assignment'?<Assignment key={route+session.id} id={route.split('/')[1]} owner={session.id} lang={lang}/>:
       <Screen key={route+session.id} route={route} lang={lang} revision={profile?session.revision:0} saved={profile&&session.saved}/>}</main>
     <footer className="site-footer"><div className="container footer-inner">
       <span className="footer-name">Iormughanlo Public School</span>
