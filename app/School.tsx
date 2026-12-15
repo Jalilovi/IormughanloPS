@@ -92,7 +92,7 @@ export default function School(){
     const off=onAccountChange((reason?:string)=>{
       const {user,state}=accountState();
       const id=user?.id||'';
-      if(state==='syncing' && lastId!==id)setRestoring(true);
+      if(state==='loading'||(state==='syncing' && lastId!==id))setRestoring(true);
       else if(state!=='syncing' && state!=='loading')setRestoring(false);
       const pref=user?.user_metadata?.ips_profile?.language;
       if(pref!==preference && MENU_LANGS.includes(pref))void select(pref);

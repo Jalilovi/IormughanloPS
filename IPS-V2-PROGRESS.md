@@ -16,3 +16,6 @@ Statik derleme, 16 test, yerel RLS ve 390/1440 gerçek kitapçıklarla öğretme
 
 ## 4 · Güvenlik ve doğrulama
 19/19 test, statik çıktı ve 11 HTML dosyasındaki meta CSP doğrulandı. Gerçek yerel Supabase Auth, RLS, hesap aktarımı, Mailpit, öğrenci ve yönetici ayrımı, çevrimdışı cevap, süre ve PDF kontrolleri geçti. Canlı servislerde değişiklik yapılmadı. Gzip ile mobil Lighthouse 80/100. Sonraki adım mobil yük ve oturum kontrolleri ile teslim paketi.
+
+## 5 · Yerel teslim
+Kontrol noktaları 0 c6adabe, 1 498afa7, 2 5c0cfbd, 3 ae704ca, 4 fdfa397. Bu fazın kaydı git log -1 --oneline ile bulunabilir. Son oturum düzeltmesiyle geçersiz token yerel profili açamıyor. Ön yükleme ve ertelenmiş profil koduyla son mobil Lighthouse 96. Derleme, 19 test, hesap ve yerel e-posta akışı geçti. Yerel çıktı ve kaynak aynı ZIP’te. Canlıya çıkılmadı. Devam adımı QA_REPORT içindeki NOT RUN kontrolleri ve ARCHITECTURE içindeki yayın öncesi uyum kontrolüdür.

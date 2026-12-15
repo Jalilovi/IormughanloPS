@@ -60,6 +60,17 @@ const {email,password,exam,admin}=require('../../ips-v2-db/fixture.json');
    await page.getByText('1 / 1',{exact:true}).waitFor();
    assert.equal(await page.locator('.assignment input').count(),0);
    console.log('PASS real assignment start, offline IDB queue, reconnect, reload, submit, locked result');
+   // A stale saved session must not unlock the locally remembered profile.
+   await page.evaluate(()=>{
+     const key='sb-127-auth-token';
+     const saved=JSON.parse(localStorage.getItem(key));
+     saved.access_token='invalid';
+     localStorage.setItem(key,JSON.stringify(saved));
+   });
+   await page.goto(base+'account/');
+   await page.waitForSelector('[data-email-form]');
+   assert.equal(await page.locator('#profile-settings').count(),0);
+   console.log('PASS rejected stale session, cached profile hidden');
    const logged=await client.auth.signInWithPassword(admin);
    assert.ifError(logged.error);
    await page.evaluate(session=>localStorage.setItem('sb-127-auth-token',JSON.stringify(session)),logged.data.session);

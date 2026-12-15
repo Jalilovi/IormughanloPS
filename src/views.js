@@ -1,4 +1,3 @@
-import { captureProfileSettings, restoreProfileSettings } from './ui/renderProfile.js';
 import { mountSavedButtons } from './ui/savedItems.js';
 import { t } from './i18n/i18n.js';
 import { accountState } from './services/accountService.js';
@@ -44,13 +43,15 @@ export function createHost(root) {
     try{
       const view=await viewFor(page,lang,segments);
       if(run!==revision)return;
-      const settings=page==='account' && captureProfileSettings(root);
+      const profile=page==='account' ? await import('./ui/renderProfile.js') : null;
+      if(run!==revision)return;
+      const settings=profile?.captureProfileSettings(root);
       cleanup?.();
       cleanup=undefined;
       root.innerHTML=typeof view==='string'?view:view.html;
       const dispose=view.mount?.(root);
       if(typeof dispose==='function')cleanup=dispose;
-      if(page==='account')restoreProfileSettings(root,lang,settings,saved);
+      profile?.restoreProfileSettings(root,lang,settings,saved);
     }catch{
       if(run===revision)root.textContent=t('error.load',lang);
     }finally{

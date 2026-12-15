@@ -96,15 +96,40 @@ onStudyWrite((id, key, value) => {
 });
 
 async function restore(session, retry = false) {
-  const next = session?.user ?? null;
-  if (!retry && next?.id && user?.id === next.id) return;
+  const identity=session?.user?.id;
+  if (!retry && identity && user?.id === identity && state!=='offline') return;
   const run = ++generation;
-  user = next;
-  setStorageAccount(next?.id ?? null);
-  state = next ? 'syncing' : 'guest';
+  // Never select an account cache using unverified persisted user metadata.
+  if(!identity || user?.id!==identity){
+    user=null;
+    setStorageAccount(null);
+    state=identity?'loading':'guest';
+    announce();
+  }
+  if(!identity)return;
+  let next;
+  try{
+    const {data,error}=await client.auth.getUser(session.access_token);
+    if(generation!==run)return;
+    if(error||data.user?.id!==identity){
+      if(error && ![400,401,403,404].includes(error.status))throw error;
+      user=null;
+      setStorageAccount(null);
+      state='guest';
+      announce();
+      return;
+    }
+    next=data.user;
+  }catch{
+    if(generation!==run)return;
+    state=user?'offline':'unavailable';
+    announce();
+    return;
+  }
+  user=next;
+  setStorageAccount(next.id);
+  state='syncing';
   announce();
-  if (!next) return;
-  refreshProfile(next);
   try {
     const rows = [];
     for (let start = 0; ; start += 250) {
@@ -136,17 +161,6 @@ async function restore(session, retry = false) {
   announce();
 }
 
-async function refreshProfile(previousUser) {
-  try {
-    const { data } = await client.auth.getUser();
-    if (user === previousUser && data?.user?.id === previousUser.id &&
-      JSON.stringify(data.user.user_metadata) !== JSON.stringify(previousUser.user_metadata)) {
-      user = data.user;
-      announce();
-    }
-  } catch { /* Keep the current session data if the profile request fails. */ }
-}
-
 export function needsSession(route){
   if(!accountEnabled)return false;
   if(/^(account|admin|assignment)(\/|$)/.test(route))return true;
@@ -169,9 +183,9 @@ async function bootstrap() {
     });
     client.auth.onAuthStateChange((_event, session) => { setTimeout(() => restore(session), 0); });
     addEventListener('online', async () => {
-      if (state !== 'offline') return scheduleFlush();
+      if (state !== 'offline' && state !== 'unavailable') return scheduleFlush();
       const { data } = await client.auth.getSession();
-      if (data?.session) restore(data.session, true);
+      restore(data?.session, true);
     });
   } catch {
     state = 'unavailable';
