@@ -182,7 +182,7 @@ export function quizView(quiz, track, data, lang) {
         attempt.id ??= crypto.randomUUID();
         const selected = selectedQuestions();
         write(`quiz-history:${attempt.id}`, {
-          track: track.id, quiz: quiz.id, title, at: new Date().toISOString(),
+          verified: false, track: track.id, quiz: quiz.id, title, at: new Date().toISOString(),
           score: calculateScore(selected, attempt), total: selected.reduce((n, q) => n + (q.score_points ?? 0), 0),
           correct: correctCount(selected, attempt), questionCount: selected.filter((q) => !isFullCredit(q)).length,
         });

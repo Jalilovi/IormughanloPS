@@ -19,6 +19,7 @@ const SVG = (inner, extra = '') =>
 
 // Colored round badge for a subject id.
 export function subjectBadge(id, large = false) {
+  if(!Object.hasOwn(P,id))id='math';
   return `<span class="ico${large ? ' ico--lg' : ''}" style="--c:var(--s-${id}, var(--color-primary))">${SVG(P[id] || P.math)}</span>`;
 }
 

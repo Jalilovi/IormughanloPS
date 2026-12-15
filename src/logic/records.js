@@ -13,7 +13,7 @@ export function validProfile(p) {
 export function validRecord(key,value){
   if(typeof key!=='string'||key.length>240||!key||value==null||new TextEncoder().encode(JSON.stringify(value)).length>512000)return false;
   if(key.startsWith('topic:'))return typeof value==='boolean';
-  if(/^done-topics(-v2)?$/.test(key)||key.includes(':seen:'))return list(value,6000);
+  if(/^done-topics(-v2)?$/.test(key)||(key.startsWith('practice:')&&key.includes(':seen:')))return list(value,6000);
   if(key.startsWith('quiz-history:'))return plain(value)&&code(value.quiz)&&code(value.track)&&
     typeof value.title==='string'&&value.title.length<=1000&&Number.isFinite(Date.parse(value.at))&&
     Number.isFinite(value.score)&&Number.isFinite(value.total)&&value.score>=0&&value.total>=value.score&&value.total<=10000;

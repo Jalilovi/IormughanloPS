@@ -28,6 +28,13 @@ const path=require('node:path');
    await page.locator('.tile summary').first().click();
    await page.locator('[data-topic]').first().check();
    await width();
+   await go('#/practice/naec/resources/students','#student-statistics details');
+   await page.locator('#student-statistics summary').first().click();await width();
+   await go('#/practice/naec/resources/teachers','[data-teacher-stat-rows] tr');
+   await page.selectOption('#teacher-statistics [data-filter=year]','2026');
+   assert.ok(await page.locator('[data-teacher-stat-rows] tr').count()>0);
+   await width();
+   console.log('PASS',w,'student reports, teacher statistics filters');
    await go('practice/#/practice/naec/simulation/general-skills','[data-sim-setup]');
    const startButton=page.locator('[data-sim-setup] button').first();
    if(w===390){

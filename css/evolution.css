@@ -67,7 +67,7 @@ body :is(.btn,select,.footer-langs button){min-height:44px}
 @keyframes ips-draw{from{transform:scaleX(0)}}
 @media(prefers-reduced-motion:no-preference){
   .view-host:not(:empty),.hero-cards,.site-nav.is-open,details[open]>:not(summary),dialog[open],
-  .sim-result-header,.teacher-stats-table tbody,.card-grid--programs>li:nth-child(-n+6),.practice-list>li:nth-child(-n+3){
+  .sim-result-header,.teacher-stats-table tbody,#program-list>li:nth-child(-n+6),.practice-list>li:nth-child(-n+3){
     animation:ips-enter .18s var(--ips-ease);
   }
   .footer-name small::before{animation:ips-draw .5s var(--ips-ease)}

@@ -124,7 +124,7 @@ export async function renderProfile(user, lang, history) {
         <label class="field"><span>${text('name')}</span><input name="displayName" value="${esc(displayName)}" maxlength="60" autocomplete="nickname"></label>
         ${selectField('avatar', label('avatar'), avatars.map((id) => [id, label(id)]), avatar)}
         ${selectField('grade', label('grade'), grades.map((id) => [id, id === 'graduate' ? label(id) : id]), profile.grade, label('choose'))}
-        ${selectField('language', t('lang.label', lang), MENU_LANGS.map((id) => [id, languageName(id, id)]), fromList(profile.language, MENU_LANGS, lang))}
+        ${selectField('language', t('lang.label', lang), MENU_LANGS.map((id) => [id, languageName(id, lang)]), fromList(profile.language, MENU_LANGS, lang))}
       </div></fieldset>
       <fieldset><legend>${text('target')}</legend><div class="profile-fields">
         ${selectField('examYear', label('examYear'), years.map((id) => [id, id]), profile.examYear, label('choose'))}

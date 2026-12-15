@@ -90,7 +90,7 @@ onStudyWrite((id, key, value) => {
   if(!validRecord(key,value)){state='offline';announce();return;}
   const outbox = queueKey(id);
   const item={owner:id,session:key,key,value,token:crypto.randomUUID()};
-  if(key.startsWith('practice:'))void enqueue(item).catch(()=>{});
+  if(key.startsWith('practice:'))void enqueue(item).catch(()=>{ /* localStorage retains the outbox */ });
   write(outbox, [...read(outbox, []).filter((row) => row.key !== key), item]);
   scheduleFlush();
 });
@@ -147,6 +147,14 @@ async function refreshProfile(previousUser) {
   } catch { /* Keep the current session data if the profile request fails. */ }
 }
 
+export function needsSession(route){
+  if(!accountEnabled)return false;
+  if(/^(account|admin|assignment)(\/|$)/.test(route))return true;
+  try{
+    const project=new URL(authConfig.url).hostname.split('.')[0];
+    return Boolean(localStorage.getItem('sb-'+project+'-auth-token'));
+  }catch{return true;}
+}
 let initialized;
 export function initAccounts() { return initialized ??= bootstrap(); }
 async function bootstrap() {

@@ -131,7 +131,7 @@ export function mountPaper(root, lang, focus) {
     }
   }
 
-  async function load(parameters, fallbackUrl, firstPage = 1) {
+  async function load(parameters, firstPage = 1) {
     const run = revision;
     showStatus('paperLoading');
     try {
@@ -159,13 +159,13 @@ export function mountPaper(root, lang, focus) {
     input.value = '';
     if (!doc?.value) return;
     if (open) open.href = doc.value;
-    if (focus?.prepared) { load({ready:focus.prepared}); return; }
+    if (focus?.prepared) { load({ready: focus.prepared}); return; }
     if (authConfig.pdfReaderUrl) {
       const source = new URL(doc.value);
       const firstPage = Number(new URLSearchParams(source.hash.slice(1)).get('page')) || 1;
       source.hash = '';
       paperRequest = new AbortController();
-      load(paperBytes(source, paperRequest.signal), doc.value, Number.isInteger(firstPage) ? firstPage : 1);
+      load(paperBytes(source, paperRequest.signal), Number.isInteger(firstPage) ? firstPage : 1);
     } else {
       if (focus) showStatus('paperError');
       showStatus('paperError');

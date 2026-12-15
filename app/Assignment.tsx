@@ -46,7 +46,7 @@ export default function Assignment({id,owner,lang}:{id:string;owner:string;lang:
           const queued=await pending(owner) as Item[];
           item=queued.find(row=>row.session===session);
         }
-        if(!active())return;
+        if (!active())return;
         const send=async(kind:string,entry?:Item)=>{
           const start=performance.now();
           const result:Snapshot=await examRequest(owner,id,kind,entry);
@@ -81,6 +81,7 @@ export default function Assignment({id,owner,lang}:{id:string;owner:string;lang:
       if(state?.phase!=='InProgress'||!state.student)return;
       const seconds=Math.max(0,Math.ceil((until-performance.now())/1000));
       setRemaining(seconds);
+      if(seconds>0)expired=false;
       if(!seconds&&!sending&&!expired){expired=true;void request('read')}
     };
     const reconnect=()=>{expired=false;void request('read')};
@@ -90,7 +91,7 @@ export default function Assignment({id,owner,lang}:{id:string;owner:string;lang:
     void request('read');
     return ()=>{generation.current++;clearInterval(timer);window.removeEventListener('online',reconnect);document.removeEventListener('visibilitychange',update)};
   },[owner,id,session,refresh]);
-  if(!owner)return <div className="page container"><a href="#/account" className="btn">{label('account.signIn')}</a></div>;
+  if (!owner)return <div className="page container"><a href="#/account" className="btn">{label('account.signIn')}</a></div>;
   return <section className="page container assignment">
     <h1>{data?.title||label('practice.teachers')}</h1>
     {error&&<p className="notice" role="alert">{label(error)} <button className="btn btn-quiet" onClick={()=>setRefresh(r=>r+1)}>{label('practice.focusPaperRetry')}</button></p>}

@@ -237,7 +237,10 @@ export async function renderSimulation(lang, track, showGeneral = false) {
 
     function results() {
       const completed = run;
-      if(run.session)run.session.phase=Date.now()>=run.finalEnds?'Expired':'Completed';
+      if(run.session?.phase==='InProgress'){
+        run.session.phase=Date.now()>=run.finalEnds?'Expired':'Completed';
+        persist();
+      }
       content.innerHTML = `<p role="status">${tx('loading')}</p>`;
       fetch(asset('data/naec/simulation-2026-key.json')).then((response) => {
         if (!response.ok) throw new Error('Missing key');
@@ -327,6 +330,7 @@ export async function renderSimulation(lang, track, showGeneral = false) {
         if (run.phase !== phase || run.awayUntil) return;
         const now = Date.now();
         submitSimulationSection(run, now);
+        if(run.session)run.session.deadline=run.finalEnds;
         previousTick = now;
       } else if (button.dataset.simNumber) {
         const number = Number(button.dataset.simNumber);

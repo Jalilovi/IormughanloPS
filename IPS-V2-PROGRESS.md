@@ -13,3 +13,6 @@ Statik derleme, 16 test, yerel RLS ve 390/1440 gerçek kitapçıklarla öğretme
 
 ## 3 · Refine IPS identity and accessible motion
 320, 390, 768, 1440 px × dört dil × dört ekran taşma kontrolü geçti. Menü odağı, Escape ve ana sayfada axe-core geçti. Gerçek yerel oturumla profil ve çevrimdışı sınav da doğrulandı. Sonraki adım Edge, güvenlik ve performans.
+
+## 4 · Güvenlik ve doğrulama
+19/19 test, statik çıktı ve 11 HTML dosyasındaki meta CSP doğrulandı. Gerçek yerel Supabase Auth, RLS, hesap aktarımı, Mailpit, öğrenci ve yönetici ayrımı, çevrimdışı cevap, süre ve PDF kontrolleri geçti. Canlı servislerde değişiklik yapılmadı. Gzip ile mobil Lighthouse 80/100. Sonraki adım mobil yük ve oturum kontrolleri ile teslim paketi.

@@ -4,7 +4,7 @@ import {useState,useEffect,useRef} from 'react';
 import {createHost} from '../src/views.js';
 import {asset,currentRoute} from '../src/router.js';
 import {loadLocale,MENU_LANGS,t} from '../src/i18n/i18n.js';
-import {accountState,initAccounts,onAccountChange} from '../src/services/accountService.js';
+import {accountState,initAccounts,needsSession,onAccountChange} from '../src/services/accountService.js';
 import {read,write} from '../src/services/storageService.js';
 import {cardIcon} from '../src/ui/icons.js';
 
@@ -55,6 +55,7 @@ function Screen({route,lang,revision,saved}:{route:string;lang:string;revision:n
 export default function School(){
   const [lang,setLang]=useState('');
   const [route,setRoute]=useState('');
+  const [restoring,setRestoring]=useState(false);
   const [offline,setOffline]=useState(false);
   const [open,setOpen]=useState(false);
   const [session,setSession]=useState({id:'',revision:0,saved:false});
@@ -72,7 +73,14 @@ export default function School(){
     if(run===seq.current)setLang(code);
   }
   useEffect(()=>{
-    function navigate(){setRoute(currentRoute());setOpen(false)}
+    function navigate(){
+      const next=currentRoute();
+      setRoute(next);setOpen(false);
+      if(needsSession(next)){
+        if(accountState().state==='loading')setRestoring(true);
+        void initAccounts();
+      }
+    }
     navigate();
     const network=()=>setOffline(!navigator.onLine);
     network();
@@ -82,8 +90,10 @@ export default function School(){
     let preference:string|undefined;
     let lastId='';
     const off=onAccountChange((reason?:string)=>{
-      const {user}=accountState();
+      const {user,state}=accountState();
       const id=user?.id||'';
+      if(state==='syncing' && lastId!==id)setRestoring(true);
+      else if(state!=='syncing' && state!=='loading')setRestoring(false);
       const pref=user?.user_metadata?.ips_profile?.language;
       if(pref!==preference && MENU_LANGS.includes(pref))void select(pref);
       else if(!id&&lastId)void select(detect());
@@ -91,9 +101,12 @@ export default function School(){
       lastId=id;
       setSession(s=>({id,revision:s.revision+1,saved:reason==='profile-saved'}));
     });
-    void initAccounts();
+    const storage=(event:StorageEvent)=>{
+      if(event.key?.endsWith('-auth-token')&&event.newValue)void initAccounts();
+    };
+    window.addEventListener('storage',storage);
     window.addEventListener('hashchange',navigate);
-    return ()=>{off(); window.removeEventListener('offline',network);window.removeEventListener('online',network); window.removeEventListener('hashchange',navigate)};
+    return ()=>{off(); window.removeEventListener('storage',storage); window.removeEventListener('offline',network);window.removeEventListener('online',network); window.removeEventListener('hashchange',navigate)};
   },[]);
   useEffect(()=>{
     if(!lang||!route)return;
@@ -133,6 +146,7 @@ export default function School(){
     </header>
     {offline&&<p className="notice" role="status">{label('exam.offline')}</p>}
     <main id="main" tabIndex={-1} ref={main}>{page==='home'?<Home lang={lang}/>:
+      restoring?<div className="container page loading" role="status">{label('account.loading')}</div>:
       page==='assignment'?<Assignment key={route+session.id} id={route.split('/')[1]} owner={session.id} lang={lang}/>:
       <Screen key={route+session.id} route={route} lang={lang} revision={profile?session.revision:0} saved={profile&&session.saved}/>}</main>
     <footer className="site-footer"><div className="container footer-inner">

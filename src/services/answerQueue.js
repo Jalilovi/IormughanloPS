@@ -2,7 +2,7 @@
 let database;
 function open(){
   if(!database)database=new Promise((resolve,reject)=>{
-    const req=indexedDB.open('ips-answers-v2',1);
+    const req = indexedDB.open('ips-answers-v2',1);
     req.onupgradeneeded=()=>req.result.createObjectStore('pending',{keyPath:['owner','session']});
     req.onsuccess=()=>resolve(req.result);
     req.onerror=()=>reject(req.error);

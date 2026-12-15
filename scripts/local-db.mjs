@@ -54,4 +54,4 @@ sql("update private.ips_sessions set deadline=now()-interval '1 second' where as
 const expired=await ok(call(student.c,'save',op,second));
 assert.equal(expired.phase,'Expired');assert.equal(expired.score,0);
 console.log('PASS assignment roles, deadline, duplicate start/save/submit, revoked late edits, teacher result');
-if(process.argv.includes('--browser'))writeFileSync('../ips-v2-db/fixture.json',JSON.stringify({email:student.email,password:student.password,exam:browser}));
+if(process.argv.includes('--browser'))writeFileSync('../ips-v2-db/fixture.json',JSON.stringify({email:student.email,password:student.password,exam:browser,admin:{email:teacher.email,password:teacher.password}}));
