@@ -340,6 +340,7 @@
   "profile.days": "Çalışma günləri",
   "profile.save": "Yadda saxla",
   "profile.saving": "Saxlanılır…",
+  "profile.success": "Profil ayarları saxlanıldı.",
   "profile.error": "Ayarları saxlamaq mümkün olmadı. Yenidən cəhd et.",
   "profile.saved": "Yadda saxlanılanlar",
   "profile.noSaved": "Saxladığın universitetlər, proqramlar və testlər burada görünəcək.",
@@ -496,5 +497,13 @@
   "sim.key": "NAEC cavab açarı",
   "sim.new": "Yeni sınaq",
   "practice.quizPaperError": "Sualın səhifəsi yüklənmədi. Yenidən cəhd et və ya rəsmi kitabçanı aç.",
-  "sim.anotherTab": "Sınaq bu brauzerin başqa vərəqində açıqdır."
+  "sim.anotherTab": "Sınaq bu brauzerin başqa vərəqində açıqdır.",
+  "exam.ready": "Kitabça hazırdır. Vaxt yalnız başladıqda hesablanacaq.",
+  "exam.offline": "İnternet bağlantısı yoxdur. Cavablar bu cihazda saxlanılır.",
+  "exam.import": "Bu cihazdakı qonaq qeydləri mənə aiddir. Hesabıma əlavə et",
+  "exam.merged": "Qeydlər birləşdirildi. Fərqli qeydlərin yerli nüsxəsi saxlanıldı.",
+  "exam.personal": "Şəxsi məşq · təsdiqlənməmiş nəticə",
+  "exam.unsent": "Cavablar serverə çatmayıb. Yalnız vaxtında qəbul edilən cavablar hesablanır.",
+  "exam.wait": "Nəticə hələ hazır deyil.",
+  "exam.expired": "Vaxt bitdi."
 }

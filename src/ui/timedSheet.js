@@ -1,3 +1,4 @@
+import { prepareExam } from './examReady.js';
 import { t } from '../i18n/i18n.js';
 import { graceMs } from '../logic/simulation.js';
 
@@ -12,12 +13,19 @@ export function mountTimedSheet(root, lang, minutes, read, save, openPaper, clea
   const warning = root.querySelector('[data-timed-away]');
   const documentVisible = () => !document.hidden && document.hasFocus();
   let state = read();
+  let ready;
+  function prepare(){
+    ready?.close();
+    ready=prepareExam(intro.querySelector('button'),workspace.querySelector('[data-paper-document]')?.value,lang);
+  }
+  if(!state)prepare();
   let stopPaper;
   let nextCheckpoint = 0;
 
   function finishAttempt() {
     if (!state || state.done) return;
     state.done = true;
+    state.phase=Date.now()>=state.deadline?'Expired':'Completed';
     save(state);
     draw();
     result.querySelector('h2').focus();
@@ -56,7 +64,7 @@ export function mountTimedSheet(root, lang, minutes, read, save, openPaper, clea
     clock.hidden = finish.hidden = !state || state.done;
     warning.hidden = !state?.awayUntil || state.done;
     workspace.querySelector('[data-sheet-fields]').disabled = Boolean(state?.done || state?.awayUntil);
-    if (state && !stopPaper) stopPaper = openPaper();
+    if (state && !stopPaper) stopPaper = openPaper(ready?.pdf);
   }
 
   function park() {
@@ -66,9 +74,9 @@ export function mountTimedSheet(root, lang, minutes, read, save, openPaper, clea
   }
 
   intro.querySelector('button').addEventListener('click', () => {
-    if (state) return;
+    if (state || ready?.machine.state.phase!=='Ready') return;
     const now = Date.now();
-    state = { deadline: now + minutes * 60_000, lastSeenAt: now, awayUntil: null, done: false };
+    state = { ...ready.machine.transition('start',now,minutes*60_000), lastSeenAt: now, awayUntil: null, done: false };
     nextCheckpoint = 0;
     draw();
     tick();
@@ -80,6 +88,7 @@ export function mountTimedSheet(root, lang, minutes, read, save, openPaper, clea
     state = null;
     save(state);
     clearAnswers();
+    prepare();
     stopPaper?.();
     stopPaper = undefined;
     draw();
@@ -100,6 +109,7 @@ export function mountTimedSheet(root, lang, minutes, read, save, openPaper, clea
   return () => {
     park();
     controls.abort();
+    ready?.close();
     clearInterval(interval);
     stopPaper?.();
     document.body.classList.remove('simulation-active');

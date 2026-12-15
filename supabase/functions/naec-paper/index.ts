@@ -1,50 +1,50 @@
-const siteOrigin = 'https://jalilovi.github.io';
-const sources = new Set(['naec.ge', 'www.naec.ge']);
-const maxDocumentBytes = 32 * 1024 * 1024;
+import {download} from './pdf.ts';
 
-function isOfficialPdf(url: URL) {
-  return url.protocol === 'https:' && !url.port && !url.username && !url.password
-    && sources.has(url.hostname) && /^\/uploads\/postData\/.+\.pdf$/i.test(url.pathname)
-    && !url.search && !url.hash && !/%(?:2f|5c|00)/i.test(url.pathname);
+const origin=Deno.env.get('IPS_SITE_ORIGIN') || 'https://jalilovi.github.io';
+const publicKey=Deno.env.get('IPS_PUBLISHABLE_KEY');
+const backend=Deno.env.get('SUPABASE_URL');
+const buckets=new Map<string,{count:number;reset:number}>();
+function allowed(ip:string){
+  const now=Date.now();
+  if(buckets.size>=2048){
+    for(const [id,b] of buckets)if(b.reset<=now)buckets.delete(id);
+    if(buckets.size>=2048&&!buckets.has(ip))return false;
+  }
+  let bucket=buckets.get(ip);
+  if(!bucket||bucket.reset<=now){
+    bucket={count:0,reset:now+60000};
+    buckets.set(ip,bucket);
+  }
+  return ++bucket.count<=60;
 }
 
-Deno.serve(async (request) => {
-  if (request.headers.get('origin') !== siteOrigin) return new Response(null, { status: 403 });
-  const cors = { 'Access-Control-Allow-Origin': siteOrigin, Vary: 'Origin' };
-  if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: {
-    ...cors, 'Access-Control-Allow-Methods': 'GET, OPTIONS', 'Access-Control-Allow-Headers': 'apikey',
-  } });
-  if (request.method !== 'GET') return new Response(null, { status: 405, headers: cors });
-  const address = new URL(request.url).searchParams.get('url');
-  if (!address) return new Response(null, { status: 400, headers: cors });
-
-  try {
-    const url = new URL(address);
-    if (!isOfficialPdf(url)) return new Response(null, { status: 400, headers: cors });
-    const upstream = await fetch(url, { redirect: 'manual', signal: AbortSignal.timeout(20000) });
-    if (!upstream.ok || !upstream.body || !/^application\/pdf\b/i.test(upstream.headers.get('content-type') ?? '')) {
-      await upstream.body?.cancel();
-      return new Response(null, { status: 502, headers: cors });
+Deno.serve(async request=>{
+  if(request.headers.get('origin')!==origin)return new Response(null,{status:403});
+  const cors={'Access-Control-Allow-Origin':origin,Vary:'Origin'};
+  const fail=(status:number)=>new Response(null,{status,headers:cors});
+  if(request.method==='OPTIONS')return new Response(null,{status:204,headers:{
+    ...cors,'Access-Control-Allow-Methods':'GET, OPTIONS','Access-Control-Allow-Headers':'apikey, authorization'
+  }});
+  if(request.method!=='GET')return fail(405);
+  if(!publicKey||!backend)return fail(503);
+  if(request.headers.get('apikey')!==publicKey)return fail(401);
+  if(!allowed(request.headers.get('x-forwarded-for')?.split(',').at(-1)?.trim()||'shared'))return fail(429);
+  // Public booklets are guest-readable. If supplied, a user JWT must pass GoTrue.
+  // No credential or user header is ever forwarded to the upstream document host.
+  const authorization=request.headers.get('authorization');
+  const address=new URL(request.url).searchParams.get('url');
+  if(!address||address.length>4096||!URL.canParse(address))return fail(400);
+  try{
+    if(authorization){
+      if(!/^Bearer [\w.-]+$/.test(authorization))return fail(401);
+      const check=await fetch(new URL('/auth/v1/user',backend),{
+        headers:{authorization,apikey:publicKey},redirect:'error',signal:AbortSignal.timeout(5000)
+      });
+      await check.body?.cancel();
+      if(!check.ok)return fail(401);
     }
-    if (Number(upstream.headers.get('content-length')) > maxDocumentBytes) {
-      await upstream.body.cancel();
-      return new Response(null, { status: 413, headers: cors });
-    }
-    let bytes = 0;
-    const stream = upstream.body.pipeThrough(new TransformStream<Uint8Array, Uint8Array>({
-      transform(chunk, controller) {
-        bytes += chunk.byteLength;
-        if (bytes > maxDocumentBytes) controller.error(new Error('PDF exceeds the size limit'));
-        else controller.enqueue(chunk);
-      },
-    }));
-    return new Response(stream, { headers: {
-      ...cors,
-      'Content-Type': 'application/pdf',
-      'Cache-Control': 'public, max-age=3600',
-      'X-Content-Type-Options': 'nosniff',
-    } });
-  } catch {
-    return new Response(null, { status: 502, headers: cors });
-  }
+    const result=await download(new URL(address));
+    for(const [key,value] of Object.entries(cors))result.headers.set(key,value);
+    return result;
+  }catch{return fail(502)}
 });

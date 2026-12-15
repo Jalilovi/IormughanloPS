@@ -1,0 +1,85 @@
+/* IPS · typography, navigation and motion */
+:root {
+  --font-sans: "Noto Sans Variable","Noto Sans Georgian Variable",system-ui,sans-serif;
+  --ips-fast: 145ms;
+  --ips-ease: cubic-bezier(.22,.75,.2,1);
+}
+html[lang=ka] :is(h1,h2,h3,summary,.brand-tag) {line-height:1.42}
+html {scroll-padding-block:1rem}
+body {accent-color:var(--color-secondary)}
+:where(select,button,input,textarea,summary,a){touch-action:manipulation}
+body :is(select,input,textarea,button.btn-quiet) {border-color:#78889a}
+body :is(.btn,select,.footer-langs button){min-height:44px}
+.footer-langs button{min-width:38px}
+:where(.site-footer,.hero) :focus-visible {outline-color:white}
+.site-nav a,.hero .btn {transition:background var(--ips-fast),transform var(--ips-fast)}
+.hero .container {position:relative}
+.hero .btn {display:inline-flex;align-items:center;gap:1rem;color:var(--navy-deep);background:white;border-color:white}
+.hero .btn:hover{background:var(--color-surface-2)}
+.hero h1,.hero p,.hero-cards h2 {text-wrap:balance}
+.hero p {max-width:60ch}
+.hero-drawing{display:none}
+.hero-cards .card {position:relative;padding:1.35rem 3.1rem 1.35rem 1.4rem}
+.hero-cards .card p{color:var(--color-text-2);font-size:.96rem}
+.hero-cards .card-ico {margin-bottom:.8rem;width:2.25rem;height:2.25rem}
+.hero-cards .card h2 {font-size:1.15rem;margin-bottom:.35rem}
+.card-arrow{position:absolute;top:1.55rem;right:1.2rem;color:var(--color-secondary)}
+.card-arrow,.hero .btn svg {flex:none;transition:transform var(--ips-fast) var(--ips-ease)}
+.hero-cards a:is(:focus-visible,:hover) .card-arrow,.hero .btn:hover svg {transform:translateX(4px)}
+.practice-option {border-radius:5px;padding-inline:.6rem;border:1px solid transparent}
+.practice-option:has(input:checked){border-color:var(--color-secondary);background:var(--color-surface-2)}
+.practice-option:focus-within{outline:2px solid var(--color-secondary)}
+.btn:disabled {opacity:.65;cursor:default;transform:none}
+.assignment [role=timer],.simulation-page [role=timer],.teacher-stats-table,.practice-quiz-status {font-variant-numeric:tabular-nums}
+.assignment {max-width:var(--reading-width)}
+.assignment fieldset {margin:1rem 0;min-width:0;height:auto}
+.assignment legend {color:var(--color-primary);font-weight:700}
+.assignment [role=timer] {position:sticky;top:0;background:var(--color-primary);color:#fff;padding:.45rem .8rem;border-radius:var(--radius)}
+.footer-name small {display:block;color:#c8d7e7;font-weight:500;letter-spacing:.035em}
+.footer-name small::before {content:"";display:inline-block;vertical-align:middle;background:currentColor;height:1px;width:1.3rem;margin-right:.4rem;transform-origin:left}
+.loading {color:var(--color-primary);font-weight:700}
+.loading::after,.view-host[aria-busy=true]:empty::after {display:block;content:"";height:7rem;max-width:var(--content-width);margin:2rem auto;background:var(--color-border);border-radius:var(--radius)}
+@media(min-width:62rem){
+  .hero-drawing{display:block;position:absolute;right:2rem;top:50%;transform:translateY(-50%);width:26%;color:#9cbad1}
+  .hero :is(p,h1) {max-width:67%}
+}
+@media(max-width:37rem){
+  .hero {padding-block:2.6rem 5.5rem}
+  .hero p {font-size:1rem}
+  .hero-cards .card{display:grid;grid-template-columns:2rem minmax(0,1fr);column-gap:.8rem;padding:1.15rem 2.2rem 1.15rem 1rem}
+  .hero-cards .card>span:first-child{grid-row:span 2}
+  .hero-cards .card-ico{width:1.9rem;height:1.9rem}
+  .hero-cards h2 {align-self:center}
+  .card-arrow{right:.65rem;top:1.25rem}
+  .page{padding-block:1.55rem}
+  .practice-nav {gap:.12rem .8rem}
+  .practice-nav a {font-size:.9rem}
+  .practice-paper {padding:.75rem}
+  .sheet-jump{position:sticky;top:0;background:var(--color-bg);z-index:2;padding:.4rem 0}
+  :is(.practice-paper,.sheet-card) h2{scroll-margin-top:5rem}
+}
+.nav-toggle path {transform-origin:12px 12px;transition:transform var(--ips-fast),opacity var(--ips-fast)}
+.nav-toggle[aria-expanded=true] path:first-child{transform:rotate(45deg) translateY(6px)}
+.nav-toggle[aria-expanded=true] path:nth-child(2){opacity:0}
+.nav-toggle[aria-expanded=true] path:last-child{transform:rotate(-45deg) translateY(-6px)}
+@keyframes ips-enter{from{opacity:0;transform:translateY(4px)}}
+@keyframes ips-load{from{opacity:.45}to{opacity:1}}
+@keyframes ips-draw{from{transform:scaleX(0)}}
+@media(prefers-reduced-motion:no-preference){
+  .view-host:not(:empty),.hero-cards,.site-nav.is-open,details[open]>:not(summary),dialog[open],
+  .sim-result-header,.teacher-stats-table tbody,#program-list>li:nth-child(-n+6),.practice-list>li:nth-child(-n+3){
+    animation:ips-enter .18s var(--ips-ease);
+  }
+  .footer-name small::before{animation:ips-draw .5s var(--ips-ease)}
+  .loading::after,.view-host[aria-busy=true]:empty::after{animation:ips-load .75s ease-in-out infinite alternate}
+  .btn:active{transform:scale(.985)}
+  @supports(animation-timeline:view()){
+    .hero-cards li {animation:ips-enter linear both;animation-timeline:view();animation-range:entry 0% entry 18%}
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after {transition:none!important;animation:none!important;scroll-behavior:auto!important}
+  .btn:hover,a.card:hover,.tile:hover,.hero .btn:hover svg,.hero-cards a:hover .card-arrow{transform:none}
+}
+.simulation-active * {animation:none!important}
+@media(max-width:22rem){.brand-name{font-size:.7rem}.brand-logo{width:1.4rem}.header-inner{padding-inline:.55rem}}

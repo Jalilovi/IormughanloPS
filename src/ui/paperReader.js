@@ -1,23 +1,30 @@
+import { pdfHeaders } from '../services/accountService.js';
 import { authConfig } from '../auth-config.js';
 import { esc } from './dom.js';
 import { safeExternalUrl, tx } from './practiceDom.js';
 
-const pdfBuild = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@5.4.624/legacy/build/';
+const pdfBuild = '/IormughanloPS/pdf/';
 let library;
 
 export async function pdfApi() {
-  library ??= import(`${pdfBuild}pdf.min.mjs`).catch((error) => { library = undefined; throw error; });
+  library ??= import(/* webpackIgnore: true */ `${pdfBuild}pdf.min.mjs`).catch((error) => { library = undefined; throw error; });
   const api = await library;
   api.GlobalWorkerOptions.workerSrc = `${pdfBuild}pdf.worker.min.mjs`;
   return api;
 }
 
+export const pdfOptions = params => ({
+  ...params, isEvalSupported:false, useWasm:false, enableXfa:false,
+  cMapUrl:pdfBuild+'cmaps/', cMapPacked:true, standardFontDataUrl:pdfBuild+'standard_fonts/'
+});
 export async function paperBytes(source, signal) {
   const relay = new URL(authConfig.pdfReaderUrl);
   relay.searchParams.set('url', source.href);
-  const response = await fetch(relay, { headers: { apikey: authConfig.publishableKey }, signal });
-  if (!response.ok) throw new Error(`PDF request failed: ${response.status}`);
-  return { data: new Uint8Array(await response.arrayBuffer()) };
+  const response = await fetch(relay, { headers: await pdfHeaders(), signal: AbortSignal.any([signal, AbortSignal.timeout(25000)]) });
+  if (!response.ok || !/^application\/pdf\b/i.test(response.headers.get('content-type') || '')) throw new Error(`PDF request failed: ${response.status}`);
+  const data = new Uint8Array(await response.arrayBuffer());
+  if(data.length>33554432 || String.fromCharCode(...data.subarray(0,5))!=='%PDF-')throw Error('Invalid PDF');
+  return {data};
 }
 
 export function paperDocuments(exam, data) {
@@ -53,7 +60,6 @@ export function paperPanel(documents, lang, focus = false) {
       </div>
       <canvas data-paper-canvas aria-label="${tx('paperPage', lang)}"></canvas>
     </div>
-    <iframe title="${tx('paperPreview', lang)}" data-paper-frame loading="lazy" referrerpolicy="no-referrer" hidden></iframe>
     <label class="field practice-file"${focus ? ' hidden' : ''}><span>${tx('localPaper', lang)}</span>
       <input type="file" data-paper-file accept="application/pdf,.pdf"></label>
   </aside>`;
@@ -65,7 +71,6 @@ export function mountPaper(root, lang, focus) {
   const field = (name) => panel.querySelector(`[data-paper-${name}]`);
   const input = field('file');
   const doc = field('document');
-  const frame = field('frame');
   const view = field('view');
   const canvas = field('canvas');
   const [back, next, count, status, open, retry] = ['back', 'next', 'count', 'status', 'open', 'retry'].map(field);
@@ -89,6 +94,8 @@ export function mountPaper(root, lang, focus) {
   }
 
   function reset() {
+    panel.dataset.ready='false';
+    panel.dispatchEvent(new Event('ips-loading'));
     ++revision;
     ++renderRevision;
     renderTask?.cancel();
@@ -96,8 +103,7 @@ export function mountPaper(root, lang, focus) {
     paperRequest = undefined;
     if (loadingTask) loadingTask.destroy().catch(() => {});
     loadingTask = renderTask = pdf = undefined;
-    view.hidden = frame.hidden = true;
-    frame.removeAttribute('src');
+    view.hidden = true;
     showStatus();
   }
 
@@ -119,27 +125,23 @@ export function mountPaper(root, lang, focus) {
       canvas.setAttribute('aria-label', `${tx('paperPage', lang)} ${page}`);
       renderTask = pdfPage.render({ canvas, viewport });
       await renderTask.promise;
-      if (run === renderRevision) showStatus();
+      if (run === renderRevision) { showStatus(); panel.dataset.ready='true'; panel.dispatchEvent(new Event('ips-ready')); }
     } catch {
       if (run === renderRevision) showStatus('paperError');
     }
   }
 
-  function nativePreview(url) {
-    if (!focus && !mobile.matches) {
-      frame.src = url;
-      frame.hidden = false;
-    }
-  }
-
-  async function load(parameters, fallbackUrl, firstPage = 1) {
+  async function load(parameters, firstPage = 1) {
     const run = revision;
     showStatus('paperLoading');
     try {
       const [api, options] = await Promise.all([pdfApi(), parameters]);
       if (run !== revision) return;
-      loadingTask = api.getDocument(options);
-      const loaded = await loadingTask.promise;
+      let loaded=options.ready;
+      if(!loaded){
+        loadingTask=api.getDocument(pdfOptions(options));
+        loaded=await loadingTask.promise;
+      }
       if (run !== revision) return;
       pdf = loaded;
       page = Math.max(first(), Math.min(focus?.page ?? firstPage, last()));
@@ -148,7 +150,7 @@ export function mountPaper(root, lang, focus) {
     } catch {
       if (run !== revision) return;
       showStatus('paperError');
-      if (fallbackUrl) nativePreview(fallbackUrl);
+
     }
   }
 
@@ -157,15 +159,16 @@ export function mountPaper(root, lang, focus) {
     input.value = '';
     if (!doc?.value) return;
     if (open) open.href = doc.value;
+    if (focus?.prepared) { load({ready: focus.prepared}); return; }
     if (authConfig.pdfReaderUrl) {
       const source = new URL(doc.value);
       const firstPage = Number(new URLSearchParams(source.hash.slice(1)).get('page')) || 1;
       source.hash = '';
       paperRequest = new AbortController();
-      load(paperBytes(source, paperRequest.signal), doc.value, Number.isInteger(firstPage) ? firstPage : 1);
+      load(paperBytes(source, paperRequest.signal), Number.isInteger(firstPage) ? firstPage : 1);
     } else {
       if (focus) showStatus('paperError');
-      nativePreview(doc.value);
+      showStatus('paperError');
     }
   }
 
@@ -174,6 +177,7 @@ export function mountPaper(root, lang, focus) {
   input.addEventListener('change', () => {
     const file = input.files[0];
     if (!file) return;
+    if (file.size>33554432) { showStatus('paperError'); return; }
     reset();
     load(file.arrayBuffer().then((buffer) => ({ data: new Uint8Array(buffer) })));
   });

@@ -22,20 +22,7 @@ const catalog = [
   },
 ];
 
-const requests = new Map();
 export const practiceCatalog = catalog;
-
-async function readDataset(track, key) {
-  const path = `data/${track.id}/${track.datasets[key]}`;
-  if (!requests.has(path)) {
-    const pending = loadContent(path).catch((error) => {
-      requests.delete(path);
-      throw error;
-    });
-    requests.set(path, pending);
-  }
-  return requests.get(path);
-}
 
 const index = (rows = []) => new Map(rows.map((row) => [row.id, row]));
 
@@ -43,7 +30,7 @@ export async function getPracticeData(track, keys) {
   const files = [...keys];
   if (track.datasets.verifiedKeys && (keys.includes('bank') || keys.includes('quizzes'))) files.push('verifiedKeys');
   const data = Object.fromEntries(await Promise.all(files.filter((key) => track.datasets[key])
-    .map(async (key) => [key, await readDataset(track, key)])));
+    .map(async (key) => [key, await loadContent(`data/${track.id}/${track.datasets[key]}`)])));
   const verified = new Map((data.verifiedKeys ?? []).map((row) => [row.exam_id, row]));
   const references = (data.bank?.official_exam_references ?? []).flatMap((record) => {
     const key = verified.get(record.exam_id);

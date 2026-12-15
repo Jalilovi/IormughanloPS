@@ -146,6 +146,12 @@ export function quizView(quiz, track, data, lang) {
       const content = root.querySelector('[data-quiz-content]');
       const language = root.querySelector('[data-quiz-language]');
       const unmountPaper = mountPaper(root, lang);
+      const panel = root.querySelector('.practice-paper');
+      function enableStart(){
+        if(pdf)content.querySelectorAll('[data-quiz-start],[data-quiz-retry]').forEach(b=>{b.disabled=panel?.dataset.ready!=='true'});
+      }
+      panel?.addEventListener('ips-ready',enableStart);
+      panel?.addEventListener('ips-loading',enableStart);
       const saveError = root.querySelector('[data-save-error]');
       const byId = new Map(questions.map((q) => [q.id, q]));
       let attempt = storage.load();
@@ -176,7 +182,7 @@ export function quizView(quiz, track, data, lang) {
         attempt.id ??= crypto.randomUUID();
         const selected = selectedQuestions();
         write(`quiz-history:${attempt.id}`, {
-          track: track.id, quiz: quiz.id, title, at: new Date().toISOString(),
+          verified: false, track: track.id, quiz: quiz.id, title, at: new Date().toISOString(),
           score: calculateScore(selected, attempt), total: selected.reduce((n, q) => n + (q.score_points ?? 0), 0),
           correct: correctCount(selected, attempt), questionCount: selected.filter((q) => !isFullCredit(q)).length,
         });
@@ -185,6 +191,7 @@ export function quizView(quiz, track, data, lang) {
         if (focusResult) content.querySelector('#quiz-result')?.focus();
       }
       function start(mode) {
+        if ((pdf && panel?.dataset.ready!=='true') || (attempt&&!attempt.completed)) return;
         const ids = shuffle(questions.map((q) => q.id), quiz.shuffle_questions);
         const seen = new Set(mode === 'short' ? studyKeys(seenPrefix).flatMap((key) => {
           const row = read(key, []);
@@ -225,6 +232,7 @@ export function quizView(quiz, track, data, lang) {
         if (!attempt) {
           content.innerHTML = modeButtons;
           mountModes();
+          enableStart();
           return;
         }
         if (!attempt.completed && attempt.deadline && remaining() === 0) {
@@ -236,6 +244,7 @@ export function quizView(quiz, track, data, lang) {
           content.innerHTML = quizResults(ordered, attempt, ordered.reduce((n, q) => n + (q.score_points ?? 0), 0), lang)
             + (pdf ? actions([assetLink(data.assets.get(quiz.scoring_asset_id), 'scoringKey', lang)]) : modeButtons);
           const retry = content.querySelector('[data-quiz-retry]');
+          enableStart();
           if (pdf) retry.addEventListener('click', () => start('full'));
           else { retry.parentElement.remove(); mountModes(); }
           unmountMaterial = mountQuizMaterial(content, lang);
@@ -258,6 +267,7 @@ export function quizView(quiz, track, data, lang) {
           count.textContent = t('practice.answered', lang, { n: playable.filter((q) => attempt.answers[q.id]).length, total: playable.length });
         }
         form.addEventListener('input', (event) => {
+          if(attempt.deadline && !remaining()){finish(true);return;}
           const id = event.target.dataset.answer;
           if (!id) return;
           const answer = event.target.value;
@@ -338,7 +348,7 @@ export function sheetView(exam, track, data, lang, timed) {
     const type = questions.get(i + 1);
     const written = type === 'written' || (!type && formats[i] === 'written');
     return `<li><label class="field"><span>${tx('question', lang, { n: timed?.rows[i]?.label ?? i + 1 })}</span>
-      ${written ? `<textarea rows="2" data-row="${i}">${esc(answers[i])}</textarea>`
+      ${written ? `<textarea maxlength="10000" rows="2" data-row="${i}">${esc(answers[i])}</textarea>`
         : `<select class="sheet-choice" data-row="${i}"><option value="">${tx('noAnswer', lang)}</option>${(type ?? alphabet).map((letter) =>
           `<option value="${esc(letter)}"${answers[i] === letter ? ' selected' : ''}>${esc(letter)}</option>`).join('')}</select>`}</label>
       ${type ? '' : `<button class="sheet-mode" type="button" data-sheet-mode="${i}">${tx(written ? 'useChoice' : 'useWritten', lang)}</button>`}
@@ -396,6 +406,7 @@ export function sheetView(exam, track, data, lang, timed) {
       });
       sheet.addEventListener('input', (e) => {
         if (e.target.dataset.row == null) return;
+        if(timed && (!timedState || timedState.done || timedState.awayUntil || Date.now()>=timedState.deadline))return;
         answers[Number(e.target.dataset.row)] = e.target.value;
         if (score) score.textContent = '';
         save();
@@ -430,7 +441,7 @@ export function sheetView(exam, track, data, lang, timed) {
       return mountTimedSheet(root, lang, timed.durationMin, () => timedState, (next) => {
         timedState = next;
         save();
-      }, () => mountPaper(root, lang, {}), () => {
+      }, (prepared) => mountPaper(root, lang, {prepared}), () => {
         answers.fill('');
         sheet.innerHTML = Array.from({ length: count }, (_, i) => row(i)).join('');
         save();

@@ -5,14 +5,16 @@ export const MENU_LANGS = ['en', 'az', 'ka', 'tr'];   // languages shown to user
 export const DEFAULT_LANG = 'en';
 
 const dictionaries = {};
+const localeRequests = {};
 
 async function fetchLocale(lang) {
-  if (dictionaries[lang]) return;
   try {
-    dictionaries[lang] = await loadContent(`locales/${lang}.json`);
+    const pending = loadContent(`locales/${lang}.json`);
+    localeRequests[lang] = pending;
+    const dictionary = await pending;
+    if (localeRequests[lang] === pending) dictionaries[lang] = dictionary;
   } catch (err) {
     console.error(`Could not load locale ${lang}`, err);
-    dictionaries[lang] = {};
   }
 }
 

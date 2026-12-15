@@ -1,13 +1,13 @@
-# school-prep-hub
+# Iormughanlo Public School · IPS V2
 
 ## Yerelde çalıştırma
-Proje klasöründe: `npx serve .` ve çıkan adresi aç. Dosyaya çift tıklayarak açma çalışmaz.
+Node 26 ile `npm ci`, `npm run build` ve `node scripts/static.cjs` çalıştırıp [yerel önizlemeyi](http://127.0.0.1:4173/IormughanloPS/) açın. Teslim ZIP’inde hazır `out/` varsa yalnızca son komut yeterli. Bu çıktı yerel test içindir. Kataloglar misafir olarak kullanılabilir. Hesap ve uzak PDF için [yerel Supabase ayarları](ARCHITECTURE.md) gerekir. [Test raporu](QA_REPORT.md) ve [kontrol noktaları](IPS-V2-PROGRESS.md) depodadır.
 
 ## Veri
-- data/programs.json, universities.json: NAEC 2026 başvuru rehberi (ana kayıt). 760 program, 80'i Gürcüce hazırlık programı.
-- data/program-names.json ve programs.json: alan adları ve hazırlık programları için editoryal çeviri taslakları. Tam ad çevirisi bulunmayan programların Gürcüce adı gösterilir.
+- data/programs.json, universities.json: NAEC 2026 başvuru rehberi (ana kayıt). 680 derece programı. Hazırlık kayıtları katalog dışında.
+- data/program-names.json ve programs.json: program adları için editoryal çeviri taslakları. Tam ad çevirisi bulunmayan programların Gürcüce adı gösterilir.
 - data/categories.json: alan etiketleri ve çok dilli arama anahtar kelimeleri.
-- data/subjects.json, topics.json: ders, maksimum puan, süre ve 2026 sınav programı başlıkları (sadece Gürcüce).
+- data/subjects.json, topics.json: ders, maksimum puan, süre ve 2026 sınav programı başlıkları.
 - data/sources.json: kaynak takibi (yıl, yayıncı, ders, belge türü, dil, durum). Araştırma dosyasındaki resmî bağlantılar ilgili kayıtlara eklendi. PDF'ler pakette yer almaz.
 - Program ve üniversite kayıtları ek araştırma verisiyle kimlik üzerinden karşılaştırıldı. Eğitim dili çelişen dört programda arşivdeki değer gösterilir ve rehberden kontrol edilmesi istenir.
 
@@ -25,6 +25,8 @@ Proje klasöründe: `npx serve .` ve çıkan adresi aç. Dosyaya çift tıklayar
 
 ## Hesap girişi ve eşitleme
 
+Aşağıdaki sağlayıcı notları üretim içindir. Yerel kurulumda canlı proje ayarlarını kullanmayın.
+
 1. Supabase projesi açıp SQL Editor'da `supabase/study-state.sql` dosyasını bir kez çalıştırın. Tabloya erişim, oturum açan kullanıcının kendi kayıtlarıyla sınırlıdır.
 2. Authentication ayarlarında Site URL ve izinli yönlendirme adresi olarak `https://jalilovi.github.io/IormughanloPS/` adresini kullanın. Geliştirme adresini gerekiyorsa ayrıca ekleyin.
 3. [IPS Education Google Auth Platform](https://console.cloud.google.com/auth/overview/create?project=tactile-sentry-516710-a0) formunda **Iormughanlo Public School** için kullanıcılara gösterilecek destek adresini seçin. Hedef kitleyi **External** yapın. **Clients → Create client → Web application** ekranında origin olarak `https://jalilovi.github.io`, yönlendirme adresi olarak `https://eqhnsfyxolsdekshjaew.supabase.co/auth/v1/callback` ekleyin. Client ID ve Client Secret değerlerini [Supabase Google sağlayıcısı](https://supabase.com/dashboard/project/eqhnsfyxolsdekshjaew/auth/providers) ekranına girip kaydedin. Test aşamasında **Audience** altında test kullanıcılarını ekleyin. Herkese açmadan önce Google'ın **Audience** ve **Verification Center** ekranlarında proje için gösterilen adımları tamamlayın.
@@ -32,7 +34,7 @@ Proje klasöründe: `npx serve .` ve çıkan adresi aç. Dosyaya çift tıklayar
 5. Proje URL ve **publishable** key değerlerini `src/auth-config.js` dosyasına yazın. `googleEnabled: 'auto'` ayarı, Google sağlayıcısı Supabase'de etkinleştiğinde düğmeyi bir sonraki sayfa yüklemesinde açar. Service role anahtarını, Google istemci sırrını veya SMTP bilgilerini depoya koymayın.
 6. Yayından sonra Google girişini ve e-posta kodunu ayrı ayrı deneyin. Bir test tamamlayıp konu işaretleyin ve aynı hesabı ikinci bir tarayıcıda açarak iki kaydın da geldiğini kontrol edin.
 
-Misafir kayıtları bu tarayıcıda kalır. Giriş yaptıktan sonraki denemeler, test sonuçları ve konu işaretleri hesaba kaydedilir.
+Misafir kayıtları bu tarayıcıda kalır. Oturum açınca aktarımı kullanıcı başlatabilir. Giriş yaptıktan sonraki denemeler, test sonuçları ve konu işaretleri hesaba kaydedilir.
 
 Kurulum kaynakları [Google giriş](https://supabase.com/docs/guides/auth/social-login/auth-google), [e-posta kodu](https://supabase.com/docs/guides/auth/auth-email-passwordless) ve [satır düzeyinde erişim](https://supabase.com/docs/guides/database/postgres/row-level-security).
 
