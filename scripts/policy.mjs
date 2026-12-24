@@ -19,7 +19,7 @@ for(const file of globSync('out/**/*.html')){
     "default-src 'self'", "base-uri 'none'", "object-src 'none'", "form-action 'self'",
     "script-src 'self' "+[...hashes].join(' '), "script-src-attr 'none'",
     "style-src 'self' 'unsafe-inline'", "img-src 'self' data: blob:", "font-src 'self' blob: data:",
-    "worker-src 'self'", "connect-src 'self' "+api, "media-src 'self' https://naec.ge https://www.naec.ge", "frame-src 'none'"
+    "worker-src 'self'", "connect-src 'self' "+api, "media-src 'self' https://naec.ge https://www.naec.ge", "frame-src https://naec.ge/uploads/postData/ https://www.naec.ge/uploads/postData/"
   ].join('; ');
   if(!html.includes('<head>')) throw Error(file);
   writeFileSync(file,html.replace('<head>','<head><meta http-equiv="Content-Security-Policy" content="'+policy+'"><script>'+legacyRedirectScript+'</script>'+preload));

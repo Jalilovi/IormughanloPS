@@ -191,6 +191,7 @@ a.card:hover, .tile:hover { transform: translateY(-3px); border-color: var(--col
 .paper-toolbar .btn:disabled { color: var(--color-text-2); opacity: .6; cursor: default; transform: none; }
 .paper-canvas-view { overflow: hidden; margin-bottom: var(--space-2); border: var(--practice-border); border-radius: var(--radius); }
 .paper-canvas-view canvas { display: block; width: 100%; height: auto; }
+iframe[data-paper-frame]:not([hidden]) { display: block; width: 100%; height: clamp(360px, 65vh, 780px); border: var(--practice-border); border-radius: var(--radius); margin-top: var(--space-2); }
 .practice-file { margin-top: var(--space-2); }
 .practice-file input { min-width: 0; max-width: 100%; }
 .sheet-card { min-width: 0; height: auto; padding: var(--space-3); }

@@ -294,6 +294,7 @@
   "practice.paperMobileHint": "Open the PDF separately to see every page, or choose a file from your device.",
   "practice.paperLoading": "Loading PDF…",
   "practice.paperError": "The PDF could not be displayed here. Open the full PDF separately or choose another file.",
+  "practice.paperNativeFallback": "The official PDF is being opened in your browser’s own viewer. If it is not visible or all pages do not open, open the PDF separately or choose a saved file from your device.",
   "practice.paperPage": "Page",
   "practice.paperPrev": "Previous",
   "practice.paperNext": "Next",
