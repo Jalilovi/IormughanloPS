@@ -294,6 +294,7 @@
   "practice.paperMobileHint": "Bütün səhifələri görmək üçün PDF-ni ayrıca aç və ya cihazından fayl seç.",
   "practice.paperLoading": "PDF yüklənir…",
   "practice.paperError": "PDF-ni burada göstərmək mümkün olmadı. Tam PDF-ni ayrıca aç və ya başqa fayl seç.",
+  "practice.paperNativeFallback": "Rəsmi PDF brauzerin daxili oxuyucusuna yönləndirildi. Görünmürsə və ya bütün səhifələr açılmırsa, PDF-ni ayrıca aç və ya cihazından saxlanmış faylı seç.",
   "practice.paperPage": "Səhifə",
   "practice.paperPrev": "Əvvəlki",
   "practice.paperNext": "Növbəti",
