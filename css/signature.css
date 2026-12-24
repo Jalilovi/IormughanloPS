@@ -1,0 +1,16 @@
+/* Official Sezar Labs signature: identical two-path mark and drawing rhythm
+   to Quizoo, adapted to the IPS palette. No animated loading claim. */
+.ips-signature { display:none }
+html[data-ips-signature] .ips-signature {
+  display:grid; position:fixed; inset:0; z-index:100; place-content:center;
+  justify-items:center; gap:.8rem; color:var(--color-primary);
+  background:var(--color-bg); pointer-events:none; user-select:none;
+  animation:ips-signature-fade .15s ease .9s both;
+}
+.ips-signature svg { width:96px; height:96px; flex:none }
+.ips-signature svg path {stroke-dasharray:200;animation:ips-signature-write .9s cubic-bezier(.2,.75,.2,1) both}
+.ips-signature-wordmark {font:600 1.1rem/1.4 var(--font-sans);letter-spacing:.08em}
+.ips-signature-name {font:500 .875rem/1.4 var(--font-sans);color:var(--color-text-2);letter-spacing:.06em}
+@keyframes ips-signature-write {from{stroke-dashoffset:200}to{stroke-dashoffset:0}}
+@keyframes ips-signature-fade {from{opacity:1;visibility:visible}to{opacity:0;visibility:hidden}}
+@media(prefers-reduced-motion:reduce){html[data-ips-signature] .ips-signature{display:none!important}}
