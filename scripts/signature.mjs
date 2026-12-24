@@ -14,6 +14,7 @@ export function startSignature(eligible) {
     const controller = new AbortController();
     const options = { capture: true, signal: controller.signal };
     let timer;
+    let started = false;
     const dismiss = () => {
       document.documentElement.removeAttribute('data-ips-signature');
       clearTimeout(timer);
@@ -28,7 +29,18 @@ export function startSignature(eligible) {
     window.addEventListener('hashchange', dismiss, options);
     window.addEventListener('pagehide', dismiss, options);
     motion.addEventListener('change', dismiss, options);
-    timer = setTimeout(dismiss, 1100);
+    // CSS may arrive after the head script. Bound the full visual sequence
+    // from the first actual animation frame, not from the network response.
+    document.addEventListener('animationstart', event => {
+      if (started || event.animationName !== 'ips-signature-write') return;
+      started = true;
+      clearTimeout(timer);
+      timer = setTimeout(dismiss, 1100);
+    }, options);
+    document.addEventListener('animationend', event => {
+      if (event.animationName === 'ips-signature-fade') dismiss();
+    }, options);
+    timer = setTimeout(dismiss, 2000);
     document.documentElement.setAttribute('data-ips-signature', '');
   } catch {
     document.documentElement.removeAttribute('data-ips-signature');

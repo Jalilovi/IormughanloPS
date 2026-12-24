@@ -6,11 +6,17 @@ const {start,base,assert}=require('./browser.cjs');
       window.signatureEvents=[];
       for(const type of ['animationstart','animationend','animationcancel']){
         document.addEventListener(type,e=>{
-          if(e.animationName==='ips-signature-write')window.signatureEvents.push({type,elapsed:e.elapsedTime});
+          if(e.animationName.startsWith('ips-signature-'))window.signatureEvents.push({type,name:e.animationName,elapsed:e.elapsedTime});
         });
       }
     });
     await page.goto(base);
+    // Simulate the production race: a script can run well before its CSS.
+    await page.route('**/*.css',async route=>{
+      if(!route.request().url().startsWith(base))return route.fallback();
+      await new Promise(resolve=>setTimeout(resolve,450));
+      return route.fallback();
+    });
     for(const width of [390,1440]){
       await page.setViewportSize({width,height:900});
       await page.emulateMedia({reducedMotion:'no-preference'});
@@ -18,8 +24,9 @@ const {start,base,assert}=require('./browser.cjs');
       await page.goto('about:blank');
       await page.goto(base);
       await page.locator('.hero h1').waitFor();
-      await page.waitForFunction(()=>window.signatureEvents.filter(e=>e.type==='animationend').length===2);
+      await page.waitForFunction(()=>window.signatureEvents.filter(e=>e.type==='animationend'&&e.name==='ips-signature-write').length===2);
       await page.waitForFunction(()=>!document.documentElement.hasAttribute('data-ips-signature'));
+      assert.ok(await page.evaluate(()=>window.signatureEvents.some(e=>e.type==='animationend'&&e.name==='ips-signature-fade')),'fade must finish naturally');
       const state=await page.evaluate(()=>({
         events:window.signatureEvents,
         pointer:getComputedStyle(document.querySelector('.ips-signature')).pointerEvents,
@@ -28,7 +35,7 @@ const {start,base,assert}=require('./browser.cjs');
       }));
       assert.equal(state.display,'none');
       assert.equal(state.overflow,false);
-      assert.ok(state.events.filter(e=>e.type==='animationend').every(e=>Math.abs(e.elapsed-.9)<.02));
+      assert.ok(state.events.filter(e=>e.type==='animationend'&&e.name==='ips-signature-write').every(e=>Math.abs(e.elapsed-.9)<.02));
       await page.reload();
       await page.locator('.hero h1').waitFor();
       assert.equal(await page.evaluate(()=>window.signatureEvents.length),0,'warm load must not replay');
