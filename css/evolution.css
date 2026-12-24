@@ -63,18 +63,46 @@ body :is(.btn,select,.footer-langs button){min-height:44px}
 .nav-toggle[aria-expanded=true] path:nth-child(2){opacity:0}
 .nav-toggle[aria-expanded=true] path:last-child{transform:rotate(-45deg) translateY(-6px)}
 @keyframes ips-enter{from{opacity:0;transform:translateY(4px)}}
+/* Home-only opening: title, explanation and book settle into the existing layout. */
+@keyframes ips-home-rise{
+  from { opacity:.68; transform:translateY(9px) }
+  to { opacity:1; transform:none }
+}
+@keyframes ips-home-book{
+  from { opacity:.22; transform:translate(-10px,calc(-50% + 5px)) scale(.98) }
+  to { opacity:1; transform:translateY(-50%) }
+}
+@keyframes ips-home-star{
+  from { opacity:.25; transform:scale(.74) }
+  to { opacity:1; transform:scale(1) }
+}
 @keyframes ips-load{from{opacity:.45}to{opacity:1}}
 @keyframes ips-draw{from{transform:scaleX(0)}}
 @media(prefers-reduced-motion:no-preference){
-  .view-host:not(:empty),.hero-cards,.site-nav.is-open,details[open]>:not(summary),dialog[open],
+  .view-host:not(:empty),.site-nav.is-open,details[open]>:not(summary),dialog[open],
   .sim-result-header,.teacher-stats-table tbody,#program-list>li:nth-child(-n+6),.practice-list>li:nth-child(-n+3){
     animation:ips-enter .18s var(--ips-ease);
   }
   .footer-name small::before{animation:ips-draw .5s var(--ips-ease)}
   .loading::after,.view-host[aria-busy=true]:empty::after{animation:ips-load .75s ease-in-out infinite alternate}
   .btn:active{transform:scale(.985)}
-  @supports(animation-timeline:view()){
-    .hero-cards li {animation:ips-enter linear both;animation-timeline:view();animation-range:entry 0% entry 18%}
+  /* No splash overlay or JS timer: links are usable from the first frame. */
+  .hero h1 {animation:ips-home-rise .38s var(--ips-ease) backwards}
+  .hero p {animation:ips-home-rise .38s var(--ips-ease) .04s backwards}
+  .hero .btn {animation:ips-home-rise .34s var(--ips-ease) .08s backwards}
+  .hero-drawing {animation:ips-home-book .46s var(--ips-ease) both}
+  .hero-drawing path:last-child{
+    transform-box:fill-box;transform-origin:center;
+    animation:ips-home-star .33s var(--ips-ease) .12s backwards;
+  }
+  .hero-cards .card-grid>li {animation:ips-home-rise .32s var(--ips-ease) .08s backwards}
+  .hero-cards .card-grid>li:nth-child(2) {animation-delay:.12s}
+  .hero-cards .card-grid>li:nth-child(3) {animation-delay:.16s}
+  .hero-cards .card-grid>li:nth-child(4) {animation-delay:.20s}
+  .hero .btn:is(:hover,:focus-visible),.hero-cards .card-grid>li:focus-within {animation:none}
+  @media(max-width:37rem){
+    .hero h1,.hero p,.hero .btn,.hero-cards .card-grid>li {animation-duration:.28s}
+    .hero-cards .card-grid>li:nth-child(n+3) {animation-delay:.12s}
   }
 }
 @media(prefers-reduced-motion:reduce){
