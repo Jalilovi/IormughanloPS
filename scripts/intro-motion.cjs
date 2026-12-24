@@ -16,6 +16,8 @@ const {start,base,assert} = require('./browser.cjs');
       await page.setViewportSize({width,height:900});
       for(const reducedMotion of ['no-preference','reduce']) {
         await page.emulateMedia({reducedMotion});
+        // A fresh document per case (hash navigation alone does not reset event history).
+        await page.goto('about:blank');
         await page.goto(base);
         await page.locator('.hero h1').waitFor();
         const button=page.locator('.hero .btn');
