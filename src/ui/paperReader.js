@@ -2,6 +2,7 @@ import { pdfHeaders } from '../services/accountService.js';
 import { authConfig } from '../auth-config.js';
 import { esc } from './dom.js';
 import { safeExternalUrl, tx } from './practiceDom.js';
+import { officialNativePaperUrl } from '../logic/officialPaper.js';
 
 const pdfBuild = '/IormughanloPS/pdf/';
 let library;
@@ -48,7 +49,7 @@ export function paperPanel(documents, lang, focus = false) {
         counts.set(key, index);
         return `<option value="${esc(url)}">${tx(key, lang)}${index > 1 ? ` · ${index}` : ''}</option>`;
       }).join('')}</select></label>
-      ${focus ? '' : `<a class="btn btn-quiet paper-open" data-paper-open href="${esc(distinct[0].url)}" target="_blank" rel="noopener noreferrer">${tx('paperOpenFull', lang)}</a>
+      ${focus ? '' : `<a class="btn paper-open" data-paper-open href="${esc(distinct[0].url)}" target="_blank" rel="noopener noreferrer">${tx('paperOpenFull', lang)}</a>
       <p class="meta paper-mobile-hint">${tx('paperMobileHint', lang)}</p>`}` : `<p>${tx('missingPaper', lang)}</p>`}
     <p class="meta paper-status" data-paper-status role="status" hidden></p>
     ${focus ? `<button type="button" class="btn btn-quiet" data-paper-retry hidden>${tx('focusPaperRetry', lang)}</button>` : ''}
@@ -62,6 +63,7 @@ export function paperPanel(documents, lang, focus = false) {
     </div>
     <label class="field practice-file"${focus ? ' hidden' : ''}><span>${tx('localPaper', lang)}</span>
       <input type="file" data-paper-file accept="application/pdf,.pdf"></label>
+    ${focus ? '' : `<iframe data-paper-frame hidden title="${tx('paperDocument', lang)}" referrerpolicy="no-referrer"></iframe>`}
   </aside>`;
 }
 
@@ -73,11 +75,13 @@ export function mountPaper(root, lang, focus) {
   const doc = field('document');
   const view = field('view');
   const canvas = field('canvas');
+  const native = focus ? null : field('frame');
   const [back, next, count, status, open, retry] = ['back', 'next', 'count', 'status', 'open', 'retry'].map(field);
   const mobile = matchMedia('(max-width: 63.99em), (pointer: coarse)');
   let loadingTask;
   let renderTask;
   let paperRequest;
+  let nativeSource;
   let pdf;
   let page = 1;
   let revision = 0;
@@ -104,7 +108,22 @@ export function mountPaper(root, lang, focus) {
     if (loadingTask) loadingTask.destroy().catch(() => {});
     loadingTask = renderTask = pdf = undefined;
     view.hidden = true;
+    nativeSource = undefined;
+    if (native) { native.hidden = true; native.removeAttribute('src'); }
     showStatus();
+  }
+
+  // The relay normally supplies PDF.js bytes. If its upstream TLS is unavailable,
+  // ordinary practice may display the same official public PDF in the browser's
+  // native viewer. Cross-origin navigation sends no IPS credentials or referrer.
+  // This path never marks a timed exam ready or exposes its full booklet.
+  function showPaperFailure() {
+    const fallback = native && officialNativePaperUrl(nativeSource, focus);
+    if (!fallback) { showStatus('paperError'); return; }
+    view.hidden = true;
+    native.src = fallback;
+    native.hidden = false;
+    showStatus('paperNativeFallback');
   }
 
   async function draw() {
@@ -127,7 +146,7 @@ export function mountPaper(root, lang, focus) {
       await renderTask.promise;
       if (run === renderRevision) { showStatus(); panel.dataset.ready='true'; panel.dispatchEvent(new Event('ips-ready')); }
     } catch {
-      if (run === renderRevision) showStatus('paperError');
+      if (run === renderRevision) showPaperFailure();
     }
   }
 
@@ -149,8 +168,7 @@ export function mountPaper(root, lang, focus) {
       await draw();
     } catch {
       if (run !== revision) return;
-      showStatus('paperError');
-
+      showPaperFailure();
     }
   }
 
@@ -159,6 +177,7 @@ export function mountPaper(root, lang, focus) {
     input.value = '';
     if (!doc?.value) return;
     if (open) open.href = doc.value;
+    if (!focus) nativeSource = doc.value;
     if (focus?.prepared) { load({ready: focus.prepared}); return; }
     if (authConfig.pdfReaderUrl) {
       const source = new URL(doc.value);
@@ -167,8 +186,7 @@ export function mountPaper(root, lang, focus) {
       paperRequest = new AbortController();
       load(paperBytes(source, paperRequest.signal), Number.isInteger(firstPage) ? firstPage : 1);
     } else {
-      if (focus) showStatus('paperError');
-      showStatus('paperError');
+      showPaperFailure();
     }
   }
 

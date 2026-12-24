@@ -16,6 +16,7 @@ for(const file of html){
   assert.doesNotMatch(policy,/frame-ancestors|report-uri|sandbox|unsafe-eval|script-src[^;]*unsafe-inline/);
   assert.match(policy,/worker-src 'self'/);
   assert.match(policy,/object-src 'none'/);
+  assert.ok(policy.split('; ').includes('frame-src https://naec.ge/uploads/postData/ https://www.naec.ge/uploads/postData/'));
   const scripts=policy.split('; ').find(rule=>rule.startsWith('script-src '));
   for(const [,attrs,body] of text.matchAll(/<script([^>]*)>([\s\S]*?)<\/script>/gi)){
     if(body)assert.ok(scripts.includes("'sha256-"+createHash('sha256').update(body).digest('base64')+"'"),file);

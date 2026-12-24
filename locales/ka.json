@@ -294,6 +294,7 @@
   "practice.paperMobileHint": "ყველა გვერდის სანახავად გახსენი PDF ცალკე ან აირჩიე ფაილი მოწყობილობიდან.",
   "practice.paperLoading": "PDF იტვირთება…",
   "practice.paperError": "PDF აქ ვერ გამოჩნდა. გახსენი სრული PDF ცალკე ან აირჩიე სხვა ფაილი.",
+  "practice.paperNativeFallback": "ოფიციალური PDF ბრაუზერის ჩაშენებულ წამკითხველში იხსნება. თუ ის არ ჩანს ან ყველა გვერდი არ იხსნება, გახსენი PDF ცალკე ან აირჩიე მოწყობილობაში შენახული ფაილი.",
   "practice.paperPage": "გვერდი",
   "practice.paperPrev": "წინა",
   "practice.paperNext": "შემდეგი",

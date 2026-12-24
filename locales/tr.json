@@ -294,6 +294,7 @@
   "practice.paperMobileHint": "Bütün sayfaları görmek için PDF’yi ayrı aç veya cihazından bir dosya seç.",
   "practice.paperLoading": "PDF yükleniyor…",
   "practice.paperError": "PDF burada görüntülenemedi. Tam PDF’yi ayrı aç veya başka bir dosya seç.",
+  "practice.paperNativeFallback": "Resmî PDF tarayıcının kendi görüntüleyicisinde açılıyor. Görünmüyorsa veya tüm sayfalar açılmıyorsa PDF’yi ayrı aç ya da cihazından kaydedilmiş bir dosya seç.",
   "practice.paperPage": "Sayfa",
   "practice.paperPrev": "Önceki",
   "practice.paperNext": "Sonraki",

@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {download,official,limit} from '../supabase/functions/naec-paper/pdf.ts';
+import {officialNativePaperUrl} from '../src/logic/officialPaper.js';
 const url=new URL('https://www.naec.ge/uploads/postData/year/a.pdf');
 test('allowed NAEC PDF path and no redirected fetch',async()=>{
  assert.ok(official(url));
@@ -27,4 +28,19 @@ test('active dictionaries have identical keys and no encoding loss',async()=>{
   keys??=Object.keys(d).sort();assert.deepEqual(Object.keys(d).sort(),keys);
   assert.ok(Object.values(d).every(s=>typeof s==='string'&&s.trim()&&!s.includes('\uFFFD')));
  }
+});
+
+test('native viewer accepts only exact official public HTTPS PDF paths and never focus mode',()=>{
+ const valid='https://naec.ge/uploads/postData/year/%E1%83%90.pdf#page=2';
+ assert.equal(officialNativePaperUrl(valid),valid);
+ assert.equal(officialNativePaperUrl('https://www.naec.ge/uploads/postData/a.pdf'),'https://www.naec.ge/uploads/postData/a.pdf');
+ assert.equal(officialNativePaperUrl(valid,true),null);
+ for(const bad of [null,'http://naec.ge/uploads/postData/a.pdf','https://naec.ge.evil.test/uploads/postData/a.pdf',
+   'https://user:password@naec.ge/uploads/postData/a.pdf','https://naec.ge:444/uploads/postData/a.pdf',
+   'https://naec.ge/uploads/postData/a.pdf?token=abc','https://naec.ge/uploads/postData/a.pdf#other=2',
+   'https://naec.ge/uploads/postData/../postData/a.pdf','https://naec.ge/uploads/postData/%2e%2e/postData/a.pdf',
+   'https://naec.ge/uploads/postData/%2fsecret.pdf','https://naec.ge/uploads/postData/%252e.pdf',
+   'https://naec.ge/uploads/postData/%5csecret.pdf','https://naec.ge/uploads/else/a.pdf',
+   'https://naec.ge/uploads/postData/a.html','https://evil.test/uploads/postData/a.pdf','javascript:alert(1)'])
+   assert.equal(officialNativePaperUrl(bad),null,String(bad));
 });
