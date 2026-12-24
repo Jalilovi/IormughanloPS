@@ -11,6 +11,7 @@ export async function download(url: URL, request: typeof fetch = fetch) {
   const upstream=await request(url,{redirect:'error',signal:AbortSignal.timeout(20000)});
   const length=Number(upstream.headers.get('content-length'));
   if (upstream.status!==200 || !upstream.body || !/^application\/pdf(?:;|$)/i.test(upstream.headers.get('content-type')??'') || length>limit) {
+    console.warn('naec-paper upstream response',upstream.status,Boolean(upstream.body),/^application\/pdf(?:;|$)/i.test(upstream.headers.get('content-type')??''),length>limit);
     await upstream.body?.cancel();
     return new Response(null,{status:length>limit?413:502});
   }
@@ -26,7 +27,7 @@ export async function download(url: URL, request: typeof fetch = fetch) {
       if(total>limit)return new Response(null,{status:413});
       if(head.length<5){
         head.push(...value.subarray(0,5-head.length));
-        if(head.length===5 && String.fromCharCode(...head)!=='%PDF-')return new Response(null,{status:502});
+        if(head.length===5 && String.fromCharCode(...head)!=='%PDF-'){ console.warn('naec-paper invalid signature');return new Response(null,{status:502}); }
       }
       chunks.push(new Uint8Array(value));
     }
