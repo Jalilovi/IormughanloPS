@@ -441,6 +441,8 @@
   "privacy.requestsTitle": "Requests about your data",
   "privacy.requestsBody": "Contact the school to request access or corrections, to ask for your account and data to be deleted, or to ask a privacy question.",
   "practice.focusPaperError": "The booklet could not open here. You can try again. The timer keeps running.",
+  "practice.focusPaperLocalHint": "The secure reader is unavailable. For this 2026 General Skills booklet only, open the official PDF, save it and select the unchanged file below. Its identity is verified on your device. A matching copy is cached for recovery for 24 hours and is never uploaded.",
+  "practice.focusPaperLocalRejected": "The selected PDF did not match the official booklet or could not be stored securely. The timer has not started. Try the original download again.",
   "practice.focusPaperRetry": "Reload booklet",
   "sim.title": "Entrance Exam Simulation",
   "sim.local": "2026 General Skills · Azerbaijani · focused practice. This browser saves the attempt. It cannot prevent use of another device or closing the tab.",
