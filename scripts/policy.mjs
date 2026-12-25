@@ -1,5 +1,5 @@
 import {globSync,readFileSync,writeFileSync} from 'node:fs';
-import {createHash} from 'node:crypto';
+import {inlineSource,inlineHash} from './csp-inline.mjs';
 import {existsSync} from 'node:fs';
 import {legacyRedirectScript} from './legacy-redirect.mjs';
 import {signatureBootstrapScript} from './signature.mjs';
@@ -11,10 +11,11 @@ const latin = globSync('out/_next/static/media/noto-sans-latin-wght-normal.*.wof
 const preload='<link rel="preload" href="/IormughanloPS/locales/en.json" as="fetch" crossorigin="anonymous">'+
   (latin?'<link rel="preload" href="/IormughanloPS/_next/static/media/'+latin.split(/[\\/]/).pop()+'" as="font" type="font/woff2" crossorigin="anonymous">':'');
 for(const file of globSync('out/**/*.html')){
-  const html = readFileSync(file,'utf8');
-  const hashes = new Set(["'sha256-"+createHash('sha256').update(signatureBootstrapScript).digest('base64')+"'","'sha256-"+createHash('sha256').update(legacyRedirectScript).digest('base64')+"'"]);
+  const html = inlineSource(readFileSync(file,'utf8'));
+  const legacy = inlineSource(legacyRedirectScript), signature = inlineSource(signatureBootstrapScript);
+  const hashes = new Set([inlineHash(signature),inlineHash(legacy)]);
   for(const [,body] of html.matchAll(/<script[^>]*>([\s\S]*?)<\/script>/gi)){
-    if(body) hashes.add("'sha256-"+createHash('sha256').update(body).digest('base64')+"'");
+    if(body) hashes.add(inlineHash(body));
   }
   const policy = [
     "default-src 'self'", "base-uri 'none'", "object-src 'none'", "form-action 'self'",
@@ -23,6 +24,6 @@ for(const file of globSync('out/**/*.html')){
     "worker-src 'self'", "connect-src 'self' "+api, "media-src 'self' https://naec.ge https://www.naec.ge", "frame-src https://naec.ge/uploads/postData/ https://www.naec.ge/uploads/postData/"
   ].join('; ');
   if(!html.includes('<head>')) throw Error(file);
-  writeFileSync(file,html.replace('<head>','<head><meta http-equiv="Content-Security-Policy" content="'+policy+'"><script>'+legacyRedirectScript+'</script><script>'+signatureBootstrapScript+'</script>'+preload));
+  writeFileSync(file,html.replace('<head>','<head><meta http-equiv="Content-Security-Policy" content="'+policy+'"><script>'+legacy+'</script><script>'+signature+'</script>'+preload));
 }
 
