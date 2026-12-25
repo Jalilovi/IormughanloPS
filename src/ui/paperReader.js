@@ -3,6 +3,7 @@ import { authConfig } from '../auth-config.js';
 import { esc } from './dom.js';
 import { safeExternalUrl, tx } from './practiceDom.js';
 import { officialNativePaperUrl } from '../logic/officialPaper.js';
+import {readVerifiedPaper} from '../logic/verifiedPaper.js';
 
 const pdfBuild = '/IormughanloPS/pdf/';
 let library;
@@ -18,7 +19,15 @@ export const pdfOptions = params => ({
   ...params, isEvalSupported:false, useWasm:false, enableXfa:false,
   cMapUrl:pdfBuild+'cmaps/', cMapPacked:true, standardFontDataUrl:pdfBuild+'standard_fonts/'
 });
-export async function paperBytes(source, signal) {
+export async function paperBytes(source, signal, useVerifiedLocal = false) {
+  if (useVerifiedLocal) {
+    // A fresh exam requires enough remaining cache validity for even the
+    // longest allowed personal two-part session (eight hours). Resuming
+    // an existing exam never extends this expiry or its exam deadline.
+    const data = await readVerifiedPaper(source, undefined, undefined, Date.now(), useVerifiedLocal === 'preflight' ? 9*60*60*1000 : 0);
+    if (signal?.aborted) throw new DOMException('Aborted', 'AbortError');
+    if (data) return {data};
+  }
   const relay = new URL(authConfig.pdfReaderUrl);
   relay.searchParams.set('url', source.href);
   const response = await fetch(relay, { headers: await pdfHeaders(), signal: AbortSignal.any([signal, AbortSignal.timeout(25000)]) });
@@ -184,7 +193,7 @@ export function mountPaper(root, lang, focus) {
       const firstPage = Number(new URLSearchParams(source.hash.slice(1)).get('page')) || 1;
       source.hash = '';
       paperRequest = new AbortController();
-      load(paperBytes(source, paperRequest.signal), Number.isInteger(firstPage) ? firstPage : 1);
+      load(paperBytes(source, paperRequest.signal, Boolean(focus)), Number.isInteger(firstPage) ? firstPage : 1);
     } else {
       showPaperFailure();
     }
@@ -193,6 +202,7 @@ export function mountPaper(root, lang, focus) {
   doc?.addEventListener('change', showDocument);
   retry?.addEventListener('click', showDocument);
   input.addEventListener('change', () => {
+    if (focus) return; // Timed mode accepts local bytes only through verified preflight.
     const file = input.files[0];
     if (!file) return;
     if (file.size>33554432) { showStatus('paperError'); return; }

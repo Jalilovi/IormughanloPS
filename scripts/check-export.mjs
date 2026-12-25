@@ -1,5 +1,5 @@
 import {globSync,readFileSync,existsSync} from 'node:fs';
-import {createHash} from 'node:crypto';
+import {inlineSource,inlineHash} from './csp-inline.mjs';
 import assert from 'node:assert/strict';
 
 const html=globSync('out/**/*.html');
@@ -19,7 +19,10 @@ for(const file of html){
   assert.ok(policy.split('; ').includes('frame-src https://naec.ge/uploads/postData/ https://www.naec.ge/uploads/postData/'));
   const scripts=policy.split('; ').find(rule=>rule.startsWith('script-src '));
   for(const [,attrs,body] of text.matchAll(/<script([^>]*)>([\s\S]*?)<\/script>/gi)){
-    if(body)assert.ok(scripts.includes("'sha256-"+createHash('sha256').update(body).digest('base64')+"'"),file);
+    if(body){
+      assert.equal(body, inlineSource(body), file+' inline source uses CRLF/CR');
+      assert.ok(scripts.includes(inlineHash(body)),file);
+    }
     const src=attrs.match(/src="([^"]+)"/)?.[1];
     if(src){
       assert.ok(src.startsWith('/IormughanloPS/'),src);

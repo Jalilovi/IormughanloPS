@@ -1,0 +1,31 @@
+name: Verified local paper pilot (no deploy)
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'src/logic/verifiedPaper.js'
+      - 'src/ui/examReady.js'
+      - 'src/ui/paperReader.js'
+      - 'tests/verified-paper.test.mjs'
+      - 'scripts/verified-paper-browser.cjs'
+      - '.github/workflows/verified-paper-pilot.yml'
+permissions:
+  contents: read
+jobs:
+  local-paper:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '26'
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+      - run: node scripts/verified-paper-browser.cjs
+        env:
+          IPS_SKIP_UNAVAILABLE_SOURCE: 'yes'

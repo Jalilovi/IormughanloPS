@@ -2,6 +2,8 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { allowedExamLanguages, timedExamFor } from '../src/logic/programExams.js';
+import { normalizeSheetChoice } from '../src/logic/sheetChoice.js';
+import { sheetView } from '../src/ui/practiceAttempt.js';
 
 const read = (path) => JSON.parse(readFileSync(new URL(`../data/${path}`, import.meta.url), 'utf8'));
 const { items: programs } = read('programs.json');
@@ -52,4 +54,44 @@ test('all foreign forms keep the original task numbers, choices, listening and e
   const restricted = Object.entries(admissions.foreignLanguageOverrides).find(([, languages]) => languages.join() === 'en');
   assert.deepEqual(allowedExamLanguages(admissions, restricted[0]), ['en']);
   assert.equal(timedExamFor(data, language, 'az'), null);
+});
+
+test('foreign timed answers survive restoration with every original choice label', () => {
+  const language = subjects.find((item) => item.id === 'foreign_language');
+  for (const code of admissions.defaultLanguages) {
+    const timed = timedExamFor(data, language, code);
+    for (const { type } of timed.rows.filter(({ type }) => Array.isArray(type))) {
+      for (const [index, choice] of type.entries()) {
+        assert.equal(normalizeSheetChoice(choice, type), choice);
+        assert.equal(normalizeSheetChoice(choice.toLowerCase(), type), choice);
+        assert.equal(normalizeSheetChoice(String(index + 1), type), choice);
+      }
+    }
+  }
+  assert.equal(normalizeSheetChoice('  ', ['A', 'B']), '');
+  assert.equal(normalizeSheetChoice('Z', ['A', 'B']), null);
+  assert.equal(normalizeSheetChoice('3', ['A', 'B']), null);
+  assert.equal(normalizeSheetChoice('Ç', ['a', 'b', 'c', 'ç']), 'ç');
+  assert.equal(normalizeSheetChoice('ბ', ['ა', 'ბ', 'გ']), 'ბ');
+});
+
+test('actual timed foreign sheet restores uppercase answers as selected options, not saved notes', () => {
+  const language = subjects.find((item) => item.id === 'foreign_language');
+  const previousStorage = globalThis.localStorage;
+  try {
+    for (const code of admissions.defaultLanguages) {
+      const timed = timedExamFor(data, language, code);
+      const choices = timed.rows[0].type;
+      const saved = { answers: [choices[0], choices[1]], notes: {}, formats: {},
+        timedState: { phase: 'InProgress', done: false } };
+      globalThis.localStorage = { getItem: () => JSON.stringify(saved) };
+      const rendered = sheetView(timed.exam, { id: 'naec' }, { ...data, references: new Map() }, 'az', timed).html;
+      assert.ok(rendered.includes(`value="${choices[0]}" selected`), code);
+      assert.ok(rendered.includes(`value="${choices[1]}" selected`), code);
+      assert.ok(!rendered.includes('practice.savedWritten'), code);
+    }
+  } finally {
+    if (previousStorage === undefined) delete globalThis.localStorage;
+    else globalThis.localStorage = previousStorage;
+  }
 });

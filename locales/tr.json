@@ -506,5 +506,8 @@
   "exam.personal": "Kişisel alıştırma · doğrulanmamış sonuç",
   "exam.unsent": "Cevaplar eşitlenmedi. Yalnızca süresinde ulaşanlar sayılır.",
   "exam.wait": "Sonuç henüz hazır değil.",
-  "exam.expired": "Süre doldu."
+  "exam.expired": "Süre doldu.",
+  "practice.quizSourceConfirm": "Resmî sayfayı açtım ve okudum",
+  "practice.focusPaperLocalHint": "Güvenli PDF okuyucu kullanılamıyor. Bu doğrulanmış 2026 kitapçığı için resmî PDF’yi açıp kaydet ve değiştirilmemiş dosyayı aşağıdan seç. Kimliği cihazında doğrulanır. Eşleşen kopya yeniden açma için 24 saat geçerli yerel önbellekte tutulur, hiçbir yere yüklenmez.",
+  "practice.focusPaperLocalRejected": "Seçilen PDF resmî kitapçıkla eşleşmedi veya güvenli biçimde saklanamadı. Süre başlamadı. Orijinal dosyayı yeniden dene."
 }

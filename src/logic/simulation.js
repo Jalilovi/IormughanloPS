@@ -34,8 +34,13 @@ function startMath(run, now) {
 }
 
 export function submitSimulationSection(run, now) {
-  if (run.phase === 'verbal') startMath(run, now);
-  else if (run.phase === 'math') run.phase = 'done';
+  const phase = run.phase;
+  // A submit at the deadline must not restart the next section's clock or
+  // submit the just-opened section. Resolve the elapsed deadline first.
+  advanceSimulation(run, now);
+  if (run.phase !== phase || run.awayUntil) return;
+  if (phase === 'verbal') startMath(run, now);
+  else if (phase === 'math') run.phase = 'done';
 }
 
 export function resumeSimulation(run, now) {
