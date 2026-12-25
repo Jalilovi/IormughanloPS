@@ -85,7 +85,7 @@ function quizQuestion(q, index, attempt, lang) {
     ${q.documents ? quizMaterial(q, lang) : ''}
     ${q.supportHint ? `<p class="meta" lang="${lang}">${tx('readTarget', lang)}</p>` : ''}
     ${options.length ? options.map((opt) => `<label class="practice-option">
-      <input type="radio" name="${esc(q.id)}" value="${esc(opt.id)}" data-answer="${esc(q.id)}"${answer === opt.id ? ' checked' : ''}>
+      <input type="radio" name="${esc(q.id)}" value="${esc(opt.id)}" data-answer="${esc(q.id)}"${q.documents ? ' disabled data-source-required' : ''}${answer === opt.id ? ' checked' : ''}>
       <span>${esc(opt.text)}</span>
     </label>`).join('') : isFullCredit(q) ? `<p lang="${lang}">${tx('fullCredit', lang)}</p>` :
       (q.choice_labels || choiceCount) ? `<label class="field practice-position" lang="${lang}"><span>${tx('yourAnswer', lang)}</span>
@@ -293,7 +293,7 @@ export function quizView(quiz, track, data, lang) {
         form.addEventListener('input', (event) => {
           if(attempt.deadline && !remaining()){finish(true);return;}
           const id = event.target.dataset.answer;
-          if (!id) return;
+          if (!id || event.target.disabled) return;
           const q = byId.get(id);
           if (!q) return;
           const answer = normalizePracticeAnswer(q, event.target.value);

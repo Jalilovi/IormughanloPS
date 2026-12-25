@@ -506,5 +506,6 @@
   "exam.personal": "Personal practice · unverified result",
   "exam.unsent": "Answers not synced. Only answers received before the deadline count.",
   "exam.wait": "Result pending.",
-  "exam.expired": "Time expired."
+  "exam.expired": "Time expired.",
+  "practice.quizSourceConfirm": "I opened the official page and read it"
 }

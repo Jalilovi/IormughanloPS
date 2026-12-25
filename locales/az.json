@@ -506,5 +506,6 @@
   "exam.personal": "Şəxsi məşq · təsdiqlənməmiş nəticə",
   "exam.unsent": "Cavablar serverə çatmayıb. Yalnız vaxtında qəbul edilən cavablar hesablanır.",
   "exam.wait": "Nəticə hələ hazır deyil.",
-  "exam.expired": "Vaxt bitdi."
+  "exam.expired": "Vaxt bitdi.",
+  "practice.quizSourceConfirm": "Rəsmi səhifəni açdım və oxudum"
 }

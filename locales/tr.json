@@ -506,5 +506,6 @@
   "exam.personal": "Kişisel alıştırma · doğrulanmamış sonuç",
   "exam.unsent": "Cevaplar eşitlenmedi. Yalnızca süresinde ulaşanlar sayılır.",
   "exam.wait": "Sonuç henüz hazır değil.",
-  "exam.expired": "Süre doldu."
+  "exam.expired": "Süre doldu.",
+  "practice.quizSourceConfirm": "Resmî sayfayı açtım ve okudum"
 }
