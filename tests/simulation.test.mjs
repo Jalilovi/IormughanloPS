@@ -107,3 +107,29 @@ test('the official answers and PDF pages cover all 80 questions and all result t
   assert.deepEqual(review.longest.map(({ n, active, visits, changes }) => ({ n, active, visits, changes })),
     [{ n: 1, active: 2000, visits: 2, changes: 2 }]);
 });
+
+test('late section submission respects the original deadlines and cannot submit the newly opened maths section', () => {
+  const run = startSimulation('official', [], now);
+  recordAnswer(run, key[0]);
+  const originalFinal = run.finalEnds;
+  submitSimulationSection(run, run.firstEnds + 1000);
+  assert.equal(run.phase, 'math');
+  assert.equal(run.current, 41);
+  assert.equal(run.finalEnds, originalFinal);
+  assert.equal(run.answers[1], key[0]);
+  submitSimulationSection(run, originalFinal);
+  assert.equal(run.phase, 'done');
+  assert.equal(run.finalEnds, originalFinal);
+});
+
+test('submission after the whole exam or while on an away deadline cannot reopen it', () => {
+  const run = startSimulation('personal', [95, 120], now);
+  submitSimulationSection(run, run.finalEnds + 1);
+  assert.equal(run.phase, 'done');
+  const away = startSimulation('official', [], now);
+  away.awayUntil = now + graceMs;
+  submitSimulationSection(away, now + 1);
+  assert.equal(away.phase, 'verbal');
+  submitSimulationSection(away, away.awayUntil);
+  assert.equal(away.phase, 'done');
+});

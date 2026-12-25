@@ -506,5 +506,8 @@
   "exam.personal": "Personal practice · unverified result",
   "exam.unsent": "Answers not synced. Only answers received before the deadline count.",
   "exam.wait": "Result pending.",
-  "exam.expired": "Time expired."
+  "exam.expired": "Time expired.",
+  "practice.quizSourceConfirm": "I opened the official page and read it",
+  "practice.focusPaperLocalHint": "The secure reader is unavailable. For this verified 2026 booklet, open the official PDF, save it and select the unchanged file below. Its identity is verified on your device. A matching copy is cached for recovery for 24 hours and is never uploaded.",
+  "practice.focusPaperLocalRejected": "The selected PDF did not match the official booklet or could not be stored securely. The timer has not started. Try the original download again."
 }

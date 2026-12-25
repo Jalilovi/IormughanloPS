@@ -15,7 +15,8 @@ export function quizMaterial(q, lang) {
     <p class="meta" role="status">${tx('paperLoading', lang)}</p>
     <canvas aria-label="${label}" hidden></canvas>
     <div data-quiz-paper-fallback hidden><button class="btn btn-quiet" type="button">${tx('focusPaperRetry', lang)}</button>
-      ${externalLink(url, tx('examPaper', lang))}</div></div>`;
+      ${externalLink(url, tx('sourceOpenQuestion', lang))}
+      <button class="btn btn-quiet" type="button" data-quiz-source-confirm disabled>${tx('quizSourceConfirm', lang)}</button></div></div>`;
   const title = tx('sourceItem', lang, { n: q.sourceNumber });
   return `<div class="quiz-material">${audioPlayer(audio, lang)}
     ${context && context !== paper ? `<details><summary>${tx('sourceContext', lang)}</summary>
@@ -29,6 +30,20 @@ export function mountQuizMaterial(root, lang) {
   const documents = new Map();
   const loads = new Set();
   const renders = new Set();
+
+  // Only enable answers after the actual question page was rendered, or
+  // after the learner explicitly confirms they read the official fallback.
+  // A context passage, when present, is also part of the question.
+  function setSourceReady(panel, ready) {
+    panel.dataset.sourceReady = String(ready);
+    const question = panel.closest('.practice-question');
+    if (!question) return;
+    const allReady = [...question.querySelectorAll('[data-quiz-paper]')]
+      .every(part => part.dataset.sourceReady === 'true');
+    question.querySelectorAll('[data-source-required]').forEach(input => {
+      input.disabled = !allReady;
+    });
+  }
 
   function getDocument(url) {
     if (!documents.has(url.href)) {
@@ -48,6 +63,8 @@ export function mountQuizMaterial(root, lang) {
     const status = panel.querySelector('[role="status"]');
     const fallback = panel.querySelector('[data-quiz-paper-fallback]');
     fallback.hidden = true;
+    setSourceReady(panel, false);
+    fallback.querySelector('[data-quiz-source-confirm]').disabled = true;
     status.textContent = tx('paperLoading', lang);
     status.hidden = false;
     try {
@@ -69,6 +86,7 @@ export function mountQuizMaterial(root, lang) {
       if (signal.aborted) return;
       canvas.hidden = false;
       status.hidden = true;
+      setSourceReady(panel, true);
     } catch {
       if (signal.aborted) return;
       status.textContent = tx('quizPaperError', lang);
@@ -86,6 +104,14 @@ export function mountQuizMaterial(root, lang) {
   for (const panel of root.querySelectorAll('[data-quiz-paper]')) {
     observer.observe(panel);
     panel.querySelector('button').addEventListener('click', () => render(panel), { signal });
+    const fallback = panel.querySelector('[data-quiz-paper-fallback]');
+    const confirm = fallback.querySelector('[data-quiz-source-confirm]');
+    fallback.querySelector('a')?.addEventListener('click', () => { confirm.disabled = false; }, { signal });
+    confirm.addEventListener('click', () => {
+      if (confirm.disabled || fallback.hidden) return;
+      setSourceReady(panel, true);
+      confirm.disabled = true;
+    }, { signal });
   }
   return () => {
     controller.abort();

@@ -6,6 +6,7 @@ import { mountPaper, paperDocuments, paperPanel } from './paperReader.js';
 import { sourceUrl } from './sourcePractice.js';
 import { audioPlayer, mountQuizMaterial, quizMaterial } from './quizMaterial.js';
 import { mountTimedSheet } from './timedSheet.js';
+import { normalizeSheetChoice } from '../logic/sheetChoice.js';
 
 function attemptStorage(track, kind, id) {
   const key = `practice:${track}:${kind}:${id}`;
@@ -51,9 +52,33 @@ export function quizQuestions(quiz, data) {
   return [...ids].map((id) => data.references.get(id)).filter((q) => q && (q.correct_option_position != null || isFullCredit(q)));
 }
 
+// Match the question format already used by IPS's official answer sheets.
+// Leave other, unverified numeric formats unrestricted.
+export function practiceChoiceCount(q) {
+  if (q.choice_labels?.length) return q.choice_labels.length;
+  if (q.question_type !== 'single_choice' || !q.source?.exam_id) return null;
+  if (/^naec-20(?:24|25|26)-mathematics-ka-/.test(q.source.exam_id)) return 4;
+  if (/^naec-20(?:25|26)-general-skills-az-/.test(q.source.exam_id)) {
+    const n = q.question_number;
+    const four = (n >= 6 && n <= 15) || (n >= 26 && n <= 35) || (n >= 41 && n <= 46) || (n >= 61 && n <= 65);
+    return four ? 4 : 5;
+  }
+  return null;
+}
+
+export function normalizePracticeAnswer(q, value) {
+  if (typeof value !== 'string' || !value || isFullCredit(q)) return '';
+  if (q.options) return q.options.some(o => o.id === value) ? value : '';
+  if (q.choice_labels) return q.choice_labels.some((_, i) => String(i + 1) === value) ? value : '';
+  const position = Number(value);
+  const limit = practiceChoiceCount(q);
+  return Number.isSafeInteger(position) && position > 0 && (!limit || position <= limit) ? String(position) : '';
+}
+
 function quizQuestion(q, index, attempt, lang) {
   const options = q.documents ? q.options : q.options ? attempt.options[q.id].map((id) => q.options.find((opt) => opt.id === id)) : [];
-  const answer = attempt.answers[q.id];
+  const answer = normalizePracticeAnswer(q, attempt.answers[q.id]);
+  const choiceCount = practiceChoiceCount(q);
   return `<fieldset class="practice-question" lang="${esc(q.language)}">
     <legend><span lang="${lang}">${tx('question', lang, { n: q.question_number ?? index + 1 })}</span>
       ${q.prompt ? `<span class="practice-prompt">${esc(q.prompt)}</span>` : ''}
@@ -61,11 +86,11 @@ function quizQuestion(q, index, attempt, lang) {
     ${q.documents ? quizMaterial(q, lang) : ''}
     ${q.supportHint ? `<p class="meta" lang="${lang}">${tx('readTarget', lang)}</p>` : ''}
     ${options.length ? options.map((opt) => `<label class="practice-option">
-      <input type="radio" name="${esc(q.id)}" value="${esc(opt.id)}" data-answer="${esc(q.id)}"${answer === opt.id ? ' checked' : ''}>
+      <input type="radio" name="${esc(q.id)}" value="${esc(opt.id)}" data-answer="${esc(q.id)}"${q.documents ? ' disabled data-source-required' : ''}${answer === opt.id ? ' checked' : ''}>
       <span>${esc(opt.text)}</span>
     </label>`).join('') : isFullCredit(q) ? `<p lang="${lang}">${tx('fullCredit', lang)}</p>` :
-      q.choice_labels ? `<label class="field practice-position" lang="${lang}"><span>${tx('yourAnswer', lang)}</span>
-        <select data-answer="${esc(q.id)}"><option value="">${tx('noAnswer', lang)}</option>${q.choice_labels.map((letter, i) =>
+      (q.choice_labels || choiceCount) ? `<label class="field practice-position" lang="${lang}"><span>${tx('yourAnswer', lang)}</span>
+        <select data-answer="${esc(q.id)}"><option value="">${tx('noAnswer', lang)}</option>${(q.choice_labels ?? Array.from({ length: choiceCount }, (_, i) => String(i + 1))).map((letter, i) =>
           `<option value="${i + 1}"${answer === String(i + 1) ? ' selected' : ''}>${esc(letter)}</option>`).join('')}</select></label>`
       : `<label class="field practice-position" lang="${lang}"><span>${tx('yourAnswer', lang)}</span>
       <input type="number" min="1" step="1" inputmode="numeric" data-answer="${esc(q.id)}" value="${esc(answer)}"></label>`}
@@ -75,19 +100,19 @@ function quizQuestion(q, index, attempt, lang) {
 function calculateScore(ordered, attempt) {
   return ordered.reduce((total, q) => {
     const correct = q.options ? q.correct_option_id : q.correct_option_position;
-    return total + (isFullCredit(q) || attempt.answers[q.id] === String(correct) ? (q.score_points ?? 0) : 0);
+    return total + (isFullCredit(q) || normalizePracticeAnswer(q, attempt.answers[q.id]) === String(correct) ? (q.score_points ?? 0) : 0);
   }, 0);
 }
 
 function correctCount(ordered, attempt) {
   return ordered.filter((q) => !isFullCredit(q) &&
-    attempt.answers[q.id] === String(q.options ? q.correct_option_id : q.correct_option_position)).length;
+    normalizePracticeAnswer(q, attempt.answers[q.id]) === String(q.options ? q.correct_option_id : q.correct_option_position)).length;
 }
 
 function quizResults(ordered, attempt, maximum, lang) {
   const score = calculateScore(ordered, attempt);
   const review = ordered.map((q, index) => {
-    const answer = attempt.answers[q.id];
+    const answer = normalizePracticeAnswer(q, attempt.answers[q.id]);
     const correct = q.options?.find((o) => o.id === q.correct_option_id)?.text
       ?? q.choice_labels?.[q.correct_option_position - 1] ?? q.correct_option_position;
     const picked = q.options?.find((o) => o.id === answer)?.text ?? q.choice_labels?.[Number(answer) - 1] ?? answer;
@@ -264,18 +289,17 @@ export function quizView(quiz, track, data, lang) {
         const count = content.querySelector('[data-answered]');
         const playable = ordered.filter((q) => !isFullCredit(q));
         function updateCount() {
-          count.textContent = t('practice.answered', lang, { n: playable.filter((q) => attempt.answers[q.id]).length, total: playable.length });
+          count.textContent = t('practice.answered', lang, { n: playable.filter((q) => normalizePracticeAnswer(q, attempt.answers[q.id])).length, total: playable.length });
         }
         form.addEventListener('input', (event) => {
           if(attempt.deadline && !remaining()){finish(true);return;}
           const id = event.target.dataset.answer;
-          if (!id) return;
-          const answer = event.target.value;
-          if (answer && (event.target.type !== 'number' || (Number.isInteger(Number(answer)) && Number(answer) > 0))) {
-            attempt.answers[id] = event.target.type === 'number' ? String(Number(answer)) : answer;
-          } else {
-            delete attempt.answers[id];
-          }
+          if (!id || event.target.disabled) return;
+          const q = byId.get(id);
+          if (!q) return;
+          const answer = normalizePracticeAnswer(q, event.target.value);
+          if (answer) attempt.answers[id] = answer;
+          else delete attempt.answers[id];
           save();
           updateCount();
         });
@@ -338,9 +362,8 @@ export function sheetView(exam, track, data, lang, timed) {
     const previous = String(answers[i] ?? '');
     if (type === 'written' || (!type && formats[i] === 'written')) { answers[i] = previous; continue; }
     const choices = type ?? alphabet;
-    const normalized = previous.trim().toLowerCase();
-    const letter = /^[1-8]$/.test(normalized) ? choices[Number(normalized) - 1] : normalized;
-    if (choices.includes(letter) || !previous.trim()) answers[i] = letter ?? '';
+    const letter = normalizeSheetChoice(previous, choices);
+    if (letter !== null) answers[i] = letter;
     else if (!type) { formats[i] = 'written'; answers[i] = previous; }
     else { notes[i] = previous; answers[i] = ''; }
   }
