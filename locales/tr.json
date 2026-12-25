@@ -441,7 +441,7 @@
   "privacy.requestsTitle": "Verilerinle ilgili talepler",
   "privacy.requestsBody": "Hesap verilerine erişmek, düzeltme istemek, hesabının ve verilerinin silinmesini talep etmek ya da gizlilik hakkında soru sormak için okula yazabilirsin.",
   "practice.focusPaperError": "Kitapçık bu ekranda açılamadı. Yeniden yükleyebilirsin. Sayaç çalışmaya devam ediyor.",
-  "practice.focusPaperLocalHint": "Güvenli PDF okuyucu kullanılamıyor. Yalnızca bu 2026 Ümumi Bacarıq kitapçığı için resmî PDF’yi açıp kaydet ve değiştirilmemiş dosyayı aşağıdan seç. Kimliği cihazında doğrulanır. Eşleşen kopya yeniden açma için 24 saat geçerli yerel önbellekte tutulur, hiçbir yere yüklenmez.",
+  "practice.focusPaperLocalHint": "Güvenli PDF okuyucu kullanılamıyor. Bu doğrulanmış 2026 kitapçığı için resmî PDF’yi açıp kaydet ve değiştirilmemiş dosyayı aşağıdan seç. Kimliği cihazında doğrulanır. Eşleşen kopya yeniden açma için 24 saat geçerli yerel önbellekte tutulur, hiçbir yere yüklenmez.",
   "practice.focusPaperLocalRejected": "Seçilen PDF resmî kitapçıkla eşleşmedi veya güvenli biçimde saklanamadı. Süre başlamadı. Orijinal dosyayı yeniden dene.",
   "practice.focusPaperRetry": "Kitapçığı yeniden yükle",
   "sim.title": "Giriş Sınavı Simülasyonu",

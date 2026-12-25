@@ -441,7 +441,7 @@
   "privacy.requestsTitle": "Məlumatlarınla bağlı müraciətlər",
   "privacy.requestsBody": "Hesab məlumatlarına baxmaq, onlara düzəliş etmək, hesabının və məlumatlarının silinməsini istəmək və ya məxfiliklə bağlı sual vermək üçün məktəbə yaz.",
   "practice.focusPaperError": "Kitabça bu ekranda açılmadı. Yenidən yükləyə bilərsən. Taymer işləməyə davam edir.",
-  "practice.focusPaperLocalHint": "Təhlükəsiz PDF oxuyucu işləmir. Yalnız bu 2026 Ümumi Bacarıq kitabçası üçün rəsmi PDF-ni açıb saxla və dəyişdirilməmiş faylı aşağıdan seç. Fayl cihazında yoxlanılır. Uyğun nüsxə 24 saatlıq bərpa keşində saxlanılır və heç yerə yüklənmir.",
+  "practice.focusPaperLocalHint": "Təhlükəsiz PDF oxuyucu işləmir. Bu təsdiqlənmiş 2026 kitabçası üçün rəsmi PDF-ni açıb saxla və dəyişdirilməmiş faylı aşağıdan seç. Fayl cihazında yoxlanılır. Uyğun nüsxə 24 saatlıq bərpa keşində saxlanılır və heç yerə yüklənmir.",
   "practice.focusPaperLocalRejected": "Seçilmiş PDF rəsmi kitabça ilə uyğun gəlmədi və ya təhlükəsiz saxlanmadı. Vaxt başlamayıb. Orijinal faylı yenidən seç.",
   "practice.focusPaperRetry": "Kitabçanı yenidən yüklə",
   "sim.title": "Giriş İmtahanı Simulyasiyası",

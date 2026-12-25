@@ -21,7 +21,10 @@ export const pdfOptions = params => ({
 });
 export async function paperBytes(source, signal, useVerifiedLocal = false) {
   if (useVerifiedLocal) {
-    const data = await readVerifiedPaper(source);
+    // A fresh exam requires enough remaining cache validity for even the
+    // longest allowed personal two-part session (eight hours). Resuming
+    // an existing exam never extends this expiry or its exam deadline.
+    const data = await readVerifiedPaper(source, undefined, undefined, Date.now(), useVerifiedLocal === 'preflight' ? 9*60*60*1000 : 0);
     if (signal?.aborted) throw new DOMException('Aborted', 'AbortError');
     if (data) return {data};
   }

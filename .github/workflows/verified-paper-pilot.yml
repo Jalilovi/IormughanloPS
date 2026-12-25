@@ -27,3 +27,5 @@ jobs:
       - run: npm test
       - run: npm run build
       - run: node scripts/verified-paper-browser.cjs
+        env:
+          IPS_SKIP_UNAVAILABLE_SOURCE: 'yes'

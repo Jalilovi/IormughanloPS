@@ -6,7 +6,15 @@ const source="https://www.naec.ge/uploads/postData/2026/%E1%83%90%E1%83%91%E1%83
 const sha='7f62e5a195918e0608fbe689fff1191b23c442722b5429457f3eb762f5f723be';
 const size=2121246;
 (async()=>{
- const response=await fetch(source,{redirect:'error',signal:AbortSignal.timeout(30000)});
+ let response;
+ try {response=await fetch(source,{redirect:'error',signal:AbortSignal.timeout(30000)});}
+ catch(error){
+  if(process.env.IPS_SKIP_UNAVAILABLE_SOURCE==='yes'){
+   console.warn('SKIP actual browser test: official NAEC TLS/network request unavailable: '+error.message);
+   return;
+  }
+  throw error;
+ }
  assert.equal(response.status,200);
  assert.match(response.headers.get('content-type')||'',/^application\/pdf\b/i);
  const chunks=[];let count=0;

@@ -48,7 +48,7 @@ export function prepareExam(button, url, lang, page=1, last=page) {
     try {
       if(!source)throw Error('Paper missing');
       if(selectedFile)chosen=await verifyPaperFile(source,selectedFile);
-      const [api,params]=await Promise.all([pdfApi(),chosen?{data:chosen.slice()}:paperBytes(source,controller.signal,true)]);
+      const [api,params]=await Promise.all([pdfApi(),chosen?{data:chosen.slice()}:paperBytes(source,controller.signal,'preflight')]);
       if(controller.signal.aborted)return;
       task=api.getDocument(pdfOptions(params));
       pdf=await task.promise;
