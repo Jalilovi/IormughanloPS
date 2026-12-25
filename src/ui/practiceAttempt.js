@@ -6,6 +6,7 @@ import { mountPaper, paperDocuments, paperPanel } from './paperReader.js';
 import { sourceUrl } from './sourcePractice.js';
 import { audioPlayer, mountQuizMaterial, quizMaterial } from './quizMaterial.js';
 import { mountTimedSheet } from './timedSheet.js';
+import { normalizeSheetChoice } from '../logic/sheetChoice.js';
 
 function attemptStorage(track, kind, id) {
   const key = `practice:${track}:${kind}:${id}`;
@@ -338,9 +339,8 @@ export function sheetView(exam, track, data, lang, timed) {
     const previous = String(answers[i] ?? '');
     if (type === 'written' || (!type && formats[i] === 'written')) { answers[i] = previous; continue; }
     const choices = type ?? alphabet;
-    const normalized = previous.trim().toLowerCase();
-    const letter = /^[1-8]$/.test(normalized) ? choices[Number(normalized) - 1] : normalized;
-    if (choices.includes(letter) || !previous.trim()) answers[i] = letter ?? '';
+    const letter = normalizeSheetChoice(previous, choices);
+    if (letter !== null) answers[i] = letter;
     else if (!type) { formats[i] = 'written'; answers[i] = previous; }
     else { notes[i] = previous; answers[i] = ''; }
   }
