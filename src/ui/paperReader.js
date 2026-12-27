@@ -3,6 +3,7 @@ import { authConfig } from '../auth-config.js';
 import { esc } from './dom.js';
 import { safeExternalUrl, tx } from './practiceDom.js';
 import { officialNativePaperUrl } from '../logic/officialPaper.js';
+import { focusPaperErrorKey } from '../logic/examSession.js';
 import {readVerifiedPaper} from '../logic/verifiedPaper.js';
 
 const pdfBuild = '/IormughanloPS/pdf/';
@@ -99,12 +100,23 @@ export function mountPaper(root, lang, focus) {
   const first = () => focus?.first ?? 1;
   const last = () => Math.min(pdf.numPages, focus?.last ?? pdf.numPages);
 
+  let statusKey;
+
   function showStatus(key) {
+    statusKey = key;
     const focusFailure = focus && key === 'paperError';
-    status.textContent = key ? tx(focusFailure ? 'focusPaperError' : key, lang) : '';
+    const message = focusFailure ? focusPaperErrorKey(focus.examPhase?.() ?? 'InProgress') : key;
+    status.textContent = message ? tx(message, lang) : '';
     status.hidden = !key;
     if (retry) retry.hidden = !focusFailure;
   }
+
+  // A failed reader can remain visible after a timed sheet is submitted or expires.
+  // Refresh already-visible recovery copy without reloading the PDF or changing time.
+  function refreshTimerStatus() {
+    if (statusKey === 'paperError') showStatus(statusKey);
+  }
+  panel.addEventListener('ips-paper-timer-state', refreshTimerStatus);
 
   function reset() {
     panel.dataset.ready='false';
@@ -225,5 +237,5 @@ export function mountPaper(root, lang, focus) {
   const updateViewport = () => { if (!input.files.length && !authConfig.pdfReaderUrl) showDocument(); };
   mobile.addEventListener('change', updateViewport);
   showDocument();
-  return () => { mobile.removeEventListener('change', updateViewport); resize.disconnect(); reset(); };
+  return () => { panel.removeEventListener('ips-paper-timer-state', refreshTimerStatus); mobile.removeEventListener('change', updateViewport); resize.disconnect(); reset(); };
 }

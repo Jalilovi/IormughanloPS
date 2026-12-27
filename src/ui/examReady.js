@@ -1,4 +1,4 @@
-import { examSession } from '../logic/examSession.js';
+import { examSession, focusPaperErrorKey } from '../logic/examSession.js';
 import { pdfApi, paperBytes, pdfOptions } from './paperReader.js';
 import { t } from '../i18n/i18n.js';
 import {verifiedPaperMeta, verifyPaperFile, saveVerifiedPaper} from '../logic/verifiedPaper.js';
@@ -67,7 +67,7 @@ export function prepareExam(button, url, lang, page=1, last=page) {
       if(controller.signal.aborted)return;
       task?.destroy().catch(()=>{});task=pdf=undefined;
       machine.transition('failed');
-      status.textContent=t(selectedFile?'practice.focusPaperLocalRejected':'practice.focusPaperError',lang);
+      status.textContent=t(selectedFile?'practice.focusPaperLocalRejected':`practice.${focusPaperErrorKey(machine.state.phase)}`,lang);
       retry.hidden=false;local.hidden=!meta;
     }finally{busy=false;file.value='';}
   }

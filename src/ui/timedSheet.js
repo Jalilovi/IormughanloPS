@@ -65,6 +65,7 @@ export function mountTimedSheet(root, lang, minutes, read, save, openPaper, clea
     warning.hidden = !state?.awayUntil || state.done;
     workspace.querySelector('[data-sheet-fields]').disabled = Boolean(state?.done || state?.awayUntil);
     if (state && !stopPaper) stopPaper = openPaper(ready?.pdf);
+    workspace.querySelector('.practice-paper')?.dispatchEvent(new Event('ips-paper-timer-state'));
   }
 
   function park() {
