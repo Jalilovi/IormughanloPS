@@ -4,7 +4,7 @@ import { esc } from './dom.js';
 import { safeExternalUrl, tx } from './practiceDom.js';
 import { officialNativePaperUrl } from '../logic/officialPaper.js';
 import { focusPaperErrorKey } from '../logic/examSession.js';
-import {readVerifiedPaper} from '../logic/verifiedPaper.js';
+import {readVerifiedPaper,readPinnedPaperResponse,verifiedPaperMeta} from '../logic/verifiedPaper.js';
 
 const pdfBuild = '/IormughanloPS/pdf/';
 let library;
@@ -21,6 +21,8 @@ export const pdfOptions = params => ({
   cMapUrl:pdfBuild+'cmaps/', cMapPacked:true, standardFontDataUrl:pdfBuild+'standard_fonts/'
 });
 export async function paperBytes(source, signal, useVerifiedLocal = false) {
+  const meta = useVerifiedLocal ? verifiedPaperMeta(source) : null;
+  if (useVerifiedLocal && !meta) throw Error('Unverified timed booklet');
   if (useVerifiedLocal) {
     // A fresh exam requires enough remaining cache validity for even the
     // longest allowed personal two-part session (eight hours). Resuming
@@ -31,7 +33,9 @@ export async function paperBytes(source, signal, useVerifiedLocal = false) {
   }
   const relay = new URL(authConfig.pdfReaderUrl);
   relay.searchParams.set('url', source.href);
-  const response = await fetch(relay, { headers: await pdfHeaders(), signal: AbortSignal.any([signal, AbortSignal.timeout(25000)]) });
+  const requestSignal = AbortSignal.any([signal, AbortSignal.timeout(25000)]);
+  const response = await fetch(relay, { headers: await pdfHeaders(), signal: requestSignal });
+  if (useVerifiedLocal) return {data: await readPinnedPaperResponse(response, meta, requestSignal)};
   if (!response.ok || !/^application\/pdf\b/i.test(response.headers.get('content-type') || '')) throw new Error(`PDF request failed: ${response.status}`);
   const data = new Uint8Array(await response.arrayBuffer());
   if(data.length>33554432 || String.fromCharCode(...data.subarray(0,5))!=='%PDF-')throw Error('Invalid PDF');

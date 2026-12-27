@@ -108,6 +108,46 @@ export async function matchesPaper(meta,bytes){
  const hash=await crypto.subtle.digest('SHA-256',bytes);
  return Array.from(new Uint8Array(hash),n=>n.toString(16).padStart(2,'0')).join('')===meta.sha256;
 }
+
+// Network bytes used by the timed reader must satisfy the same exact official
+// identity as the device-file fallback. Allocate only the validated manifest
+// length (at most 32 MiB), and never buffer an unbounded response.arrayBuffer().
+export async function readPinnedPaperResponse(response,meta,signal){
+ const reject=()=>{
+  void response?.body?.cancel().catch(()=>{});
+  throw Error('Mismatched official PDF');
+ };
+ if(!meta||!Number.isSafeInteger(meta.bytes)||meta.bytes<5||meta.bytes>33554432||
+    !/^[a-f0-9]{64}$/.test(meta.sha256??''))reject();
+ if(signal?.aborted){void response?.body?.cancel().catch(()=>{});throw new DOMException('Aborted','AbortError')}
+ if(!response?.ok||!response.body||!/^application\/pdf\b/i.test(response.headers.get('content-type')||''))reject();
+ // Content-Length can describe encoded bytes; the decoded stream below is
+ // always bounded by, and must exactly match, the pinned identity.
+ const reader=response.body.getReader();
+ const bytes=new Uint8Array(meta.bytes);
+ let offset=0;
+ const cancel=()=>{void reader.cancel().catch(()=>{})};
+ const active=()=>{if(signal?.aborted)throw new DOMException('Aborted','AbortError')};
+ signal?.addEventListener('abort',cancel,{once:true});
+ try{
+  active();
+  while(true){
+   const {done,value}=await reader.read();
+   active();
+   if(done)break;
+   if(!(value instanceof Uint8Array)||value.byteLength>bytes.byteLength-offset)throw Error('Mismatched official PDF');
+   bytes.set(value,offset);
+   offset+=value.byteLength;
+  }
+  if(offset!==bytes.byteLength||!await matchesPaper(meta,bytes))throw Error('Mismatched official PDF');
+  active();
+  return bytes;
+ }finally{
+  signal?.removeEventListener('abort',cancel);
+  cancel();
+ }
+}
+
 export async function verifyPaperFile(source,file){
  const meta=verifiedPaperMeta(source);
  if(!meta||!file||file.size!==meta.bytes)throw Error('Mismatched official PDF');
