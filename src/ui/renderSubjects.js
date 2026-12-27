@@ -5,6 +5,7 @@ import { read, write } from '../services/storageService.js';
 import { summarize } from '../logic/progressEngine.js';
 import { curriculumIdFor, isSubjectTopicStudied, subjectTopicKey } from '../logic/topicProgress.js';
 import { subjectBadge } from './icons.js';
+import { SEZAC_LESSONS } from '../logic/sezacRoutes.js';
 import { esc } from './dom.js';
 import { labelFor, languageName, pathFor, tx } from './practiceDom.js';
 
@@ -75,7 +76,7 @@ export async function renderSubjects(lang) {
 
   const html = `<div class="container page">
     <h1>${esc(t('subjects.title', lang))}</h1>
-    <p>${esc(t('subjects.lead', lang))}</p>
+    <p>${esc(t('subjects.lead', lang))}</p><p class="notice"><a href="${SEZAC_LESSONS}">${esc(t('boundary.learning', lang))}</a> · ${esc(t('boundary.learnDescription', lang))}</p>
     <p class="notice">${esc(t('subjects.notice', lang))} ${esc(t('subjects.hint', lang))}</p>
     <p><a href="#/practice/naec/curricula">${esc(t('practice.curricula', lang))}</a></p>
     <ul class="card-grid card-grid--2 card-grid--programs subject-grid">${tiles}</ul>

@@ -22,7 +22,7 @@ const path=require('node:path');
  const width=async()=>assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),page.url());
  for(const w of [390,1440]){
    await page.setViewportSize({width:w,height:890});
-   await go('programs/','#program-search');
+   await go('programs/#/programs/archive','#program-search');
    await page.fill('#program-search','GTU');await width();
    await go('subjects/','.tile summary');
    await page.locator('.tile summary').first().click();

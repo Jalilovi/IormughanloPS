@@ -3,8 +3,8 @@
   "nav.menu": "Menu",
   "nav.home": "Home",
   "lang.label": "Language",
-  "home.title": "Prepare for university, for free",
-  "home.lead": "Faculty guides, study resources and practice tools for Iormughanlo Public School students.",
+  "home.title": "Free exam preparation",
+  "home.lead": "Past papers, practice tests and timed simulations for Iormughanlo Public School students.",
   "home.card.practice.title": "Exam preparation",
   "home.card.practice.text": "Past exams, a question bank and quizzes.",
   "common.soon": "Coming soon",
@@ -509,5 +509,11 @@
   "exam.expired": "Time expired.",
   "practice.quizSourceConfirm": "I opened the official page and read it",
   "practice.focusPaperLocalHint": "The secure reader is unavailable. For this verified 2026 booklet, open the official PDF, save it and select the unchanged file below. Its identity is verified on your device. A matching copy is cached for recovery for 24 hours and is never uploaded.",
-  "practice.focusPaperLocalRejected": "The selected PDF did not match the official booklet or could not be stored securely. The timer has not started. Try the original download again."
+  "practice.focusPaperLocalRejected": "The selected PDF did not match the official booklet or could not be stored securely. The timer has not started. Try the original download again.",
+  "boundary.learning": "SezAc · Learning",
+  "boundary.learnDescription": "Study lessons and explore topics on SezAc (Azerbaijani and Georgian).",
+  "boundary.universities": "University catalog on SezAc",
+  "boundary.archive": "Legacy catalog archive",
+  "boundary.archiveNotice": "This retained catalog is an archive. Use SezAc for current university browsing.",
+  "boundary.simulation": "Practise an official exam under timed conditions."
 }

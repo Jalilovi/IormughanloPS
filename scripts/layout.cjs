@@ -21,7 +21,7 @@ const fs=require('node:fs');
       assert.ok(await menu.evaluate(n=>document.activeElement===n));
     }
     for(const route of ['home','subjects','programs','practice']){
-      if(route!=='home')await page.evaluate(r=>location.hash='#/'+r,route);
+      if(route!=='home')await page.evaluate(r=>location.hash='#/'+(r==='programs'?'programs/archive':r),route);
       await page.waitForSelector({home:'.hero',subjects:'.tile',programs:'#program-search',practice:'.practice-page'}[route]);
       if(route==='subjects')await page.locator('summary').last().click();
       const size=await page.evaluate(()=>document.documentElement.scrollWidth);

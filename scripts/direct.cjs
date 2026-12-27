@@ -11,7 +11,7 @@ const {base,assert}=require('./browser.cjs');
  page.on('response',r=>{if(r.status()>=400)console.log(r.status(),new URL(r.url()).pathname)});
  page.on('pageerror',e=>errors.push(e.message));
  page.on('console',msg=>{if(msg.type()==='error')errors.push(msg.text().slice(0,120))});
- for(const url of ['','programs/','subjects/','account/','privacy/','admin/','practice/','test/?id=practice-mathematics-timed']){
+ for(const url of ['','programs/#/programs/archive','subjects/','account/','privacy/','admin/','practice/','test/?id=practice-mathematics-timed']){
   const r=await page.goto(base+url);
   console.log(url,r.status());assert.equal(r.status(),200);
   await page.waitForSelector('main h1');

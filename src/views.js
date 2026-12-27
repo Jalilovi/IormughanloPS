@@ -6,7 +6,7 @@ async function viewFor(page, lang, segments) {
   switch (page) {
     case 'programs': {
       const {renderPrograms,mountPrograms}=await import('./ui/renderPrograms.js');
-      const result=await renderPrograms(lang,segments);
+      const result=await renderPrograms(lang,segments[0]==='archive'?segments.slice(1):segments);
       return typeof result === 'string' ? {html:result,mount:root=>mountPrograms(root,lang)} : result;
     }
     case 'subjects': return (await import('./ui/renderSubjects.js')).renderSubjects(lang);

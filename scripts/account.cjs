@@ -25,7 +25,7 @@ const {email,password,exam,admin}=require('../../ips-v2-db/fixture.json');
    await page.reload();await page.waitForSelector('#profile-settings');
    assert.equal(await page.inputValue('[name=displayName]'),'IPS QA');
    console.log('PASS local Auth, guest opt-in, profile focus and persistence');
-   await page.goto(base+'programs/');
+   await page.goto(base+'programs/#/programs/archive');
    const first=page.locator('[data-save-item]').first();
    const href=await first.getAttribute('data-save-item');
    const receipt=page.waitForResponse(r=>r.url().includes('/rest/v1/study_state')&&r.request().method()==='POST'&&r.request().postData()?.includes(href));

@@ -3,8 +3,8 @@
   "nav.menu": "Menyu",
   "nav.home": "Ana səhifə",
   "lang.label": "Dil",
-  "home.title": "Universitetə pulsuz hazırlaş",
-  "home.lead": "Iormughanlo Public School şagirdləri üçün fakültə bələdçiləri, təhsil resursları və məşq alətləri.",
+  "home.title": "İmtahana pulsuz hazırlıq",
+  "home.lead": "Iormughanlo Public School şagirdləri üçün keçmiş imtahanlar, testlər və vaxtlı simulyasiyalar.",
   "home.card.practice.title": "İmtahana hazırlıq",
   "home.card.practice.text": "Keçmiş imtahanlar, sual bankı və testlər.",
   "common.soon": "Tezliklə",
@@ -509,5 +509,11 @@
   "exam.expired": "Vaxt bitdi.",
   "practice.quizSourceConfirm": "Rəsmi səhifəni açdım və oxudum",
   "practice.focusPaperLocalHint": "Təhlükəsiz PDF oxuyucu işləmir. Bu təsdiqlənmiş 2026 kitabçası üçün rəsmi PDF-ni açıb saxla və dəyişdirilməmiş faylı aşağıdan seç. Fayl cihazında yoxlanılır. Uyğun nüsxə 24 saatlıq bərpa keşində saxlanılır və heç yerə yüklənmir.",
-  "practice.focusPaperLocalRejected": "Seçilmiş PDF rəsmi kitabça ilə uyğun gəlmədi və ya təhlükəsiz saxlanmadı. Vaxt başlamayıb. Orijinal faylı yenidən seç."
+  "practice.focusPaperLocalRejected": "Seçilmiş PDF rəsmi kitabça ilə uyğun gəlmədi və ya təhlükəsiz saxlanmadı. Vaxt başlamayıb. Orijinal faylı yenidən seç.",
+  "boundary.learning": "SezAc · Öyrənmə",
+  "boundary.learnDescription": "Dərsləri və mövzuları SezAc-da Azərbaycan və gürcü dillərində öyrən.",
+  "boundary.universities": "SezAc-da universitet kataloqu",
+  "boundary.archive": "Köhnə kataloq arxivi",
+  "boundary.archiveNotice": "Bu kataloq arxiv kimi saxlanılıb. Universitetləri SezAc-da araşdır.",
+  "boundary.simulation": "Rəsmi imtahanı vaxtlı rejimdə məşq et."
 }
