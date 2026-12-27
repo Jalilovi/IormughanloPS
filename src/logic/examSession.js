@@ -14,3 +14,10 @@ export function examSession(saved = null) {
   }
   return {transition,get state(){return current}};
 }
+
+// Keep paper-reader recovery copy aligned with the actual clock state.
+export function focusPaperErrorKey(phase) {
+  if (phase === 'InProgress') return 'focusPaperError';
+  if (phase === 'Completed' || phase === 'Expired') return 'focusPaperReviewError';
+  return 'focusPaperPreflightError';
+}

@@ -464,7 +464,7 @@ export function sheetView(exam, track, data, lang, timed) {
       return mountTimedSheet(root, lang, timed.durationMin, () => timedState, (next) => {
         timedState = next;
         save();
-      }, (prepared) => mountPaper(root, lang, {prepared}), () => {
+      }, (prepared) => mountPaper(root, lang, {prepared, examPhase: () => timedState?.done ? (timedState.phase === 'Expired' ? 'Expired' : 'Completed') : (timedState?.phase ?? 'InProgress')}), () => {
         answers.fill('');
         sheet.innerHTML = Array.from({ length: count }, (_, i) => row(i)).join('');
         save();

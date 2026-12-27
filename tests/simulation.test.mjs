@@ -6,6 +6,7 @@ import {
   submitSimulationSection, visitQuestion,
 } from '../src/logic/simulation.js';
 import { analyzeSimulation } from '../src/logic/simulationAnalysis.js';
+import { examSession, focusPaperErrorKey } from '../src/logic/examSession.js';
 
 const key = JSON.parse(readFileSync(new URL('../data/naec/simulation-2026-key.json', import.meta.url)));
 const now = 1_000_000;
@@ -132,4 +133,33 @@ test('submission after the whole exam or while on an away deadline cannot reopen
   assert.equal(away.phase, 'verbal');
   submitSimulationSection(away, away.awayUntil);
   assert.equal(away.phase, 'done');
+});
+
+
+test('paper-recovery status distinguishes failed preflight, active attempt, and completed or expired review', () => {
+  const machine = examSession();
+  assert.equal(focusPaperErrorKey(machine.state.phase), 'focusPaperPreflightError');
+  machine.transition('failed');
+  assert.equal(focusPaperErrorKey(machine.state.phase), 'focusPaperPreflightError');
+  machine.transition('start', now, minute);
+  assert.equal(machine.state.phase, 'Error');
+  machine.transition('retry');
+  machine.transition('loaded');
+  assert.equal(focusPaperErrorKey(machine.state.phase), 'focusPaperPreflightError');
+  machine.transition('start', now, minute);
+  assert.equal(focusPaperErrorKey(machine.state.phase), 'focusPaperError');
+  assert.equal(machine.state.deadline, now + minute);
+  machine.transition('submit', now + 1);
+  assert.equal(focusPaperErrorKey(machine.state.phase), 'focusPaperReviewError');
+  assert.equal(machine.state.deadline, now + minute);
+  const expired = examSession({phase:'InProgress', deadline:now});
+  expired.transition('submit', now);
+  assert.equal(expired.state.phase, 'Expired');
+  assert.equal(focusPaperErrorKey(expired.state.phase), 'focusPaperReviewError');
+  for (const lang of ['az', 'en', 'ka', 'tr', 'ru']) {
+    const dictionary = JSON.parse(readFileSync(new URL('../locales/' + lang + '.json', import.meta.url)));
+    const messages = ['focusPaperPreflightError', 'focusPaperError', 'focusPaperReviewError'].map(k => dictionary['practice.' + k]);
+    assert.ok(messages.every(Boolean), lang);
+    assert.equal(new Set(messages).size, 3, lang);
+  }
 });
