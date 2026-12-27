@@ -3,6 +3,10 @@
 // Playwright route. No official PDF is saved, republished or sent to production.
 const {start,base,assert}=require('./browser.cjs');
 const {createHash}=require('node:crypto');
+const fs=require('node:fs');
+const path=require('node:path');
+const evidence=process.env.IPS_RELAY_EVIDENCE;
+if(evidence)fs.mkdirSync(evidence,{recursive:true});
 const az=require('../locales/az.json');
 (async()=>{
  const {verifiedPaperEntries}=await import('../src/logic/verifiedPaper.js');
@@ -51,6 +55,10 @@ const az=require('../locales/az.json');
   const status='[data-sim-setup] p[role="status"]';
   const button=page.locator('[data-sim-setup] button.btn').first();
   await waitText(status,errorText);
+  if(evidence){
+   await page.locator('[data-sim-setup]').scrollIntoViewIfNeeded();
+   await page.screenshot({path:path.join(evidence,'timed-preflight-failed-390.png')});
+  }
   for(const bad of ['tampered','truncated','oversize']){
    if(bad!=='tampered'){mode=bad;await clickRetry('[data-sim-setup] button.btn-quiet');await waitText(status,errorText)}
    assert.equal(await button.isDisabled(),true,bad);
@@ -76,6 +84,10 @@ const az=require('../locales/az.json');
   assert.equal(failed.firstEnds,before.firstEnds);assert.equal(failed.finalEnds,before.finalEnds);
   assert.equal(await page.locator('[data-paper-frame]').count(),0);
   assert.equal(await page.locator('.practice-paper[data-ready="true"]').count(),0);
+  if(evidence){
+   await page.locator('[data-sim-clock]').scrollIntoViewIfNeeded();
+   await page.screenshot({path:path.join(evidence,'timed-running-recovery-390.png')});
+  }
   mode='valid';
   await clickRetry('[data-paper-retry]');
   await page.locator('.practice-paper[data-ready="true"]').waitFor();
