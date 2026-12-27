@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {readFileSync} from 'node:fs';
-import {verifiedPaperEntries,verifiedPaperMeta,matchesPaper,verifyPaperFile,readVerifiedPaper,saveVerifiedPaper} from '../src/logic/verifiedPaper.js';
+import {verifiedPaperEntries,verifiedPaperMeta,matchesPaper,readPinnedPaperResponse,verifyPaperFile,readVerifiedPaper,saveVerifiedPaper} from '../src/logic/verifiedPaper.js';
 import {examSession} from '../src/logic/examSession.js';
 const url="https://www.naec.ge/uploads/postData/2026/%E1%83%90%E1%83%91%E1%83%98%E1%83%A2%E1%83%A3%E1%83%A0%E1%83%98%E1%83%94%E1%83%9C%E1%83%A2%E1%83%94%E1%83%91%E1%83%98%20-%20%E1%83%92%E1%83%90%E1%83%9B%E1%83%9D%E1%83%A7%E1%83%94%E1%83%9C%E1%83%94%E1%83%91%E1%83%A3%E1%83%9A%E1%83%98%20%E1%83%A2%E1%83%94%E1%83%A1%E1%83%A2%E1%83%94%E1%83%91%E1%83%98/%E1%83%96%E1%83%9D%E1%83%92%E1%83%90%E1%83%93%E1%83%98%20%E1%83%A3%E1%83%9C%E1%83%90%E1%83%A0%E1%83%94%E1%83%91%E1%83%98/2026-%E1%83%96.%E1%83%A3%E1%83%9C%E1%83%90%E1%83%A0%E1%83%94%E1%83%91%E1%83%98-%E1%83%90%E1%83%96%E1%83%94%E1%83%A0%E1%83%91%E1%83%90%E1%83%98%E1%83%AF_%E1%83%9B%E1%83%97%E1%83%9A%E1%83%98%E1%83%90%E1%83%9C%E1%83%98%20%285%29.pdf";
 test('pilot manifest matches exact official URL; rejects wrong origin or revision',()=>{
@@ -70,4 +70,45 @@ test('fresh preflight needs remaining validity while active reload is not extend
  const cache={open:async()=>({match:async()=>response,delete:async()=>{deletes++;return true;}})};
  assert.equal(await readVerifiedPaper(url,cache,'https://ips.sezarlabs.com',now,9*3600000),null);
  assert.equal(reads,0);assert.equal(deletes,0);
+});
+
+
+test('timed relay reads only the exact pinned decoded byte stream',async()=>{
+ const bytes=new TextEncoder().encode('%PDF- synthetic official bytes');
+ const meta={bytes:bytes.length,sha256:createHash('sha256').update(bytes).digest('hex')};
+ const stream=new ReadableStream({start(c){c.enqueue(bytes.subarray(0,3));c.enqueue(bytes.subarray(3));c.close()}});
+ // Content-Length may describe compressed transport data, not decoded bytes.
+ const response=new Response(stream,{headers:{'Content-Type':'application/pdf','Content-Length':'12'}});
+ assert.deepEqual(await readPinnedPaperResponse(response,meta),bytes);
+});
+test('timed relay rejects same-size hash tampering, truncation, missing pin and invalid PDF type',async()=>{
+ const bytes=new TextEncoder().encode('%PDF- synthetic');
+ const meta={bytes:bytes.length,sha256:createHash('sha256').update(bytes).digest('hex')};
+ const response=body=>new Response(body,{headers:{'Content-Type':'application/pdf'}});
+ const changed=bytes.slice();changed[changed.length-1]^=1;
+ await assert.rejects(()=>readPinnedPaperResponse(response(changed),meta),/Mismatched/);
+ await assert.rejects(()=>readPinnedPaperResponse(response(bytes.subarray(0,bytes.length-1)),meta),/Mismatched/);
+ await assert.rejects(()=>readPinnedPaperResponse(response(bytes),null),/Mismatched/);
+ await assert.rejects(()=>readPinnedPaperResponse(response(bytes),{...meta,bytes:33554433}),/Mismatched/);
+ await assert.rejects(()=>readPinnedPaperResponse(new Response(bytes,{headers:{'Content-Type':'text/html'}}),meta),/Mismatched/);
+ await assert.rejects(()=>readPinnedPaperResponse(new Response(bytes,{status:502,headers:{'Content-Type':'application/pdf'}}),meta),/Mismatched/);
+});
+test('oversized timed relay stream is canceled before any further pull or unbounded allocation',async()=>{
+ const bytes=new TextEncoder().encode('%PDF- synthetic');
+ const meta={bytes:bytes.length,sha256:createHash('sha256').update(bytes).digest('hex')};
+ let pulls=0,cancels=0;
+ const stream=new ReadableStream({pull(c){pulls++;c.enqueue(new Uint8Array(bytes.length+1))},cancel(){cancels++}},{highWaterMark:0});
+ await assert.rejects(()=>readPinnedPaperResponse(new Response(stream,{headers:{'Content-Type':'application/pdf'}}),meta),/Mismatched/);
+ assert.equal(pulls,1);assert.equal(cancels,1);
+});
+test('timed relay abort cancels the stream and never returns ready bytes',async()=>{
+ const bytes=new TextEncoder().encode('%PDF- synthetic');
+ const meta={bytes:bytes.length,sha256:createHash('sha256').update(bytes).digest('hex')};
+ const controller=new AbortController();
+ let canceled=0;
+ const stream=new ReadableStream({pull(){},cancel(){canceled++}},{highWaterMark:0});
+ const pending=readPinnedPaperResponse(new Response(stream,{headers:{'Content-Type':'application/pdf'}}),meta,controller.signal);
+ controller.abort();
+ await assert.rejects(pending,{name:'AbortError'});
+ assert.equal(canceled,1);
 });

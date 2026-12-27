@@ -8,6 +8,7 @@ on:
       - 'src/ui/paperReader.js'
       - 'tests/verified-paper.test.mjs'
       - 'scripts/verified-paper-browser.cjs'
+      - 'scripts/verified-relay-browser.cjs'
       - '.github/workflows/verified-paper-pilot.yml'
 permissions:
   contents: read
@@ -27,5 +28,8 @@ jobs:
       - run: npm test
       - run: npm run build
       - run: node scripts/verified-paper-browser.cjs
+        env:
+          IPS_SKIP_UNAVAILABLE_SOURCE: 'yes'
+      - run: node scripts/verified-relay-browser.cjs
         env:
           IPS_SKIP_UNAVAILABLE_SOURCE: 'yes'
