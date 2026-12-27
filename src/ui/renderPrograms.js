@@ -3,6 +3,7 @@ import { getPrograms, getUniversities, getSubjects, getCategories, getProgramNam
 import { buildIndex, searchPrograms } from '../logic/searchFilter.js';
 import { esc } from './dom.js';
 import { actions, externalLink, languageName } from './practiceDom.js';
+import { SEZAC_UNIVERSITIES } from '../logic/sezacRoutes.js';
 import { savedButton } from './savedItems.js';
 
 const PAGE_SIZE = 24;
@@ -22,8 +23,8 @@ const HANDBOOK = 'https://edu.aris.ge/news/wp-content/uploads/2026/04/%E1%83%AA%
 
 function catalogTabs(lang, universityPage) {
   return `<nav class="practice-nav" aria-label="${esc(t('catalog.universities', lang))}">
-    <a href="#/programs"${universityPage ? '' : ' aria-current="page"'}>${esc(t('nav.programs', lang))}</a>
-    <a href="#/programs/universities"${universityPage ? ' aria-current="page"' : ''}>${esc(t('catalog.universities', lang))}</a>
+    <a href="#/programs/archive"${universityPage ? '' : ' aria-current="page"'}>${esc(t('nav.programs', lang))}</a>
+    <a href="#/programs/archive/universities"${universityPage ? ' aria-current="page"' : ''}>${esc(t('catalog.universities', lang))}</a>
   </nav>`;
 }
 
@@ -39,11 +40,11 @@ function universityCatalog(universities, programs, lang) {
       <div class="catalog-card-heading"><h2 lang="ka">${esc(u.name.ka)}</h2>${savedButton(`#/programs/${encodeURIComponent(u.id)}`, pick(u.name, lang), lang, true)}</div>
       <p class="university-counts meta">${esc(t('catalog.programCount', lang, { n: entries.length }))}</p>
       <div class="badges">${[...cities, ...langs, ...levels].map(badge).join('')}</div>
-      ${actions([`<a href="#/programs/${encodeURIComponent(u.id)}">${esc(t('catalog.openPrograms', lang))}</a>`,
+      ${actions([`<a href="#/programs/archive/${encodeURIComponent(u.id)}">${esc(t('catalog.openPrograms', lang))}</a>`,
         website, externalLink(HANDBOOK, t('catalog.handbook', lang), u.handbookPage)])}
     </li>`];
   });
-  return `<div class="container page">${catalogTabs(lang, true)}<h1>${esc(t('catalog.universities', lang))}</h1>
+  return `<div class="container page">${catalogTabs(lang, true)}<h1>${esc(t('catalog.universities', lang))}</h1><p class="notice">${esc(t('boundary.archiveNotice', lang))} <a href="${SEZAC_UNIVERSITIES}">${esc(t('boundary.universities', lang))}</a></p>
     <ul class="card-grid card-grid--2">${cards.join('')}</ul></div>`;
 }
 
@@ -76,7 +77,7 @@ export async function renderPrograms(lang, [universityId, programId] = []) {
   return `<div class="container page">
     ${catalogTabs(lang, false)}
     <h1${chosen ? ' lang="ka"' : ''}>${esc(chosen?.name.ka ?? t('programs.title', lang))}</h1>
-    <p>${esc(t('programs.lead', lang))}</p>
+    <p class="notice">${esc(t('boundary.archiveNotice', lang))} <a href="${SEZAC_UNIVERSITIES}">${esc(t('boundary.universities', lang))}</a></p><p>${esc(t('programs.lead', lang))}</p>
     <p class="notice">${esc(t('programs.notice', lang))}</p>
     <div class="program-toolbar">
       <label class="field"><span>${esc(t('programs.search', lang))}</span>

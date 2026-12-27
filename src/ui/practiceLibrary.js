@@ -1,4 +1,5 @@
 import { pick, t } from '../i18n/i18n.js';
+import { SEZAC_LESSONS } from '../logic/sezacRoutes.js';
 import { esc } from './dom.js';
 import { isSubjectTopicStudied, subjectTopicKey } from '../logic/topicProgress.js';
 import { read, write } from '../services/storageService.js';
@@ -51,7 +52,7 @@ export function curriculaView(data, track, lang, subjectId, selectedTopic, cardT
   const authors = data.reading?.authors ?? [];
   const subjectTopics = new Map(cardTopics.filter((topic) => topic.curriculumTopic).map((topic) => [topic.curriculumTopic, topic]));
   const subjects = subjectId ? [data.subjects.get(subjectId)] : [...data.subjects.values()];
-  const html = `<div class="practice-list">${subjects.map((subject) => {
+  const html = `<p class="notice"><a href="${SEZAC_LESSONS}">${esc(t('boundary.learning', lang))}</a> · ${esc(t('boundary.learnDescription', lang))}</p><div class="practice-list">${subjects.map((subject) => {
     const format = subject.format ?? {};
     const topicRows = [...data.topics.values()].filter((topic) => topic.subject_id === subject.id);
     return `<details class="card practice-detail"${subjectId ? ' open' : ''}>

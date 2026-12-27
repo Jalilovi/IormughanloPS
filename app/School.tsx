@@ -7,10 +7,11 @@ import {loadLocale,MENU_LANGS,t} from '../src/i18n/i18n.js';
 import {accountState,initAccounts,needsSession,onAccountChange} from '../src/services/accountService.js';
 import {read,write} from '../src/services/storageService.js';
 import {cardIcon} from '../src/ui/icons.js';
+import {SEZAC_LESSONS, SEZAC_UNIVERSITIES, sezacDestination} from '../src/logic/sezacRoutes.js';
 
 const Assignment=dynamic(()=>import('./Assignment'));
 const languages:Record<string,string>={en:'English',az:'Azərbaycanca',ka:'ქართული',tr:'Türkçe'};
-const links=['home','programs','subjects','practice'];
+const links=['home','subjects','practice'];
 function detect(){
   const saved = read('lang',null);
   return [saved,navigator.language.slice(0,2),'az'].find(x=>MENU_LANGS.includes(x)) as string;
@@ -19,7 +20,7 @@ function Arrow({className}:{className?:string}){
  return <svg className={className} width="19" height="19" aria-hidden="true" viewBox="0 0 20 20" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" fill="none"><path d="M3 10h14m-6-6 6 6-6 6"/></svg>
 }
 function Home({lang}:{lang:string}){
-  const cards = ['programs','subjects','practice','teachers'];
+  const cards = ['practice','subjects','teachers'];
   return <><section className="hero"><div className="container">
     <h1>{t('home.title',lang)}</h1><p>{t('home.lead',lang)}</p>
     <a className="btn" href="#/practice">{t('home.prepare',lang)}<Arrow/></a>
@@ -38,7 +39,16 @@ function Home({lang}:{lang:string}){
         <p>{t(teacher?'practice.catalogTeachers':'home.card.'+key+'.text',lang)}</p>
       </a></li>;
     })}
-  </ul></div></>;
+  <li><a className="card" href="#/practice/naec/simulation">
+      <span dangerouslySetInnerHTML={{__html:cardIcon('practice')}}/><Arrow className="card-arrow"/>
+      <h2>{t('sim.title',lang)}</h2><p>{t('boundary.simulation',lang)}</p></a></li>
+    <li><a className="card" href="#/practice/naec/exams">
+      <span dangerouslySetInnerHTML={{__html:cardIcon('subjects')}}/><Arrow className="card-arrow"/>
+      <h2>{t('practice.exams',lang)}</h2><p>{t('practice.catalogExams',lang)}</p></a></li>
+    <li><a className="card" href={SEZAC_LESSONS}>
+      <span dangerouslySetInnerHTML={{__html:cardIcon('programs')}}/><Arrow className="card-arrow"/>
+      <h2>{t('boundary.learning',lang)}</h2><p>{t('boundary.learnDescription',lang)}</p></a></li>
+  </ul><p className="meta"><a href={SEZAC_UNIVERSITIES}>{t('boundary.universities',lang)}</a> · <a href="#/programs/archive">{t('boundary.archive',lang)}</a></p></div></>;
 }
 
 function Screen({route,lang,revision,saved}:{route:string;lang:string;revision:number;saved:boolean}){
@@ -75,6 +85,8 @@ export default function School(){
   useEffect(()=>{
     function navigate(){
       const next=currentRoute();
+      const destination=sezacDestination(next);
+      if(destination){location.replace(destination);return;}
       setRoute(next);setOpen(false);
       if(needsSession(next)){
         if(accountState().state==='loading')setRestoring(true);
@@ -133,6 +145,7 @@ export default function School(){
         <nav id="site-nav" className={'site-nav'+(open?' is-open':'')} aria-label={label('nav.menu')}>
           {links.map(k=><a key={k} href={k==='home'?'#/':'#/'+k} data-route={k} aria-current={page===k?'page':undefined}
             onClick={()=>{setOpen(false);if(k===route)main.current?.focus()}}>{label('nav.'+k)}</a>)}
+          <a href={SEZAC_LESSONS}>{label('boundary.learning')}</a>
         </nav>
         <label className="lang-select"><span className="visually-hidden">{label('lang.label')}</span>
           <span className="lang-compact" aria-hidden="true">{lang.toUpperCase()} <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="m2.5 4.5 3.5 3 3.5-3"/></svg></span>

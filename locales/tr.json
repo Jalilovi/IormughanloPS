@@ -3,8 +3,8 @@
   "nav.menu": "Menü",
   "nav.home": "Ana sayfa",
   "lang.label": "Dil",
-  "home.title": "Üniversiteye ücretsiz hazırlan",
-  "home.lead": "Iormughanlo Public School öğrencileri için fakülte rehberleri, çalışma kaynakları ve alıştırma araçları.",
+  "home.title": "Sınavlara ücretsiz hazırlan",
+  "home.lead": "Iormughanlo Public School öğrencileri için geçmiş sınavlar, testler ve süreli simülasyonlar.",
   "home.card.practice.title": "Sınava hazırlık",
   "home.card.practice.text": "Geçmiş sınavlar, soru bankası ve quizler.",
   "common.soon": "Yakında",
@@ -509,5 +509,11 @@
   "exam.expired": "Süre doldu.",
   "practice.quizSourceConfirm": "Resmî sayfayı açtım ve okudum",
   "practice.focusPaperLocalHint": "Güvenli PDF okuyucu kullanılamıyor. Bu doğrulanmış 2026 kitapçığı için resmî PDF’yi açıp kaydet ve değiştirilmemiş dosyayı aşağıdan seç. Kimliği cihazında doğrulanır. Eşleşen kopya yeniden açma için 24 saat geçerli yerel önbellekte tutulur, hiçbir yere yüklenmez.",
-  "practice.focusPaperLocalRejected": "Seçilen PDF resmî kitapçıkla eşleşmedi veya güvenli biçimde saklanamadı. Süre başlamadı. Orijinal dosyayı yeniden dene."
+  "practice.focusPaperLocalRejected": "Seçilen PDF resmî kitapçıkla eşleşmedi veya güvenli biçimde saklanamadı. Süre başlamadı. Orijinal dosyayı yeniden dene.",
+  "boundary.learning": "SezAc · Öğrenme",
+  "boundary.learnDescription": "Dersleri ve konuları SezAc’ta Azerice ve Gürcüce öğren.",
+  "boundary.universities": "SezAc üniversite kataloğu",
+  "boundary.archive": "Eski katalog arşivi",
+  "boundary.archiveNotice": "Bu katalog arşiv olarak korunuyor. Üniversiteleri SezAc’ta incele.",
+  "boundary.simulation": "Resmî sınava süreli koşullarda hazırlan."
 }
