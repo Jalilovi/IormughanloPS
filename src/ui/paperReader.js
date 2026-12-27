@@ -106,9 +106,11 @@ export function mountPaper(root, lang, focus) {
     statusKey = key;
     const focusFailure = focus && key === 'paperError';
     const message = focusFailure ? focusPaperErrorKey(focus.examPhase?.() ?? 'InProgress') : key;
-    status.textContent = message ? tx(message, lang) : '';
-    status.hidden = !key;
-    if (retry) retry.hidden = !focusFailure;
+    const text = message ? tx(message, lang) : '';
+    // Avoid repeating an identical aria-live announcement when clock state is unchanged.
+    if (status.textContent !== text) status.textContent = text;
+    if (status.hidden !== !key) status.hidden = !key;
+    if (retry && retry.hidden !== !focusFailure) retry.hidden = !focusFailure;
   }
 
   // A failed reader can remain visible after a timed sheet is submitted or expires.
