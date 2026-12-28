@@ -10,7 +10,8 @@ body {accent-color:var(--color-secondary)}
 :where(select,button,input,textarea,summary,a){touch-action:manipulation}
 body :is(select,input,textarea,button.btn-quiet) {border-color:#78889a}
 body :is(.btn,select,.footer-langs button){min-height:44px}
-.footer-langs button{min-width:38px}
+.footer-langs button{min-width:44px}
+.footer-privacy{display:inline-flex;align-items:center;min-height:44px}
 :where(.site-footer,.hero) :focus-visible {outline-color:white}
 .site-nav a,.hero .btn {transition:background var(--ips-fast),transform var(--ips-fast)}
 .hero .container {position:relative}
@@ -111,3 +112,6 @@ body :is(.btn,select,.footer-langs button){min-height:44px}
 }
 .simulation-active * {animation:none!important}
 @media(max-width:22rem){.brand-name{font-size:.7rem}.brand-logo{width:1.4rem}.header-inner{padding-inline:.55rem}}
+
+/* Comfortable brand and keyboard-skip hit areas, without scaling the logo. */
+.header-inner .brand,.skip-link {min-height:44px;min-width:44px}
