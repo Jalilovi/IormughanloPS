@@ -140,10 +140,14 @@ export function examAssetLinks(exam, data, lang) {
   ]);
 }
 
+export function quizAttemptSummary(questions, duration, lang) {
+  const points = questions.reduce((sum, question) => sum + (question.score_points ?? 0), 0);
+  return `${t('practice.questionsCount', lang, { n: questions.length })} · ${t('practice.points', lang)} ${points}${duration ? ` · ${t('practice.minutes', lang)} ${Math.ceil(duration / 60)}` : ''}`;
+}
+
 export function quizView(quiz, track, data, lang) {
   const pdf = Boolean(quiz.usable_question_ids);
   const questions = quizQuestions(quiz, data);
-  const maximum = questions.reduce((total, q) => total + (q.score_points ?? 0), 0);
   const duration = quiz.time_limit_seconds;
   const storage = attemptStorage(track.id, 'quiz', quiz.id);
   const title = quiz.labels ? labelFor(quiz, lang) : [subjectName(data, quiz.subject_id, lang), quiz.year].filter(Boolean).join(' · ');
@@ -154,8 +158,7 @@ export function quizView(quiz, track, data, lang) {
     `<div class="tile-actions"><button class="btn" type="button" data-quiz-start="short">${tx('shortQuiz', lang, { n: Math.min(10, questions.length) })}</button>
     <button class="btn btn-quiet" type="button" data-quiz-start="full">${tx('fullQuiz', lang, { n: questions.length })}</button></div>`;
   const body = `${pdf ? `<p>${tx('pdfInstructions', lang)}</p>` : ''}
-  <p class="meta">${tx('questionsCount', lang, { n: questions.length })} · ${tx('points', lang)} ${maximum}
-    ${duration ? ` · ${tx('minutes', lang)} ${Math.ceil(duration / 60)}` : ''}</p>
+  <p class="meta" data-quiz-summary>${esc(quizAttemptSummary(questions, duration, lang))}</p>
   ${languages.length ? `<label class="field practice-current-language"><span>${tx('displayLanguage', lang)}</span>
     <select data-quiz-language><option value="original">${tx('useOriginal', lang)}</option>
     ${languages.map((code) => `<option value="${code}"${lang === code ? ' selected' : ''}>${tx(`languages.${code}`, lang)}</option>`).join('')}</select></label>` : ''}
@@ -169,6 +172,7 @@ export function quizView(quiz, track, data, lang) {
     html,
     mount(root) {
       const content = root.querySelector('[data-quiz-content]');
+      const summary = root.querySelector('[data-quiz-summary]');
       const language = root.querySelector('[data-quiz-language]');
       const unmountPaper = mountPaper(root, lang);
       const panel = root.querySelector('.practice-paper');
@@ -254,6 +258,7 @@ export function quizView(quiz, track, data, lang) {
         shutdown();
         unmountMaterial?.();
         unmountMaterial = undefined;
+        if (summary) summary.textContent = quizAttemptSummary(attempt ? selectedQuestions() : questions, attempt ? (attempt.deadline ? duration : null) : duration, lang);
         if (!attempt) {
           content.innerHTML = modeButtons;
           mountModes();
