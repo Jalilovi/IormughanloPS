@@ -510,12 +510,18 @@
   "exam.wait": "Result pending.",
   "exam.expired": "Time expired.",
   "practice.quizSourceConfirm": "I opened the official page and read it",
-  "practice.focusPaperLocalHint": "The secure reader is unavailable. For this verified 2026 booklet, open the official PDF, save it and select the unchanged file below. Its identity is verified on your device. A matching copy is cached for recovery for 24 hours and is never uploaded.",
-  "practice.focusPaperLocalRejected": "The selected PDF did not match the official booklet or could not be stored securely. The timer has not started. Try the original download again.",
+  "practice.focusPaperLocalHint": "Save the original PDF and select it below. It is verified on your device; the recovery copy stays here for 24 hours. No upload.",
+  "practice.focusPaperLocalRejected": "This file does not match the official booklet. Select the original PDF. The timer has not started.",
   "boundary.learning": "SezAc · Learning",
   "boundary.learnDescription": "Study lessons and explore topics on SezAc (Azerbaijani and Georgian).",
   "boundary.universities": "University catalog on SezAc",
   "boundary.archive": "Legacy catalog archive",
   "boundary.archiveNotice": "This retained catalog is an archive. Use SezAc for current university browsing.",
-  "boundary.simulation": "Practise an official exam under timed conditions."
+  "boundary.simulation": "Practise an official exam under timed conditions.",
+  "practice.focusPaperLocalTitle": "Use the official PDF from your device",
+  "practice.focusPaperOfficialOpen": "1. Open official PDF",
+  "practice.focusPaperPreflightLoading": "Checking the official booklet… The timer has not started.",
+  "practice.focusPaperFileChecking": "Verifying the selected PDF… The timer has not started.",
+  "practice.focusPaperLocalUnreadable": "The verified file could not be opened by the secure reader. Reload the booklet. The timer has not started.",
+  "practice.focusPaperLocalStorageError": "The PDF matched, but this browser could not keep a local recovery copy. Enable storage or use a normal browser window. The timer has not started."
 }

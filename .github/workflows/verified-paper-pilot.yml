@@ -9,6 +9,11 @@ on:
       - 'tests/verified-paper.test.mjs'
       - 'scripts/verified-paper-browser.cjs'
       - 'scripts/verified-relay-browser.cjs'
+      - 'scripts/preflight-recovery-browser.cjs'
+      - 'scripts/simulation-regression.cjs'
+      - 'scripts/browser.cjs'
+      - 'css/main.css'
+      - 'locales/*.json'
       - '.github/workflows/verified-paper-pilot.yml'
 permissions:
   contents: read
@@ -31,5 +36,9 @@ jobs:
         env:
           IPS_SKIP_UNAVAILABLE_SOURCE: 'yes'
       - run: node scripts/verified-relay-browser.cjs
+        env:
+          IPS_SKIP_UNAVAILABLE_SOURCE: 'yes'
+      - run: node scripts/simulation-regression.cjs
+      - run: node scripts/preflight-recovery-browser.cjs
         env:
           IPS_SKIP_UNAVAILABLE_SOURCE: 'yes'

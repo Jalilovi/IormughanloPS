@@ -4,82 +4,133 @@ import { t } from '../i18n/i18n.js';
 import {verifiedPaperMeta, verifyPaperFile, saveVerifiedPaper} from '../logic/verifiedPaper.js';
 
 // Validate the booklet and its first usable page before enabling the clock.
+// A learner who already has the official PDF can choose it immediately, even
+// when the automatic relay is slow. Superseded async attempts cannot unlock it.
 export function prepareExam(button, url, lang, page=1, last=page) {
   const machine = examSession();
+  const controller=new AbortController();
+  const card=document.createElement('div');
+  card.className='exam-paper-preflight';
+  card.setAttribute('data-exam-preflight','');
   const status=document.createElement('p');
+  status.className='exam-paper-status';
+  status.setAttribute('role','status');
   const retry=document.createElement('button');
   retry.type='button';
   retry.className='btn btn-quiet';
   retry.textContent=t('practice.focusPaperRetry',lang);
-  status.setAttribute('role','status');
-  button.after(status,retry);
-  const controller=new AbortController();
-  let task, pdf, source, busy=false;
+  retry.hidden=true;
+  card.append(status,retry);
+  button.after(card);
+  button.disabled=true;
+
+  let active, pdf, source;
   try{source=new URL(url);source.hash='';}catch{/* fail closed */}
   // Only the exact pinned booklet has the device-file fallback.
   const meta=verifiedPaperMeta(source);
   const local=document.createElement('div');
+  local.className='exam-paper-local';
   local.hidden=true;
+  const title=document.createElement('p');
+  title.className='exam-paper-local-title';
+  title.textContent=t('practice.focusPaperLocalTitle',lang);
   const help=document.createElement('p');
   help.className='meta';
   help.textContent=t('practice.focusPaperLocalHint',lang);
   const link=document.createElement('a');
   link.className='btn btn-quiet';
-  link.textContent=t('practice.paperOpenFull',lang);
+  link.textContent=t('practice.focusPaperOfficialOpen',lang);
   link.target='_blank';link.rel='noopener noreferrer';link.referrerPolicy='no-referrer';
   if(meta)link.href=meta.url;
   const label=document.createElement('label');
   label.className='field practice-file';
   const caption=document.createElement('span');
-  caption.textContent=t('practice.localPaper',lang);
+  caption.textContent='2. '+t('practice.localPaper',lang);
   const file=document.createElement('input');
   file.type='file';file.accept='application/pdf,.pdf';
   file.setAttribute('data-verified-paper-file','');
-  label.append(caption,file);local.append(help,link,label);
-  if(meta)retry.after(local);
+  label.append(caption,file);local.append(title,help,link,label);
+  if(meta)card.append(local);
+
+  const show=(phase,key)=>{
+    card.dataset.state=phase;
+    status.textContent=t(key,lang);
+  };
+  function stop(){
+    if(!active)return;
+    const previous=active;
+    active=undefined;
+    previous.request.abort();
+    previous.task?.destroy().catch(()=>{});
+  }
   async function prepare(selectedFile){
-    if(busy||controller.signal.aborted||machine.state.phase==='Ready')return;
-    busy=true;
+    if(controller.signal.aborted||machine.state.phase==='Ready')return;
+    if(active&&(!selectedFile||active.local))return;
+    stop();
+    const attempt={request:new AbortController(),local:Boolean(selectedFile),task:undefined};
+    active=attempt;
+    const current=()=>active===attempt&&!controller.signal.aborted&&!attempt.request.signal.aborted;
     machine.transition('retry');
     button.disabled=true;
-    status.textContent=t('practice.paperLoading',lang);
-    retry.hidden=true;local.hidden=true;
-    let chosen;
+    show('loading',selectedFile?'practice.focusPaperFileChecking':'practice.focusPaperPreflightLoading');
+    retry.hidden=true;
+    local.hidden=!meta;
+    file.disabled=Boolean(selectedFile);
+    let chosen, failure='practice.focusPaperLocalRejected';
     try {
       if(!source)throw Error('Paper missing');
-      if(selectedFile)chosen=await verifyPaperFile(source,selectedFile);
-      const [api,params]=await Promise.all([pdfApi(),chosen?{data:chosen.slice()}:paperBytes(source,controller.signal,'preflight')]);
-      if(controller.signal.aborted)return;
-      task=api.getDocument(pdfOptions(params));
-      pdf=await task.promise;
-      if(pdf.numPages<last)throw Error('Incomplete paper');
-      const first=await pdf.getPage(page);
+      if(selectedFile){
+        chosen=await verifyPaperFile(source,selectedFile);
+        if(!current())return;
+        failure='practice.focusPaperLocalUnreadable';
+      }
+      const [api,params]=await Promise.all([pdfApi(),chosen?{data:chosen.slice()}:paperBytes(source,attempt.request.signal,'preflight')]);
+      if(!current())return;
+      attempt.task=api.getDocument(pdfOptions(params));
+      const loaded=await attempt.task.promise;
+      if(!current())return;
+      if(loaded.numPages<last)throw Error('Incomplete paper');
+      const first=await loaded.getPage(page);
       await first.getOperatorList();
-      if(controller.signal.aborted)return;
+      if(!current())return;
       // Require readable device-only cache before local-file start so a short
       // legitimate reload can recover the exact bytes without resetting time.
-      if(chosen)await saveVerifiedPaper(source,chosen);
-      if(controller.signal.aborted)return;
+      if(chosen){
+        failure='practice.focusPaperLocalStorageError';
+        await saveVerifiedPaper(source,chosen);
+      }
+      if(!current())return;
+      pdf=loaded;
       machine.transition('loaded');
-      status.textContent=t('exam.ready',lang);
+      show('ready','exam.ready');
       button.disabled=false;
+      local.hidden=true;
     }catch{
-      if(controller.signal.aborted)return;
-      task?.destroy().catch(()=>{});task=pdf=undefined;
+      if(!current())return;
+      stop();pdf=undefined;
       machine.transition('failed');
-      status.textContent=t(selectedFile?'practice.focusPaperLocalRejected':`practice.${focusPaperErrorKey(machine.state.phase)}`,lang);
+      show('error',selectedFile?failure:`practice.${focusPaperErrorKey(machine.state.phase)}`);
       retry.hidden=false;local.hidden=!meta;
-    }finally{busy=false;file.value='';}
+    }finally{
+      if(!active || active===attempt)file.disabled=false;
+    }
   }
+
   retry.onclick=()=>prepare();
   file.addEventListener('change',()=>{
     const selected=file.files[0];
+    file.value='';
     if(meta&&!local.hidden&&selected)void prepare(selected);
   },{signal:controller.signal});
+  show('loading','practice.focusPaperPreflightLoading');
   const panel=button.closest('details');
   if(panel&&!panel.open){
-    button.disabled=true;
-    panel.addEventListener('toggle',()=>prepare(),{once:true,signal:controller.signal});
-  }else prepare();
-  return {machine,get pdf(){return pdf},close(){controller.abort();status.remove();retry.remove();local.remove();task?.destroy().catch(()=>{})}};
+    function opened(){
+      if(!panel.open)return;
+      panel.removeEventListener('toggle',opened);
+      void prepare();
+    }
+    panel.addEventListener('toggle',opened,{signal:controller.signal});
+  }else void prepare();
+  return {machine,get pdf(){return pdf},close(){controller.abort();stop();card.remove()}};
 }

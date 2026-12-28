@@ -45,6 +45,9 @@ const start = async (browser, key, seed, locale = 'az') => {
       const errorSelector = '[data-sim-setup] p[role="status"]';
       await expectPaperStatus(page, errorSelector, messages(lang)['practice.focusPaperPreflightError']);
       assert.equal(await page.locator('[data-sim-setup] button.btn').first().isDisabled(), true);
+      assert.equal(await page.locator('.exam-paper-local-title').textContent(),messages(lang)['practice.focusPaperLocalTitle']);
+      assert.equal(await page.getByLabel('2. '+messages(lang)['practice.localPaper']).count(),1);
+      assert.equal(await page.locator('[data-verified-paper-file]').isEnabled(),true);
       assert.equal(await page.locator('[data-sim-clock]').count(), 0);
       assert.equal(await read(), null);
       await page.locator('[data-sim-setup] button.btn-quiet').first().click();

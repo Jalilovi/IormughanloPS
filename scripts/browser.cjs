@@ -7,7 +7,9 @@ const v1 = !fs.existsSync(path.join(root,'_next'));
 const prefix = '/IormughanloPS/';
 const base = 'http://127.0.0.1:4173'+prefix;
 async function start(){
- const browser = await chromium.launch({channel:'chrome',chromiumSandbox:true});
+ const browser = await chromium.launch(process.env.IPS_CHROMIUM_PATH
+   ? {executablePath:process.env.IPS_CHROMIUM_PATH,chromiumSandbox:true}
+   : {channel:'chrome',chromiumSandbox:true});
  const page = await browser.newPage({locale:'az',reducedMotion:'reduce'});
  const errors=[];
  page.on('pageerror',err=>{console.log(err.message);errors.push(err.message)});
