@@ -36,7 +36,7 @@ const size=2121246;
   assert.equal(await button.isDisabled(),true);
   const tampered=Buffer.from(pdf);tampered[tampered.length-1]^=1;
   await picker.setInputFiles({name:'tampered.pdf',mimeType:'application/pdf',buffer:tampered});
-  await picker.waitFor({state:'visible'});
+  await page.waitForFunction(()=>document.querySelector('[data-exam-preflight]').dataset.state==='error'&&!document.querySelector('[data-verified-paper-file]').disabled);
   assert.equal(await button.isDisabled(),true);
   assert.equal(await page.evaluate(k=>localStorage.getItem(k),key),null);
   await picker.setInputFiles({name:'official.pdf',mimeType:'application/pdf',buffer:pdf});

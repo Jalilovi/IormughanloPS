@@ -510,12 +510,18 @@
   "exam.wait": "Sonuç henüz hazır değil.",
   "exam.expired": "Süre doldu.",
   "practice.quizSourceConfirm": "Resmî sayfayı açtım ve okudum",
-  "practice.focusPaperLocalHint": "Güvenli PDF okuyucu kullanılamıyor. Bu doğrulanmış 2026 kitapçığı için resmî PDF’yi açıp kaydet ve değiştirilmemiş dosyayı aşağıdan seç. Kimliği cihazında doğrulanır. Eşleşen kopya yeniden açma için 24 saat geçerli yerel önbellekte tutulur, hiçbir yere yüklenmez.",
-  "practice.focusPaperLocalRejected": "Seçilen PDF resmî kitapçıkla eşleşmedi veya güvenli biçimde saklanamadı. Süre başlamadı. Orijinal dosyayı yeniden dene.",
+  "practice.focusPaperLocalHint": "Orijinal PDF’yi kaydet ve aşağıdan seç. Cihazında doğrulanır; kurtarma kopyası 24 saat burada kalır. Hiçbir yere yüklenmez.",
+  "practice.focusPaperLocalRejected": "Bu dosya resmî kitapçıkla eşleşmedi. Orijinal PDF’yi seç. Sayaç henüz başlamadı.",
   "boundary.learning": "SezAc · Öğrenme",
   "boundary.learnDescription": "Dersleri ve konuları SezAc’ta Azerice ve Gürcüce öğren.",
   "boundary.universities": "SezAc üniversite kataloğu",
   "boundary.archive": "Eski katalog arşivi",
   "boundary.archiveNotice": "Bu katalog arşiv olarak korunuyor. Üniversiteleri SezAc’ta incele.",
-  "boundary.simulation": "Resmî sınava süreli koşullarda hazırlan."
+  "boundary.simulation": "Resmî sınava süreli koşullarda hazırlan.",
+  "practice.focusPaperLocalTitle": "Cihazındaki resmî PDF’yi kullan",
+  "practice.focusPaperOfficialOpen": "1. Resmî PDF’yi aç",
+  "practice.focusPaperPreflightLoading": "Resmî kitapçık doğrulanıyor… Sayaç henüz başlamadı.",
+  "practice.focusPaperFileChecking": "Seçilen PDF doğrulanıyor… Sayaç henüz başlamadı.",
+  "practice.focusPaperLocalUnreadable": "Doğrulanan dosya güvenli okuyucuda açılamadı. Kitapçığı yeniden yükle. Sayaç henüz başlamadı.",
+  "practice.focusPaperLocalStorageError": "PDF eşleşti ancak tarayıcı yerel kurtarma kopyasını saklayamadı. Depolamaya izin ver veya normal tarayıcı penceresini kullan. Sayaç henüz başlamadı."
 }
