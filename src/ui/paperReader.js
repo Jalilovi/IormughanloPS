@@ -4,7 +4,7 @@ import { esc } from './dom.js';
 import { safeExternalUrl, tx } from './practiceDom.js';
 import { officialNativePaperUrl } from '../logic/officialPaper.js';
 import { focusPaperErrorKey } from '../logic/examSession.js';
-import {readVerifiedPaper,readPinnedPaperResponse,verifiedPaperMeta} from '../logic/verifiedPaper.js';
+import {readVerifiedPaper,readPinnedPaperResponse,verifiedPaperMeta,saveVerifiedPaper} from '../logic/verifiedPaper.js';
 
 const pdfBuild = '/IormughanloPS/pdf/';
 let library;
@@ -35,7 +35,18 @@ export async function paperBytes(source, signal, useVerifiedLocal = false) {
   relay.searchParams.set('url', source.href);
   const requestSignal = AbortSignal.any([signal, AbortSignal.timeout(25000)]);
   const response = await fetch(relay, { headers: await pdfHeaders(), signal: requestSignal });
-  if (useVerifiedLocal) return {data: await readPinnedPaperResponse(response, meta, requestSignal)};
+  if (useVerifiedLocal) {
+    const data=await readPinnedPaperResponse(response,meta,requestSignal);
+    // A successful automatic preflight can be recovered from the same
+    // device-only, SHA-pinned cache as a learner's chosen file. Only a fresh
+    // verified relay response before starting a new exam may populate it.
+    // Storage-denied browsers keep the already validated in-memory paper.
+    if(useVerifiedLocal==='preflight'&&!signal?.aborted){
+      await saveVerifiedPaper(source,data).catch(()=>{});
+    }
+    if(signal?.aborted)throw new DOMException('Aborted','AbortError');
+    return {data};
+  }
   if (!response.ok || !/^application\/pdf\b/i.test(response.headers.get('content-type') || '')) throw new Error(`PDF request failed: ${response.status}`);
   const data = new Uint8Array(await response.arrayBuffer());
   if(data.length>33554432 || String.fromCharCode(...data.subarray(0,5))!=='%PDF-')throw Error('Invalid PDF');

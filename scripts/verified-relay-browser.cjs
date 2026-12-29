@@ -65,18 +65,48 @@ const az=require('../locales/az.json');
    assert.equal(await read(),null,bad);
    assert.equal(await page.locator('[data-sim-clock]').count(),0,bad);
   }
+  // The device-only relay cache is optional. A valid in-memory preflight
+  // must still work if storage is denied; retrying a fresh load can cache it.
+  await page.evaluate(()=>{
+   window.__ipsRelayCachePut=Cache.prototype.put;
+   Cache.prototype.put=async()=>{throw Error('simulated storage denial')};
+  });
   mode='valid';
   await clickRetry('[data-sim-setup] button.btn-quiet');
-  await page.waitForFunction(()=>!document.querySelector('[data-sim-setup] button.btn').disabled);
+  await page.waitForFunction(()=>document.querySelector('[data-sim-setup] button.btn')?.disabled===false);
   assert.equal(await read(),null);
+  assert.equal(await page.evaluate(async()=>(await (await caches.open('ips-verified-paper-v1')).keys()).length),0);
+  await page.evaluate(()=>{Cache.prototype.put=window.__ipsRelayCachePut;delete window.__ipsRelayCachePut});
+  await page.reload();await page.bringToFront();
+  await page.waitForFunction(()=>document.querySelector('[data-sim-setup] button.btn')?.disabled===false);
+  assert.equal(await read(),null);
+  assert.equal(await page.evaluate(async()=>(await (await caches.open('ips-verified-paper-v1')).keys()).length),1);
+  console.log('PASS cache storage denial leaves exact in-memory relay preflight usable; fresh preflight saves it');
   await button.click();
   await page.locator('.practice-paper[data-ready="true"]').waitFor();
   const before=await read();
   assert.equal(before.session.phase,'InProgress');
   assert(before.finalEnds>before.firstEnds);
-  // The relay must be pinned again on restoration. Bad bytes do not reset,
-  // restart or extend an already-running attempt and never unlock native PDF.
+  // Exact relay bytes should survive a later relay outage in the device-only
+  // verified cache, without a second network request or any added exam time.
+  const expiry=()=>page.evaluate(async()=>{
+    const cache=await caches.open('ips-verified-paper-v1');
+    const [key]=await cache.keys();
+    return key ? Number((await cache.match(key)).headers.get('X-IPS-Expires')) : null;
+  });
+  const cachedExpiry=await expiry(),relayReads=reads;
   mode='tampered';
+  await page.reload();await page.bringToFront();
+  await page.locator('.practice-paper[data-ready="true"]').waitFor({timeout:7000});
+  const cached=await read();
+  assert.equal(cached.session.id,before.session.id);
+  assert.equal(cached.firstEnds,before.firstEnds);assert.equal(cached.finalEnds,before.finalEnds);
+  assert.ok(cachedExpiry> Date.now());assert.equal(await expiry(),cachedExpiry);
+  assert.equal(reads,relayReads,'verified cache avoids downloading the booklet again');
+  console.log('PASS exact relay preflight cache survives later relay failure; immutable deadline and cache expiry');
+  // If device storage is cleared, the relay must be pinned again. Bad bytes
+  // still fail closed and never reset or extend an already-running exam.
+  await page.evaluate(()=>caches.delete('ips-verified-paper-v1'));
   await page.reload();await page.bringToFront();
   await waitText('[data-paper-status]',az['practice.focusPaperError']);
   const failed=await read();
