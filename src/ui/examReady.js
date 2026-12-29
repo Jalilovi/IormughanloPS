@@ -56,17 +56,17 @@ export function prepareExam(button, url, lang, page=1, last=page, practiceHref) 
   let alternative;
   if(meta && typeof practiceHref==='string' && /^#\/practice\/naec\/sheet\/[a-zA-Z0-9-]+$/.test(practiceHref)){
     alternative=document.createElement('div');
-    alternative.className='exam-paper-local';
+    alternative.className='exam-paper-practice';
     alternative.setAttribute('data-exam-practice-fallback','');
     const description=document.createElement('p');
     description.className='meta';
     description.textContent=t('practice.nativePracticeOffer',lang);
     const practice=document.createElement('a');
-    practice.className='btn btn-quiet';
+    practice.className='btn';
     practice.href=practiceHref;
     practice.setAttribute('data-exam-practice-link','');
     practice.textContent=t('practice.nativePracticeOpen',lang);
-    alternative.append(description,practice);card.append(alternative);
+    alternative.append(description,practice);card.insertBefore(alternative,local);
   }
 
   const show=(phase,key)=>{
