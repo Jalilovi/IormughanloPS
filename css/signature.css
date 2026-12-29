@@ -5,7 +5,10 @@ html[data-ips-signature] .ips-signature {
   display:grid; position:fixed; inset:0; z-index:100; place-content:center;
   justify-items:center; gap:.8rem; color:var(--color-primary);
   background:var(--color-bg); pointer-events:none; user-select:none;
-  animation:ips-signature-fade .15s ease .9s both;
+  opacity:1; visibility:visible;
+}
+html[data-ips-signature][data-ips-signature-fade] .ips-signature {
+  animation:ips-signature-fade .15s ease both;
 }
 .ips-signature svg { width:96px; height:96px; flex:none }
 .ips-signature svg path {stroke-dasharray:200;animation:ips-signature-write .9s cubic-bezier(.2,.75,.2,1) both}
@@ -14,3 +17,10 @@ html[data-ips-signature] .ips-signature {
 @keyframes ips-signature-write {from{stroke-dashoffset:200}to{stroke-dashoffset:0}}
 @keyframes ips-signature-fade {from{opacity:1;visibility:visible}to{opacity:0;visibility:hidden}}
 @media(prefers-reduced-motion:reduce){html[data-ips-signature] .ips-signature{display:none!important}}
+
+/* On a skipped or failed boot, show a deliberate, actionable status instead
+   of an unstyled title. It never replaces a healthy home underneath the mark. */
+.ips-startup-loading { display:grid; place-content:center; min-height:100vh; text-align:center; gap:.75rem; }
+.ips-startup-loading h1 { margin:0; max-width:20ch; font-size:clamp(1.25rem,5vw,1.9rem); }
+.ips-startup-loading p { margin:0; color:var(--color-text-2); }
+.ips-startup-loading a { font-size:var(--text-sm); }

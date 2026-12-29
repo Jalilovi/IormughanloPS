@@ -13,15 +13,21 @@ export function startSignature(eligible) {
     sessionStorage.setItem('ips-signature-v1', '1');
     const controller = new AbortController();
     const options = { capture: true, signal: controller.signal };
+    const root = document.documentElement;
     let timer;
-    let started = false;
+    let fadeTimer;
+    let homeReady = false;
+    let strokes = 0;
+    let fading = false;
     const dismiss = () => {
-      document.documentElement.removeAttribute('data-ips-signature');
+      root.removeAttribute('data-ips-signature');
+      root.removeAttribute('data-ips-signature-fade');
       clearTimeout(timer);
+      clearTimeout(fadeTimer);
       controller.abort();
     };
-    // Never intercept navigation, focus, input, or auth. A slow or stalled page
-    // cannot be held behind the signature; the CSS also hides it independently.
+    // The mark is decorative and must never intercept input, auth or navigation.
+    // An interrupted boot still falls back to the accessible startup screen.
     for (const event of ['pointerdown', 'keydown', 'focusin']) {
       document.addEventListener(event, dismiss, options);
     }
@@ -29,21 +35,32 @@ export function startSignature(eligible) {
     window.addEventListener('hashchange', dismiss, options);
     window.addEventListener('pagehide', dismiss, options);
     motion.addEventListener('change', dismiss, options);
-    // CSS may arrive after the head script. Bound the full visual sequence
-    // from the first actual animation frame, not from the network response.
-    document.addEventListener('animationstart', event => {
-      if (started || event.animationName !== 'ips-signature-write') return;
-      started = true;
-      clearTimeout(timer);
-      timer = setTimeout(dismiss, 1100);
+    const reveal = () => {
+      if (!homeReady || strokes < 2 || fading) return;
+      fading = true;
+      root.setAttribute('data-ips-signature-fade', '');
+      // Safety only: a normal exit is driven by the fade animation end.
+      fadeTimer = setTimeout(dismiss, 500);
+    };
+    document.addEventListener('ips:home-ready', () => {
+      homeReady = true;
+      reveal();
     }, options);
     document.addEventListener('animationend', event => {
-      if (event.animationName === 'ips-signature-fade') dismiss();
+      if (event.animationName === 'ips-signature-write') {
+        strokes += 1;
+        reveal();
+      } else if (event.animationName === 'ips-signature-fade') {
+        dismiss();
+      }
     }, options);
-    timer = setTimeout(dismiss, 2000);
+    // A broken script, blocked resource, or missing animation cannot trap the page.
+    // This is a hard recovery deadline, not the timing of a healthy reveal.
+    timer = setTimeout(dismiss, 6500);
     document.documentElement.setAttribute('data-ips-signature', '');
   } catch {
     document.documentElement.removeAttribute('data-ips-signature');
+    document.documentElement.removeAttribute('data-ips-signature-fade');
   }
 }
 
