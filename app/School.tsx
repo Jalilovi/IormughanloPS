@@ -130,7 +130,38 @@ export default function School(){
     }
     previous.current=route;
   },[lang,route,page]);
-  if(!lang||!route)return <main className="container page loading" aria-busy="true"><span>Iormughanlo Public School</span></main>;
+  // Signal the decorative intro only after the localized home has committed,
+  // the critical font/logo settle, and its finite entrance animations finish.
+  // Never gate deep links, interactions, or reduced-motion startup.
+  useEffect(()=>{
+    if(!lang||page!=='home'||!document.documentElement.hasAttribute('data-ips-signature'))return;
+    let cancelled=false;
+    let frame=0;
+    let paint=0;
+    async function signalReady(){
+      const logo=document.querySelector<HTMLImageElement>('.brand-logo');
+      await Promise.allSettled([document.fonts?.ready,logo?.decode?.()]);
+      if(cancelled)return;
+      frame=requestAnimationFrame(()=>{
+        const animations=main.current?.getAnimations?.({subtree:true})??[];
+        // Only finite entrance animations are part of this first paint.
+        const finite=animations.filter(animation=>Number.isFinite(animation.effect?.getComputedTiming().endTime));
+        void Promise.allSettled(finite.map(animation=>animation.finished)).then(()=>{
+          if(cancelled)return;
+          paint=requestAnimationFrame(()=>{
+            if(!cancelled)document.dispatchEvent(new Event('ips:home-ready'));
+          });
+        });
+      });
+    }
+    void signalReady();
+    return ()=>{cancelled=true;cancelAnimationFrame(frame);cancelAnimationFrame(paint)};
+  },[lang,route,page]);
+  if(!lang||!route)return <main className="container ips-startup-loading" aria-busy="true">
+    <h1 lang="en">Iormughanlo Public School</h1>
+    <p role="status">Səhifə yüklənir…</p>
+    <a href="">Yenidən yüklə</a>
+  </main>;
   const profile=['account','admin'].includes(page);
   return <>
     <a className="skip-link" href="#main" onClick={e=>{e.preventDefault();main.current?.focus()}}>{label('a11y.skip')}</a>
