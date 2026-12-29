@@ -2,7 +2,7 @@ import { prepareExam } from './examReady.js';
 import { t } from '../i18n/i18n.js';
 import { graceMs } from '../logic/simulation.js';
 
-export function mountTimedSheet(root, lang, minutes, read, save, openPaper, clearAnswers) {
+export function mountTimedSheet(root, lang, minutes, read, save, openPaper, clearAnswers, practiceHref) {
   const controls = new AbortController();
   const { signal } = controls;
   const intro = root.querySelector('[data-timed-start]');
@@ -16,7 +16,7 @@ export function mountTimedSheet(root, lang, minutes, read, save, openPaper, clea
   let ready;
   function prepare(){
     ready?.close();
-    ready=prepareExam(intro.querySelector('button'),workspace.querySelector('[data-paper-document]')?.value,lang);
+    ready=prepareExam(intro.querySelector('button'),workspace.querySelector('[data-paper-document]')?.value,lang,1,1,practiceHref);
   }
   if(!state)prepare();
   let stopPaper;

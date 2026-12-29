@@ -6,6 +6,11 @@ on:
       - 'src/logic/verifiedPaper.js'
       - 'src/ui/examReady.js'
       - 'src/ui/paperReader.js'
+      - 'src/ui/nativePracticeClock.js'
+      - 'src/ui/timedSheet.js'
+      - 'src/ui/renderSimulation.js'
+      - 'src/ui/practiceAttempt.js'
+      - 'scripts/native-practice-browser.cjs'
       - 'tests/verified-paper.test.mjs'
       - 'scripts/verified-paper-browser.cjs'
       - 'scripts/verified-relay-browser.cjs'
@@ -32,6 +37,7 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npm run build
+      - run: node scripts/native-practice-browser.cjs
       - run: node scripts/verified-paper-browser.cjs
         env:
           IPS_SKIP_UNAVAILABLE_SOURCE: 'yes'

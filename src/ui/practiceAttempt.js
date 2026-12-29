@@ -1,12 +1,14 @@
 import { read, studyKeys, write } from '../services/storageService.js';
 import { t } from '../i18n/i18n.js';
 import { esc } from './dom.js';
-import { actions, assetLink, externalLink, labelFor, questionContent, subjectName, tx } from './practiceDom.js';
+import { actions, assetLink, externalLink, labelFor, questionContent, subjectName, tx, pathFor } from './practiceDom.js';
 import { mountPaper, paperDocuments, paperPanel } from './paperReader.js';
 import { sourceUrl } from './sourcePractice.js';
 import { audioPlayer, mountQuizMaterial, quizMaterial } from './quizMaterial.js';
 import { mountTimedSheet } from './timedSheet.js';
 import { normalizeSheetChoice } from '../logic/sheetChoice.js';
+import { officialNativePaperUrl } from '../logic/officialPaper.js';
+import { nativePracticeClockMarkup, mountNativePracticeClock } from './nativePracticeClock.js';
 
 function attemptStorage(track, kind, id) {
   const key = `practice:${track}:${kind}:${id}`;
@@ -384,6 +386,7 @@ export function sheetView(exam, track, data, lang, timed) {
   };
   const sim = (key) => esc(t(`sim.${key}`, lang));
   const documents = paperDocuments(exam, data);
+  const nativePractice = !timed && Boolean(officialNativePaperUrl(documents[0]?.asset?.url));
   const audio = timed ? exam.listening_audio_asset_ids.map((id) => audioPlayer(data.assets.get(id)?.url, lang, false)).join('')
     : actions(exam.listening_audio_asset_ids.map((id) => assetLink(data.assets.get(id), 'audio', lang)));
   const workspace = `<nav class="sheet-jump" aria-label="${tx('officialDocuments', lang)}">
@@ -412,7 +415,7 @@ export function sheetView(exam, track, data, lang, timed) {
         <p>${sim('timedReview')}</p>
         ${actions(documents.slice(1).map(({ key, asset }) => assetLink(asset, key, lang)))}
         <button type="button" class="btn btn-quiet" data-timed-retry>${sim('new')}</button></section>
-      <div data-timed-workspace hidden>${workspace}</div>` : workspace,
+      <div data-timed-workspace hidden>${workspace}</div>` : (nativePractice?nativePracticeClockMarkup(lang,exam.subject_id==='general-skills'?190:60):'')+workspace,
     mount(root) {
       const sheet = root.querySelector('[data-sheet]');
       const error = root.querySelector('[data-save-error]');
@@ -465,7 +468,11 @@ export function sheetView(exam, track, data, lang, timed) {
         save();
         sheet.querySelector(`[data-row="${start}"]`)?.focus();
       });
-      if (!timed) return mountPaper(root, lang);
+      if (!timed) {
+        const stopPaper=mountPaper(root,lang,undefined,nativePractice);
+        const stopPractice=nativePractice?mountNativePracticeClock(root,lang):undefined;
+        return ()=>{stopPractice?.();stopPaper?.();};
+      }
       return mountTimedSheet(root, lang, timed.durationMin, () => timedState, (next) => {
         timedState = next;
         save();
@@ -473,7 +480,7 @@ export function sheetView(exam, track, data, lang, timed) {
         answers.fill('');
         sheet.innerHTML = Array.from({ length: count }, (_, i) => row(i)).join('');
         save();
-      });
+      }, pathFor(track.id,'sheet',exam.id));
     },
   };
 }

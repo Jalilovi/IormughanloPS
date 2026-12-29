@@ -200,7 +200,9 @@ export async function renderSimulation(lang, track, showGeneral = false) {
       const form = content.querySelector('[data-sim-setup]');
       form.closest('details').open = openGeneral;
       ready?.close();
-      ready=prepareExam(form.querySelector('button'),paper.url,lang,questionPages[0],99);
+      const practiceExam=[...data.exams.values()].find(exam=>exam.paper_asset_id==='naec-2026-asset-102');
+      const practiceHref=practiceExam?pathFor(track.id,'sheet',practiceExam.id):undefined;
+      ready=prepareExam(form.querySelector('button'),paper.url,lang,questionPages[0],99,practiceHref);
       const personal = content.querySelector('[data-sim-personal]');
       form.elements.mode.addEventListener('change', () => {
         personal.hidden = form.elements.mode.value !== 'personal';

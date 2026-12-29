@@ -523,5 +523,15 @@
   "practice.focusPaperPreflightLoading": "Rəsmi kitabça yoxlanılır… Taymer hələ başlamayıb.",
   "practice.focusPaperFileChecking": "Seçilmiş PDF yoxlanılır… Taymer hələ başlamayıb.",
   "practice.focusPaperLocalUnreadable": "Təsdiqlənmiş fayl təhlükəsiz oxuyucuda açılmadı. Kitabçanı yenidən yüklə. Taymer hələ başlamayıb.",
-  "practice.focusPaperLocalStorageError": "PDF uyğundur, amma brauzer yerli bərpa nüsxəsini saxlaya bilmədi. Yaddaşa icazə ver və ya adi brauzer pəncərəsindən istifadə et. Taymer hələ başlamayıb."
+  "practice.focusPaperLocalStorageError": "PDF uyğundur, amma brauzer yerli bərpa nüsxəsini saxlaya bilmədi. Yaddaşa icazə ver və ya adi brauzer pəncərəsindən istifadə et. Taymer hələ başlamayıb.",
+  "practice.nativePracticeOffer": "Təsdiqlənmiş oxuyucu açılmırsa, fayl yükləmədən rəsmi mənbəni açıb məşq edə bilərsən. Bu, təsdiqlənmiş imtahan simulyasiyası deyil.",
+  "practice.nativePracticeOpen": "Fərdi məşqə keç",
+  "practice.nativePracticeTitle": "Fərdi məşq taymeri",
+  "practice.nativePracticeNotice": "Rəsmi PDF birbaşa NAEC mənbəyindən açılır. Daxili oxuyucuda bütün səhifələr görünmürsə (mobil cihazda da ola bilər), PDF-ni tam aç. Bu taymer yalnız məşq üçündür, təsdiqlənmiş imtahan deyil və səhifə yenilənəndə sıfırlanır.",
+  "practice.nativePracticeMinutes": "Fərdi müddət (dəqiqə)",
+  "practice.nativePracticeConfirm": "Kitabçanı oxuyucuda və ya rəsmi PDF səhifəsində görürəm və oxuya bilirəm.",
+  "practice.nativePracticeStart": "Məşq taymerini başlat",
+  "practice.nativePracticeReset": "Taymeri sıfırla",
+  "practice.nativePracticeRunning": "Fərdi taymer başladı. Vaxt bitdikdən sonra cavabları dəyişmək mümkündür.",
+  "practice.nativePracticeFinished": "Məşq vaxtı bitdi. Cavablarını nəzərdən keçirə və dəyişə bilərsən."
 }

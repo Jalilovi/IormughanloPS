@@ -92,7 +92,7 @@ export function paperPanel(documents, lang, focus = false) {
   </aside>`;
 }
 
-export function mountPaper(root, lang, focus) {
+export function mountPaper(root, lang, focus, nativeFirst = false) {
   const panel = root.querySelector('.practice-paper');
   if (!panel) return;
   const field = (name) => panel.querySelector(`[data-paper-${name}]`);
@@ -217,6 +217,14 @@ export function mountPaper(root, lang, focus) {
     if (open) open.href = doc.value;
     if (!focus) nativeSource = doc.value;
     if (focus?.prepared) { load({ready: focus.prepared}); return; }
+    // A personal-practice sheet can open the exact official source immediately.
+    // A cross-origin iframe is never treated as verified or ready for a timed exam.
+    if (nativeFirst && !focus && native && officialNativePaperUrl(nativeSource)) {
+      native.src = officialNativePaperUrl(nativeSource);
+      native.hidden = false;
+      showStatus('paperNativeFallback');
+      return;
+    }
     if (authConfig.pdfReaderUrl) {
       const source = new URL(doc.value);
       const firstPage = Number(new URLSearchParams(source.hash.slice(1)).get('page')) || 1;
