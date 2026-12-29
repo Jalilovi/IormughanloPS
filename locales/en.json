@@ -523,5 +523,15 @@
   "practice.focusPaperPreflightLoading": "Checking the official booklet… The timer has not started.",
   "practice.focusPaperFileChecking": "Verifying the selected PDF… The timer has not started.",
   "practice.focusPaperLocalUnreadable": "The verified file could not be opened by the secure reader. Reload the booklet. The timer has not started.",
-  "practice.focusPaperLocalStorageError": "The PDF matched, but this browser could not keep a local recovery copy. Enable storage or use a normal browser window. The timer has not started."
+  "practice.focusPaperLocalStorageError": "The PDF matched, but this browser could not keep a local recovery copy. Enable storage or use a normal browser window. The timer has not started.",
+  "practice.nativePracticeOffer": "If the verified reader is unavailable, you can open the official source and practise without uploading a file. This is not the verified simulation.",
+  "practice.nativePracticeOpen": "Open personal practice",
+  "practice.nativePracticeTitle": "Personal practice timer",
+  "practice.nativePracticeNotice": "The official PDF opens directly from NAEC. If the embedded viewer is incomplete (including on mobile), use the button to open the full PDF. This optional timer is for practice only, is not a verified exam, and resets when you reload.",
+  "practice.nativePracticeMinutes": "Personal duration (minutes)",
+  "practice.nativePracticeConfirm": "I can see and read the booklet, in the viewer or the official PDF tab.",
+  "practice.nativePracticeStart": "Start practice timer",
+  "practice.nativePracticeReset": "Reset timer",
+  "practice.nativePracticeRunning": "Personal timer started. Answers remain editable when time ends.",
+  "practice.nativePracticeFinished": "Practice time is up. You can still review and edit your answers."
 }

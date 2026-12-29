@@ -523,5 +523,15 @@
   "practice.focusPaperPreflightLoading": "Resmî kitapçık doğrulanıyor… Sayaç henüz başlamadı.",
   "practice.focusPaperFileChecking": "Seçilen PDF doğrulanıyor… Sayaç henüz başlamadı.",
   "practice.focusPaperLocalUnreadable": "Doğrulanan dosya güvenli okuyucuda açılamadı. Kitapçığı yeniden yükle. Sayaç henüz başlamadı.",
-  "practice.focusPaperLocalStorageError": "PDF eşleşti ancak tarayıcı yerel kurtarma kopyasını saklayamadı. Depolamaya izin ver veya normal tarayıcı penceresini kullan. Sayaç henüz başlamadı."
+  "practice.focusPaperLocalStorageError": "PDF eşleşti ancak tarayıcı yerel kurtarma kopyasını saklayamadı. Depolamaya izin ver veya normal tarayıcı penceresini kullan. Sayaç henüz başlamadı.",
+  "practice.nativePracticeOffer": "Doğrulanmış okuyucu açılamıyorsa dosya yüklemeden resmî kaynağı açıp pratik yapabilirsin. Bu, doğrulanmış sınav simülasyonu değildir.",
+  "practice.nativePracticeOpen": "Kişisel alıştırmaya geç",
+  "practice.nativePracticeTitle": "Kişisel alıştırma sayacı",
+  "practice.nativePracticeNotice": "Resmî PDF doğrudan NAEC üzerinden açılır. Gömülü okuyucu eksikse (mobilde de olabilir), PDF'yi tam olarak açma düğmesini kullan. Bu sayaç yalnızca alıştırma içindir; doğrulanmış sınav değildir ve sayfa yenilenince sıfırlanır.",
+  "practice.nativePracticeMinutes": "Kişisel süre (dakika)",
+  "practice.nativePracticeConfirm": "Kitapçığı okuyucuda veya resmî PDF sekmesinde görebiliyor ve okuyabiliyorum.",
+  "practice.nativePracticeStart": "Alıştırma sayacını başlat",
+  "practice.nativePracticeReset": "Sayacı sıfırla",
+  "practice.nativePracticeRunning": "Kişisel sayaç başladı. Süre dolduğunda cevaplar düzenlenebilir kalır.",
+  "practice.nativePracticeFinished": "Alıştırma süresi doldu. Cevaplarını inceleyebilir ve düzenleyebilirsin."
 }

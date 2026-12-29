@@ -6,7 +6,7 @@ import {verifiedPaperMeta, verifyPaperFile, saveVerifiedPaper} from '../logic/ve
 // Validate the booklet and its first usable page before enabling the clock.
 // A learner who already has the official PDF can choose it immediately, even
 // when the automatic relay is slow. Superseded async attempts cannot unlock it.
-export function prepareExam(button, url, lang, page=1, last=page) {
+export function prepareExam(button, url, lang, page=1, last=page, practiceHref) {
   const machine = examSession();
   const controller=new AbortController();
   const card=document.createElement('div');
@@ -52,9 +52,27 @@ export function prepareExam(button, url, lang, page=1, last=page) {
   label.append(caption,file);local.append(title,help,link,label);
   if(meta)card.append(local);
 
+  // Separate practice never unlocks the verified simulation or changes its clock.
+  let alternative;
+  if(meta && typeof practiceHref==='string' && /^#\/practice\/naec\/sheet\/[a-zA-Z0-9-]+$/.test(practiceHref)){
+    alternative=document.createElement('div');
+    alternative.className='exam-paper-practice';
+    alternative.setAttribute('data-exam-practice-fallback','');
+    const description=document.createElement('p');
+    description.className='meta';
+    description.textContent=t('practice.nativePracticeOffer',lang);
+    const practice=document.createElement('a');
+    practice.className='btn';
+    practice.href=practiceHref;
+    practice.setAttribute('data-exam-practice-link','');
+    practice.textContent=t('practice.nativePracticeOpen',lang);
+    alternative.append(description,practice);card.insertBefore(alternative,local);
+  }
+
   const show=(phase,key)=>{
     card.dataset.state=phase;
     status.textContent=t(key,lang);
+    if(alternative)alternative.hidden=phase==='ready';
   };
   function stop(){
     if(!active)return;
