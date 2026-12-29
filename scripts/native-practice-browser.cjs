@@ -24,6 +24,7 @@ function tinyPdf(){
       await page.route(url=>url.hostname==='naec.ge'||url.hostname==='www.naec.ge',route=>route.fulfill({status:200,contentType:'application/pdf',body:tinyPdf()}));
       await page.setViewportSize({width,height:850});
       await page.clock.install();
+      const initialRelay=page.waitForRequest(request=>new URL(request.url()).pathname.endsWith('/functions/v1/naec-paper'));
       await page.goto(base+'#/practice/naec/'+item.route);
       const link=page.locator('[data-exam-practice-link]');
       await link.waitFor({state:'visible'});
@@ -32,6 +33,9 @@ function tinyPdf(){
       assert.equal(await page.evaluate(key=>localStorage.getItem(key),item.key),null);
       const href=await link.getAttribute('href');
       assert.match(href,/^#\/practice\/naec\/sheet\//);
+      // The initial preflight request may be scheduled only after its link renders.
+      // Observe it before comparing the separate practice request count.
+      await initialRelay;
       const before=relayReads;
       const source=page.waitForRequest(request=>request.url()===meta.url);
       await link.click();
