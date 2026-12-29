@@ -334,7 +334,8 @@ export function quizView(quiz, track, data, lang) {
   };
 }
 
-export function sheetView(exam, track, data, lang, timed) {
+export function sheetView(exam, track, data, lang, timed, practiceBlueprint) {
+  const blueprint=timed??(practiceBlueprint?.exam?.id===exam.id?practiceBlueprint:undefined);
   const timedKey = `simulation:${track.id}:${exam.id}`;
   const storage = timed ? { load: () => read(timedKey), save: (value) => write(timedKey, value) }
     : attemptStorage(track.id, 'sheet', exam.id);
@@ -355,9 +356,9 @@ export function sheetView(exam, track, data, lang, timed) {
     for (let number = 2; number <= 11; ++number) questions.set(number, alphabet.slice(0, 4));
     questions.set(12, 'written');
   }
-  if (timed) {
+  if (blueprint) {
     questions.clear();
-    timed.rows.forEach((question, index) => questions.set(index + 1, question.type));
+    blueprint.rows.forEach((question, index) => questions.set(index + 1, question.type));
   }
   const known = questions.size > 0;
   const answers = Array.isArray(recorded) ? [...recorded] : [...(recorded?.answers ?? [])];
@@ -377,7 +378,7 @@ export function sheetView(exam, track, data, lang, timed) {
   const row = (i) => {
     const type = questions.get(i + 1);
     const written = type === 'written' || (!type && formats[i] === 'written');
-    return `<li><label class="field"><span>${tx('question', lang, { n: timed?.rows[i]?.label ?? i + 1 })}</span>
+    return `<li><label class="field"><span>${tx('question', lang, { n: blueprint?.rows[i]?.label ?? i + 1 })}</span>
       ${written ? `<textarea maxlength="10000" rows="2" data-row="${i}">${esc(answers[i])}</textarea>`
         : `<select class="sheet-choice" data-row="${i}"><option value="">${tx('noAnswer', lang)}</option>${(type ?? alphabet).map((letter) =>
           `<option value="${esc(letter)}"${answers[i] === letter ? ' selected' : ''}>${esc(letter)}</option>`).join('')}</select>`}</label>
@@ -415,7 +416,7 @@ export function sheetView(exam, track, data, lang, timed) {
         <p>${sim('timedReview')}</p>
         ${actions(documents.slice(1).map(({ key, asset }) => assetLink(asset, key, lang)))}
         <button type="button" class="btn btn-quiet" data-timed-retry>${sim('new')}</button></section>
-      <div data-timed-workspace hidden>${workspace}</div>` : (nativePractice?nativePracticeClockMarkup(lang,exam.subject_id==='general-skills'?190:60):'')+workspace,
+      <div data-timed-workspace hidden>${workspace}</div>` : (nativePractice?nativePracticeClockMarkup(lang,exam.subject_id==='general-skills'?190:(blueprint?.durationMin??60)):'')+workspace,
     mount(root) {
       const sheet = root.querySelector('[data-sheet]');
       const error = root.querySelector('[data-save-error]');

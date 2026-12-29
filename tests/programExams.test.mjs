@@ -95,3 +95,25 @@ test('actual timed foreign sheet restores uppercase answers as selected options,
     else globalThis.localStorage = previousStorage;
   }
 });
+
+
+test('personal practice keeps exact foreign answer formats and duration without official state', () => {
+  const language = subjects.find((item) => item.id === 'foreign_language');
+  const previousStorage = globalThis.localStorage;
+  try {
+    const blueprint=timedExamFor(data,language,'en');
+    const saved={answers:['a','Z'],notes:{},formats:{}};
+    globalThis.localStorage={getItem:()=>JSON.stringify(saved)};
+    const rendered=sheetView(blueprint.exam,{id:'naec'},{...data,references:new Map()},'az',undefined,blueprint).html;
+    assert.equal((rendered.match(/data-row="/g)||[]).length,55);
+    assert.ok(rendered.includes('value="A" selected'));
+    assert.ok(rendered.includes('<p>Z</p>'));
+    assert.ok(rendered.includes('data-native-practice'));
+    assert.ok(rendered.includes('value="150" required'));
+    assert.ok(!rendered.includes('data-timed-start'));
+    assert.ok(!rendered.includes('data-timed-workspace'));
+  }finally{
+    if(previousStorage===undefined)delete globalThis.localStorage;
+    else globalThis.localStorage=previousStorage;
+  }
+});

@@ -439,3 +439,8 @@ span.sim-outcome { display: inline-block; padding: .15rem .55rem; border-radius:
   .exam-paper-preflight { padding: .7rem; }
   .exam-paper-local > .btn, .exam-paper-practice > .btn, .exam-paper-preflight > .btn { width: 100%; text-align: center; }
 }
+
+/* Personal practice uses the same approachable controls as the rest of IPS. */
+[data-native-practice] .practice-filters { grid-template-columns: minmax(0, 18rem); }
+[data-native-practice] input[type="number"] { min-height: 44px; padding: .6rem .75rem; border: 1px solid var(--color-border); border-radius: var(--radius); background: var(--color-surface); color: var(--color-text); font: inherit; }
+[data-native-practice] [data-practice-clock] { font-variant-numeric: tabular-nums; font-size: 1.25rem; }

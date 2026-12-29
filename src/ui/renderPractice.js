@@ -249,7 +249,13 @@ export async function renderPractice(lang, segments) {
       }
       case 'sheet': {
         const exam = data.exams.get(id);
-        return exam ? page(examTitle(exam, data, lang), lang, sheetView(exam, track, data, lang), track, 'exams') : missing();
+        if(!exam)return missing();
+        // Reuse the published exact question formats for personal practice,
+        // without creating a timed/verified simulation or touching its storage.
+        const subjects=await getSubjects().catch(()=>[]);
+        const practiceBlueprint=subjects.map(subject=>timedExamFor(data,subject,exam.exam_language))
+          .find(entry=>entry?.exam.id===exam.id);
+        return page(examTitle(exam,data,lang),lang,sheetView(exam,track,data,lang,undefined,practiceBlueprint),track,'exams');
       }
       case 'simulation-exam': {
         const exam = data.exams.get(id);
