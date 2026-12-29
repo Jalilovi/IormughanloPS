@@ -48,6 +48,8 @@ function tinyPdf(){
       assert.equal(await page.locator('[data-paper-open]').getAttribute('href'),meta.url);
       assert.equal(await page.locator('.practice-paper').getAttribute('data-ready'),'false');
       assert.equal(relayReads,before,'native practice must not wait for broken relay');
+      assert.equal(await page.locator('[data-row]').count(),item.id==='naec-2026-asset-102'?80:55);
+      assert.equal(await page.locator('[data-practice-minutes]').inputValue(),item.id==='naec-2026-asset-102'?'190':'150');
       assert.equal(await page.locator('[data-practice-start]').isDisabled(),true);
       assert.equal(await page.locator('[data-practice-clock]').isVisible(),false);
       await page.locator('[data-practice-minutes]').fill('0');
