@@ -17,11 +17,13 @@ export function startSignature(eligible) {
     let timer;
     let fadeTimer;
     let homeReady = false;
+    let scriptFailed = false;
     let strokes = 0;
     let fading = false;
     const dismiss = () => {
       root.removeAttribute('data-ips-signature');
       root.removeAttribute('data-ips-signature-fade');
+      root.removeAttribute('data-ips-signature-slow');
       clearTimeout(timer);
       clearTimeout(fadeTimer);
       controller.abort();
@@ -35,6 +37,9 @@ export function startSignature(eligible) {
     window.addEventListener('hashchange', dismiss, options);
     window.addEventListener('pagehide', dismiss, options);
     motion.addEventListener('change', dismiss, options);
+    window.addEventListener('error', event => {
+      if (event.target instanceof HTMLScriptElement) scriptFailed = true;
+    }, options);
     const reveal = () => {
       if (!homeReady || strokes < 2 || fading) return;
       fading = true;
@@ -54,9 +59,13 @@ export function startSignature(eligible) {
         dismiss();
       }
     }, options);
-    // A broken script, blocked resource, or missing animation cannot trap the page.
-    // This is a hard recovery deadline, not the timing of a healthy reveal.
-    timer = setTimeout(dismiss, 6500);
+    // Slow transfers can outlast the animation. Show the existing live status
+    // over the mark while waiting for localized home, with a hard retry bound.
+    timer = setTimeout(() => {
+      if (homeReady || scriptFailed || !document.querySelector('.ips-startup-loading')) return dismiss();
+      root.setAttribute('data-ips-signature-slow', '');
+      timer = setTimeout(dismiss, 8500);
+    }, 6500);
     document.documentElement.setAttribute('data-ips-signature', '');
   } catch {
     document.documentElement.removeAttribute('data-ips-signature');
