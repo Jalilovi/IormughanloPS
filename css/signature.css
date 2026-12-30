@@ -24,3 +24,8 @@ html[data-ips-signature][data-ips-signature-fade] .ips-signature {
 .ips-startup-loading h1 { margin:0; max-width:20ch; font-size:clamp(1.25rem,5vw,1.9rem); }
 .ips-startup-loading p { margin:0; color:var(--color-text-2); }
 .ips-startup-loading a { font-size:var(--text-sm); }
+@media (min-height: 360px) and (prefers-reduced-motion: no-preference) {
+  html[data-ips-signature-slow] .ips-startup-loading [role=status] {
+    position:fixed; inset:calc(50% + 110px) 0 auto; z-index:101;
+  }
+}
